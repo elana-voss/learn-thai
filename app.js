@@ -157,7 +157,7 @@ function listen() {
     for (; n < lines.length; n++) {
       const l = lines[n];
       bar(n / lines.length);
-      if (!await voice(l.th, l.who, { rate: slow ? .6 : .8, then: ['listen'], started: () => { $('#pic').innerHTML = draw(l, true); mean(l.en); } })) { still(); return; }
+      if (!await voice(l.th, l.who, { rate: slow ? .68 : .8, then: ['listen'], started: () => { $('#pic').innerHTML = draw(l, true); mean(l.en); } })) { still(); return; }
       still();
       if (!await after(slow ? 900 : 450)) return;
     }
@@ -176,8 +176,9 @@ function listen() {
 /* 2 New words */
 function words() {
   const G = LESSON.groups;
-  // Each set: its words once, then every word twice as a question plus up to two older ones.
-  const size = G.map((x, g) => x.length * 3 + Math.min(2, G.slice(0, g).flat().length));
+  // Each set: its words once, then each word once as a question, plus one older word.
+  const size = G.map((x, g) => x.length * 2 + (g ? 1 : 0));
+  const asked = {}; // when each word was last asked, so the one that waited longest comes back
   const all = size.reduce((a, b) => a + b);
   const step = (g, k) => bar((size.slice(0, g).reduce((a, b) => a + b, 0) + k) / all);
   function present(g, i) {
@@ -195,13 +196,14 @@ function words() {
   }
   function quiz(g) {
     const group = G[g], known = G.slice(0, g).flat();
-    const review = shuffle(known).sort((a, b) => state.missed.includes(b) - state.missed.includes(a)).slice(0, 2);
-    const queue = [...shuffle(group), ...shuffle([...group, ...review])];
+    const review = [...known].sort((a, b) => state.missed.includes(b) - state.missed.includes(a) || (asked[a] || 0) - (asked[b] || 0)).slice(0, 1);
+    const queue = [...shuffle(group), ...review];
     let done = 0;
     (function round() {
       if (!queue.length) { if (g + 1 < G.length) present(g + 1, 0); else complete(1); return; }
       step(g, group.length + done);
       const id = queue.shift();
+      asked[id] = performance.now();
       const others = shuffle([...group, ...known].filter(x => x !== id)).sort((a, b) => group.includes(b) - group.includes(a));
       pick(id, shuffle([id, ...others.slice(0, 3)]), { back: () => present(g, group.length - 1) }, ok => {
         if (ok) done++; else { miss(id); queue.splice(Math.min(2, queue.length), 0, id); }
