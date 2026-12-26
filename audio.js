@@ -22,6 +22,7 @@ const Sound = (() => {
   const soon = (work, ms) => Promise.race([work, new Promise(r => setTimeout(r, ms))]);
   // load([[sex, text], ...]) loads those lines first; load() loads everything that is left.
   const load = lines => soon(Promise.all((lines ? lines.map(l => l.join('|')) : Object.keys(clips)).filter(id => clips[id]).map(loadOne)), 10000);
+  const voice = () => voices.length ? 'device' : claudeVoice ? 'claude' : synth ? 'untested' : 'none';
   const engine = () => Object.keys(clips).length ? 'clips' : voice();
 
   // onstart fires when sound is really heard, so the screen never says "listen" too early.
