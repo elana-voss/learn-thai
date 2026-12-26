@@ -16,10 +16,10 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 main:focus{outline:0}
 
 #road{flex:none;padding:8px 16px 6px;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 12px;align-items:end;width:100%;max-width:760px;margin-inline:auto}
-#road .eye{height:52px;border-radius:14px;padding:0 8px;font-size:14px;font-weight:700;line-height:1;display:grid;justify-items:center;align-content:center;gap:1px;border:3px solid var(--ink)}
-#road .eye i{height:22px}
+#road .eye{height:44px;display:grid;align-items:center;font-size:14px;font-weight:700;line-height:1}
+#road .eye span{padding:6px 11px 7px;border:2px solid var(--ink);border-radius:16px}
 #stepname{grid-column:2;font-weight:700;font-size:15px;line-height:1.1;max-width:620px}
-#road .eye[aria-pressed=true]{background:var(--ink);color:#fff}
+#road .eye[aria-pressed=true] span{background:var(--ink);color:#fff}
 #road .home{width:44px;height:44px;display:grid;place-items:center}
 .stops{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));height:52px;max-width:620px}
 .stops::before{content:"";position:absolute;left:0;right:0;bottom:7px;height:8px;border-radius:4px;background:var(--ink)}
@@ -77,11 +77,8 @@ main{flex:1;display:flex;flex-direction:column;min-height:0;width:100%}
 .cue.run .ring{opacity:1}
 .cue.run .ring circle{animation:drain var(--t) linear forwards}
 @keyframes drain{to{stroke-dashoffset:100}}
-.cue i{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff}
-.cue span{min-height:2.4em}
+.cue i{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;transition:background .25s}
 .cue .i{width:38px;height:38px}
-.cue[data-is=wait] i{background:var(--deep);color:var(--ink)}
-.cue[data-is=wait] .i{animation:wave .6s infinite alternate}
 .cue[data-is=listen] i{background:var(--red);animation:beat .5s infinite alternate}
 .cue[data-is=say] i{background:var(--teal)}
 @keyframes beat{to{transform:scale(1.08)}}
