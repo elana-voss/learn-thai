@@ -4,28 +4,31 @@ const Sound = (() => {
   const synth = window.speechSynthesis;
   let voices = [], claudeVoice = null, current = null, finish = null;
   const isThai = v => /^th([-_]|$)/i.test(v.lang);
-  const load = () => { voices = synth ? synth.getVoices().filter(isThai) : []; };
-  load();
-  synth?.addEventListener?.('voiceschanged', load);
+  const findVoices = () => { voices = synth ? synth.getVoices().filter(isThai) : []; };
+  findVoices();
+  synth?.addEventListener?.('voiceschanged', findVoices);
   // Inside the Claude app the browser voice may be missing; its own voice is the fallback.
   window.claude?.use?.('tts').then(t => { claudeVoice = t; t?.onState?.(({ state }) => { if (state === 'speaking') begin(); }); }, () => {});
 
   const clips = typeof CLIPS === 'undefined' ? {} : CLIPS;
-  const path = {}, NORMAL = 0.8; // 0.8 is the app's normal rate, and the pace the clips are recorded at
-  let playing = null;
-  // Fetch everything up front, so nothing waits for the network later.
-  for (const [id, file] of Object.entries(clips)) {
-    path[id] = 'audio/' + file;
-    fetch(path[id]).then(x => x.ok ? x.blob() : null).then(b => { if (b) path[id] = URL.createObjectURL(b); }, () => {});
+  const NORMAL = 0.8; // 0.8 is the app's normal rate, and the pace the clips are recorded at
+  const ready = {}, loading = {};
+  let playing = null, latest = 0;
+  // Whole clips are held in memory, so playing never waits for the network.
+  function loadOne(id) {
+    return loading[id] ??= fetch('audio/' + clips[id]).then(x => x.ok ? x.blob() : null)
+      .then(b => { ready[id] = b ? URL.createObjectURL(b) : 'audio/' + clips[id]; }, () => { ready[id] = 'audio/' + clips[id]; });
   }
-  const voice = () => voices.length ? 'device' : claudeVoice ? 'claude' : synth ? 'untested' : 'none';
+  const soon = (work, ms) => Promise.race([work, new Promise(r => setTimeout(r, ms))]);
+  // load([[sex, text], ...]) loads those lines first; load() loads everything that is left.
+  const load = lines => soon(Promise.all((lines ? lines.map(l => l.join('|')) : Object.keys(clips)).filter(id => clips[id]).map(loadOne)), 10000);
   const engine = () => Object.keys(clips).length ? 'clips' : voice();
 
   // onstart fires when sound is really heard, so the screen never says "listen" too early.
   let started = null;
   const begin = () => { const f = started; started = null; f?.(); };
   function stop() {
-    started = null;
+    started = null; latest++;
     if (playing) { playing = null; player.pause(); }
     synth?.cancel();
     try { claudeVoice?.stop(); } catch {}
@@ -35,7 +38,9 @@ const Sound = (() => {
 
   async function say(th, { sex, rate = NORMAL, onstart } = {}) {
     stop();
-    const src = path[`${sex}|${th}`];
+    const id = `${sex}|${th}`, me = latest;
+    if (clips[id] && !ready[id]) { await soon(loadOne(id), 5000); if (me !== latest) return; }
+    const src = ready[id];
     if (src && await playClip(src, rate / NORMAL, onstart)) return;
     return speak(th, { sex, rate, onstart });
   }
@@ -104,5 +109,5 @@ const Sound = (() => {
     return new Promise(r => { own = new Audio(clip); own.onended = own.onerror = r; own.onpause = r; own.play().catch(r); });
   }
   const quiet = () => { stop(); own?.pause(); if (rec) stopRecording(); };
-  return { say, stop: quiet, engine, canRecord, record, stopRecording, playRecording };
+  return { say, load, stop: quiet, engine, canRecord, record, stopRecording, playRecording };
 })();

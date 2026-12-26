@@ -90,6 +90,7 @@ main:focus{outline:0}
 .who span{display:block;padding:6px 8px;font-weight:600}
 .who button[aria-pressed=true]::after{content:"";position:absolute;inset:0;border:3px solid var(--active)}
 .btn{width:100%;min-height:50px;padding:10px 16px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:var(--corner);background:var(--text);color:var(--paper);font-weight:600}
+.btn:disabled{background:var(--line);color:var(--soft)}
 .btn .i{width:20px;height:20px}
 .end{padding:14px var(--edge) max(14px,env(safe-area-inset-bottom));width:100%;max-width:480px;margin-inline:auto}
 @media(max-height:640px){:root{--sheet:min(100%,56vh)}.start .scene{min-height:150px}.who svg{height:80px}}

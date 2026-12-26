@@ -17,7 +17,7 @@ export function lines(lesson) {
   const add = (th, s) => out.set(`${s}|${th}`, { th, sex: s });
   for (const w of [...Object.values(lesson.words), ...Object.values(lesson.names)]) add(w.th, sex(w.who || lesson.partner));
   for (const { id } of lesson.tones) add(lesson.words[id].th, sex(lesson.partner));
-  for (const l of [...lesson.dialogue, ...lesson.sentences]) add(l.th, sex(l.who));
+  for (const l of [...lesson.dialogue, ...lesson.sentences, ...lesson.build]) add(l.th, sex(l.who));
   for (const s of lesson.scene) { add(s.th, sex(lesson.partner)); for (const k of ['m', 'f']) add(s[k], sex(lesson.learner[k].who)); }
   for (const l of Object.values(lesson.learner)) add(l.hello, sex(l.who));
   return out;

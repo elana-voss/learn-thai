@@ -42,6 +42,7 @@ The voice button is the only round, filled control. It never changes size.
 ## Behaviour
 - Steps run by themselves. Pause and Back are always there.
 - A right answer moves on. A wrong one waits for Next.
+- A word may come back, but each time in a new task or a new sentence. The same question returns only after a mistake.
 - Recording is optional and never blocks.
 - "Next" is the only word for going on.
 

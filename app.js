@@ -110,6 +110,17 @@ function go(step) {
 function complete(step) { if (!state.done.includes(step)) state.done.push(step); go(step + 1); }
 function miss(id) { if (LESSON.words[id] && !state.missed.includes(id)) state.missed.push(id); save(); }
 
+/* What each step can say, so that it can be loaded before the step begins. */
+function stepLines(i) {
+  const line = l => [sexOf(l.who), l.th], word = id => [sexOf(whoSays(id)), W[id].th];
+  const words = Object.keys(LESSON.words).map(word), me = state.speaker;
+  return [
+    () => LESSON.dialogue.map(line), () => words, () => LESSON.tones.map(t => [sexOf(LESSON.partner), W[t.id].th]),
+    () => [...words, ...LESSON.sentences.map(line)], () => LESSON.build.map(line),
+    () => LESSON.scene.flatMap(s => [[sexOf(LESSON.partner), s.th], [sexOf(LESSON.learner[me].who), s[me]]])
+  ][i]();
+}
+
 /* Start */
 function start() {
   const resume = state.lastStep > 0 && state.lastStep < 6;
@@ -126,7 +137,10 @@ function start() {
     state.speaker = b.dataset.s; save(); mark();
     const me = LESSON.learner[state.speaker]; Sound.say(me.hello, { sex: sexOf(me.who) });
   }; });
-  on('begin', () => go(resume ? state.lastStep : 0));
+  const begin = $('#begin'), label = begin.innerHTML, first = resume ? state.lastStep : 0;
+  begin.disabled = true; begin.textContent = 'Loading sound';
+  Sound.load(stepLines(first)).then(() => { begin.disabled = false; begin.innerHTML = label; Sound.load(); });
+  on('begin', () => go(first));
   const check = () => {
     const e = Sound.engine(), n = $('#note');
     if (!n) return;
@@ -259,14 +273,16 @@ function tones() {
     play();
   }
   function rounds() {
-    const queue = shuffle([...ids, ...ids, ...ids, ...ids]), total = queue.length;
-    let done = 0;
+    // Done after three right in a row, with both tones among them. Eight tries at most.
+    const NEED = 3, order = shuffle(ids);
+    let right = 0, best = 0, n = 0;
     (function round() {
-      if (!queue.length) { complete(2); return; }
-      bar(done / total);
-      const id = queue.shift();
+      if (right === NEED || n === 8) { complete(2); return; }
+      bar(best / NEED);
+      const id = n < order.length ? order[n] : shuffle(ids)[0];
+      n++;
       pick(id, ids, { back: intro, tile, who: LESSON.partner }, ok => {
-        if (ok) done++; else { miss(id); if (queue.length < 6) queue.push(id); else done++; }
+        if (ok) best = Math.max(best, ++right); else { right = 0; miss(id); }
         round();
       });
     })();
@@ -276,7 +292,9 @@ function tones() {
 
 /* 4 Say it */
 function speak() {
-  const items = [...LESSON.groups.flat().map(id => ({ th: W[id].th, en: W[id].en, who: whoSays(id), pics: [id] })),
+  // Whole sentences, plus only those words that no sentence contains.
+  const inSentence = new Set(LESSON.sentences.flatMap(s => s.parts));
+  const items = [...LESSON.groups.flat().filter(id => !inSentence.has(id)).map(id => ({ th: W[id].th, en: W[id].en, who: whoSays(id), pics: [id] })),
     ...LESSON.sentences.map(s => ({ ...s, pics: s.parts }))];
   let mic = Sound.canRecord();
   function show(i) {
@@ -329,7 +347,7 @@ function speak() {
 
 /* 5 Build sentences */
 function build() {
-  const all = LESSON.sentences;
+  const all = LESSON.build;
   function show(n) {
     const s = all[n];
     const extra = shuffle(Object.keys(LESSON.words).filter(x => !s.parts.includes(x) && !LESSON.notAsExtra.includes(x))).slice(0, 6 - s.parts.length);

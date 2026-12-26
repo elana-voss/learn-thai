@@ -58,6 +58,7 @@ const LESSON = {
   tones: [{ id: 'mai', melody: 'falling' }, { id: 'maiq', melody: 'rising' }],
   // Too close to the right answer to be offered as a wrong picture in sentences.
   notAsExtra: ['khrap', 'kha', 'phom', 'chan'],
+  // Said aloud in step 4.
   sentences: [
     { who: 'tom', th: 'คุณชื่ออะไร', en: 'What is your name?', parts: ['khun', 'chue', 'arai'] },
     { who: 'tom', th: 'ผมชื่อทอม', en: 'My name is Tom.', parts: ['phom', 'chue', 'tom'] },
@@ -66,6 +67,13 @@ const LESSON = {
     { who: 'nok', th: 'นี่เพื่อน', en: 'This is a friend.', parts: ['nee', 'phuean'] },
     { who: 'tom', th: 'คุณสบายดีไหม', en: 'How are you?', parts: ['khun', 'sabaidee', 'maiq'] },
     { who: 'nok', th: 'ไม่ใช่', en: 'No, that is not right.', parts: ['mai', 'chai'] }
+  ],
+  // Built from pictures in step 5: the same words, but none of the sentences above.
+  build: [
+    { who: 'nok', th: 'เพื่อนชื่ออะไร', en: "What is your friend's name?", parts: ['phuean', 'chue', 'arai'] },
+    { who: 'tom', th: 'ใครชื่อนก', en: 'Who is called Nok?', parts: ['khrai', 'chue', 'nok'] },
+    { who: 'nok', th: 'ไม่ใช่ทอม', en: 'It is not Tom.', parts: ['mai', 'chai', 'tom'] },
+    { who: 'tom', th: 'เพื่อนสบายดีไหม', en: 'Is your friend well?', parts: ['phuean', 'sabaidee', 'maiq'] }
   ],
   scene: [
     { th: 'สวัสดีค่ะ', en: 'Hello.', pose: 'wai', m: 'สวัสดีครับ', f: 'สวัสดีค่ะ', men: "Hello.", fen: "Hello." },
