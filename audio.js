@@ -1,4 +1,5 @@
-// Every sound goes through Sound.say(), so recorded clips can replace the device voice later.
+// Plays the recorded clips (audio/, made by tools/record.mjs).
+// A line without a clip falls back to the device's Thai voice, then to Claude's.
 const Sound = (() => {
   const synth = window.speechSynthesis;
   let voices = [], claudeVoice = null, current = null, finish = null;
@@ -9,23 +10,56 @@ const Sound = (() => {
   // Inside the Claude app the browser voice may be missing; its own voice is the fallback.
   window.claude?.use?.('tts').then(t => { claudeVoice = t; t?.onState?.(({ state }) => { if (state === 'speaking') begin(); }); }, () => {});
 
-  const engine = () => voices.length ? 'device' : claudeVoice ? 'claude' : synth ? 'untested' : 'none';
+  const clips = typeof CLIPS === 'undefined' ? {} : CLIPS;
+  const path = {}, NORMAL = 0.8; // 0.8 is the app's normal rate, and the pace the clips are recorded at
+  let playing = null;
+  // Fetch everything up front, so nothing waits for the network later.
+  for (const [id, file] of Object.entries(clips)) {
+    path[id] = 'audio/' + file;
+    fetch(path[id]).then(x => x.ok ? x.blob() : null).then(b => { if (b) path[id] = URL.createObjectURL(b); }, () => {});
+  }
+  const voice = () => voices.length ? 'device' : claudeVoice ? 'claude' : synth ? 'untested' : 'none';
+  const engine = () => Object.keys(clips).length ? 'clips' : voice();
 
   // onstart fires when sound is really heard, so the screen never says "listen" too early.
   let started = null;
   const begin = () => { const f = started; started = null; f?.(); };
   function stop() {
     started = null;
+    if (playing) { playing = null; player.pause(); }
     synth?.cancel();
     try { claudeVoice?.stop(); } catch {}
     current = null;
     finish?.(); finish = null;
   }
 
-  function say(th, { sex, rate = 0.8, onstart } = {}) {
+  async function say(th, { sex, rate = NORMAL, onstart } = {}) {
     stop();
+    const src = path[`${sex}|${th}`];
+    if (src && await playClip(src, rate / NORMAL, onstart)) return;
+    return speak(th, { sex, rate, onstart });
+  }
+  // One player for everything: phones only let a player start by itself after a tap has started it once.
+  const player = new Audio();
+  // True when the clip was played or stopped on purpose, false when it could not be played.
+  function playClip(src, speed, onstart) {
     return new Promise(resolve => {
-      const kind = engine(), length = 2500 + th.length * 190 / rate;
+      const me = playing = {};
+      const done = ok => { if (finish === end) finish = null; resolve(ok); };
+      const end = () => done(true);
+      finish = end;
+      const mine = f => () => { if (playing === me) f(); };
+      player.onplaying = mine(() => { player.onplaying = null; onstart?.(); });
+      player.onended = mine(end);
+      player.onerror = mine(() => done(false));
+      player.src = src;
+      player.defaultPlaybackRate = player.playbackRate = speed;
+      player.play().catch(() => done(playing !== me));
+    });
+  }
+  function speak(th, { sex, rate, onstart }) {
+    return new Promise(resolve => {
+      const kind = voice(), length = 2500 + th.length * 190 / rate;
       let limit;
       const done = () => { clearTimeout(limit); if (finish === done) { finish = null; started = null; } resolve(); };
       finish = done;
@@ -49,7 +83,7 @@ const Sound = (() => {
     });
   }
 
-  let rec = null, stream = null, clip = null, player = null;
+  let rec = null, stream = null, clip = null, own = null;
   const canRecord = () => !!(navigator.mediaDevices?.getUserMedia && window.MediaRecorder);
   async function record() {
     stop();
@@ -67,8 +101,8 @@ const Sound = (() => {
   }
   async function stopRecording() { if (rec) { const e = rec.ended; if (rec.state !== 'inactive') rec.stop(); await e; } }
   function playRecording() {
-    return new Promise(r => { player = new Audio(clip); player.onended = player.onerror = r; player.onpause = r; player.play().catch(r); });
+    return new Promise(r => { own = new Audio(clip); own.onended = own.onerror = r; own.onpause = r; own.play().catch(r); });
   }
-  const quiet = () => { stop(); player?.pause(); if (rec) stopRecording(); };
+  const quiet = () => { stop(); own?.pause(); if (rec) stopRecording(); };
   return { say, stop: quiet, engine, canRecord, record, stopRecording, playRecording };
 })();

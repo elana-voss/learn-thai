@@ -130,7 +130,7 @@ function start() {
   const check = () => {
     const e = Sound.engine(), n = $('#note');
     if (!n) return;
-    n.hidden = e === 'device' || e === 'claude';
+    n.hidden = ['clips', 'device', 'claude'].includes(e);
     if (n.hidden) return;
     n.textContent = e === 'none'
       ? 'There is no sound here. Open this page in Chrome or Safari to hear the Thai.'
