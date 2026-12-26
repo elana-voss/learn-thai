@@ -23,7 +23,7 @@ export const test = base.extend({
     page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
     const app = {
       page,
-      async open({ speed = 20, lag = 3, length = 8, saved, second } = {}) {
+      async open({ speed = 20, lag = 3, length = 8, saved, second, list } = {}) {
         await page.addInitScript(fakeVoice, { speed, lag, length });
         if (saved) await page.addInitScript(s => { if (!localStorage.length) for (const [k, v] of Object.entries(s)) localStorage.setItem(k, JSON.stringify(v)); }, saved);
         await page.route('**/audio/clips.js', r => r.fulfill({ body: 'const CLIPS = {};', contentType: 'text/javascript' }));
@@ -32,6 +32,7 @@ export const test = base.extend({
           await r.fulfill({ contentType: 'text/javascript', body: body + body.replace("id: 'lesson1'", "id: 'lesson2'").replace("title: 'Meeting someone'", "title: 'A second lesson with quite a long name'") });
         });
         await page.goto('/');
+        if (!list) await page.click('.list li:first-child button'); // to the start of lesson 1
       },
       step: () => page.locator('.stops [aria-current]').getAttribute('aria-label'),
       saved: () => page.evaluate(() => JSON.parse(localStorage.getItem('learn-thai'))),

@@ -26,5 +26,3 @@ const NAMES = {
   'nok':  { th: 'นก', en: 'Nok', look: 'Nok', who: 'nok' },
   'mali': { th: 'มะลิ', en: 'Mali', look: 'Mali' }
 };
-// Each file in lessons/ adds itself here, in order.
-const LESSONS = [];

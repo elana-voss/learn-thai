@@ -92,11 +92,22 @@ main:focus{outline:0}
 .btn:disabled{background:var(--line);color:var(--soft)}
 .btn .i{width:20px;height:20px}
 .all{min-height:44px;color:var(--soft);text-decoration:underline;text-underline-offset:3px}
-.list{list-style:none;margin-block:0;padding:0 var(--edge)}
-.list button{width:100%;min-height:60px;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;border-top:1px solid var(--line)}
-.list b{font-weight:400;color:var(--soft)}
-.list span{font-weight:600;overflow-wrap:anywhere}
+.scene.low{flex:none;height:min(34vh,300px);min-height:0}
+.low+.intro .btn{margin-top:14px}
+.list{padding:8px var(--edge) max(24px,env(safe-area-inset-bottom))}
+.list h2{font-size:var(--body);margin-top:16px}
+.list ol,.list ul{list-style:none;margin:6px 0 0;padding:0}
+.list button{width:100%;min-height:52px;display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;border-top:1px solid var(--line)}
+.list li:last-child button{border-bottom:1px solid var(--line)}
+.list button i{display:grid;place-items:center;height:24px;color:var(--soft)}
+.list button:not(.done) i::after{content:"";width:12px;height:12px;border-radius:50%;border:1.5px solid var(--soft)}
+.list button.now i::after{background:var(--active);border-color:var(--active)}
+.list .now span{font-weight:600}
+.list span{overflow-wrap:anywhere}
 .list small{font-size:var(--small);color:var(--soft)}
+.list ul{color:var(--soft)}
+.list ul li{padding:3px 0}
+.end .all{display:block;margin:8px auto 0}
 .end{padding:14px var(--edge) max(14px,env(safe-area-inset-bottom));width:100%;max-width:480px;margin-inline:auto}
 @media(max-height:640px){:root{--sheet:min(100%,56vh)}.start .scene{min-height:150px}.who svg{height:80px}}
 @media(prefers-reduced-motion:reduce){#bar i,.tile{transition:none}.waves path,.cue i::after{animation:none!important}}

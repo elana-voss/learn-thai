@@ -85,17 +85,18 @@ const pic = id => `<svg viewBox="0 0 200 200" aria-hidden="true"><path fill="${P
 // Morning street: mountain with its golden chedi, a shophouse row, a fruit stall in front.
 const PLACES = { street };
 function street(front) {
-  const fruit = Array.from({ length: 40 }, (_, i) => `<ellipse cx="${-383 + i * 30}" cy="${382 - (i % 2) * 5}" rx="17" ry="14" fill="${['#ffb01f', '#d81e2c', '#7dbb3c'][i % 3]}"/><ellipse cx="${-388 + i * 30}" cy="${376 - (i % 2) * 5}" rx="5" ry="3" fill="#fff" opacity=".45"/>`).join('');
+  // One stretch of fruit, repeated along the whole stall.
+  const fruit = Array.from({ length: 7 }, (_, i) => `<ellipse cx="${17 + i * 30}" cy="${22 - (i % 2) * 5}" rx="17" ry="14" fill="${['#ffb01f', '#d81e2c', '#7dbb3c'][i % 3]}"/><ellipse cx="${12 + i * 30}" cy="${16 - (i % 2) * 5}" rx="5" ry="3" fill="#fff" opacity=".45"/>`).join('');
   return `<svg class="street" viewBox="0 0 400 440" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-  <path d="M-400-300h1200v740H-400z" fill="#8fd3e8"/><circle cx="318" cy="64" r="30" fill="#fff3c4"/>
-  <path d="M-400 230Q-120 150 40 178Q130 80 214 74Q300 82 372 168Q560 120 800 220V440H-400z" fill="#4fa79a"/>
-  <path d="M214 74Q300 82 372 168Q560 120 800 220V300H250Q270 160 214 74z" fill="#3b9186"/>
+  <path d="M-2400-300h5200v740h-5200z" fill="#8fd3e8"/><circle cx="318" cy="64" r="30" fill="#fff3c4"/>
+  <path d="M-2400 230H-400Q-120 150 40 178Q130 80 214 74Q300 82 372 168Q560 120 800 220H2800V440H-2400z" fill="#4fa79a"/>
+  <path d="M214 74Q300 82 372 168Q560 120 800 220H2800V300H250Q270 160 214 74z" fill="#3b9186"/>
   <path d="M206 78h28l-4-10h-20zM212 68h16l-4-18h-8zM219 50h2l-1-20z" fill="${C.gold}" stroke="${C.gold}" stroke-width="2"/>
-  <path d="M-400 236h1200v210H-400z" fill="#e8f0df"/>
-  <path d="M-400 214h484v170h-484z" fill="#fff"/><path d="M-400 200h496l-10 24h-486z" fill="${C.red}"/><path d="M18 250h48v140H18z" fill="#2b4aa0"/><path d="M-60 250h56v62h-56z" fill="#c4e7f1"/>
-  <path d="M316 206h484v180H316z" fill="#f7a8bd"/><path d="M304 194h500v22H314z" fill="${C.teal}"/><path d="M338 244h52v66h-52z" fill="#fff3c4"/>
+  <path d="M-2400 236h5200v210h-5200z" fill="#e8f0df"/>
+  <path d="M-2400 214h2484v170h-2484z" fill="#fff"/><path d="M-2400 200h2496l-10 24h-2486z" fill="${C.red}"/><path d="M18 250h48v140H18z" fill="#2b4aa0"/><path d="M-60 250h56v62h-56z" fill="#c4e7f1"/>
+  <path d="M316 206h2484v180H316z" fill="#f7a8bd"/><path d="M304 194h2496v22H314z" fill="${C.teal}"/><path d="M338 244h52v66h-52z" fill="#fff3c4"/>
   ${front}
-  <path d="M-400 392h1200v60H-400z" fill="#a96f38"/><path d="M-400 384h1200v16H-400z" fill="#c98b4e"/>${fruit}</svg>`;
+  <path d="M-2400 392h5200v60h-5200z" fill="#a96f38"/><path d="M-2400 384h5200v16h-5200z" fill="#c98b4e"/><pattern id="fruit" x="-400" y="360" width="180" height="40" patternUnits="userSpaceOnUse">${fruit}</pattern><path d="M-2400 360h5200v40h-5200z" fill="url(#fruit)"/></svg>`;
 }
 const sounds = (x, y, flip) => `<g class="waves" transform="translate(${x} ${y}) scale(${flip ? -1 : 1} 1)" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"><path d="M0-9q8 9 0 18"/><path d="M13-18q15 18 0 36"/></g>`;
 // Melody shapes of the Thai tones that have been needed so far.
@@ -105,5 +106,5 @@ const ICON = Object.fromEntries(Object.entries({
   play: 'M7 4l13 8-13 8z', pause: 'M6 4h4v16H6zM14 4h4v16h-4z', next: 'M5 4l10 8-10 8zM16 4h3v16h-3z', stop: 'M6 6h12v12H6z'
 }).map(([k, d]) => [k, `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="currentColor"/></svg>`]).concat(Object.entries({
   talk: 'M9 12a4 4 0 1 0-.01 0M2 20.500q0-5.500 7-5.500t7 5.500M16.500 6q2 2.500 0 5M19.800 4q4 4.500 0 9', 
-  ear: 'M4 9v6h4l5 4V5L8 9zM16 9q3 3 0 6M18.500 6q6 6 0 12', again: 'M19 12a7 7 0 1 1-2-5M17 2v5h-5', slow: 'M12 3a9 9 0 1 0 .01 0M12 7v5l4 2', mic: 'M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM6 11a6 6 0 0 0 12 0M12 17v4', back: 'M15 5l-7 7 7 7', home: 'M4 11l8-7 8 7v9H4z'
+  check: 'M5 12.500l4.500 4.500L19 7.500', ear: 'M4 9v6h4l5 4V5L8 9zM16 9q3 3 0 6M18.500 6q6 6 0 12', again: 'M19 12a7 7 0 1 1-2-5M17 2v5h-5', slow: 'M12 3a9 9 0 1 0 .01 0M12 7v5l4 2', mic: 'M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM6 11a6 6 0 0 0 12 0M12 17v4', back: 'M15 5l-7 7 7 7', home: 'M4 11l8-7 8 7v9H4z'
 }).map(([k, d]) => [k, `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>`])));

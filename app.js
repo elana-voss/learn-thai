@@ -98,8 +98,8 @@ function drawRoad() {
   road.hidden = here < 0;
   const at = Math.min(here, 5);
   if (!road.innerHTML) {
-    road.innerHTML = `<button class="home" aria-label="Lesson start">${ICON.home}</button><p id="stepname"></p><nav class="stops" aria-label="Lesson steps">${STEPS.map(s => `<button aria-label="${s}" title="${s}"></button>`).join('')}</nav><button class="eye" aria-label="Show English"><span>English</span></button><div id="bar"><i></i></div>`;
-    road.querySelector('.home').onclick = () => go(-1);
+    road.innerHTML = `<button class="home" aria-label="All lessons">${ICON.home}</button><p id="stepname"></p><nav class="stops" aria-label="Lesson steps">${STEPS.map(s => `<button aria-label="${s}" title="${s}"></button>`).join('')}</nav><button class="eye" aria-label="Show English"><span>English</span></button><div id="bar"><i></i></div>`;
+    road.querySelector('.home').onclick = list;
     road.querySelectorAll('.stops button').forEach((b, i) => { b.onclick = () => go(i); });
     const eye = road.querySelector('.eye');
     const paint = () => eye.setAttribute('aria-pressed', S.meaning);
@@ -141,32 +141,61 @@ function stepLines(i) {
   return i === undefined ? steps.flatMap(f => f()) : steps[i]();
 }
 
-/* Lessons: only shown once there is more than one. */
-function open(lesson) {
+/* The list of lessons: the one to do now on top, then all of them. Nothing is locked. */
+const isDone = l => S.lessons[l.id]?.done.length === STEPS.length;
+/* The lesson to do now: the one opened last, or else the first that isn't done. */
+const current = () => LESSONS.find(l => l.id === S.last && !isDone(l)) || LESSONS.find(l => !isDone(l));
+function pickLesson(lesson) {
   LESSON = lesson;
   P = S.lessons[lesson.id] ??= { step: 0, at: null, done: [], missed: [] };
-  go(-1);
 }
+/* Where to go on: the exact place, or the first step that was jumped over. Null if there is nothing to go on with. */
+function openAt() {
+  if (P.step < STEPS.length) return P.step || P.at ? [P.step, P.at] : null;
+  const left = STEPS.findIndex((s, i) => !P.done.includes(i));
+  return left < 0 ? null : [left, null];
+}
+function open(lesson) { pickLesson(lesson); S.last = lesson.id; go(-1); }
 function list() {
   hush(); here = -1; road.hidden = true;
-  stage.innerHTML = `<div class="col intro"><h1>Learn Thai</h1></div><ol class="list col">${LESSONS.map((l, i) => {
-    const p = S.lessons[l.id], n = p?.done.length || 0;
-    return `<li><button data-i="${i}"><b>${i + 1}</b><span>${l.title}</span><small>${n === 6 ? 'Done' : n || p?.step ? `Step ${Math.min((p.step || 0) + 1, 6)} of 6` : ''}</small></button></li>`;
-  }).join('')}</ol>`;
-  stage.querySelectorAll('[data-i]').forEach(b => { b.onclick = () => open(LESSONS[b.dataset.i]); });
+  const now = current(), topics = COURSE.filter(t => LESSONS.some(l => l.topic === t)), coming = COURSE.filter(t => !topics.includes(t));
+  pickLesson(now || LESSONS.at(-1));
+  const from = now && openAt(), steps = n => `${n} of ${STEPS.length} steps done`;
+  const row = l => {
+    const n = S.lessons[l.id]?.done.length || 0, is = isDone(l) ? 'done' : l === now ? 'now' : 'open';
+    return `<li><button data-id="${l.id}" class="${is}"${is === 'now' ? ' aria-current="true"' : ''}><i>${is === 'done' ? ICON.check : ''}</i><span>${l.title}</span><small>${is === 'done' ? 'Done' : n ? steps(n) : ''}</small></button></li>`;
+  };
+  stage.innerHTML = `<div class="scene low">${place(person(LESSON.right, { x: 276, y: 268, s: 1.15, pose: now ? 'rest' : 'wai', mouth: 'smile', flip: true }) + person(LESSON.left, { x: 116, y: 268, s: 1.15, pose: 'wai', mouth: 'smile' }))}</div>
+  <div class="intro col">${now
+    ? `<h1>${LESSON.title}</h1>${btn('go', 'play', from ? 'Continue' : 'Start')}`
+    : '<h1>All lessons done</h1><p>Tap a lesson to do it again.</p>'}</div>
+  <div class="list col">${topics.map(t => `<h2>${t}</h2><ol>${LESSONS.filter(l => l.topic === t).map(row).join('')}</ol>`).join('')}
+  ${coming.length ? `<h2>Coming later</h2><ul>${coming.map(t => `<li>${t}</li>`).join('')}</ul>` : ''}</div>`;
+  stage.querySelectorAll('[data-id]').forEach(b => { b.onclick = () => open(LESSONS.find(l => l.id === b.dataset.id)); });
+  if (now) {
+    if (from) loadThen('go', from[0], () => { S.last = now.id; go(...from); }); else on('go', () => open(now));
+  }
+  announce('All lessons');
   stage.focus({ preventScroll: true }); scrollTo(0, 0);
+}
+/* A button that starts a step once its sound is there. */
+function loadThen(id, step, f) {
+  const b = $('#' + id), label = b.innerHTML;
+  b.disabled = true; b.textContent = 'Loading sound';
+  Sound.load(stepLines(step)).then(() => { b.disabled = false; b.innerHTML = label; if (b.isConnected) Sound.load(stepLines()); });
+  b.onclick = f;
 }
 
 /* Start */
 function start() {
-  const resume = (P.step > 0 || P.at) && P.step < 6;
+  const from = openAt();
   stage.innerHTML = `<div class="start"><div class="scene">${place(person(LESSON.right, { x: 270, y: 268, s: 1.15, pose: 'wai' }) + person(LESSON.left, { x: 128, y: 268, s: 1.15, pose: 'wai' }))}</div>
-  <div class="intro col">${LESSONS.length > 1 ? '<button class="all" id="all">All lessons</button>' : ''}<h1>${LESSON.title}</h1><p>You will hear only Thai. The pictures show what it means, and the English button adds a translation. Tap a dot at the top to jump ahead.</p>
+  <div class="intro col"><button class="all" id="all">All lessons</button><h1>${LESSON.title}</h1><p>You will hear only Thai. The pictures show what it means, and the English button adds a translation. Tap a dot at the top to jump ahead.</p>
   <div class="who" role="group" aria-label="Who are you?">
   <button data-s="m"><svg viewBox="0 0 200 104" preserveAspectRatio="xMidYMid slice"><path fill="#e9ecee" d="M-200 0h600v104h-600z"/>${person(LESSON.learner.m.who, { x: 100, y: 92 })}</svg><span>I’m a man</span></button>
   <button data-s="f"><svg viewBox="0 0 200 104" preserveAspectRatio="xMidYMid slice"><path fill="#e9ecee" d="M-200 0h600v104h-600z"/>${person(LESSON.learner.f.who, { x: 100, y: 92 })}</svg><span>I’m a woman</span></button></div>
   <p class="note" id="note" hidden></p>
-  ${btn('begin', 'play', resume ? 'Continue the lesson' : 'Start the lesson')}</div></div>`;
+  ${btn('begin', 'play', from ? 'Continue the lesson' : 'Start the lesson')}</div></div>`;
   const mark = () => stage.querySelectorAll('[data-s]').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === S.speaker));
   mark();
   on('all', list);
@@ -174,10 +203,7 @@ function start() {
     S.speaker = b.dataset.s; save(); mark();
     const me = LESSON.learner[S.speaker]; Sound.say(me.hello, { sex: sexOf(me.who) });
   }; });
-  const begin = $('#begin'), label = begin.innerHTML, first = resume ? P.step : 0;
-  begin.disabled = true; begin.textContent = 'Loading sound';
-  Sound.load(stepLines(first)).then(() => { begin.disabled = false; begin.innerHTML = label; Sound.load(stepLines()); });
-  on('begin', () => go(first, resume ? P.at : null));
+  loadThen('begin', from ? from[0] : 0, () => { if (!from) P.missed = []; go(...(from || [0])); });
   const check = () => {
     const e = Sound.engine(), n = $('#note');
     if (!n) return;
@@ -456,14 +482,14 @@ function talk(at) {
 /* Finish */
 function finish() {
   bar(1);
-  const again = P.missed.slice(0, 6);
+  const again = P.missed.slice(0, 6), next = LESSONS[LESSONS.indexOf(LESSON) + 1];
   stage.innerHTML = `<div class="scene">${place(person(LESSON.guest, { x: 330, y: 280, s: .95, mouth: 'happy' }) + person(LESSON.right, { x: 212, y: 268, s: 1.1, pose: 'wai', mouth: 'happy' }) + person(LESSON.left, { x: 90, y: 268, s: 1.1, pose: 'wai', mouth: 'happy' }))}</div>
   <div class="lead col"><h2>${again.length ? 'Lesson done. Hear these once more.' : 'Lesson done.'}</h2>
   </div><div class="grid small sheet">${again.map(x => `<button class="tile" data-id="${x}" aria-label="${W[x].en}">${pic(x)}</button>`).join('')}</div>
-  <div class="end">${btn('over', 'again', 'Start over')}</div>`;
+  <div class="end">${next ? btn('more', 'play', 'Next lesson') : ''}${next ? '<button class="all" id="all">All lessons</button>' : btn('all', '', 'All lessons')}</div>`;
   stage.querySelectorAll('.tile').forEach(b => { b.onclick = () => word(b.dataset.id); });
-  on('over', () => { P.done = []; P.missed = []; P.step = 0; P.at = null; go(-1); });
+  on('all', list); on('more', () => open(next));
 }
 
-if (LESSONS.length > 1) list(); else open(LESSONS[0]);
+list();
 }

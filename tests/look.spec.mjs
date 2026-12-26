@@ -21,14 +21,19 @@ const SCREENS = {
   'your-turn': async app => { await go(app, 6, 3); await app.page.click('.eye'); await quiet(app); },
   end: async app => { await go(app, 5); await app.tap('what'); await app.jump(6); for (let i = 0; i < 5; i++) await app.page.click('#next'); }
 };
+const SAVED = {
+  lessons: { 'learn-thai': { v: 2, speaker: 'm', meaning: false, lessons: { lesson1: { step: 6, at: null, done: [0, 1, 2, 3, 4, 5], missed: [] }, lesson2: { step: 3, at: 2, done: [0, 1, 2], missed: [] } } } },
+  'lessons-done': { 'learn-thai': { v: 2, speaker: 'm', meaning: false, lessons: { lesson1: { step: 6, at: null, done: [0, 1, 2, 3, 4, 5], missed: [] } } } }
+};
 const SIZES = [[320, 568], [360, 640], [390, 700], [1280, 800]];
 
-for (const [name, show] of [...Object.entries(SCREENS), ['lessons', null]]) for (const [width, height] of SIZES)
+for (const [name, show] of [...Object.entries(SCREENS), ['lessons', null], ['lessons-done', null]]) for (const [width, height] of SIZES)
   test(`${name} at ${width}`, async ({ app }) => {
     const { page } = app;
     await page.setViewportSize({ width, height });
-    await app.open({ speed: 1, lag: 60000, second: !show });
+    await app.open({ speed: 1, lag: 60000, second: name === 'lessons', list: !show, saved: SAVED[name] });
     await show?.(app);
+    if (!show) await expect(page.locator('#go:disabled')).toHaveCount(0);
     await page.evaluate(() => document.fonts.ready);
     const loose = await page.evaluate(() => {
       const out = [], w = document.documentElement.clientWidth;

@@ -36,6 +36,13 @@ jobs:
         with: { node-version: 22 }
       - run: npm ci
       - run: npx playwright install --with-deps chromium firefox webkit
+      - if: contains(github.event.head_commit.message, '[new look]')
+        run: |
+          npm run look
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tests/look
+          git diff --cached --quiet || (git commit -m "New reference pictures" && git push)
       - run: npm test
       - uses: actions/upload-artifact@v4
         if: failure()

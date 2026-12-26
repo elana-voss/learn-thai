@@ -5,14 +5,14 @@ import { test } from 'node:test';
 import { z } from 'zod';
 import { lines, read } from '../tools/record.mjs';
 
-const data = read(), { WORDS, NAMES, LESSONS } = data, ALL = { ...WORDS, ...NAMES };
+const data = read(), { WORDS, NAMES, COURSE, LESSONS } = data, ALL = { ...WORDS, ...NAMES };
 const art = readFileSync('art.js', 'utf8');
 const { PICS, PLACES, MELODY } = new Function(art + '\nreturn { PICS, PLACES, MELODY };')();
 const thai = z.string().regex(/^[\u0E00-\u0E7F ]+$/);
 const line = { th: thai, en: z.string().min(1), parts: z.array(z.string()).min(1) };
 const Spoken = z.object({ ...line, who: z.string() }).passthrough();
 const Lesson = z.object({
-  id: z.string().regex(/^lesson\d+$/), title: z.string().min(1).max(60), place: z.string(), left: z.string(), right: z.string(), guest: z.string(), partner: z.string(),
+  id: z.string().regex(/^lesson\d+$/), topic: z.enum(COURSE), title: z.string().min(1).max(60), place: z.string(), left: z.string(), right: z.string(), guest: z.string(), partner: z.string(),
   cast: z.record(z.string(), z.object({ voice: z.enum(['m', 'f']) })),
   learner: z.object({ m: z.object({ who: z.string(), hello: thai }), f: z.object({ who: z.string(), hello: thai }) }),
   groups: z.array(z.array(z.string()).min(2).max(3)).min(1),

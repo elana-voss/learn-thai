@@ -10,19 +10,10 @@ Success is not "lessons finished" but **words still understood and said weeks la
 ## 2. Where we are
 Done: lesson 1 with six steps, design rules (`DESIGN.md`), lesson data separate from the app, recorded male and female voices, a job that records changed lines by itself.
 
-**To fix in milestone 1**
-- Next without an answer counts as right. It must count as skipped.
-- In "Build sentences" a mistake counts only from the second wrong tap.
-- Leaving in the middle of a step restarts that step.
-- The lesson runs on when the app is in the background, and can hang when a phone call interrupts the sound.
-- The comparison recording may stay silent on iPhones.
-- All sound is loaded at once. With 16 lessons that is too much. Load per lesson.
-- Screen-reader labels give away quiz answers.
-- Abstract words (polite endings, question word) are shown as a symbol. They need a short scene.
-- Clips are checked for size only, so a cut-off ending would go unnoticed.
+Milestone 1 also brought: central word list, lesson list, resuming at the exact place, pausing when the app is hidden or a call comes in, loading per lesson, short scenes for abstract words, recordings checked by speech recognition, and automatic tests.
 
 **Missing**
-- Several lessons, lesson list, word memory, review, reset, automated tests, own address, offline use, a Thai speaker's check.
+- More lessons, word memory, review, reset, own address, offline use, a Thai speaker's check.
 
 ## 3. Rules for all lessons
 - About 16 new words. Length: 15 minutes including review, to be corrected after timing real beginners. Leave at any point, resume at the same item.
@@ -64,7 +55,7 @@ Our own code: lesson steps, drawings, player.
 - **One central word list** with permanent, unique IDs. Lessons refer to it. Without it, words can't be followed across lessons.
 - **Saved progress** has a version number, so later changes can convert old data. The app asks the browser to keep it permanently.
 - **Safari** deletes data of sites unused for seven days, except apps on the home screen. On iPhone a home-screen app may start with its own empty data, so the app suggests installing before the first lesson, and a backup file can move progress.
-- **Release path:** a change is recorded and tested on its own branch, gets a preview address, is approved, and only then goes live. Approvals are stored per recording, so a changed line needs a new approval. The last version can be restored at once.
+- **Release path:** a change is recorded and tested on its own branch, is tried by the owner, is approved, and only then goes live. Approvals are stored per recording, so a changed line needs a new approval. The last version can be restored at once.
 - **Updates** never interrupt a running lesson.
 
 ## 6. Quality gates
@@ -95,12 +86,12 @@ Our own code: lesson steps, drawings, player.
 ## 7. Milestones
 Each ends with something the owner can try.
 
-1. **Foundation.** Preview address, bug list from section 2, central word list, lesson list, tests running on every change, paid Azure key and all lines recorded again. *Done when lesson 1 passes the software and UI gates.*
+1. **Foundation.** Bug fixes, central word list, lesson list, tests running on every change, paid Azure key and all lines recorded again. *Done when lesson 1 passes the software and UI gates.*
 2. **Word memory.** FSRS, review, start fresh. *Done when a simulated month behaves as described in section 4.*
 3. **Lesson 2,** with review, old words and a picture story. Thai speaker checks the phase 1 word list and lessons 1 and 2. *Done when the owner likes both lessons.*
 4. **First beginner test** with lessons 1 and 2, including the check after a week. Method, length and pace are corrected here, before more lessons are made.
 5. **Lessons 3 to 8,** through all gates.
-6. **Offline use, home screen, backup file, feedback contact, error reports.** *Done when it works on the owner's phone without a connection.*
+6. **Own address, offline use, home screen, backup file, feedback contact, error reports.** *Done when it works on the owner's phone without a connection.*
 7. **Lessons 9 to 16,** then a second beginner test.
 8. **Version 1.0.** Privacy page, credits, note that the voices are synthetic, final licence check.
 9. **Phase 2.** 16 more lessons to complete A1.
@@ -108,8 +99,8 @@ Each ends with something the owner can try.
 ## 8. Decisions for the owner
 | Decision | Needed by | Recommendation |
 |---|---|---|
-| Paid Azure key | 1 | Yes. Microsoft's terms allow use of the recordings only for paid keys. Current credit covers it |
-| Hosting | 1 | Cloudflare Pages: free with a private repo. GitHub Pages would need a paid plan |
+| Paid Azure key | 1 | Done |
+| Hosting | 6 | Decided: later. GitHub Pages is possible, with a public repo or a paid GitHub plan. Until then the owner tests in Claude |
 | Who is the Thai speaker? | 3 | A paid tutor online, 3 to 4 hours per batch of lessons |
 | Same progress on phone and PC? | 6 | Not in 1.0. The backup file moves progress by hand. Real sync needs accounts and a server |
 | Just for you, or public? | 8 | Decides how much of milestone 8 is needed |

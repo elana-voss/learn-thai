@@ -14,7 +14,7 @@ test('clips play at once, even on a slow connection', async ({ page, context }) 
   const net = await context.newCDPSession(page);
   await net.send('Network.enable');
   await net.send('Network.emulateNetworkConditions', { offline: false, latency: 300, downloadThroughput: 80000, uploadThroughput: 80000 });
-  await page.goto('/');
+  await page.goto('/'); await page.click('.list button');
   await expect(page.locator('#begin')).toBeDisabled();
   await page.click('#begin', { timeout: 20000 });
   await expect.poll(() => page.evaluate(() => plays.length), { timeout: 20000 }).toBeGreaterThan(5);
@@ -25,7 +25,7 @@ test('clips play at once, even on a slow connection', async ({ page, context }) 
 
 test('a call that stops the sound pauses the lesson', async ({ page }) => {
   await page.addInitScript(watch);
-  await page.goto('/');
+  await page.goto('/'); await page.click('.list button');
   await page.click('#begin');
   await expect(page.locator('#cue[data-is=listen]')).toBeVisible();
   await page.evaluate(() => player.pause());
@@ -38,7 +38,7 @@ test('a call that stops the sound pauses the lesson', async ({ page }) => {
 test('recording yourself plays the original, then you', async ({ page, context }) => {
   await context.grantPermissions(['microphone']);
   await page.addInitScript(watch);
-  await page.goto('/');
+  await page.goto('/'); await page.click('.list button');
   await page.click('#begin'); await page.click('.stops button:nth-child(4)');
   await page.click('#rec');
   await expect(page.locator('#rec')).toHaveText('Stop');

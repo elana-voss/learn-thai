@@ -24,7 +24,7 @@ test('a whole lesson runs by itself from start to end', async ({ app }) => {
     await page.waitForFunction(p => p.every(id => document.querySelector(`.grid .tile[data-id="${id}"]:not(.used)`)) && !document.querySelector('.slot.full'), parts);
     for (const id of parts) await app.tap(id);
   }
-  await expect(page.locator('#over')).toBeVisible({ timeout: 30000 });
+  await expect(page.locator('#all')).toBeVisible({ timeout: 30000 });
   const p = (await app.saved()).lessons.lesson1;
   expect(p.done).toEqual([0, 1, 2, 3, 4, 5]);
   expect(p.missed).toEqual([]);
@@ -99,7 +99,7 @@ for (const [step, forward] of [[1, 4], [2, 5], [4, 6], [5, 2], [6, 3]]) test(`le
   const at = (await app.saved()).lessons.lesson1.at, screen = () => page.locator('#stage .work, #stage .scene').first().innerHTML();
   const before = await screen();
   await page.reload();
-  await page.click('#begin');
+  await page.click('#go');
   expect((await app.saved()).lessons.lesson1.at).toEqual(at);
   if (step !== 2 && step !== 5) expect(await screen()).toBe(before);
 });
@@ -119,13 +119,35 @@ test('works when the browser refuses to save', async ({ app }) => {
   await expect.poll(app.step, { timeout: 30000 }).toBe('New words');
 });
 
-test('with two lessons, each keeps its own progress', async ({ app }) => {
-  const { page } = app;
-  await app.open({ second: true });
+test('the list: what is done, what is next, and each lesson keeps its own progress', async ({ app }) => {
+  const { page } = app, row = n => page.locator('.list button').nth(n - 1);
+  await app.open({ second: true, list: true });
   await expect(page.locator('.list button')).toHaveCount(2);
-  await page.click('.list li:nth-child(2) button');
+  await expect(row(1)).toHaveClass('now');
+  await expect(page.locator('#go')).toHaveText('Start');
+  await row(2).click(); // nothing is locked
   await page.click('#begin'); await app.jump(4);
-  await page.click('.home'); await page.click('#all');
-  await expect(page.locator('.list li:nth-child(2) small')).toHaveText('Step 4 of 6');
-  await expect(page.locator('.list li:nth-child(1) small')).toHaveText('');
+  await page.click('.home');
+  await expect(row(2)).toHaveClass('now');
+  await expect(row(1)).toHaveClass('open');
+  await page.click('#go');
+  expect(await app.step()).toBe('Say it');
+});
+
+test('steps that were jumped over are offered again, and only then is the lesson done', async ({ app }) => {
+  const { page } = app;
+  await app.open({ list: true, saved: { 'learn-thai': { v: 2, speaker: 'm', meaning: false, lessons: { lesson1: { step: 6, at: null, done: [3, 4, 5], missed: [] } } } } });
+  await expect(page.locator('.list small').first()).toHaveText('3 of 6 steps done');
+  await page.click('#go');
+  expect(await app.step()).toBe('Listen');
+});
+
+test('a finished lesson stays marked when it is repeated', async ({ app }) => {
+  const { page } = app;
+  await app.open({ list: true, saved: { 'learn-thai': { v: 2, speaker: 'm', meaning: false, lessons: { lesson1: { step: 6, at: null, done: [0, 1, 2, 3, 4, 5], missed: ['you'] } } } } });
+  await expect(page.locator('#go')).toHaveCount(0);
+  await page.click('.list button');
+  await expect(page.locator('#begin')).toHaveText('Start the lesson');
+  await page.click('#begin'); await page.click('.home');
+  await expect(page.locator('.list small').first()).toHaveText('Done');
 });

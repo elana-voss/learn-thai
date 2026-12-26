@@ -18,11 +18,17 @@ Every screen and every lesson follows these. The values live at the top of `styl
 | Lines | 1px |
 
 ## Top bar
-One line: house, step name, dots, English.
+One line: house (goes to the lesson list), step name, dots, English.
 - Only the name may shrink. It never wraps and ends in "…".
 - Dots: filled grey is done, active colour is current, hollow is still to come.
 - English: outlined is off, filled is on.
 - The thin line at the bottom edge fills once per step and never starts over.
+
+## Lesson list
+- On top the one lesson to do now, with a single button that continues at the exact place. Below, all lessons by topic.
+- Marks: tick is done, active colour is the lesson to do now, hollow is not done.
+- Nothing is locked. A finished lesson stays marked when it is repeated.
+- Topics without a lesson are listed under "Coming later".
 
 ## Pictures
 - Edge to edge, square, 3px apart, starting directly under the top bar.

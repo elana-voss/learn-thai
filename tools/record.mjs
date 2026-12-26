@@ -13,8 +13,8 @@ const REGIONS = ['westeurope', 'northeurope', 'germanywestcentral', 'swedencentr
 
 // Everything the app can say, as [voice, text]. Mirrors stepLines() in app.js.
 export function read() {
-  const files = ['words.js', ...readdirSync('lessons').filter(f => f.endsWith('.js')).sort().map(f => 'lessons/' + f)];
-  return new Function(files.map(f => readFileSync(f, 'utf8')).join('\n') + '\nreturn { WORDS, NAMES, LESSONS };')();
+  const files = ['words.js', 'course.js', ...readdirSync('lessons').filter(f => f.endsWith('.js')).sort().map(f => 'lessons/' + f)];
+  return new Function(files.map(f => readFileSync(f, 'utf8')).join('\n') + '\nreturn { WORDS, NAMES, COURSE, LESSONS };')();
 }
 export function lines({ WORDS, NAMES, LESSONS }) {
   const out = new Map();

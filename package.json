@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test tests/content.test.mjs && playwright test",
-    "look": "playwright test look --project=chromium --update-snapshots"
+    "look": "playwright test look --project=chromium --update-snapshots=all"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.12.1",

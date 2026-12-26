@@ -1,10 +1,11 @@
 import { defineConfig, devices } from '@playwright/test';
 const phone = { viewport: { width: 390, height: 700 } };
+// The reference pictures are made on GitHub (commit message with [new look]). Text looks slightly different elsewhere.
 export default defineConfig({
   testDir: 'tests', testMatch: '*.spec.mjs', timeout: 90_000, fullyParallel: true, retries: 0,
   reporter: [['list']],
   snapshotPathTemplate: 'tests/look/{arg}{ext}',
-  expect: { toHaveScreenshot: { animations: 'disabled', maxDiffPixelRatio: 0.002 } },
+  expect: { toHaveScreenshot: { animations: 'disabled', maxDiffPixelRatio: process.env.CI ? 0.002 : 0.02 } },
   use: { baseURL: 'http://localhost:8123' },
   webServer: { command: 'python3 -m http.server 8123', port: 8123, reuseExistingServer: true, stderr: 'ignore', stdout: 'ignore' },
   projects: [

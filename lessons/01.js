@@ -2,6 +2,7 @@
 // th = what is spoken, en = meaning (shown only on request), parts = the words in it, in order.
 LESSONS.push({
   id: 'lesson1',
+  topic: 'First contact',
   title: 'Meeting someone',
   // Who appears. Looks are drawn in art.js; voice is m or f.
   cast: { tom: { voice: 'm' }, nok: { voice: 'f' }, lek: { voice: 'm' } },

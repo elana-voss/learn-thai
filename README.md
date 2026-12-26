@@ -8,8 +8,14 @@ Status: lesson 1 of phase 1, as a test. The Thai wording and the recordings stil
 ## Run
 Open `index.html` in a browser. Nothing to install or build.
 
+## Tests
+`npm ci`, then `npm test`: lesson files and recordings, every step played by a robot, every screen compared with its reference picture, accessibility.
+GitHub runs them on every change in Chrome, Firefox and WebKit. After a wanted change of the look, put `[new look]` in the commit message; GitHub then makes new reference pictures.
+
 ## Files
-- `lesson1.js`: everything that belongs to lesson 1
+- `words.js`: every word of the course, once, with a permanent ID
+- `course.js`: the topics in order
+- `lessons/`: one file per lesson, with everything that belongs to it
 - `art.js`: pictures
 - `audio.js`: plays the clips, optional recording of the learner
 - `audio/`: recorded clips. GitHub makes them again whenever a lesson file changes (`tools/record.mjs`, needs the `AZURE_SPEECH_KEY` secret)
