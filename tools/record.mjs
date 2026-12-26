@@ -57,7 +57,12 @@ function trim(wav) {
 
 // Speech recognition listens to each new clip, so that cut-off or wrong recordings are noticed.
 async function hear(region, key, mp3) {
-  const wav = execFileSync('ffmpeg', ['-loglevel', 'error', '-i', 'pipe:0', '-af', 'adelay=300,apad=pad_dur=0.5', '-ar', '16000', '-ac', '1', '-f', 'wav', 'pipe:1'], { input: mp3, maxBuffer: 1 << 26 });
+  // It sometimes misses a single syllable, so it gets a few tries with a different pause before it.
+  for (const pause of [300, 700, 1200]) { const text = await hearOnce(region, key, mp3, pause); if (text) return text; }
+  return '';
+}
+async function hearOnce(region, key, mp3, pause) {
+  const wav = execFileSync('ffmpeg', ['-loglevel', 'error', '-i', 'pipe:0', '-af', `adelay=${pause},apad=pad_dur=0.6`, '-ar', '16000', '-ac', '1', '-f', 'wav', 'pipe:1'], { input: mp3, maxBuffer: 1 << 26 });
   const r = await fetch(`https://${region}.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=th-TH`, { method: 'POST', body: wav,
     headers: { 'Ocp-Apim-Subscription-Key': key, 'Content-Type': 'audio/wav; codecs=audio/pcm; samplerate=16000', Accept: 'application/json' } });
   if (!r.ok) throw new Error(`Recognition said ${r.status} ${r.statusText}`);
@@ -74,11 +79,12 @@ if (process.argv[1]?.endsWith('record.mjs')) {
   for (const [id, line] of all) {
     const file = `${line.sex}-${createHash('sha256').update([line.th, VOICES[line.sex], RATE, TAKE].join('|')).digest('hex').slice(0, 10)}.mp3`;
     clips[id] = file;
-    if (existsSync('audio/' + file) && heard[file]) continue;
+    const have = existsSync('audio/' + file);
+    if (have && heard[file]?.heard) continue;
     region ??= await findRegion(key);
-    const mp3 = trim(await record(region, key, line));
+    const mp3 = have ? readFileSync('audio/' + file) : trim(await record(region, key, line));
     if (mp3.length < 1000) throw new Error(`Empty clip for ${id}`);
-    writeFileSync('audio/' + file, mp3); made++;
+    if (!have) { writeFileSync('audio/' + file, mp3); made++; }
     heard[file] = { said: line.th, heard: await hear(region, key, mp3) };
   }
   const keep = new Set(Object.values(clips));
