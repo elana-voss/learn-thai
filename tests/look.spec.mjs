@@ -1,0 +1,60 @@
+// Every screen at four sizes, compared with the approved pictures in tests/look, plus accessibility.
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from './help.mjs';
+
+const go = async (app, step, next = 0) => { await app.page.click('#begin'); await app.jump(step); for (let i = 0; i < next; i++) await app.page.click('#next'); };
+const quiet = async app => { await app.page.click('#pause'); await app.page.mouse.move(0, 0); };
+const wrong = async app => {
+  const id = await app.page.evaluate(() => { const g = [...document.querySelectorAll('.pick .tile')].map(x => x.dataset.id), a = LESSONS[0].groups[0]; return g.find(x => a.includes(x)); });
+  await app.tap(id);
+};
+const SCREENS = {
+  start: async () => {},
+  listen: async app => { await go(app, 1, 1); await quiet(app); },
+  word: async app => { await go(app, 2); await quiet(app); },
+  question: async app => { await go(app, 2, 3); await quiet(app); },
+  answered: async app => { await go(app, 2, 3); await wrong(app); await app.page.mouse.move(0, 0); },
+  tones: async app => { await go(app, 3); await quiet(app); },
+  'say-word': async app => { await go(app, 4); await quiet(app); },
+  'say-sentence': async app => { await go(app, 4, 5); await app.page.click('.eye'); await quiet(app); },
+  build: async app => { await go(app, 5); await quiet(app); },
+  'your-turn': async app => { await go(app, 6, 3); await app.page.click('.eye'); await quiet(app); },
+  end: async app => { await go(app, 5); await app.tap('what'); await app.jump(6); for (let i = 0; i < 5; i++) await app.page.click('#next'); }
+};
+const SIZES = [[320, 568], [360, 640], [390, 700], [1280, 800]];
+
+for (const [name, show] of [...Object.entries(SCREENS), ['lessons', null]]) for (const [width, height] of SIZES)
+  test(`${name} at ${width}`, async ({ app }) => {
+    const { page } = app;
+    await page.setViewportSize({ width, height });
+    await app.open({ speed: 1, lag: 60000, second: !show });
+    await show?.(app);
+    await page.evaluate(() => document.fonts.ready);
+    const loose = await page.evaluate(() => {
+      const out = [], w = document.documentElement.clientWidth;
+      if (document.documentElement.scrollWidth > w) out.push('scrolls sideways');
+      for (const e of document.querySelectorAll('button, h1, h2, p:not(.sr)')) {
+        const r = e.getBoundingClientRect();
+        if (r.width && (r.left < -1 || r.right > w + 1)) out.push('outside: ' + (e.id || e.textContent));
+        if (e.id !== 'stepname' && e.scrollWidth > e.clientWidth + 1 && !e.matches('.stops *, .cue')) out.push('cut off: ' + (e.id || e.textContent));
+      }
+      return out;
+    });
+    expect(loose).toEqual([]);
+    await expect(page).toHaveScreenshot(`${name}-${width}.png`);
+    if (width === 390) {
+      const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+      expect(violations.map(v => `${v.id}: ${v.nodes.map(n => n.target).join(', ')}`)).toEqual([]);
+    }
+  });
+
+test('a very long name never moves anything', async ({ app }) => {
+  const { page } = app;
+  await page.setViewportSize({ width: 320, height: 568 });
+  await app.open({ speed: 1, lag: 60000 });
+  await page.click('#begin');
+  const places = () => page.evaluate(() => [...document.querySelectorAll('.home, .stops, .eye')].map(e => e.getBoundingClientRect().toJSON()));
+  const before = await places();
+  await page.evaluate(() => { document.querySelector('#stepname').textContent = 'Long '.repeat(40) + 'x'.repeat(80); });
+  expect(await places()).toEqual(before);
+});

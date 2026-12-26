@@ -2,7 +2,7 @@
 const $ = s => document.querySelector(s);
 const stage = $('#stage'), road = $('#road');
 const W = { ...WORDS, ...NAMES };
-const STEPS = ['Listen', 'New words', 'Tones', 'Say it', 'Build sentences', 'Your turn'];
+const STEPS = ['Listen', 'New words', 'Tones', 'Say it', 'Sentences', 'Your turn'];
 
 /* Saved progress. Raise the version and convert here whenever the shape changes. */
 const KEY = 'learn-thai';

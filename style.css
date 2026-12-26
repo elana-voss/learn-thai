@@ -23,13 +23,12 @@ main{flex:1;display:flex;flex-direction:column;min-height:0;width:100%}
 main:focus{outline:0}
 
 /* Top bar: one line. Only the name may shrink; it ends in an ellipsis. */
-#road{flex:none;position:relative;height:52px;padding-inline:var(--edge);display:grid;grid-template-columns:32px minmax(0,1fr) auto auto;column-gap:8px;align-items:center}
+#road{flex:none;position:relative;height:52px;padding-inline:12px;display:grid;grid-template-columns:28px minmax(0,1fr) auto auto;column-gap:6px;align-items:center}
 .home{height:52px;color:var(--soft)}
 #stepname{font-size:var(--body);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stops{display:flex}
-.stops button{width:20px;height:52px;display:grid;place-items:center}
+.stops button{width:24px;height:52px;display:grid;place-items:center}
 .stops button::after{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid var(--soft)}
-@media(max-width:379px){.stops button{width:16px}#road{column-gap:6px}}
 .stops button.done::after{background:var(--soft)}
 .stops button[aria-current]::after{background:var(--active);border-color:var(--active)}
 .eye{height:52px;font-size:var(--small);line-height:1;white-space:nowrap}
