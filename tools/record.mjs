@@ -6,7 +6,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 
 const VOICES = { m: 'th-TH-NiwatNeural', f: 'th-TH-PremwadeeNeural' };
 const RATE = '-15%'; // stronger slowing makes the voice jitter
-const TAKE = 2; // raise this to record every clip again
+const TAKE = 3; // raise this to record every clip again
 const REGIONS = ['westeurope', 'northeurope', 'germanywestcentral', 'swedencentral', 'francecentral', 'switzerlandnorth', 'switzerlandwest', 'norwayeast', 'uksouth', 'ukwest', 'italynorth',
   'southeastasia', 'eastasia', 'japaneast', 'japanwest', 'koreacentral', 'centralindia', 'australiaeast', 'eastus', 'eastus2', 'westus', 'westus2', 'westus3', 'centralus', 'northcentralus',
   'southcentralus', 'westcentralus', 'canadacentral', 'canadaeast', 'brazilsouth', 'southafricanorth', 'uaenorth', 'qatarcentral'];
@@ -51,8 +51,8 @@ async function record(region, key, { th, sex }) {
 
 // Azure pads its clips with silence. Without it the app answers at once.
 function trim(wav) {
-  const edge = keep => `silenceremove=start_periods=1:start_threshold=-46dB:start_silence=${keep},areverse`;
-  return execFileSync('ffmpeg', ['-loglevel', 'error', '-i', 'pipe:0', '-af', `${edge(0.04)},${edge(0.12)}`, '-b:a', '96k', '-f', 'mp3', 'pipe:1'], { input: wav, maxBuffer: 1 << 26 });
+  const edge = keep => `silenceremove=start_periods=1:start_threshold=-58dB:start_silence=${keep},areverse`;
+  return execFileSync('ffmpeg', ['-loglevel', 'error', '-i', 'pipe:0', '-af', `${edge(0.08)},${edge(0.2)}`, '-b:a', '96k', '-f', 'mp3', 'pipe:1'], { input: wav, maxBuffer: 1 << 26 });
 }
 
 // Speech recognition listens to each new clip, so that cut-off or wrong recordings are noticed.
