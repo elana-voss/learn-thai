@@ -1,0 +1,14 @@
+{
+  "name": "learn-thai",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/content.test.mjs && playwright test",
+    "look": "playwright test look --project=chromium --update-snapshots"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.12.1",
+    "@playwright/test": "1.63.0",
+    "zod": "4.6.7"
+  }
+}

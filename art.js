@@ -55,26 +55,31 @@ const ending = c => bubble(`<path d="M90 52h44" stroke="#b9c0d6" stroke-width="9
 const nod = d => `<path d="${d}" fill="none" stroke="${C.ink}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
 
 const PICS = {
-  sawatdee: ['#8fd3e8', () => person('nok', { x: 100, y: 120, s: 1.1, pose: 'wai' })],
-  khrap: ['#ff9d5c', () => person('tom', { x: 56, y: 146, s: .92, mouth: 'talk' }) + ending(C.red)],
-  kha: ['#f7a8bd', () => person('nok', { x: 56, y: 146, s: .92, mouth: 'talk' }) + ending(C.red)],
-  phom: ['#ff9d5c', () => spot(100, 96, 84) + person('tom', { x: 100, y: 118, s: 1, pose: 'self', mouth: 'talk' })],
-  chan: ['#f7a8bd', () => spot(100, 96, 84) + person('nok', { x: 100, y: 118, s: 1, pose: 'self', mouth: 'talk' })],
-  khun: ['#8fd3e8', () => spot(152, 104, 62) + person('nok', { x: 154, y: 128, s: .72 }) + person('tom', { x: 42, y: 134, s: .72, pose: 'give', mouth: 'talk' })],
-  chue: ['#a6d8a8', () => `<path d="M70-4L94 50M130-4L106 50" stroke="${C.red}" stroke-width="9"/><rect x="32" y="48" width="136" height="118" rx="12" fill="#fff"/><path d="M32 60a12 12 0 0 1 12-12h112a12 12 0 0 1 12 12v18H32z" fill="${C.red}"/><circle cx="64" cy="106" r="17" fill="#dc9c68"/><path d="M40 146q24-34 48 0z" fill="${C.teal}"/><path d="M102 116q8-18 14 0t14 0t14 0" fill="none" stroke="${C.ink}" stroke-width="7" stroke-linecap="round"/><path d="M102 138h46" stroke="#c9cfdf" stroke-width="5" stroke-linecap="round"/>`],
-  arai: ['#d9b8ee', () => `<path d="M46 86h108v78H46z" fill="#c98b4e"/><path d="M118 86h36v78h-36z" fill="#a96f38"/><path d="M36 66h128v24H36z" fill="#e0a566"/>` + q(82, 122, .95, C.white) + q(100, 34, .7)],
-  khrai: ['#d9b8ee', () => person('lek', { x: 100, y: 122, s: 1.08, dark: true }) + q(100, 72, 1, C.gold)],
-  nee: ['#a6d8a8', () => spot(134, 128, 50) + `<path d="M106 140c-4-34 26-52 46-36c18 16 6 52-20 54c-14 2-24-6-26-18z" fill="#ffb01f"/><path d="M148 102c20 14 8 54-16 56c30-10 28-38 16-56z" fill="#e58a0c"/><path d="M146 102q4-14 16-14q-2 14-16 14z" fill="${C.teal}"/>` + `<path d="M-6 30L62 74" stroke="#d81e2c" stroke-width="34" stroke-linecap="round"/><path d="M58 72L100 100" stroke="#dc9c68" stroke-width="13" stroke-linecap="round"/><circle cx="62" cy="76" r="18" fill="#dc9c68"/>`],
-  phuean: ['#ffe07a', () => person('lek', { x: 136, y: 122, s: .86, mouth: 'happy' }) + person('nok', { x: 66, y: 122, s: .86, mouth: 'happy' }) + `<path d="M36 142Q92 166 158 138" fill="none" stroke="#d81e2c" stroke-width="16" stroke-linecap="round"/><circle cx="160" cy="138" r="9" fill="#dc9c68"/>`],
-  sabaidee: ['#a6d8a8', () => person('nok', { x: 92, y: 122, s: 1.08, pose: 'thumb', mouth: 'happy' })],
-  khopkhun: ['#8fd3e8', () => person('nok', { x: 66, y: 120, s: .95, pose: 'wai', mouth: 'happy' }) + `<path d="M210 96L168 112" stroke="#2b4aa0" stroke-width="22" stroke-linecap="round"/><path d="M118 92h50v44h-50z" fill="${C.gold}"/><path d="M138 92h10v44h-10z" fill="${C.red}"/><path d="M143 92q-22-22-20-4q4 6 20 4q22-22 20-4q-4 6-20 4z" fill="${C.red}"/><circle cx="168" cy="126" r="10" fill="#f3c39a"/>`],
-  chai: ['#a6d8a8', () => person('tom', { x: 74, y: 128, s: .95, mouth: 'happy' }) + nod('M22 62v44M12 94l10 12l10-12') + `<circle cx="150" cy="62" r="36" fill="#fff"/>` + tick(149, 63, 1.1)],
-  mai: ['#ff9d5c', () => person('tom', { x: 74, y: 128, s: .95, mouth: 'flat' }) + nod('M46 28h54M58 18L46 28l12 10M88 18l12 10l-12 10') + `<circle cx="150" cy="66" r="36" fill="#fff"/>` + cross(150, 66, 1.1)],
-  maiq: ['#d9b8ee', () => `<path d="M34 24h132a18 18 0 0 1 18 18v84a18 18 0 0 1-18 18H98l-32 32l2-32H34a18 18 0 0 1-18-18V42a18 18 0 0 1 18-18z" fill="#fff"/>` + tick(50, 86, .9) + q(100, 80, 1.15, C.ink) + cross(150, 86, .85)],
+  'hello': ['#8fd3e8', () => person('nok', { x: 100, y: 120, s: 1.1, pose: 'wai' })],
+  'polite-m': ['#ff9d5c', () => person('tom', { x: 56, y: 146, s: .92, mouth: 'talk' }) + ending(C.red)],
+  'polite-f': ['#f7a8bd', () => person('nok', { x: 56, y: 146, s: .92, mouth: 'talk' }) + ending(C.red)],
+  'i-m': ['#ff9d5c', () => spot(100, 96, 84) + person('tom', { x: 100, y: 118, s: 1, pose: 'self', mouth: 'talk' })],
+  'i-f': ['#f7a8bd', () => spot(100, 96, 84) + person('nok', { x: 100, y: 118, s: 1, pose: 'self', mouth: 'talk' })],
+  'you': ['#8fd3e8', () => spot(152, 104, 62) + person('nok', { x: 154, y: 128, s: .72 }) + person('tom', { x: 42, y: 134, s: .72, pose: 'give', mouth: 'talk' })],
+  'name': ['#a6d8a8', () => `<path d="M70-4L94 50M130-4L106 50" stroke="${C.red}" stroke-width="9"/><rect x="32" y="48" width="136" height="118" rx="12" fill="#fff"/><path d="M32 60a12 12 0 0 1 12-12h112a12 12 0 0 1 12 12v18H32z" fill="${C.red}"/><circle cx="64" cy="106" r="17" fill="#dc9c68"/><path d="M40 146q24-34 48 0z" fill="${C.teal}"/><path d="M102 116q8-18 14 0t14 0t14 0" fill="none" stroke="${C.ink}" stroke-width="7" stroke-linecap="round"/><path d="M102 138h46" stroke="#c9cfdf" stroke-width="5" stroke-linecap="round"/>`],
+  'what': ['#d9b8ee', () => `<path d="M46 86h108v78H46z" fill="#c98b4e"/><path d="M118 86h36v78h-36z" fill="#a96f38"/><path d="M36 66h128v24H36z" fill="#e0a566"/>` + q(82, 122, .95, C.white) + q(100, 34, .7)],
+  'who': ['#d9b8ee', () => person('lek', { x: 100, y: 122, s: 1.08, dark: true }) + q(100, 72, 1, C.gold)],
+  'this': ['#a6d8a8', () => spot(134, 128, 50) + `<path d="M106 140c-4-34 26-52 46-36c18 16 6 52-20 54c-14 2-24-6-26-18z" fill="#ffb01f"/><path d="M148 102c20 14 8 54-16 56c30-10 28-38 16-56z" fill="#e58a0c"/><path d="M146 102q4-14 16-14q-2 14-16 14z" fill="${C.teal}"/>` + `<path d="M-6 30L62 74" stroke="#d81e2c" stroke-width="34" stroke-linecap="round"/><path d="M58 72L100 100" stroke="#dc9c68" stroke-width="13" stroke-linecap="round"/><circle cx="62" cy="76" r="18" fill="#dc9c68"/>`],
+  'friend': ['#ffe07a', () => person('lek', { x: 136, y: 122, s: .86, mouth: 'happy' }) + person('nok', { x: 66, y: 122, s: .86, mouth: 'happy' }) + `<path d="M36 142Q92 166 158 138" fill="none" stroke="#d81e2c" stroke-width="16" stroke-linecap="round"/><circle cx="160" cy="138" r="9" fill="#dc9c68"/>`],
+  'fine': ['#a6d8a8', () => person('nok', { x: 92, y: 122, s: 1.08, pose: 'thumb', mouth: 'happy' })],
+  'thanks': ['#8fd3e8', () => person('nok', { x: 66, y: 120, s: .95, pose: 'wai', mouth: 'happy' }) + `<path d="M210 96L168 112" stroke="#2b4aa0" stroke-width="22" stroke-linecap="round"/><path d="M118 92h50v44h-50z" fill="${C.gold}"/><path d="M138 92h10v44h-10z" fill="${C.red}"/><path d="M143 92q-22-22-20-4q4 6 20 4q22-22 20-4q-4 6-20 4z" fill="${C.red}"/><circle cx="168" cy="126" r="10" fill="#f3c39a"/>`],
+  'yes': ['#a6d8a8', () => person('tom', { x: 74, y: 128, s: .95, mouth: 'happy' }) + nod('M22 62v44M12 94l10 12l10-12') + `<circle cx="150" cy="62" r="36" fill="#fff"/>` + tick(149, 63, 1.1)],
+  'not': ['#ff9d5c', () => person('tom', { x: 74, y: 128, s: .95, mouth: 'flat' }) + nod('M46 28h54M58 18L46 28l12 10M88 18l12 10l-12 10') + `<circle cx="150" cy="66" r="36" fill="#fff"/>` + cross(150, 66, 1.1)],
+  'question': ['#d9b8ee', () => `<path d="M34 24h132a18 18 0 0 1 18 18v84a18 18 0 0 1-18 18H98l-32 32l2-32H34a18 18 0 0 1-18-18V42a18 18 0 0 1 18-18z" fill="#fff"/>` + tick(50, 86, .9) + q(100, 80, 1.15, C.ink) + cross(150, 86, .85)],
   tom: ['#ffe07a', () => person('tom', { x: 100, y: 128, s: 1.15 })],
   nok: ['#ffe07a', () => person('nok', { x: 100, y: 128, s: 1.15 })],
   lek: ['#ffe07a', () => person('lek', { x: 100, y: 128, s: 1.15 })]
 };
+// Two people, one speaking: for words that a single picture can't explain.
+function duo(a, left, right) {
+  const one = (who, x, flip) => person(who, { x, y: 128, s: .74, flip, pose: who === a.who ? a.pose : 'rest', mouth: who === a.who ? 'talk' : a.react });
+  return `<svg viewBox="0 0 200 200" aria-hidden="true"><path fill="#cfe8f0" d="M0 0h200v200H0z"/>${one(right, 150, true)}${one(left, 50, false)}${a.ask ? q(a.who === left ? 88 : 112, 34, .7) : ''}</svg>`;
+}
 const pic = id => `<svg viewBox="0 0 200 200" aria-hidden="true"><path fill="${PICS[id][0]}" d="M0 0h200v200H0z"/>${PICS[id][1]()}</svg>`;
 
 // Morning street: mountain with its golden chedi, a shophouse row, a fruit stall in front.

@@ -1,0 +1,86 @@
+// Lesson files and recordings: complete, consistent, and only words the learner knows by then.
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { test } from 'node:test';
+import { z } from 'zod';
+import { lines, read } from '../tools/record.mjs';
+
+const data = read(), { WORDS, NAMES, LESSONS } = data, ALL = { ...WORDS, ...NAMES };
+const art = readFileSync('art.js', 'utf8');
+const { PICS, PLACES, MELODY } = new Function(art + '\nreturn { PICS, PLACES, MELODY };')();
+const thai = z.string().regex(/^[\u0E00-\u0E7F ]+$/);
+const line = { th: thai, en: z.string().min(1), parts: z.array(z.string()).min(1) };
+const Spoken = z.object({ ...line, who: z.string() }).passthrough();
+const Lesson = z.object({
+  id: z.string().regex(/^lesson\d+$/), title: z.string().min(1).max(60), place: z.string(), left: z.string(), right: z.string(), guest: z.string(), partner: z.string(),
+  cast: z.record(z.string(), z.object({ voice: z.enum(['m', 'f']) })),
+  learner: z.object({ m: z.object({ who: z.string(), hello: thai }), f: z.object({ who: z.string(), hello: thai }) }),
+  groups: z.array(z.array(z.string()).min(2).max(3)).min(1),
+  intros: z.record(z.string(), z.array(Spoken)).optional(),
+  dialogue: z.array(Spoken).min(1), sentences: z.array(Spoken).min(1),
+  build: z.array(z.object({ ...line, who: z.string(), parts: z.array(z.string()).min(2).max(3) })).min(1),
+  tones: z.array(z.object({ id: z.string(), melody: z.string() })).min(2), notAsExtra: z.array(z.string()),
+  scene: z.array(z.object({ ...line, m: z.object(line), f: z.object(line) }).passthrough()).min(1)
+}).strict();
+
+test('every word is complete and has a picture', () => {
+  for (const [id, w] of Object.entries(ALL)) {
+    assert.match(id, /^[a-z0-9-]+$/);
+    assert.ok(thai.safeParse(w.th).success && w.en && w.look, id);
+    if (id !== 'mali') assert.ok(PICS[id], `${id} has no picture`);
+    if (WORDS[id]) assert.notEqual(w.look.toLowerCase(), w.en.toLowerCase(), `${id}: the description gives the meaning away`);
+  }
+});
+
+const known = new Set(Object.keys(NAMES)), taught = new Map(), seen = new Set();
+for (const l of LESSONS) {
+  const own = l.groups.flat(); own.forEach(id => known.add(id));
+  const knownNow = new Set(known);
+  const spoken = [...l.dialogue, ...l.sentences, ...l.build, ...l.scene, ...l.scene.flatMap(s => [s.m, s.f]), ...Object.values(l.intros || {}).flat()];
+  test(`${l.id}: file is valid`, () => {
+    Lesson.parse(l);
+    assert.ok(!seen.has(l.id)); seen.add(l.id);
+    assert.ok(PLACES[l.place]);
+    for (const t of l.tones) assert.ok(MELODY[t.melody] && knownNow.has(t.id));
+    for (const w of [l.left, l.right, l.guest, l.partner, l.learner.m.who, l.learner.f.who]) assert.ok(l.cast[w], w);
+  });
+  test(`${l.id}: 15 to 18 new words, none taught before`, () => {
+    assert.ok(own.length >= 15 && own.length <= 18, `${own.length} words`);
+    for (const id of own) { assert.ok(WORDS[id], id); assert.ok(!taught.has(id), `${id} was taught in ${taught.get(id)}`); taught.set(id, l.id); }
+  });
+  test(`${l.id}: every line says exactly its words, and only known ones`, () => {
+    for (const s of spoken) {
+      for (const p of s.parts) assert.ok(knownNow.has(p), `${s.th}: ${p} is not known yet`);
+      const say = new RegExp('^' + s.parts.map(p => `(${[ALL[p].th, ...(ALL[p].forms || [])].join('|')})`).join('') + '$');
+      assert.match(s.th.replaceAll(' ', ''), say, s.parts.join(' '));
+    }
+  });
+  test(`${l.id}: every new word is used, and no sentence comes twice`, () => {
+    const used = new Set(spoken.flatMap(s => s.parts));
+    assert.deepEqual(own.filter(id => !used.has(id)), []);
+    const say = [...l.sentences, ...l.build].map(s => s.th);
+    assert.equal(new Set(say).size, say.length);
+  });
+}
+
+test('every line is recorded', () => {
+  const clips = new Function(readFileSync('audio/clips.js', 'utf8') + '\nreturn CLIPS;')();
+  for (const id of lines(data).keys()) {
+    assert.ok(clips[id], `${id} has no recording`);
+    assert.ok(existsSync('audio/' + clips[id]) && statSync('audio/' + clips[id]).size > 2000, id);
+  }
+});
+
+test('recordings are heard as what they should say', () => {
+  const heard = JSON.parse(readFileSync('audio/heard.json', 'utf8'));
+  const plain = s => s.replace(/[\s.,?!ๆ]/g, '').replaceAll('คะ', 'ค่ะ').replaceAll('มั้ย', 'ไหม').replaceAll('ชั้น', 'ฉัน');
+  const distance = (a, b) => { let row = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const next = [i]; for (let j = 1; j <= b.length; j++) next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] !== b[j - 1])); row = next; } return row[b.length]; };
+  const off = [];
+  for (const [file, h] of Object.entries(heard)) {
+    const want = plain(h.said), got = plain(h.heard);
+    // A single syllable has too many sound-alikes to judge. Those are left to the Thai speaker.
+    if (want.length < 8) { if (!got) off.push(`${file} ${h.said}: nothing heard`); continue; }
+    if (distance(want, got) / want.length > .34) off.push(`${file} ${h.said}: heard "${h.heard}"`);
+  }
+  assert.deepEqual(off, []);
+});

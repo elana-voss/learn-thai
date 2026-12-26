@@ -20,8 +20,7 @@ const Sound = (() => {
       .then(b => { ready[id] = b ? URL.createObjectURL(b) : 'audio/' + clips[id]; }, () => { ready[id] = 'audio/' + clips[id]; });
   }
   const soon = (work, ms) => Promise.race([work, new Promise(r => setTimeout(r, ms))]);
-  // load([[sex, text], ...]) loads those lines first; load() loads everything that is left.
-  const load = lines => soon(Promise.all((lines ? lines.map(l => l.join('|')) : Object.keys(clips)).filter(id => clips[id]).map(loadOne)), 10000);
+  const load = lines => soon(Promise.all(lines.map(l => l.join('|')).filter(id => clips[id]).map(loadOne)), 10000);
   const voice = () => voices.length ? 'device' : claudeVoice ? 'claude' : synth ? 'untested' : 'none';
   const engine = () => Object.keys(clips).length ? 'clips' : voice();
 
@@ -58,6 +57,8 @@ const Sound = (() => {
       player.onplaying = mine(() => { player.onplaying = null; onstart?.(); });
       player.onended = mine(end);
       player.onerror = mine(() => done(false));
+      // Stopped by something else, such as a phone call: tell the app instead of hanging.
+      player.onpause = mine(() => { if (!player.ended) api.onInterrupt?.(); });
       player.src = src;
       player.defaultPlaybackRate = player.playbackRate = speed;
       player.play().catch(() => done(playing !== me));
@@ -89,7 +90,7 @@ const Sound = (() => {
     });
   }
 
-  let rec = null, stream = null, clip = null, own = null;
+  let rec = null, stream = null, clip = null;
   const canRecord = () => !!(navigator.mediaDevices?.getUserMedia && window.MediaRecorder);
   async function record() {
     stop();
@@ -106,9 +107,8 @@ const Sound = (() => {
     rec.start();
   }
   async function stopRecording() { if (rec) { const e = rec.ended; if (rec.state !== 'inactive') rec.stop(); await e; } }
-  function playRecording() {
-    return new Promise(r => { own = new Audio(clip); own.onended = own.onerror = r; own.onpause = r; own.play().catch(r); });
-  }
-  const quiet = () => { stop(); own?.pause(); if (rec) stopRecording(); };
-  return { say, load, stop: quiet, engine, canRecord, record, stopRecording, playRecording };
+  const playRecording = () => { stop(); return playClip(clip, 1); };
+  const quiet = () => { stop(); if (rec) stopRecording(); };
+  const api = { say, load, stop: quiet, engine, canRecord, record, stopRecording, playRecording };
+  return api;
 })();
