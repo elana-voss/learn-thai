@@ -1,0 +1,49 @@
+# Design rules
+
+Every screen and every lesson follows these. The values live at the top of `style.css`.
+
+## Principles
+1. The pictures carry the colour. Everything around them is white, black or grey.
+2. One accent colour, `--active`, and only for what is active now: the current dot, sound playing, the learner's turn, the right answer, a button that is waiting to be tapped.
+3. Nothing on screen that doesn't tell the learner something.
+4. Every control keeps its place. Nothing moves when a state changes.
+
+## Values
+| What | Value |
+|---|---|
+| Font | Sarabun, 400 for text, 600 for names and titles |
+| Sizes | 14 labels, 16 text, 20 English meaning, 30 title |
+| Colours | paper `#fff`, text `#1d1f21`, soft `#6b7075`, line `#d9dcde`, active `#b4125f` |
+| Corners | 3px on buttons, none on pictures |
+| Lines | 1px |
+
+## Top bar
+One line: house, step name, dots, English.
+- Only the name may shrink. It never wraps and ends in "…".
+- Dots: filled grey is done, active colour is current, hollow is still to come.
+- English: outlined is off, filled is on.
+- The thin line at the bottom edge fills once per step and never starts over.
+
+## Pictures
+- Edge to edge, square, 3px apart, starting directly under the top bar.
+- Dimmed while Thai plays, full strength when it is time to tap.
+- Right answer: frame in the active colour. Wrong pick: dimmed.
+
+## Control bar
+Five fixed places: Back, a side action, the voice button, Pause, Next. Icon with a label, no circles or borders.
+
+The voice button is the only round, filled control. It never changes size.
+| State | Icon | Colour |
+|---|---|---|
+| Thai is playing | speaker | active, soft glow |
+| Can be replayed | replay arrow | black |
+| Learner's turn | speaking person, ring shows time left | active |
+
+## Behaviour
+- Steps run by themselves. Pause and Back are always there.
+- A right answer moves on. A wrong one waits for Next.
+- Recording is optional and never blocks.
+- "Next" is the only word for going on.
+
+## Lessons
+A lesson is one data file. Speakers, place, words, tones and sentences belong there, never in `app.js`.

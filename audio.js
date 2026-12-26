@@ -22,7 +22,7 @@ const Sound = (() => {
     finish?.(); finish = null;
   }
 
-  function say(th, { who, rate = 0.8, onstart } = {}) {
+  function say(th, { sex, rate = 0.8, onstart } = {}) {
     stop();
     return new Promise(resolve => {
       const kind = engine(), length = 2500 + th.length * 190 / rate;
@@ -35,14 +35,14 @@ const Sound = (() => {
       started = () => { clearTimeout(limit); limit = setTimeout(done, length); onstart?.(); };
       limit = setTimeout(done, kind === 'claude' ? 15000 : length + 2000);
       if (kind === 'claude') {
-        claudeVoice.speak(th, { language: 'th', rate: Math.max(0.7, rate), voice: who === 'tom' ? 'rounded' : 'airy' }).then(done, done);
+        claudeVoice.speak(th, { language: 'th', rate: Math.max(0.7, rate), voice: sex === 'm' ? 'rounded' : 'airy' }).then(done, done);
         return;
       }
       const u = current = new SpeechSynthesisUtterance(th);
       u.lang = 'th-TH';
       if (voices.length) u.voice = voices[0];
       u.rate = rate;
-      u.pitch = who === 'tom' ? 0.7 : who === 'nok' ? 1.25 : 1;
+      u.pitch = sex === 'm' ? 0.7 : 1.25;
       u.onstart = () => { if (current === u) begin(); };
       u.onend = u.onerror = done;
       synth.speak(u);

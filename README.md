@@ -9,8 +9,9 @@ Status: lesson 1 of phase 1, as a test. The voice is the device's own Thai voice
 Open `index.html` in a browser. Nothing to install or build.
 
 ## Files
-- `lesson1.js`: words, sentences and dialogue
+- `lesson1.js`: everything that belongs to lesson 1
 - `art.js`: pictures
 - `audio.js`: voice and optional recording
-- `app.js`: lesson steps
-- `fonts/`: Kodchasan, SIL Open Font License
+- `app.js`: lesson steps, the same for every lesson
+- `DESIGN.md`, `style.css`: design rules and look
+- `fonts/`: Sarabun, SIL Open Font License

@@ -1,8 +1,17 @@
-// Lesson content only. th = what is spoken, en = meaning (shown only on request).
+// Everything that belongs to this lesson and to no other. th = what is spoken, en = meaning (shown only on request).
 // Thai wording still needs checking by a native speaker.
 const LESSON = {
   id: 'lesson1',
   title: 'Meeting someone',
+  // Who appears. Looks are drawn in art.js; voice is m or f.
+  cast: { tom: { voice: 'm' }, nok: { voice: 'f' }, lek: { voice: 'm' } },
+  place: 'street',
+  left: 'tom', right: 'nok', guest: 'lek', // where people stand in the opening scene
+  partner: 'nok', // talks to the learner, and is the default voice
+  learner: { // the two choices on the start screen
+    m: { who: 'tom', hello: 'สวัสดีครับ' },
+    f: { who: 'nok', hello: 'สวัสดีค่ะ' }
+  },
   words: {
     sawatdee: { th: 'สวัสดี', en: 'hello' },
     khrap:    { th: 'ครับ', en: 'polite ending, said by a man', who: 'tom' },
@@ -23,8 +32,8 @@ const LESSON = {
   },
   // Name tiles: used in sentences, not counted as vocabulary.
   names: {
-    tom: { th: 'ทอม', en: 'Tom' },
-    nok: { th: 'นก', en: 'Nok' }
+    tom: { th: 'ทอม', en: 'Tom', who: 'tom' },
+    nok: { th: 'นก', en: 'Nok', who: 'nok' }
   },
   groups: [
     ['sawatdee', 'khrap', 'kha'],
@@ -43,10 +52,12 @@ const LESSON = {
     { who: 'nok', th: 'ฉันชื่อนกค่ะ', en: "My name is Nok.", pose: 'self' },
     { who: 'tom', th: 'คุณสบายดีไหมครับ', en: "How are you?", pose: 'give' },
     { who: 'nok', th: 'สบายดีค่ะ ขอบคุณค่ะ', en: "I'm fine, thank you.", pose: 'thumb' },
-    { who: 'tom', th: 'นี่ใครครับ', en: "Who is this?", pose: 'give', friend: true },
-    { who: 'nok', th: 'นี่เพื่อนฉันค่ะ', en: "This is my friend.", pose: 'giveOut', friend: true }
+    { who: 'tom', th: 'นี่ใครครับ', en: "Who is this?", pose: 'give', guest: true },
+    { who: 'nok', th: 'นี่เพื่อนฉันค่ะ', en: "This is my friend.", pose: 'giveOut', guest: true }
   ],
-  tones: ['mai', 'maiq'],
+  tones: [{ id: 'mai', melody: 'falling' }, { id: 'maiq', melody: 'rising' }],
+  // Too close to the right answer to be offered as a wrong picture in sentences.
+  notAsExtra: ['khrap', 'kha', 'phom', 'chan'],
   sentences: [
     { who: 'tom', th: 'คุณชื่ออะไร', en: 'What is your name?', parts: ['khun', 'chue', 'arai'] },
     { who: 'tom', th: 'ผมชื่อทอม', en: 'My name is Tom.', parts: ['phom', 'chue', 'tom'] },

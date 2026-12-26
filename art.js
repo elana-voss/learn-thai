@@ -78,6 +78,7 @@ const PICS = {
 const pic = id => `<svg viewBox="0 0 200 200" aria-hidden="true"><path fill="${PICS[id][0]}" d="M0 0h200v200H0z"/>${PICS[id][1]()}</svg>`;
 
 // Morning street: mountain with its golden chedi, a shophouse row, a fruit stall in front.
+const PLACES = { street };
 function street(front) {
   const fruit = Array.from({ length: 40 }, (_, i) => `<ellipse cx="${-383 + i * 30}" cy="${382 - (i % 2) * 5}" rx="17" ry="14" fill="${['#ffb01f', '#d81e2c', '#7dbb3c'][i % 3]}"/><ellipse cx="${-388 + i * 30}" cy="${376 - (i % 2) * 5}" rx="5" ry="3" fill="#fff" opacity=".45"/>`).join('');
   return `<svg class="street" viewBox="0 0 400 440" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
@@ -92,7 +93,9 @@ function street(front) {
   <path d="M-400 392h1200v60H-400z" fill="#a96f38"/><path d="M-400 384h1200v16H-400z" fill="#c98b4e"/>${fruit}</svg>`;
 }
 const sounds = (x, y, flip) => `<g class="waves" transform="translate(${x} ${y}) scale(${flip ? -1 : 1} 1)" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"><path d="M0-9q8 9 0 18"/><path d="M13-18q15 18 0 36"/></g>`;
-const contour = id => `<svg viewBox="0 0 120 60" aria-hidden="true"><path d="${id === 'mai' ? 'M10 16Q46 0 68 16T110 52' : 'M10 40Q46 62 70 40T110 8'}" fill="none" stroke="${C.ink}" stroke-width="8" stroke-linecap="round"/></svg>`;
+// Melody shapes of the Thai tones that have been needed so far.
+const MELODY = { falling: 'M10 16Q46 0 68 16T110 52', rising: 'M10 40Q46 62 70 40T110 8' };
+const contour = shape => `<svg viewBox="0 0 120 60" aria-hidden="true"><path d="${MELODY[shape]}" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>`;
 const ICON = Object.fromEntries(Object.entries({
   play: 'M7 4l13 8-13 8z', pause: 'M6 4h4v16H6zM14 4h4v16h-4z', next: 'M5 4l10 8-10 8zM16 4h3v16h-3z', stop: 'M6 6h12v12H6z'
 }).map(([k, d]) => [k, `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="currentColor"/></svg>`]).concat(Object.entries({

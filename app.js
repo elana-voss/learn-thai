@@ -10,7 +10,9 @@ function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catc
 
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const whoSays = id => W[id].who || (id === 'tom' ? 'tom' : 'nok');
+const whoSays = id => W[id].who || LESSON.partner;
+const sexOf = who => LESSON.cast[who].voice;
+const place = front => PLACES[LESSON.place](front);
 const btn = (id, icon, label, cls = '') => `<button class="btn ${cls}" id="${id}">${icon ? ICON[icon] : ''}${label}</button>`;
 const on = (id, f) => { const e = $('#' + id); if (e) e.onclick = f; };
 const announce = t => { $('#live').textContent = t; };
@@ -22,7 +24,7 @@ const caption = '<p class="meaning" id="meaning"></p>';
    The voice button always repeats the last thing said. Its icon: a speaker while Thai is heard,
    a replay arrow once it can be repeated, a speaking person when it is the learner's turn. */
 const key = (id, icon, label) => `<button class="key" id="${id}"><i>${ICON[icon]}</i><span>${label}</span></button>`;
-const dock = side => `<div class="dock col">${key('back', 'back', 'Back')}${side || '<span></span>'}<button class="cue" id="cue" aria-label="Hear again"><i>${ICON.ear}</i><svg class="ring" viewBox="0 0 90 90" aria-hidden="true"><circle cx="45" cy="45" r="41" pathLength="100"/></svg></button>${key('pause', 'pause', 'Pause')}${key('next', 'next', 'Next')}</div>`;
+const dock = side => `<div class="dock">${key('back', 'back', 'Back')}${side || '<span></span>'}<button class="cue" id="cue" aria-label="Hear again"><i>${ICON.ear}</i><svg class="ring" viewBox="0 0 90 90" aria-hidden="true"><circle cx="45" cy="45" r="41" pathLength="100"/></svg></button>${key('pause', 'pause', 'Pause')}${key('next', 'next', 'Next')}</div>`;
 function cue(is, ms) {
   const e = $('#cue'); if (!e) return;
   if (e.dataset.is !== is) {
@@ -67,7 +69,7 @@ let turn = 0;
 async function voice(th, who, { rate, then = ['idle'], started } = {}) {
   const me = ++turn;
   hold(true);
-  await Sound.say(th, { who, rate, onstart: () => { if (me === turn) { cue('listen'); started?.(); } } });
+  await Sound.say(th, { sex: sexOf(who), rate, onstart: () => { if (me === turn) { cue('listen'); started?.(); } } });
   if (me !== turn) return false;
   cue(...then);
   hold(false);
@@ -80,7 +82,7 @@ function drawRoad() {
   road.hidden = state.step < 0;
   const at = Math.min(state.step, 5);
   if (!road.innerHTML) {
-    road.innerHTML = `<button class="home" aria-label="Lesson start">${ICON.home}</button><nav class="stops" aria-label="Lesson steps">${STEPS.map((s, i) => `<button aria-label="${s}" title="${s}"></button>`).join('')}</nav><button class="eye" aria-label="Show English"><span>English</span></button><p id="stepname"></p><div class="count" id="bar"><i></i></div>`;
+    road.innerHTML = `<button class="home" aria-label="Lesson start">${ICON.home}</button><p id="stepname"></p><nav class="stops" aria-label="Lesson steps">${STEPS.map(s => `<button aria-label="${s}" title="${s}"></button>`).join('')}</nav><button class="eye" aria-label="Show English"><span>English</span></button><div id="bar"><i></i></div>`;
     road.querySelector('.home').onclick = () => go(-1);
     road.querySelectorAll('.stops button').forEach((b, i) => { b.onclick = () => go(i); });
     const eye = road.querySelector('.eye');
@@ -92,7 +94,7 @@ function drawRoad() {
     b.classList.toggle('done', state.done.includes(i));
     i === at ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current');
   });
-  $('#stepname').textContent = STEPS[at];
+  $('#stepname').textContent = $('#stepname').title = STEPS[at];
 }
 function go(step) {
   hush();
@@ -111,18 +113,18 @@ function miss(id) { if (LESSON.words[id] && !state.missed.includes(id)) state.mi
 /* Start */
 function start() {
   const resume = state.lastStep > 0 && state.lastStep < 6;
-  stage.innerHTML = `<div class="start"><div class="scene">${street(person('nok', { x: 270, y: 268, s: 1.15, pose: 'wai' }) + person('tom', { x: 128, y: 268, s: 1.15, pose: 'wai' }))}</div>
-  <div class="intro col"><h1>${LESSON.title}</h1><p>You will hear only Thai. The pictures show what it means, and the English button adds a translation. Tap any stop on the road to jump ahead.</p>
+  stage.innerHTML = `<div class="start"><div class="scene">${place(person(LESSON.right, { x: 270, y: 268, s: 1.15, pose: 'wai' }) + person(LESSON.left, { x: 128, y: 268, s: 1.15, pose: 'wai' }))}</div>
+  <div class="intro col"><h1>${LESSON.title}</h1><p>You will hear only Thai. The pictures show what it means, and the English button adds a translation. Tap a dot at the top to jump ahead.</p>
   <div class="who" role="group" aria-label="Who are you?">
-  <button data-s="m"><svg viewBox="0 0 200 104" preserveAspectRatio="xMidYMid slice"><path fill="#ff9d5c" d="M-200 0h600v104h-600z"/>${person('tom', { x: 100, y: 92 })}</svg><span>I’m a man</span></button>
-  <button data-s="f"><svg viewBox="0 0 200 104" preserveAspectRatio="xMidYMid slice"><path fill="#f7a8bd" d="M-200 0h600v104h-600z"/>${person('nok', { x: 100, y: 92 })}</svg><span>I’m a woman</span></button></div>
+  <button data-s="m"><svg viewBox="0 0 200 104" preserveAspectRatio="xMidYMid slice"><path fill="#e9ecee" d="M-200 0h600v104h-600z"/>${person(LESSON.learner.m.who, { x: 100, y: 92 })}</svg><span>I’m a man</span></button>
+  <button data-s="f"><svg viewBox="0 0 200 104" preserveAspectRatio="xMidYMid slice"><path fill="#e9ecee" d="M-200 0h600v104h-600z"/>${person(LESSON.learner.f.who, { x: 100, y: 92 })}</svg><span>I’m a woman</span></button></div>
   <p class="note" id="note" hidden></p>
-  ${btn('begin', 'play', resume ? 'Continue the lesson' : 'Start the lesson', 'main')}</div></div>`;
+  ${btn('begin', 'play', resume ? 'Continue the lesson' : 'Start the lesson')}</div></div>`;
   const mark = () => stage.querySelectorAll('[data-s]').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === state.speaker));
   mark();
   stage.querySelectorAll('[data-s]').forEach(b => { b.onclick = () => {
     state.speaker = b.dataset.s; save(); mark();
-    Sound.say(state.speaker === 'm' ? 'สวัสดีครับ' : 'สวัสดีค่ะ', { who: state.speaker === 'm' ? 'tom' : 'nok' });
+    const me = LESSON.learner[state.speaker]; Sound.say(me.hello, { sex: sexOf(me.who) });
   }; });
   on('begin', () => go(resume ? state.lastStep : 0));
   const check = () => {
@@ -142,11 +144,14 @@ function start() {
 function listen() {
   let slow = false, n = 0;
   const lines = LESSON.dialogue;
-  const draw = (l, talking) => street(
-    (l?.friend ? person('lek', { x: 344, y: 282, s: .92 }) : '') +
-    person('nok', { x: l?.friend ? 236 : 276, y: 268, s: 1.15, pose: talking && l.who === 'nok' ? l.pose : 'rest', mouth: talking && l.who === 'nok' ? 'talk' : 'smile', flip: true }) +
-    person('tom', { x: l?.friend ? 88 : 116, y: 268, s: 1.15, pose: talking && l.who === 'tom' ? l.pose : 'rest', mouth: talking && l.who === 'tom' ? 'talk' : 'smile' }) +
-    (talking ? sounds(l.who === 'tom' ? (l.friend ? 134 : 162) : (l.friend ? 190 : 230), 218, l.who === 'nok') : ''));
+  const { left, right, guest } = LESSON;
+  const draw = (l, talking) => {
+    const three = l?.guest, says = who => talking && l.who === who;
+    const one = (who, at) => person(who, { y: 268, s: 1.15, pose: says(who) ? l.pose : 'rest', mouth: says(who) ? 'talk' : 'smile', ...at });
+    return place((three ? person(guest, { x: 344, y: 282, s: .92 }) : '') +
+      one(right, { x: three ? 236 : 276, flip: true }) + one(left, { x: three ? 88 : 116 }) +
+      (talking ? sounds(l.who === left ? (three ? 134 : 162) : (three ? 190 : 230), 218, l.who === right) : ''));
+  };
   stage.innerHTML = `<div class="scene" id="pic">${draw()}</div>${caption}${dock(key('slow', 'slow', 'Slower'))}`;
   async function play() {
     for (; n < lines.length; n++) {
@@ -174,9 +179,9 @@ function words() {
   // Each set: its words once, then every word twice as a question plus up to two older ones.
   const size = G.map((x, g) => x.length * 3 + Math.min(2, G.slice(0, g).flat().length));
   const all = size.reduce((a, b) => a + b);
-  const place = (g, k) => bar((size.slice(0, g).reduce((a, b) => a + b, 0) + k) / all);
+  const step = (g, k) => bar((size.slice(0, g).reduce((a, b) => a + b, 0) + k) / all);
   function present(g, i) {
-    place(g, i);
+    step(g, i);
     const id = G[g][i];
     stage.innerHTML = `<div class="work"><div class="big">${pic(id)}</div>${caption}</div>${dock()}`;
     mean(W[id].en);
@@ -195,7 +200,7 @@ function words() {
     let done = 0;
     (function round() {
       if (!queue.length) { if (g + 1 < G.length) present(g + 1, 0); else complete(1); return; }
-      place(g, group.length + done);
+      step(g, group.length + done);
       const id = queue.shift();
       const others = shuffle([...group, ...known].filter(x => x !== id)).sort((a, b) => group.includes(b) - group.includes(a));
       pick(id, shuffle([id, ...others.slice(0, 3)]), { back: () => present(g, group.length - 1) }, ok => {
@@ -230,14 +235,15 @@ function pick(id, ids, { back, tile = pic, who = whoSays(id) }, done) {
 
 /* 3 Tones */
 function tones() {
-  const ids = LESSON.tones, tile = x => pic(x) + contour(x);
+  const melody = Object.fromEntries(LESSON.tones.map(x => [x.id, x.melody])), ids = Object.keys(melody);
+  const tile = x => pic(x) + contour(melody[x]);
   function intro() {
     bar(0);
     stage.innerHTML = `<div class="work"><div class="grid">${ids.map(x => `<button class="tile tone" data-id="${x}" aria-label="${W[x].en}">${tile(x)}</button>`).join('')}</div>${caption}</div>${dock()}`;
     const one = id => {
       stage.querySelectorAll('.tile').forEach(b => b.classList.toggle('now', b.dataset.id === id));
       mean(W[id].en);
-      return voice(W[id].th, 'nok', { then: ['listen'] });
+      return voice(W[id].th, LESSON.partner, { then: ['listen'] });
     };
     const play = async () => {
       for (const id of [...ids, ...ids]) if (!await one(id) || !await after(700)) return;
@@ -257,7 +263,7 @@ function tones() {
       if (!queue.length) { complete(2); return; }
       bar(done / total);
       const id = queue.shift();
-      pick(id, ids, { back: intro, tile, who: 'nok' }, ok => {
+      pick(id, ids, { back: intro, tile, who: LESSON.partner }, ok => {
         if (ok) done++; else { miss(id); if (queue.length < 6) queue.push(id); else done++; }
         round();
       });
@@ -324,7 +330,7 @@ function build() {
   const all = LESSON.sentences;
   function show(n) {
     const s = all[n];
-    const extra = shuffle(Object.keys(LESSON.words).filter(x => !s.parts.includes(x) && !['khrap', 'kha', 'phom', 'chan'].includes(x))).slice(0, 6 - s.parts.length);
+    const extra = shuffle(Object.keys(LESSON.words).filter(x => !s.parts.includes(x) && !LESSON.notAsExtra.includes(x))).slice(0, 6 - s.parts.length);
     let at = 0, wrong = 0;
     bar(n / all.length);
     stage.innerHTML = `<div class="work"><div class="slots">${s.parts.map(() => '<div class="slot"></div>').join('')}</div>${caption}
@@ -360,24 +366,24 @@ function build() {
 function talk() {
   const TIME = 6000;
   function show(i) {
-    const s = LESSON.scene[i], me = state.speaker;
+    const s = LESSON.scene[i], me = state.speaker, host = LESSON.partner;
     bar(i / LESSON.scene.length);
-    const draw = talking => street((s.show ? person(s.show, { x: 318, y: 280, s: .95 }) : '') +
-      person('nok', { x: s.show ? 146 : 200, y: 262, s: 1.3, pose: talking || s.show ? s.pose : 'rest', mouth: talking ? 'talk' : 'smile' }) + (talking ? sounds(s.show ? 200 : 254, 206) : ''));
+    const draw = talking => place((s.show ? person(s.show, { x: 318, y: 280, s: .95 }) : '') +
+      person(host, { x: s.show ? 146 : 200, y: 262, s: 1.3, pose: talking || s.show ? s.pose : 'rest', mouth: talking ? 'talk' : 'smile' }) + (talking ? sounds(s.show ? 200 : 254, 206) : ''));
     stage.innerHTML = `<div class="scene" id="pic">${draw()}</div>${caption}${dock(key('answer', 'talk', 'Example'))}`;
     const picture = $('#pic'), still = () => { picture.innerHTML = draw(); };
     const next = () => i + 1 < LESSON.scene.length ? show(i + 1) : complete(5);
     const then = ['say', TIME];
     const ask = async () => {
       mean(s.en);
-      const ok = await voice(s.th, 'nok', { then, started: () => { picture.innerHTML = draw(true); } });
+      const ok = await voice(s.th, host, { then, started: () => { picture.innerHTML = draw(true); } });
       still();
       if (ok && await after(TIME)) next();
     };
     nav({ back: () => i ? show(i - 1) : go(4), next, again: ask });
     on('answer', async () => {
       setPaused(false); hush(); mean(s[me + 'en']);
-      if (await voice(s[me], me === 'm' ? 'tom' : 'nok', { then }) && await after(TIME)) next();
+      if (await voice(s[me], LESSON.learner[me].who, { then }) && await after(TIME)) next();
     });
     ask();
   }
@@ -388,10 +394,10 @@ function talk() {
 function finish() {
   bar(1);
   const again = state.missed.slice(0, 6);
-  stage.innerHTML = `<div class="scene">${street(person('lek', { x: 330, y: 280, s: .95, mouth: 'happy' }) + person('nok', { x: 212, y: 268, s: 1.1, pose: 'wai', mouth: 'happy' }) + person('tom', { x: 90, y: 268, s: 1.1, pose: 'wai', mouth: 'happy' }))}</div>
+  stage.innerHTML = `<div class="scene">${place(person(LESSON.guest, { x: 330, y: 280, s: .95, mouth: 'happy' }) + person(LESSON.right, { x: 212, y: 268, s: 1.1, pose: 'wai', mouth: 'happy' }) + person(LESSON.left, { x: 90, y: 268, s: 1.1, pose: 'wai', mouth: 'happy' }))}</div>
   <div class="lead col"><h2>${again.length ? 'Lesson done. Hear these once more.' : 'Lesson done.'}</h2>
-  <div class="grid small" style="margin-top:12px">${again.map(x => `<button class="tile" data-id="${x}" aria-label="${W[x].en}">${pic(x)}</button>`).join('')}</div></div>
-  <div class="pad"><div class="bar col">${btn('over', 'again', 'Start over', 'main')}</div></div>`;
+  </div><div class="grid small sheet">${again.map(x => `<button class="tile" data-id="${x}" aria-label="${W[x].en}">${pic(x)}</button>`).join('')}</div>
+  <div class="end">${btn('over', 'again', 'Start over')}</div>`;
   stage.querySelectorAll('.tile').forEach(b => { b.onclick = () => word(b.dataset.id); });
   on('over', () => { state.done = []; state.missed = []; state.lastStep = 0; go(-1); });
 }
