@@ -15,8 +15,10 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 main:focus{outline:0}
 
-#road{flex:none;padding:8px 16px 6px;display:grid;grid-template-columns:44px minmax(0,1fr) 48px;gap:12px;align-items:end;width:100%;max-width:760px;margin-inline:auto}
-#road .eye{width:48px;height:44px;border-radius:22px;display:grid;place-items:center;border:3px solid var(--ink)}
+#road{flex:none;padding:8px 16px 6px;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 12px;align-items:end;width:100%;max-width:760px;margin-inline:auto}
+#road .eye{height:52px;border-radius:14px;padding:0 8px;font-size:14px;font-weight:700;line-height:1;display:grid;justify-items:center;align-content:center;gap:1px;border:3px solid var(--ink)}
+#road .eye i{height:22px}
+#stepname{grid-column:2;font-weight:700;font-size:15px;line-height:1.1;max-width:620px}
 #road .eye[aria-pressed=true]{background:var(--ink);color:#fff}
 #road .home{width:44px;height:44px;display:grid;place-items:center}
 .stops{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));height:52px;max-width:620px}
@@ -39,7 +41,6 @@ main{flex:1;display:flex;flex-direction:column;min-height:0;width:100%}
 .btn{min-height:50px;padding:10px 18px;border-radius:25px;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:700;border:3px solid var(--ink)}
 .btn.main{background:var(--ink);color:#fff}
 .btn[aria-pressed=true]{background:#fff}
-.btn.live{background:var(--red);border-color:var(--red);color:#fff}
 .btn:active{transform:translateY(2px)}
 
 .start{flex:1;display:flex;flex-direction:column}
@@ -56,19 +57,26 @@ main{flex:1;display:flex;flex-direction:column;min-height:0;width:100%}
 .work{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:8px 16px}
 .big{width:min(100%,40vh,380px);margin-inline:auto;border-radius:22px;overflow:hidden;display:block}
 .big svg,.tile svg{display:block;width:100%}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(100%,58vh,480px);margin-inline:auto}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(100%,50vh,480px);margin-inline:auto}
 .tile{position:relative;border-radius:16px;overflow:hidden;outline:0 solid var(--ink)}
 .tile:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 .tile.right{outline:7px solid var(--teal);outline-offset:0}
 .tile.wrong{opacity:.45;animation:shake .3s}
 .tile.used{visibility:hidden}
 @keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
-/* The dock: one place on every step. Side action, the voice button with its cue, go on. */
-.dock{flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:start;padding:8px 12px max(10px,env(safe-area-inset-bottom));max-width:620px}
-.dock .btn{margin-top:14px;justify-self:end}
-.dock .btn:first-child{justify-self:start}
-.dock .btn.ready{background:var(--ink);color:#fff}
-.cue{width:124px;display:grid;justify-items:center;gap:4px;font-weight:700;line-height:1.2}
+/* The dock: the same five places on every step. */
+.dock{flex:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) 104px repeat(2,minmax(0,1fr));gap:4px;align-items:start;padding:8px 10px max(8px,env(safe-area-inset-bottom));max-width:520px}
+.key{display:grid;justify-items:center;gap:4px;margin-top:14px;font-size:14px;font-weight:700;line-height:1.2;white-space:nowrap}
+.key i{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;border:3px solid var(--ink)}
+.key.ready i{background:var(--ink);color:#fff}
+.key[aria-pressed=true] i{background:#fff}
+.key.live i{background:var(--red);border-color:var(--red);color:#fff}
+.cue{position:relative;display:grid;justify-items:center;gap:7px;padding-top:6px;font-size:15px;font-weight:700;line-height:1.2}
+.ring{position:absolute;top:0;left:50%;width:90px;height:90px;margin-left:-45px;transform:rotate(-90deg);opacity:0}
+.ring circle{fill:none;stroke:var(--teal);stroke-width:5;stroke-dasharray:100}
+.cue.run .ring{opacity:1}
+.cue.run .ring circle{animation:drain var(--t) linear forwards}
+@keyframes drain{to{stroke-dashoffset:100}}
 .cue i{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff}
 .cue span{min-height:2.4em}
 .cue .i{width:38px;height:38px}
@@ -77,9 +85,9 @@ main{flex:1;display:flex;flex-direction:column;min-height:0;width:100%}
 .cue[data-is=listen] i{background:var(--red);animation:beat .5s infinite alternate}
 .cue[data-is=say] i{background:var(--teal)}
 @keyframes beat{to{transform:scale(1.08)}}
-.held .tile{opacity:.5}
+.held .tile:not(.right,.now){opacity:.5}
 .tile{transition:opacity .2s}
-.count{height:10px;border-radius:5px;background:var(--deep);overflow:hidden;width:min(100%,58vh,480px);margin-inline:auto}
+.count{height:10px;border-radius:5px;background:var(--deep);overflow:hidden;width:min(100%,50vh,480px);margin-inline:auto}
 .count i{display:block;height:100%;background:var(--ink);transition:width .3s}
 .meaning{min-height:28px;padding-inline:16px;text-align:center;font-weight:700;font-size:19px}
 .tone{padding-bottom:10px;background:#fff}
@@ -91,5 +99,5 @@ main{flex:1;display:flex;flex-direction:column;min-height:0;width:100%}
 .grid.small{grid-template-columns:repeat(3,1fr);width:min(100%,46vh,400px)}
 .grid:not(.small) .tile:last-child:nth-child(3){grid-column:1/-1;width:calc(50% - 6px);justify-self:center}
 @media(max-width:480px){.bar{gap:8px}.btn{padding:10px 14px;font-size:16px;gap:7px}}
-@media(max-height:640px){.work{gap:10px}.cue i{width:64px;height:64px}.start .intro{padding-top:14px}}
+@media(max-height:640px){.start .scene{min-height:170px}.work{gap:10px}.cue i{width:64px;height:64px}.ring{width:76px;height:76px;margin-left:-38px}.start .intro{padding-top:14px}}
 @media(prefers-reduced-motion:reduce){.truck,.count i{transition:none}.waves path,.tile.wrong,.cue i,.cue .i{animation:none!important}}
