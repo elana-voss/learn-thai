@@ -1,10 +1,12 @@
 // Records every Thai line of every lesson once, with one male and one female voice.
 // Runs in GitHub (see .github/workflows/record.yml), where the Azure key is kept as a secret.
 import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 
 const VOICES = { m: 'th-TH-NiwatNeural', f: 'th-TH-PremwadeeNeural' };
-const RATE = '-15%';
+const RATE = '-35%'; // Azure's normal pace is too fast for beginners
+const CUT = 'v1'; // raise this when trim() changes, so every clip is made again
 const REGIONS = ['westeurope', 'northeurope', 'germanywestcentral', 'swedencentral', 'francecentral', 'switzerlandnorth', 'switzerlandwest', 'norwayeast', 'uksouth', 'ukwest', 'italynorth',
   'southeastasia', 'eastasia', 'japaneast', 'japanwest', 'koreacentral', 'centralindia', 'australiaeast', 'eastus', 'eastus2', 'westus', 'westus2', 'westus3', 'centralus', 'northcentralus',
   'southcentralus', 'westcentralus', 'canadacentral', 'canadaeast', 'brazilsouth', 'southafricanorth', 'uaenorth', 'qatarcentral'];
@@ -30,15 +32,21 @@ async function findRegion(key) {
   throw new Error('The key was not accepted in any known region.');
 }
 async function record(region, key, { th, sex }) {
-  const body = `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts="http://www.w3.org/2001/mstts" xml:lang="th-TH"><voice name="${VOICES[sex]}"><mstts:silence type="Leading-exact" value="60ms"/><mstts:silence type="Tailing-exact" value="120ms"/><prosody rate="${RATE}">${th}</prosody></voice></speak>`;
+  const body = `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="th-TH"><voice name="${VOICES[sex]}"><prosody rate="${RATE}">${th}</prosody></voice></speak>`;
   for (let i = 0; i < 6; i++) {
     const r = await fetch(`https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`, { method: 'POST', body,
-      headers: { 'Ocp-Apim-Subscription-Key': key, 'Content-Type': 'application/ssml+xml', 'X-Microsoft-OutputFormat': 'audio-24khz-96kbitrate-mono-mp3', 'User-Agent': 'learn-thai' } });
+      headers: { 'Ocp-Apim-Subscription-Key': key, 'Content-Type': 'application/ssml+xml', 'X-Microsoft-OutputFormat': 'riff-24khz-16bit-mono-pcm', 'User-Agent': 'learn-thai' } });
     if (r.ok) return Buffer.from(await r.arrayBuffer());
     if (r.status !== 429 && r.status < 500) throw new Error(`Azure said ${r.status} ${r.statusText}`);
     await new Promise(x => setTimeout(x, 5000 * (i + 1)));
   }
   throw new Error('Azure kept refusing. Try again later.');
+}
+
+// Azure pads its clips with silence. Without it the app answers at once.
+function trim(wav) {
+  const edge = keep => `silenceremove=start_periods=1:start_threshold=-46dB:start_silence=${keep},areverse`;
+  return execFileSync('ffmpeg', ['-loglevel', 'error', '-i', 'pipe:0', '-af', `${edge(0.04)},${edge(0.12)}`, '-b:a', '96k', '-f', 'mp3', 'pipe:1'], { input: wav, maxBuffer: 1 << 26 });
 }
 
 if (process.argv[1]?.endsWith('record.mjs')) {
@@ -49,11 +57,11 @@ if (process.argv[1]?.endsWith('record.mjs')) {
   const clips = {};
   let region, made = 0;
   for (const [id, line] of all) {
-    const file = `${line.sex}-${createHash('sha256').update([line.th, VOICES[line.sex], RATE].join('|')).digest('hex').slice(0, 10)}.mp3`;
+    const file = `${line.sex}-${createHash('sha256').update([line.th, VOICES[line.sex], RATE, CUT].join('|')).digest('hex').slice(0, 10)}.mp3`;
     clips[id] = file;
     if (existsSync('audio/' + file)) continue;
     region ??= await findRegion(key);
-    const mp3 = await record(region, key, line);
+    const mp3 = trim(await record(region, key, line));
     if (mp3.length < 1000) throw new Error(`Empty clip for ${id}`);
     writeFileSync('audio/' + file, mp3); made++;
   }
