@@ -1,0 +1,27 @@
+name: Record Thai audio
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['lesson*.js', 'tools/record.mjs', '.github/workflows/record.yml']
+permissions:
+  contents: write
+concurrency: record
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node tools/record.mjs
+        env:
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+      - run: |
+          git add audio
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Record Thai audio"
+          git push
