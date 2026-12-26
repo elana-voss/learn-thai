@@ -2,11 +2,12 @@
 const $ = s => document.querySelector(s);
 const stage = $('#stage'), road = $('#road');
 const W = { ...WORDS, ...NAMES };
+const REVIEW = 9; // the review is a screen of its own, not a step
 const STEPS = ['Listen', 'New words', 'Tones', 'Say it', 'Sentences', 'Your turn'];
 
 /* Saved progress. Raise the version and convert here whenever the shape changes. */
 const KEY = 'learn-thai';
-const S = Object.assign({ v: 2, speaker: 'm', meaning: false, lessons: {} }, load());
+const S = Object.assign({ v: 3, speaker: 'm', meaning: false, lessons: {} }, load());
 function load() {
   try {
     const now = JSON.parse(localStorage.getItem(KEY));
@@ -17,13 +18,21 @@ function load() {
   return {};
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} }
+if (!S.words) { // version 2 had no word memory: start it with the words already taught
+  S.words = {}; S.v = 3;
+  Memory.use(S.words, save);
+  for (const l of LESSONS) if (S.lessons[l.id]?.done.includes(1)) Memory.teach(l.groups.flat(), S.lessons[l.id].missed);
+}
+Memory.use(S.words, save);
 let LESSON, P, here = -1; // the open lesson, its progress, the step on screen (-1 = its start)
 const keep = at => { P.at = at; save(); }; // the exact place within a step
 
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const whoSays = id => W[id].who || LESSON.partner;
-const sexOf = who => LESSON.cast[who].voice;
+// A word is always spoken by the voice of the lesson that taught it, so its recording exists.
+const home = id => LESSONS.find(l => l.groups.flat().includes(id));
+const whoSays = id => W[id].who || (home(id) || LESSON).partner;
+const sexOf = who => (LESSON.cast[who] || LESSONS.find(l => l.cast[who]).cast[who]).voice;
 const place = front => PLACES[LESSON.place](front);
 const btn = (id, icon, label, cls = '') => `<button class="btn ${cls}" id="${id}">${icon ? ICON[icon] : ''}${label}</button>`;
 const on = (id, f) => { const e = $('#' + id); if (e) e.onclick = f; };
@@ -110,7 +119,8 @@ function drawRoad() {
     b.classList.toggle('done', P.done.includes(i));
     i === at ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current');
   });
-  $('#stepname').textContent = $('#stepname').title = STEPS[at];
+  road.querySelector('.stops').hidden = here === REVIEW;
+  $('#stepname').textContent = $('#stepname').title = here === REVIEW ? 'Review' : STEPS[at];
 }
 function go(step, at = null) {
   hush();
@@ -123,8 +133,12 @@ function go(step, at = null) {
   stage.focus({ preventScroll: true });
   scrollTo(0, 0);
 }
-function complete(step) { if (!P.done.includes(step)) P.done.push(step); go(step + 1); }
-function miss(id) { if (WORDS[id] && !P.missed.includes(id)) P.missed.push(id); save(); }
+function complete(step) {
+  if (!P.done.includes(step)) P.done.push(step);
+  if (step === 1) Memory.teach(LESSON.groups.flat(), P.missed);
+  go(step + 1);
+}
+function miss(id) { if (WORDS[id] && !P.missed.includes(id)) P.missed.push(id); Memory.miss(id); save(); }
 
 /* What each step can say, so that it is loaded before the step begins. Without a step: the whole lesson. */
 function stepLines(i) {
@@ -158,7 +172,7 @@ function openAt() {
 function open(lesson) { pickLesson(lesson); S.last = lesson.id; go(-1); }
 function list() {
   hush(); here = -1; road.hidden = true;
-  const now = current(), topics = COURSE.filter(t => LESSONS.some(l => l.topic === t)), coming = COURSE.filter(t => !topics.includes(t));
+  const now = current(), due = Memory.due().length, first = due > Memory.MOST || !now, topics = COURSE.filter(t => LESSONS.some(l => l.topic === t)), coming = COURSE.filter(t => !topics.includes(t));
   pickLesson(now || LESSONS.at(-1));
   const from = now && openAt(), steps = n => `${n} of ${STEPS.length} steps done`;
   const row = l => {
@@ -167,16 +181,76 @@ function list() {
   };
   stage.innerHTML = `<div class="scene low">${place(person(LESSON.right, { x: 276, y: 268, s: 1.15, pose: now ? 'rest' : 'wai', mouth: 'smile', flip: true }) + person(LESSON.left, { x: 116, y: 268, s: 1.15, pose: 'wai', mouth: 'smile' }))}</div>
   <div class="intro col">${now
-    ? `<h1>${LESSON.title}</h1>${btn('go', 'play', from ? 'Continue' : 'Start')}`
-    : '<h1>All lessons done</h1><p>Tap a lesson to do it again.</p>'}</div>
+    ? `<h1>${LESSON.title}</h1>`
+    : `<h1>All lessons done</h1><p>${due ? 'Keep your words fresh.' : `Next review ${when(Memory.next())}.`} Tap a lesson to do it again.</p>`}${(first ? b => b.reverse() : b => b)([
+    now && btn('go', 'play', from ? 'Continue' : 'Start', first ? 'plain' : ''),
+    due && btn('review', 'again', `Review ${count(Math.min(due, Memory.MOST))}`, first ? '' : 'plain')
+  ].filter(Boolean)).join('')}</div>
   <div class="list col">${topics.map(t => `<h2>${t}</h2><ol>${LESSONS.filter(l => l.topic === t).map(row).join('')}</ol>`).join('')}
-  ${coming.length ? `<h2>Coming later</h2><ul>${coming.map(t => `<li>${t}</li>`).join('')}</ul>` : ''}</div>`;
+  ${coming.length ? `<h2>Coming later</h2><ul>${coming.map(t => `<li>${t}</li>`).join('')}</ul>` : ''}
+  ${Object.keys(S.words).length || LESSONS.some(l => S.lessons[l.id]?.step) ? '<button class="all" id="fresh">Start fresh</button>' : ''}</div>`;
   stage.querySelectorAll('[data-id]').forEach(b => { b.onclick = () => open(LESSONS.find(l => l.id === b.dataset.id)); });
   if (now) {
     if (from) loadThen('go', from[0], () => { S.last = now.id; go(...from); }); else on('go', () => open(now));
   }
+  if (due) on('review', () => review(null));
+  on('fresh', startFresh);
   announce('All lessons');
   stage.focus({ preventScroll: true }); scrollTo(0, 0);
+}
+const count = n => n === 1 ? '1 word' : `${n} words`;
+function when(day) {
+  const away = day - Memory.dayOf();
+  if (away <= 1) return 'tomorrow';
+  return 'on ' + new Date(Date.now() + away * 864e5).toLocaleDateString('en', away < 7 ? { weekday: 'long' } : { day: 'numeric', month: 'long' });
+}
+/* Erase everything that was learned, after asking once. */
+function startFresh() {
+  const d = document.createElement('dialog');
+  d.setAttribute('aria-labelledby', 'ask');
+  d.innerHTML = `<h2 id="ask">Start fresh?</h2><p>This erases your lesson progress and your word memory. It can’t be undone.</p>${btn('keep', '', 'Keep my progress')}${btn('erase', '', 'Erase everything', 'plain')}`;
+  document.body.append(d);
+  d.onclose = () => d.remove();
+  d.showModal();
+  on('keep', () => d.close());
+  on('erase', () => {
+    S.lessons = {}; S.words = {}; delete S.last;
+    Memory.use(S.words, save); save();
+    try { localStorage.removeItem('learn-thai:lesson1'); } catch {}
+    d.close(); list();
+  });
+}
+
+/* Review: words from earlier lessons that are due, hear one and tap its picture.
+   Opens a lesson, or stands alone when then is null. Every answer is saved at once, so it can be left at any time. */
+function review(then) {
+  hush(); english = ''; here = REVIEW;
+  const ids = Memory.due({ lesson: !!then }).filter(id => !then || home(id) !== LESSON).slice(0, Memory.MOST);
+  const queue = [...ids], missed = [], known = Object.keys(S.words);
+  drawRoad(); announce('Review'); scrollTo(0, 0);
+  function show(i) {
+    if (i >= queue.length) { then ? then() : end(); return; }
+    bar(i / queue.length);
+    const id = queue[i], again = missed.includes(id);
+    // Pictures from the same lesson are the most useful wrong answers.
+    const others = shuffle(known.filter(x => x !== id)).sort((a, b) => (home(b) === home(id)) - (home(a) === home(id))).slice(0, 3);
+    pick(id, shuffle([id, ...others]), { back: () => i ? show(i - 1) : then ? go(-1) : list() }, ok => {
+      if (ok !== null && !again) Memory.answer(id, ok);
+      if (ok === false && !again) { missed.push(id); queue.splice(Math.min(i + 4, queue.length), 0, id); }
+      show(i + 1);
+    });
+  }
+  function end() {
+    bar(1);
+    const left = Memory.due().length;
+    stage.innerHTML = `<div class="lead col"><h2>${missed.length ? 'Review done. Hear these once more.' : 'Review done.'}</h2></div>
+    <div class="grid small sheet">${missed.slice(0, 9).map(x => `<button class="tile" data-id="${x}" aria-label="${W[x].en}">${pic(x)}</button>`).join('')}</div>
+    <div class="end">${left ? btn('more', 'again', `Review ${Math.min(left, Memory.MOST)} more`, 'plain') : ''}${btn('all', '', 'All lessons')}</div>`;
+    stage.querySelectorAll('.tile').forEach(b => { b.onclick = () => word(b.dataset.id); });
+    on('all', list); on('more', () => review(null));
+  }
+  Sound.load(ids.map(id => [sexOf(whoSays(id)), W[id].th]));
+  show(0);
 }
 /* A button that starts a step once its sound is there. */
 function loadThen(id, step, f) {
@@ -188,14 +262,15 @@ function loadThen(id, step, f) {
 
 /* Start */
 function start() {
-  const from = openAt();
+  const from = openAt(), fromBefore = from || isDone(LESSON) ? 0 : Math.min(Memory.MOST, Memory.due({ lesson: true }).filter(id => home(id) !== LESSON).length);
   stage.innerHTML = `<div class="start"><div class="scene">${place(person(LESSON.right, { x: 270, y: 268, s: 1.15, pose: 'wai' }) + person(LESSON.left, { x: 128, y: 268, s: 1.15, pose: 'wai' }))}</div>
   <div class="intro col"><button class="all" id="all">All lessons</button><h1>${LESSON.title}</h1><p>You will hear only Thai. The pictures show what it means, and the English button adds a translation. Tap a dot at the top to jump ahead.</p>
   <div class="who" role="group" aria-label="Who are you?">
   <button data-s="m"><svg viewBox="0 0 200 104" preserveAspectRatio="xMidYMid slice"><path fill="#e9ecee" d="M-200 0h600v104h-600z"/>${person(LESSON.learner.m.who, { x: 100, y: 92 })}</svg><span>I’m a man</span></button>
   <button data-s="f"><svg viewBox="0 0 200 104" preserveAspectRatio="xMidYMid slice"><path fill="#e9ecee" d="M-200 0h600v104h-600z"/>${person(LESSON.learner.f.who, { x: 100, y: 92 })}</svg><span>I’m a woman</span></button></div>
   <p class="note" id="note" hidden></p>
-  ${btn('begin', 'play', from ? 'Continue the lesson' : 'Start the lesson')}</div></div>`;
+  ${btn('begin', 'play', from ? 'Continue the lesson' : 'Start the lesson')}
+  ${fromBefore ? `<p>It begins with ${count(fromBefore)} from before. <button class="all" id="skip">Skip them</button></p>` : ''}</div></div>`;
   const mark = () => stage.querySelectorAll('[data-s]').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === S.speaker));
   mark();
   on('all', list);
@@ -203,7 +278,8 @@ function start() {
     S.speaker = b.dataset.s; save(); mark();
     const me = LESSON.learner[S.speaker]; Sound.say(me.hello, { sex: sexOf(me.who) });
   }; });
-  loadThen('begin', from ? from[0] : 0, () => { if (!from) P.missed = []; go(...(from || [0])); });
+  loadThen('begin', from ? from[0] : 0, () => { if (!from) P.missed = []; fromBefore ? review(() => go(0)) : go(...(from || [0])); });
+  on('skip', () => go(0));
   const check = () => {
     const e = Sound.engine(), n = $('#note');
     if (!n) return;
@@ -254,7 +330,9 @@ function listen(at) {
 function words(at) {
   const G = LESSON.groups;
   // Each set: its words once, then each word once as a question, plus one older word.
-  const size = G.map((x, g) => x.length * 2 + (g ? 1 : 0));
+  // The older word comes from an earlier lesson if one is due, otherwise from this lesson.
+  const old = Memory.due({ lesson: true }).filter(id => home(id) !== LESSON);
+  const size = G.map((x, g) => x.length * 2 + (g || old[g] ? 1 : 0));
   const asked = {}; // when each word was last asked, so the one that waited longest comes back
   const all = size.reduce((a, b) => a + b);
   const step = (g, k) => bar((size.slice(0, g).reduce((a, b) => a + b, 0) + k) / all);
@@ -278,8 +356,8 @@ function words(at) {
   }
   function quiz(g, left, was) {
     const group = G[g], known = G.slice(0, g).flat();
-    const review = [...known].sort((a, b) => P.missed.includes(b) - P.missed.includes(a) || (asked[a] || 0) - (asked[b] || 0)).slice(0, 1);
-    const queue = left || [...shuffle(group), ...review];
+    const older = old[g] ? [old[g]] : [...known].sort((a, b) => P.missed.includes(b) - P.missed.includes(a) || (asked[a] || 0) - (asked[b] || 0)).slice(0, 1);
+    const queue = left || [...shuffle(group), ...older];
     let done = was || 0;
     (function round() {
       if (!queue.length) { if (g + 1 < G.length) present(g + 1, 0); else complete(1); return; }
@@ -288,6 +366,7 @@ function words(at) {
       asked[id] = performance.now();
       const others = shuffle([...group, ...known].filter(x => x !== id)).sort((a, b) => group.includes(b) - group.includes(a));
       pick(id, shuffle([id, ...others.slice(0, 3)]), { back: () => present(g, group.length - 1) }, ok => {
+        if (ok !== null && home(id) !== LESSON) Memory.answer(id, ok);
         if (ok !== false) done++; else { miss(id); queue.splice(Math.min(2, queue.length), 0, id); }
         round();
       });

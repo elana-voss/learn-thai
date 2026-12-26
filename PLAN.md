@@ -10,10 +10,10 @@ Success is not "lessons finished" but **words still understood and said weeks la
 ## 2. Where we are
 Done: lesson 1 with six steps, design rules (`DESIGN.md`), lesson data separate from the app, recorded male and female voices, a job that records changed lines by itself.
 
-Milestone 1 also brought: central word list, lesson list, resuming at the exact place, pausing when the app is hidden or a call comes in, loading per lesson, short scenes for abstract words, recordings checked by speech recognition, and automatic tests.
+Milestone 1 also brought: central word list, lesson list, resuming at the exact place, pausing when the app is hidden or a call comes in, loading per lesson, short scenes for abstract words, recordings checked by speech recognition, and automatic tests. Milestone 2 brought the word memory with review and start fresh.
 
 **Missing**
-- More lessons, word memory, review, reset, own address, offline use, a Thai speaker's check.
+- More lessons, own address, offline use, a Thai speaker's check.
 
 ## 3. Rules for all lessons
 - About 16 new words. Length: 15 minutes including review, to be corrected after timing real beginners. Leave at any point, resume at the same item.
@@ -32,7 +32,7 @@ One system for the whole app: **one memory record per word**, scheduled by **FSR
 - **What counts:** only picture questions and review, because only they have a right and a wrong answer. The first answer to a word on each local calendar day counts: right = Good, wrong = Again. Skipped counts as nothing.
 - **A new word's first real test is the next lesson or the next day.** Right after hearing it, a correct tap says little.
 - **Several lessons a day:** words that aren't due aren't tested, but appear in sentences. A missed word is reviewed in the next lesson, even on the same day.
-- **Settings, from a simulation of all 16 lessons:** aim for 80% remembered, at most 30 words per review, about 3 minutes. With 12 words, the backlog grew to about 100 words by lesson 16. With 30 it stayed clear, and about 85% was still known a week after the last lesson. Real learners will differ, so this is checked in the beginner tests.
+- **Settings, from a simulation of all 16 lessons at 3 to 4 a week:** aim for 80% remembered, at most 30 words per review, about 3 minutes. With a short review on days without a lesson there is no backlog, and about 90% is known a week after the last lesson. Without any review on free days about 130 words wait at the end, and about 80% is known. So the list offers a review every day something is due. Real learners will differ, so this is checked in the beginner tests.
 - **Backlog:** if more than 30 words are due, the app suggests a review first, then the new lesson. The learner can still skip it.
 - **Speaking** is practised but not graded by the app. It is measured in the beginner tests by the Thai speaker.
 - **Start fresh:** one action with a confirmation erases progress and all word records.

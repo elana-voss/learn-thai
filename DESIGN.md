@@ -27,6 +27,7 @@ One line: house (goes to the lesson list), step name, dots, English.
 ## Lesson list
 - On top the one lesson to do now, with a single button that continues at the exact place. Below, all lessons by topic.
 - Marks: tick is done, active colour is the lesson to do now, hollow is not done.
+- When words are due, a second, outlined button offers a review. It becomes the main button when there is no lesson to do or more than 30 words wait.
 - Nothing is locked. A finished lesson stays marked when it is repeated.
 - Topics without a lesson are listed under "Coming later".
 

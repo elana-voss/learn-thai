@@ -25,13 +25,23 @@ const SAVED = {
   lessons: { 'learn-thai': { v: 2, speaker: 'm', meaning: false, lessons: { lesson1: { step: 6, at: null, done: [0, 1, 2, 3, 4, 5], missed: [] }, lesson2: { step: 3, at: 2, done: [0, 1, 2], missed: [] } } } },
   'lessons-done': { 'learn-thai': { v: 2, speaker: 'm', meaning: false, lessons: { lesson1: { step: 6, at: null, done: [0, 1, 2, 3, 4, 5], missed: [] } } } }
 };
+// A learner with words due: 20 days after the first lesson, with a missed word.
+const LATER = { 'learn-thai': { v: 3, speaker: 'm', meaning: false, lessons: SAVED['lessons-done']['learn-thai'].lessons, words: Object.fromEntries('hello polite-m polite-f i-m i-f you name what who this friend fine thanks yes not question'.split(' ').map(id => [id, { since: 20000, last: null, due: 20001, again: id === 'you', card: null }])) } };
+const DUE = {
+  'due-lesson': { second: true }, 'due-only': {},
+  'start-review': { second: true, show: async app => { await app.page.click('#go'); } },
+  review: { show: async app => { await app.page.click('#review'); await quiet(app); } },
+  'review-end': { show: async app => { await app.page.click('#review'); await wrong2(app); for (let i = 0; i < 17; i++) await app.page.click('#next'); } },
+  fresh: { show: async app => { await app.page.click('#fresh'); } }
+};
+const wrong2 = async app => app.page.evaluate(() => [...document.querySelectorAll('.pick .tile')].find(x => x.dataset.id !== 'you').click());
 const SIZES = [[320, 568], [360, 640], [390, 700], [1280, 800]];
 
-for (const [name, show] of [...Object.entries(SCREENS), ['lessons', null], ['lessons-done', null]]) for (const [width, height] of SIZES)
+for (const [name, show] of [...Object.entries(SCREENS), ['lessons', null], ['lessons-done', null], ...Object.keys(DUE).map(k => [k, DUE[k].show || null])]) for (const [width, height] of SIZES)
   test(`${name} at ${width}`, async ({ app }) => {
     const { page } = app;
     await page.setViewportSize({ width, height });
-    await app.open({ speed: 1, lag: 60000, second: name === 'lessons', list: !show, saved: SAVED[name] });
+    await app.open({ speed: 1, lag: 60000, second: name === 'lessons' || DUE[name]?.second, list: !show || !!DUE[name], saved: DUE[name] ? LATER : SAVED[name] });
     await show?.(app);
     if (!show) await expect(page.locator('#go:disabled')).toHaveCount(0);
     await page.evaluate(() => document.fonts.ready);

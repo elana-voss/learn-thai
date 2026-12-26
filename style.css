@@ -90,18 +90,24 @@ main:focus{outline:0}
 .who button[aria-pressed=true]::after{content:"";position:absolute;inset:0;border:3px solid var(--active)}
 .btn{width:100%;min-height:50px;padding:10px 16px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:var(--corner);background:var(--text);color:var(--paper);font-weight:600}
 .btn:disabled{background:var(--line);color:var(--soft)}
+.btn.plain{background:none;color:var(--text);border:1px solid var(--text)}
+.btn+.btn{margin-top:8px}
 .btn .i{width:20px;height:20px}
 .all{min-height:44px;color:var(--soft);text-decoration:underline;text-underline-offset:3px}
 .scene.low{flex:none;height:min(34vh,300px);min-height:0}
-.low+.intro .btn{margin-top:14px}
+.low+.intro :not(.btn)+.btn{margin-top:14px}
+#fresh{margin-top:18px}
+dialog{width:min(360px,calc(100vw - 28px));padding:20px var(--edge);border:0;border-radius:var(--corner);color:var(--text)}
+dialog::backdrop{background:rgb(29 31 33/.6)}
+dialog p{margin:6px 0 16px}
 .list{padding:8px var(--edge) max(24px,env(safe-area-inset-bottom))}
 .list h2{font-size:var(--body);margin-top:16px}
 .list ol,.list ul{list-style:none;margin:6px 0 0;padding:0}
-.list button{width:100%;min-height:52px;display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;border-top:1px solid var(--line)}
-.list li:last-child button{border-bottom:1px solid var(--line)}
-.list button i{display:grid;place-items:center;height:24px;color:var(--soft)}
-.list button:not(.done) i::after{content:"";width:12px;height:12px;border-radius:50%;border:1.5px solid var(--soft)}
-.list button.now i::after{background:var(--active);border-color:var(--active)}
+.list ol button{width:100%;min-height:52px;display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;border-top:1px solid var(--line)}
+.list ol li:last-child button{border-bottom:1px solid var(--line)}
+.list ol button i{display:grid;place-items:center;height:24px;color:var(--soft)}
+.list ol button:not(.done) i::after{content:"";width:12px;height:12px;border-radius:50%;border:1.5px solid var(--soft)}
+.list ol button.now i::after{background:var(--active);border-color:var(--active)}
 .list .now span{font-weight:600}
 .list span{overflow-wrap:anywhere}
 .list small{font-size:var(--small);color:var(--soft)}

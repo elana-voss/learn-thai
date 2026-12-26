@@ -19,6 +19,7 @@ GitHub runs them on every change in Chrome, Firefox and WebKit. After a wanted c
 - `art.js`: pictures
 - `audio.js`: plays the clips, optional recording of the learner
 - `audio/`: recorded clips. GitHub makes them again whenever a lesson file changes (`tools/record.mjs`, needs the `AZURE_SPEECH_KEY` secret)
+- `memory.js`: word memory, decides when a word comes back. Scheduling by `lib/ts-fsrs.js` (`npm run lib` makes it again)
 - `app.js`: lesson steps, the same for every lesson
 - `PLAN.md`: what is left until version 1.0
 - `DESIGN.md`, `style.css`: design rules and look

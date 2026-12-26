@@ -151,3 +151,77 @@ test('a finished lesson stays marked when it is repeated', async ({ app }) => {
   await page.click('#begin'); await page.click('.home');
   await expect(page.locator('.list small').first()).toHaveText('Done');
 });
+
+/* Word memory. The date is set by hand. */
+const DONE = { step: 6, at: null, done: [0, 1, 2, 3, 4, 5], missed: [] };
+const at = (page, date) => page.clock.setFixedTime(new Date(`${date}T09:00:00`));
+const reply = async (app, right = true) => {
+  await app.question();
+  const id = await app.asked();
+  await app.tap(right ? id : await app.page.evaluate(m => [...document.querySelectorAll('.pick .tile')].find(x => x.dataset.id !== m).dataset.id, id));
+  await app.page.waitForFunction(() => document.querySelector('.tile.right'));
+  if (!right) await app.page.click('#next');
+  await app.page.waitForFunction(() => !document.querySelector('.tile.right'));
+  return id;
+};
+
+test('review: taught today, asked tomorrow, then further away; a missed word returns', async ({ app }) => {
+  const { page } = app;
+  await at(page, '2027-03-01');
+  await app.open({ list: true, saved: { 'learn-thai': { v: 2, speaker: 'm', meaning: false, lessons: { lesson1: { ...DONE, missed: ['you'] } } } } });
+  await expect(page.locator('#review')).toHaveCount(0);
+  await expect(page.locator('.intro p')).toContainText('Next review tomorrow');
+  await at(page, '2027-03-02'); await page.reload();
+  await expect(page.locator('#review')).toHaveText('Review 16 words');
+  await page.click('#review');
+  const wrong = await reply(app, false), asked = [];
+  expect(wrong).toBe('you'); // the missed word comes first
+  for (let i = 0; i < 16; i++) asked.push(await reply(app));
+  expect(asked.filter(x => x === wrong)).toHaveLength(1);
+  expect(new Set(asked).size).toBe(16);
+  await expect(page.locator('h2')).toContainText('Review done');
+  const { words } = await app.saved();
+  expect(words[wrong].due).toBeLessThan(words[asked.find(x => x !== wrong)].due);
+  await page.click('#all');
+  await expect(page.locator('#review')).toHaveCount(0);
+  await at(page, '2027-04-20'); await page.reload();
+  await expect(page.locator('#review')).toHaveText('Review 16 words');
+});
+
+test('leaving a review keeps what was answered', async ({ app }) => {
+  const { page } = app;
+  await app.open({ list: true, saved: { 'learn-thai': { v: 2, speaker: 'm', meaning: false, lessons: { lesson1: DONE } } } });
+  await at(page, '2030-03-02'); await page.reload();
+  await page.click('#review'); await reply(app); await reply(app);
+  await app.question(); await page.click('#next'); // skipped: stays due
+  await page.click('.home');
+  await expect(page.locator('#review')).toHaveText('Review 14 words');
+});
+
+test('the second lesson begins with the words of the first, on the same day too, and they can be skipped', async ({ app }) => {
+  const { page } = app;
+  await app.open({ second: true, list: true, saved: { 'learn-thai': { v: 2, speaker: 'm', meaning: false, lessons: { lesson1: DONE } } } });
+  await expect(page.locator('#review')).toHaveCount(0);
+  await page.click('#go');
+  await expect(page.locator('.intro')).toContainText('It begins with 16 words from before.');
+  await page.click('#begin');
+  await expect(page.locator('#stepname')).toHaveText('Review');
+  await reply(app);
+  for (let i = 0; i < 15; i++) { await app.question(); await page.click('#next'); }
+  await expect(page.locator('#stepname')).toHaveText('Listen');
+  await page.click('.home'); await page.click('.list li:nth-child(2) button');
+});
+
+test('start fresh asks first, then erases everything', async ({ app }) => {
+  const { page } = app, saved = { 'learn-thai': { v: 2, speaker: 'f', meaning: true, lessons: { lesson1: DONE } } };
+  await app.open({ list: true, saved });
+  await page.click('#fresh'); await page.click('#keep');
+  await expect(page.locator('dialog')).toHaveCount(0);
+  expect(Object.keys((await app.saved()).words)).toHaveLength(16);
+  await page.click('#fresh'); await page.click('#erase');
+  await expect(page.locator('#go')).toHaveText('Start');
+  await expect(page.locator('#fresh')).toHaveCount(0);
+  await page.reload();
+  await expect(page.locator('#go')).toHaveText('Start');
+  expect((await app.saved())?.words ?? {}).toEqual({});
+});
