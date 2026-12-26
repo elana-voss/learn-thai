@@ -86,7 +86,7 @@ const pic = id => `<svg viewBox="0 0 200 200" aria-hidden="true"><path fill="${P
 const PLACES = { street };
 function street(front) {
   // One stretch of fruit, repeated along the whole stall.
-  const fruit = Array.from({ length: 7 }, (_, i) => `<ellipse cx="${17 + i * 30}" cy="${22 - (i % 2) * 5}" rx="17" ry="14" fill="${['#ffb01f', '#d81e2c', '#7dbb3c'][i % 3]}"/><ellipse cx="${12 + i * 30}" cy="${16 - (i % 2) * 5}" rx="5" ry="3" fill="#fff" opacity=".45"/>`).join('');
+  const fruit = Array.from({ length: 7 }, (_, i) => `<ellipse cx="${i * 30 - 13}" cy="${17 + (i % 2) * 5}" rx="17" ry="14" fill="${['#ffb01f', '#d81e2c', '#7dbb3c'][(i + 2) % 3]}"/><ellipse cx="${i * 30 - 18}" cy="${11 + (i % 2) * 5}" rx="5" ry="3" fill="#fff" opacity=".45"/>`).join('');
   return `<svg class="street" viewBox="0 0 400 440" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
   <path d="M-2400-300h5200v740h-5200z" fill="#8fd3e8"/><circle cx="318" cy="64" r="30" fill="#fff3c4"/>
   <path d="M-2400 230H-400Q-120 150 40 178Q130 80 214 74Q300 82 372 168Q560 120 800 220H2800V440H-2400z" fill="#4fa79a"/>
