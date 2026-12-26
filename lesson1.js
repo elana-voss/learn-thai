@@ -1,0 +1,66 @@
+// Lesson content only. th = what is spoken, en = meaning (shown only on request).
+// Thai wording still needs checking by a native speaker.
+const LESSON = {
+  id: 'lesson1',
+  title: 'Meeting someone',
+  words: {
+    sawatdee: { th: 'สวัสดี', en: 'hello' },
+    khrap:    { th: 'ครับ', en: 'polite ending, said by a man', who: 'tom' },
+    kha:      { th: 'ค่ะ', en: 'polite ending, said by a woman', who: 'nok' },
+    phom:     { th: 'ผม', en: 'I, said by a man', who: 'tom' },
+    chan:     { th: 'ฉัน', en: 'I, said by a woman', who: 'nok' },
+    khun:     { th: 'คุณ', en: 'you' },
+    chue:     { th: 'ชื่อ', en: 'name' },
+    arai:     { th: 'อะไร', en: 'what' },
+    khrai:    { th: 'ใคร', en: 'who' },
+    nee:      { th: 'นี่', en: 'this' },
+    phuean:   { th: 'เพื่อน', en: 'friend' },
+    sabaidee: { th: 'สบายดี', en: 'fine, well' },
+    khopkhun: { th: 'ขอบคุณ', en: 'thank you' },
+    chai:     { th: 'ใช่', en: 'yes, that is right' },
+    mai:      { th: 'ไม่', en: 'not' },
+    maiq:     { th: 'ไหม', en: 'makes a yes-or-no question' }
+  },
+  // Name tiles: used in sentences, not counted as vocabulary.
+  names: {
+    tom: { th: 'ทอม', en: 'Tom' },
+    nok: { th: 'นก', en: 'Nok' }
+  },
+  groups: [
+    ['sawatdee', 'khrap', 'kha'],
+    ['phom', 'chan', 'khun'],
+    ['chue', 'arai', 'khrai'],
+    ['nee', 'phuean'],
+    ['sabaidee', 'khopkhun'],
+    ['chai', 'mai', 'maiq']
+  ],
+  dialogue: [
+    { who: 'tom', th: 'สวัสดีครับ', pose: 'wai' },
+    { who: 'nok', th: 'สวัสดีค่ะ', pose: 'wai' },
+    { who: 'nok', th: 'คุณชื่ออะไรคะ', pose: 'give' },
+    { who: 'tom', th: 'ผมชื่อทอมครับ', pose: 'self' },
+    { who: 'tom', th: 'คุณชื่ออะไรครับ', pose: 'give' },
+    { who: 'nok', th: 'ฉันชื่อนกค่ะ', pose: 'self' },
+    { who: 'tom', th: 'คุณสบายดีไหมครับ', pose: 'give' },
+    { who: 'nok', th: 'สบายดีค่ะ ขอบคุณค่ะ', pose: 'thumb' },
+    { who: 'tom', th: 'นี่ใครครับ', pose: 'give', friend: true },
+    { who: 'nok', th: 'นี่เพื่อนฉันค่ะ', pose: 'giveOut', friend: true }
+  ],
+  tones: ['mai', 'maiq'],
+  sentences: [
+    { who: 'tom', th: 'คุณชื่ออะไร', en: 'What is your name?', parts: ['khun', 'chue', 'arai'] },
+    { who: 'tom', th: 'ผมชื่อทอม', en: 'My name is Tom.', parts: ['phom', 'chue', 'tom'] },
+    { who: 'nok', th: 'ฉันชื่อนก', en: 'My name is Nok.', parts: ['chan', 'chue', 'nok'] },
+    { who: 'tom', th: 'นี่ใคร', en: 'Who is this?', parts: ['nee', 'khrai'] },
+    { who: 'nok', th: 'นี่เพื่อน', en: 'This is a friend.', parts: ['nee', 'phuean'] },
+    { who: 'tom', th: 'คุณสบายดีไหม', en: 'How are you?', parts: ['khun', 'sabaidee', 'maiq'] },
+    { who: 'nok', th: 'ไม่ใช่', en: 'No, that is not right.', parts: ['mai', 'chai'] }
+  ],
+  scene: [
+    { th: 'สวัสดีค่ะ', en: 'Hello.', pose: 'wai', m: 'สวัสดีครับ', f: 'สวัสดีค่ะ' },
+    { th: 'คุณชื่ออะไรคะ', en: 'What is your name?', pose: 'give', m: 'ผมชื่อทอมครับ', f: 'ฉันชื่อมะลิค่ะ' },
+    { th: 'คุณสบายดีไหมคะ', en: 'How are you?', pose: 'rest', m: 'สบายดีครับ ขอบคุณครับ', f: 'สบายดีค่ะ ขอบคุณค่ะ' },
+    { th: 'นี่ใครคะ', en: 'Who is this?', pose: 'give', show: 'lek', m: 'นี่เพื่อนครับ', f: 'นี่เพื่อนค่ะ' },
+    { th: 'นี่ทอมใช่ไหมคะ', en: 'This is Tom, right?', pose: 'give', show: 'lek', m: 'ไม่ใช่ครับ', f: 'ไม่ใช่ค่ะ' }
+  ]
+};

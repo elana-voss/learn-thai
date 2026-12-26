@@ -1,0 +1,85 @@
+@font-face{font-family:Kodchasan;font-weight:500;src:url(fonts/kodchasan-latin-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Kodchasan;font-weight:700;src:url(fonts/kodchasan-latin-700-normal.woff2) format("woff2");font-display:swap}
+/* One picture-book palette in both themes: marigold ground, indigo ink, red truck. */
+:root{color-scheme:light;--gold:#ffc629;--ink:#1b2a5c;--red:#d81e2c;--teal:#157a6e;--deep:#eaa800}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--gold);color:var(--ink);font:500 17px/1.4 Kodchasan,"Trebuchet MS",sans-serif;display:flex;flex-direction:column;overflow-x:clip}
+h1,h2,p{margin:0}
+h1{font-size:clamp(34px,9vw,52px);line-height:1.05;font-weight:700;text-wrap:balance}
+h2{font-size:22px;line-height:1.2;font-weight:700}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.i{width:22px;height:22px;flex:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+main:focus{outline:0}
+
+#road{flex:none;padding:8px 16px 6px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:end}
+#road .home{width:44px;height:44px;display:grid;place-items:center}
+.stops{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));height:52px;max-width:620px}
+.stops::before{content:"";position:absolute;left:0;right:0;bottom:7px;height:8px;border-radius:4px;background:var(--ink)}
+.stops button{position:relative;height:52px}
+.stops button::after{content:"";position:absolute;bottom:4px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--gold);border:4px solid var(--ink)}
+.stops button.done::after{background:var(--teal)}
+.truck{position:absolute;bottom:9px;width:52px;margin-left:-26px;transition:left .7s cubic-bezier(.5,0,.2,1);pointer-events:none}
+.truck svg{display:block}
+
+main{flex:1;display:flex;flex-direction:column;min-height:0;width:100%}
+.street{display:block;width:100%;flex:1 1 0;min-height:0}
+.scene{flex:1;display:flex;flex-direction:column;min-height:240px;position:relative}
+.waves path{animation:wave .7s infinite alternate}.waves path+path{animation-delay:.2s}
+@keyframes wave{from{opacity:.25}to{opacity:1}}
+.pad{padding:14px 16px max(16px,env(safe-area-inset-bottom))}
+.col{width:100%;max-width:620px;margin-inline:auto}
+.lead{padding:10px 16px 12px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+.btn{min-height:50px;padding:10px 18px;border-radius:25px;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:700;border:3px solid var(--ink)}
+.btn.main{background:var(--ink);color:#fff}
+.btn[aria-pressed=true]{background:#fff}
+.btn.live{background:var(--red);border-color:var(--red);color:#fff}
+.btn:active{transform:translateY(2px)}
+
+.start{flex:1;display:flex;flex-direction:column}
+.start .intro{padding:22px 16px 18px}
+.start .intro p{margin-top:8px;max-width:44ch}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 14px;max-width:420px}
+.who button{border-radius:14px;overflow:hidden;border:4px solid var(--gold);text-align:left;background:#fff}
+.who button[aria-pressed=true]{border-color:var(--ink)}
+.who svg{display:block;width:100%;height:104px}
+.who span{display:block;padding:6px 12px 8px;font-weight:700}
+.note{background:#fff;padding:12px 14px;border-radius:12px;margin-bottom:14px;font-size:16px}
+.start .btn.main{width:100%;max-width:420px}
+
+.work{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:8px 16px}
+.big{width:min(100%,40vh,380px);margin-inline:auto;border-radius:22px;overflow:hidden;display:block}
+.big svg,.tile svg{display:block;width:100%}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(100%,58vh,480px);margin-inline:auto}
+.tile{position:relative;border-radius:16px;overflow:hidden;outline:0 solid var(--ink)}
+.tile:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.tile.right{outline:7px solid var(--teal);outline-offset:0}
+.tile.wrong{opacity:.45;animation:shake .3s}
+.tile.used{visibility:hidden}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.hear{width:84px;height:84px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;margin-inline:auto}
+.hear .i{width:40px;height:40px}
+.hear.on{background:var(--red)}
+.count{height:10px;border-radius:5px;background:var(--deep);overflow:hidden;width:min(100%,58vh,480px);margin-inline:auto}
+.count i{display:block;height:100%;background:var(--ink);transition:width .3s}
+.meaning{min-height:28px;text-align:center;font-weight:700;font-size:19px}
+.tone{padding-bottom:10px;background:#fff}
+.tone svg+svg{width:70%;margin:8px auto 0}
+.turn{display:flex;align-items:center;justify-content:center;gap:12px;min-height:44px;font-weight:700;font-size:20px;text-align:center}
+.meter{width:min(100%,46vh,380px);height:14px;border-radius:7px;background:var(--deep);margin-inline:auto;overflow:hidden}
+.meter i{display:block;height:100%;width:100%;background:var(--red);transform-origin:left;transform:scaleX(0)}
+.meter.run i{animation:fill var(--t) linear forwards}
+@keyframes fill{to{transform:scaleX(1)}}
+.slots{display:flex;gap:10px;justify-content:center}
+.slot{width:min(27vw,15vh,128px);aspect-ratio:1;border-radius:14px;border:4px dashed var(--ink);overflow:hidden}
+.slot.full{border:0}
+.slot svg{display:block;width:100%}
+.grid.small{grid-template-columns:repeat(3,1fr);width:min(100%,46vh,400px)}
+.grid:not(.small) .tile:last-child:nth-child(3){grid-column:1/-1;width:calc(50% - 6px);justify-self:center}
+@media(max-width:480px){.bar{gap:8px}.btn{padding:10px 14px;font-size:16px;gap:7px}}
+@media(max-height:640px){.work{gap:10px}.hear{width:64px;height:64px}.start .intro{padding-top:14px}}
+@media(prefers-reduced-motion:reduce){.truck,.count i{transition:none}.waves path,.tile.wrong{animation:none}}
