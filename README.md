@@ -14,5 +14,6 @@ Open `index.html` in a browser. Nothing to install or build.
 - `audio.js`: plays the clips, optional recording of the learner
 - `audio/`: recorded clips. GitHub makes them again whenever a lesson file changes (`tools/record.mjs`, needs the `AZURE_SPEECH_KEY` secret)
 - `app.js`: lesson steps, the same for every lesson
+- `PLAN.md`: what is left until version 1.0
 - `DESIGN.md`, `style.css`: design rules and look
 - `fonts/`: Sarabun, SIL Open Font License
