@@ -25,13 +25,12 @@ main:focus{outline:0}
 .stops::before{content:"";position:absolute;left:0;right:0;bottom:7px;height:8px;border-radius:4px;background:var(--ink)}
 .stops button{position:relative;height:52px}
 .stops button::after{content:"";position:absolute;bottom:4px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--gold);border:4px solid var(--ink)}
-.stops button.done::after{background:var(--teal)}
-.truck{position:absolute;bottom:9px;width:52px;margin-left:-26px;transition:left .7s cubic-bezier(.5,0,.2,1);pointer-events:none}
-.truck svg{display:block}
+.stops button.done::after{background:var(--ink)}
+.stops button[aria-current]::after{background:var(--red)}
 
 main{flex:1;display:flex;flex-direction:column;min-height:0;width:100%}
 .street{display:block;width:100%;flex:1 1 0;min-height:0}
-.scene{flex:1;display:flex;flex-direction:column;min-height:240px;position:relative}
+.scene{flex:1;display:flex;flex-direction:column;min-height:220px;position:relative}
 .waves path{animation:wave .7s infinite alternate}.waves path+path{animation-delay:.2s}
 @keyframes wave{from{opacity:.25}to{opacity:1}}
 .pad{padding:14px 16px max(16px,env(safe-area-inset-bottom))}
@@ -77,15 +76,17 @@ main{flex:1;display:flex;flex-direction:column;min-height:0;width:100%}
 .cue.run .ring{opacity:1}
 .cue.run .ring circle{animation:drain var(--t) linear forwards}
 @keyframes drain{to{stroke-dashoffset:100}}
-.cue i{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;transition:background .25s}
+.cue i{position:relative;z-index:0;width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;transition:background .25s}
 .cue .i{width:38px;height:38px}
-.cue[data-is=listen] i{background:var(--red);animation:beat .5s infinite alternate}
+.cue[data-is=listen] i{background:var(--red);}
+.cue i::after{content:"";position:absolute;inset:-8px;border-radius:50%;background:var(--red);opacity:0;z-index:-1}
+.cue[data-is=listen] i::after{opacity:.35;animation:glow .7s infinite alternate}
 .cue[data-is=say] i{background:var(--teal)}
-@keyframes beat{to{transform:scale(1.08)}}
+@keyframes glow{from{opacity:.15}to{opacity:.45}}
 .held .tile:not(.right,.now){opacity:.5}
 .tile{transition:opacity .2s}
-.count{height:10px;border-radius:5px;background:var(--deep);overflow:hidden;width:min(100%,50vh,480px);margin-inline:auto}
-.count i{display:block;height:100%;background:var(--ink);transition:width .3s}
+#bar{grid-column:1/-1;height:4px;border-radius:2px;background:var(--deep);overflow:hidden}
+#bar i{display:block;width:0;height:100%;background:var(--ink);transition:width .3s}
 .meaning{min-height:28px;padding-inline:16px;text-align:center;font-weight:700;font-size:19px}
 .tone{padding-bottom:10px;background:#fff}
 .tone svg+svg{width:70%;margin:8px auto 0}
@@ -97,4 +98,4 @@ main{flex:1;display:flex;flex-direction:column;min-height:0;width:100%}
 .grid:not(.small) .tile:last-child:nth-child(3){grid-column:1/-1;width:calc(50% - 6px);justify-self:center}
 @media(max-width:480px){.bar{gap:8px}.btn{padding:10px 14px;font-size:16px;gap:7px}}
 @media(max-height:640px){.start .scene{min-height:170px}.work{gap:10px}.cue i{width:64px;height:64px}.ring{width:76px;height:76px;margin-left:-38px}.start .intro{padding-top:14px}}
-@media(prefers-reduced-motion:reduce){.truck,.count i{transition:none}.waves path,.tile.wrong,.cue i,.cue .i{animation:none!important}}
+@media(prefers-reduced-motion:reduce){#bar i{transition:none}.waves path,.tile.wrong,.cue i::after{animation:none!important}}

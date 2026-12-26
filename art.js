@@ -92,7 +92,6 @@ function street(front) {
   <path d="M-400 392h1200v60H-400z" fill="#a96f38"/><path d="M-400 384h1200v16H-400z" fill="#c98b4e"/>${fruit}</svg>`;
 }
 const sounds = (x, y, flip) => `<g class="waves" transform="translate(${x} ${y}) scale(${flip ? -1 : 1} 1)" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"><path d="M0-9q8 9 0 18"/><path d="M13-18q15 18 0 36"/></g>`;
-const truck = `<svg viewBox="0 0 64 40" aria-hidden="true"><path d="M2 8h36v22H2z" fill="#d81e2c"/><path d="M2 5h38v5H2z" fill="#ae1420"/><path d="M7 13h26v8H7z" fill="#fff3c4"/><path d="M38 13h12l9 9v8H38z" fill="#d81e2c"/><path d="M42 16h7l6 6H42z" fill="#c4e7f1"/><circle cx="14" cy="31" r="6" fill="#1b2a5c"/><circle cx="48" cy="31" r="6" fill="#1b2a5c"/><circle cx="14" cy="31" r="2.2" fill="#fff"/><circle cx="48" cy="31" r="2.2" fill="#fff"/></svg>`;
 const contour = id => `<svg viewBox="0 0 120 60" aria-hidden="true"><path d="${id === 'mai' ? 'M10 16Q46 0 68 16T110 52' : 'M10 40Q46 62 70 40T110 8'}" fill="none" stroke="${C.ink}" stroke-width="8" stroke-linecap="round"/></svg>`;
 const ICON = Object.fromEntries(Object.entries({
   play: 'M7 4l13 8-13 8z', pause: 'M6 4h4v16H6zM14 4h4v16h-4z', next: 'M5 4l10 8-10 8zM16 4h3v16h-3z', stop: 'M6 6h12v12H6z'
