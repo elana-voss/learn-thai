@@ -97,5 +97,6 @@ const contour = id => `<svg viewBox="0 0 120 60" aria-hidden="true"><path d="${i
 const ICON = Object.fromEntries(Object.entries({
   play: 'M7 4l13 8-13 8z', pause: 'M6 4h4v16H6zM14 4h4v16h-4z', next: 'M5 4l10 8-10 8zM16 4h3v16h-3z', stop: 'M6 6h12v12H6z'
 }).map(([k, d]) => [k, `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="currentColor"/></svg>`]).concat(Object.entries({
+  tap: 'M9 11V4.500a1.500 1.500 0 0 1 3 0V10M12 9.500a1.500 1.500 0 0 1 3 0V11a1.500 1.500 0 0 1 3 0v4a6 6 0 0 1-6 6c-3 0-4-1.500-7-6.500a1.500 1.500 0 0 1 2.500-1.500L9 14.500', talk: 'M5 4h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM8 8.500h8M8 12h5', wait: 'M6 12h.01M12 12h.01M18 12h.01', noeye: 'M2 12q10-13 20 0q-10 13-20 0zM12 9.500a2.500 2.500 0 1 0 .01 0M4 3l16 18',
   ear: 'M4 9v6h4l5 4V5L8 9zM16 9q3 3 0 6M18.500 6q6 6 0 12', again: 'M19 12a7 7 0 1 1-2-5M17 2v5h-5', slow: 'M12 3a9 9 0 1 0 .01 0M12 7v5l4 2', mic: 'M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM6 11a6 6 0 0 0 12 0M12 17v4', eye: 'M2 12q10-13 20 0q-10 13-20 0zM12 9.500a2.500 2.500 0 1 0 .01 0', back: 'M15 5l-7 7 7 7', home: 'M4 11l8-7 8 7v9H4z'
 }).map(([k, d]) => [k, `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>`])));

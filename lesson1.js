@@ -35,16 +35,16 @@ const LESSON = {
     ['chai', 'mai', 'maiq']
   ],
   dialogue: [
-    { who: 'tom', th: 'สวัสดีครับ', pose: 'wai' },
-    { who: 'nok', th: 'สวัสดีค่ะ', pose: 'wai' },
-    { who: 'nok', th: 'คุณชื่ออะไรคะ', pose: 'give' },
-    { who: 'tom', th: 'ผมชื่อทอมครับ', pose: 'self' },
-    { who: 'tom', th: 'คุณชื่ออะไรครับ', pose: 'give' },
-    { who: 'nok', th: 'ฉันชื่อนกค่ะ', pose: 'self' },
-    { who: 'tom', th: 'คุณสบายดีไหมครับ', pose: 'give' },
-    { who: 'nok', th: 'สบายดีค่ะ ขอบคุณค่ะ', pose: 'thumb' },
-    { who: 'tom', th: 'นี่ใครครับ', pose: 'give', friend: true },
-    { who: 'nok', th: 'นี่เพื่อนฉันค่ะ', pose: 'giveOut', friend: true }
+    { who: 'tom', th: 'สวัสดีครับ', en: "Hello.", pose: 'wai' },
+    { who: 'nok', th: 'สวัสดีค่ะ', en: "Hello.", pose: 'wai' },
+    { who: 'nok', th: 'คุณชื่ออะไรคะ', en: "What is your name?", pose: 'give' },
+    { who: 'tom', th: 'ผมชื่อทอมครับ', en: "My name is Tom.", pose: 'self' },
+    { who: 'tom', th: 'คุณชื่ออะไรครับ', en: "What is your name?", pose: 'give' },
+    { who: 'nok', th: 'ฉันชื่อนกค่ะ', en: "My name is Nok.", pose: 'self' },
+    { who: 'tom', th: 'คุณสบายดีไหมครับ', en: "How are you?", pose: 'give' },
+    { who: 'nok', th: 'สบายดีค่ะ ขอบคุณค่ะ', en: "I'm fine, thank you.", pose: 'thumb' },
+    { who: 'tom', th: 'นี่ใครครับ', en: "Who is this?", pose: 'give', friend: true },
+    { who: 'nok', th: 'นี่เพื่อนฉันค่ะ', en: "This is my friend.", pose: 'giveOut', friend: true }
   ],
   tones: ['mai', 'maiq'],
   sentences: [
@@ -57,10 +57,10 @@ const LESSON = {
     { who: 'nok', th: 'ไม่ใช่', en: 'No, that is not right.', parts: ['mai', 'chai'] }
   ],
   scene: [
-    { th: 'สวัสดีค่ะ', en: 'Hello.', pose: 'wai', m: 'สวัสดีครับ', f: 'สวัสดีค่ะ' },
-    { th: 'คุณชื่ออะไรคะ', en: 'What is your name?', pose: 'give', m: 'ผมชื่อทอมครับ', f: 'ฉันชื่อมะลิค่ะ' },
-    { th: 'คุณสบายดีไหมคะ', en: 'How are you?', pose: 'rest', m: 'สบายดีครับ ขอบคุณครับ', f: 'สบายดีค่ะ ขอบคุณค่ะ' },
-    { th: 'นี่ใครคะ', en: 'Who is this?', pose: 'give', show: 'lek', m: 'นี่เพื่อนครับ', f: 'นี่เพื่อนค่ะ' },
-    { th: 'นี่ทอมใช่ไหมคะ', en: 'This is Tom, right?', pose: 'give', show: 'lek', m: 'ไม่ใช่ครับ', f: 'ไม่ใช่ค่ะ' }
+    { th: 'สวัสดีค่ะ', en: 'Hello.', pose: 'wai', m: 'สวัสดีครับ', f: 'สวัสดีค่ะ', men: "Hello.", fen: "Hello." },
+    { th: 'คุณชื่ออะไรคะ', en: 'What is your name?', pose: 'give', m: 'ผมชื่อทอมครับ', f: 'ฉันชื่อมะลิค่ะ', men: "My name is Tom.", fen: "My name is Mali." },
+    { th: 'คุณสบายดีไหมคะ', en: 'How are you?', pose: 'rest', m: 'สบายดีครับ ขอบคุณครับ', f: 'สบายดีค่ะ ขอบคุณค่ะ', men: "I'm fine, thank you.", fen: "I'm fine, thank you." },
+    { th: 'นี่ใครคะ', en: 'Who is this?', pose: 'give', show: 'lek', m: 'นี่เพื่อนครับ', f: 'นี่เพื่อนค่ะ', men: "This is a friend.", fen: "This is a friend." },
+    { th: 'นี่ทอมใช่ไหมคะ', en: 'This is Tom, right?', pose: 'give', show: 'lek', m: 'ไม่ใช่ครับ', f: 'ไม่ใช่ค่ะ', men: "No, it isn't.", fen: "No, it isn't." }
   ]
 };
