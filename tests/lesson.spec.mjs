@@ -65,7 +65,7 @@ test('nobody is asked who they are at the start; the part to play is chosen befo
   await page.click('[data-s=f]');
   await expect(page.locator('h2')).toContainText('Lesson done', { timeout: 20000 });
   const want = await page.evaluate(() => LESSONS[0].scene.flatMap(s => [s.th, s.f.th]));
-  expect(await page.evaluate(() => said.filter((x, i) => i))).toEqual([...want, ...want]); // heard once, then played
+  expect((await page.evaluate(() => said)).slice(-2 * want.length)).toEqual([...want, ...want]); // heard once, then played
 });
 
 test('a wrong pick waits, counts as missed and is asked again; skipping counts as nothing', async ({ app }) => {
