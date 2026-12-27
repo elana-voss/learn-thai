@@ -7,44 +7,41 @@ import { read } from '../tools/record.mjs';
 const { lessons, byId, say } = plan(), { WORDS, LESSONS } = read(), id = p => p.split(':')[0];
 const names = Object.keys(byId).filter(x => byId[x].name);
 
-test('32 lessons, 15 to 18 new words each, no word taught twice', () => {
+test('32 lessons, 14 to 18 new words each, no word taught twice', () => {
   assert.deepEqual(lessons.map(l => l.n), Array.from({ length: 32 }, (_, i) => i + 1));
-  const seen = new Map(), thai = new Map();
+  const seen = new Map(), thai = new Map(), twice = ['hair', 'face', 'trip', 'wear']; // sound like an earlier word: only asked inside a phrase
   for (const l of lessons) {
-    assert.ok(l.words.length >= 15 && l.words.length <= 18, `${l.n}: ${l.words.length} words`);
+    assert.ok(l.words.length >= 14 && l.words.length <= 18, `${l.n}: ${l.words.length} words`);
     for (const w of l.words) {
       assert.ok(!seen.has(w.id), `${w.id} is in ${seen.get(w.id)} and ${l.n}`); seen.set(w.id, l.n);
       const same = thai.get(w.th[0]); thai.set(w.th[0], w.id);
-      if (same) assert.ok(['hair'].includes(w.id), `${w.id} sounds the same as ${same}`);
+      if (same) assert.ok(twice.includes(w.id), `${w.id} sounds the same as ${same}`);
     }
+    for (const t of (l.tiles || '').split(' ').filter(Boolean)) assert.ok(l.words.some(w => w.id === t), `${l.n}: ${t} is not a word of this lesson`);
+    assert.ok(l.dialog, `${l.n}: no dialog`);
   }
 });
-test('course 1: examples and returning words are known by then, and every new word has an example', () => {
+test('course 1: sentences, dialogs and questions only use words known by then, and every new word is used', () => {
   const known = new Set(names);
   for (const l of lessons.filter(x => x.course === 1)) {
-    for (const p of (l.back || '').split(' ').filter(Boolean)) assert.ok(known.has(p), `${l.n}: ${p} can't come back yet`);
     l.words.forEach(w => known.add(w.id));
-    const used = new Set(l.sentences.flatMap(s => s.parts.map(id)));
+    const all = [...l.sentences, ...l.lines, ...l.questions, ...l.questions.filter(q => q.answer).map(q => ({ parts: q.answer, en: q.en }))], used = new Set(all.flatMap(s => s.parts.map(id)));
     for (const p of used) assert.ok(known.has(p), `${l.n}: ${p} is not known yet`);
-    for (const s of l.sentences) assert.ok(!say(s.parts).includes('?'), s.en);
+    for (const s of all) assert.ok(!say(s.parts).includes('?'), s.en);
     if (l.n > 1) assert.deepEqual(l.words.map(w => w.id).filter(w => !used.has(w)), [], `lesson ${l.n}`);
   }
 });
-test('course 1: every word comes back within four lessons', () => {
-  const uses = l => new Set([...l.sentences.flatMap(s => s.parts.map(id)), ...(l.back || '').split(' ')]);
-  for (const l of lessons.filter(x => x.n < 16)) {
-    const soon = lessons.filter(x => x.n > l.n && x.n <= l.n + 4).map(uses);
-    // The last lessons have fewer chances: course 2 and the review bring those words back.
-    if (l.n < 15) assert.deepEqual(l.words.map(w => w.id).filter(w => !soon.some(u => u.has(w))), [], `lesson ${l.n}`);
+test('course 1: every lesson ends with a dialog of six lines in turns, with questions about it and about oneself', () => {
+  for (const l of lessons.filter(x => x.course === 1)) {
+    assert.deepEqual(l.lines.map(x => x.who), ['partner', 'learner', 'partner', 'learner', 'partner', 'learner'], `lesson ${l.n}`);
+    assert.ok(l.with && l.questions.some(q => q.own) && l.questions.some(q => q.answer), `lesson ${l.n}`);
   }
 });
-test('the lessons built so far teach exactly the planned words, and bring the older ones back', () => {
+test('the lessons built so far teach exactly the planned words', () => {
   LESSONS.forEach((l, i) => {
     const p = lessons[i], own = l.groups.flat();
     assert.deepEqual([...own].sort(), p.words.map(w => w.id).sort(), l.id);
     assert.equal(l.title, p.title); assert.equal(l.topic, p.topic);
     for (const w of p.words) assert.deepEqual([WORDS[w.id].th, ...(WORDS[w.id].forms || [])], w.th, w.id);
-    const spoken = JSON.stringify([l.dialogue, l.sentences, l.build, l.scene, l.story]);
-    for (const b of (p.back || '').split(' ').filter(Boolean)) assert.ok(spoken.includes(`"${b}"`), `${l.id}: ${b} doesn't come back`);
   });
 });

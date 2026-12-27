@@ -20,7 +20,7 @@ Milestone 1 also brought: central word list, lesson list, resuming at the exact 
 - Every lesson ends with one dialog, made of known words: heard first, then the learner plays a part. The setting is in `COURSE.md`. No separate story that is only listened to (decided with the owner, 27 December 2026).
 - Sentences mix old and new words, and this is written into the lesson by hand, because sentences are recorded in advance.
 - The same question never comes twice, except after a mistake. The tones step compares three or four words with different melodies.
-- Pictures must be understood without English. Abstract words are taught in a short scene.
+- Pictures must be understood without English. Words without a clear picture are shown as the short English word, see `METHOD.md`.
 - Every lesson ends in something usable, such as agreeing a fare.
 
 ## 4. Word memory (spaced repetition)

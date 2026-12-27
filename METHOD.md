@@ -13,7 +13,7 @@ How a lesson runs:
 5. The learner says it, others do it.
 
 Rules:
-- Three new words at a time. The next three come only when the learner responds without hesitation.
+- Three new words at a time (the custom in TPR; our own sizes are under "How many words in a part"). The next ones come only when the learner responds without hesitation.
 - Known words keep coming back, in the same lesson and on the following days.
 - Known words are put together in new, unexpected instructions, later two or three in a row.
 - Go on only when most answers are right (about 80%). The learner sets the pace, not a timer.
@@ -35,7 +35,7 @@ The learner can't carry out or copy actions here, and there is no teacher to wat
 ## What follows for a lesson
 - One continuous flow in small parts of 2-5 new words (see "How many words in a part"): see and hear all of them, point to them in mixed order with one older word (never in the order they were heard), say each, then sentences with them. Then the next part.
 - Not all three actions for one word before the next comes: a word heard a moment ago is recognized without knowing it. Only when several come mixed does the learner have to know them. (Decided with the owner, 27 December 2026. The sources name three new words at a time, but not whether to go word by word.)
-- It ends with a role play of 4 to 6 lines, made only of known words: heard once, then the learner plays one part and hears the right answer. Classic TPR brings dialogs later; the owner wants this from the first lesson.
+- It ends with a dialog of six lines in turns, made only of known words: heard once, then the learner plays one part and hears the right answer. Classic TPR brings dialogs later; the owner wants this from the first lesson.
 - Everybody repeats everything, whoever says it in real life. The learner is not asked for their sex; they only choose whose part to play in the role play.
 - Never open with something that can't be understood yet, such as a dialog full of new words.
 - At every moment it is clear what to do: listen, point, or speak.
@@ -54,6 +54,19 @@ Agreed with the owner on 27 December 2026, from lesson 2 on. Parts of one lesson
 - Too large if learners get more than about one in five taps wrong: split it.
 
 Why: three at a time is the custom in TPR, not a law; Asher gives 12 to 36 words an hour, depending on stage and class. In a study with parts of 3 and of 9, people knew about the same at the end but made far fewer mistakes while practising in threes; similar meanings hurt, similar sounds a little and later. The numbers in the table are our own choice.
+
+## Pictures or words
+Agreed with the owner on 27 December 2026.
+- A clear picture is possible: draw it.
+- No clear picture (but, already, too, will): show the short English word in large letters on a plain tile of the same size. No scene that people have to guess at. It works wherever a picture does.
+- No English word for it (polite endings, the question word): a symbol.
+- `COURSE.md` lists the word tiles of every lesson. The pictures of lesson 1 stay as they are.
+
+## Questions, taken from TPR Storytelling
+Agreed with the owner on 27 December 2026. **Tried in one lesson first; the owner decides then whether they stay.**
+- After the dialog was heard and before it is played: one or two short questions about it. The learner answers aloud with the short answer Thai uses: the verb or the thing asked for, not "yes".
+- At the end: one question about the learner's own life. It has no right answer and is not judged.
+- Never the same question twice in a lesson. Not taken over: reading, and repeating the same phrase 50 times.
 
 ## Check before a lesson is shown to the owner
 - [ ] Does the learner point to and say each new word before the next part begins?
