@@ -26,7 +26,7 @@ const PARTS = ['part1', 'part2', 'part3', 'part4', 'part5', 'part6', 'dialog', '
 
 for (const lesson of [1, 2]) test(`lesson ${lesson} runs by itself from start to end`, async ({ app }) => {
   const { page } = app;
-  await app.open({ all: true, lesson });
+  await app.open({ all: true, lesson, speed: 40 });
   await page.click('#begin');
   await play(app);
   await expect(page.locator('h2')).toContainText('Lesson done');
@@ -40,7 +40,7 @@ for (const lesson of [1, 2]) test(`lesson ${lesson} runs by itself from start to
 
 test('each word is heard, tapped and repeated before the next; the bars appear only while repeating', async ({ app }) => {
   const { page } = app, guide = page.locator('#guide'), bars = page.locator('#guide li');
-  await app.open({ speed: 1, lag: 5, length: 150 });
+  await app.open({ speed: 1, lag: 5, length: 700 });
   await page.click('#begin');
   await expect(guide).toHaveText('Look and listen'); await expect(bars).toHaveCount(0);
   await app.question();
@@ -54,6 +54,64 @@ test('each word is heard, tapped and repeated before the next; the bars appear o
   expect(await app.said()).toBe(n); // the learner's time to speak
   await expect(page.locator('#guide .now span')).toHaveText('Listen again', { timeout: 5000 });
   await expect(guide).toHaveText('Watch and listen', { timeout: 5000 }); await expect(bars).toHaveCount(0); // the next word
+});
+
+test('a new screen is silent first, a word can sink in, and what is finished says so', async ({ app }) => {
+  const { page } = app, guide = page.locator('#guide');
+  await app.open({ speed: 1, lag: 5, length: 100 });
+  await page.evaluate(() => {
+    window.seen = [];
+    const note = x => seen.push([x, performance.now()]);
+    new MutationObserver(() => { const t = document.querySelector('#guide').textContent; if (t !== seen.findLast(x => x[0][0] !== '!')?.[0]) note(t); }).observe(document.querySelector('#guide'), { childList: true, subtree: true });
+    const push = said.push.bind(said); said.push = x => { note('!' + x); return push(x); };
+  });
+  await page.click('#begin');
+  await expect(guide).toHaveText('Tap the picture you hear', { timeout: 8000 });
+  await app.tap('hello'); // too early: nothing was asked yet
+  await expect(page.locator('.tile.right')).toHaveCount(0);
+  await expect.poll(app.said).toBe(2); await app.question();
+  await app.tap('hello');
+  await expect(guide).toHaveText('Done', { timeout: 10000 });
+  await expect(guide).toHaveText('Watch and listen', { timeout: 5000 });
+  await expect.poll(app.said).toBe(5);
+  const seen = (await page.evaluate(() => window.seen)).filter(([x]) => x), gap = i => seen[i + 1][1] - seen[i][1];
+  expect(seen.map(([x]) => x[0] === '!' ? '!' : x)).toEqual(['Look and listen', '!', 'Tap the picture you hear', '!', 'ListenRepeatListen again', '!', '!', 'Done', 'Watch and listen', '!']);
+  for (const i of [0, 2, 4, 8]) expect(gap(i)).toBeGreaterThan(1400); // time to read
+  expect(gap(1)).toBeGreaterThan(1900); // time to take in the word
+  expect(gap(7)).toBeGreaterThan(1400); // the break before the next word
+});
+
+test('Pause is there only while something runs that it can stop', async ({ app }) => {
+  const { page } = app, pause = page.locator('#pause');
+  await app.open({ speed: 1, lag: 5, length: 100 });
+  await page.click('#begin');
+  await expect(pause).toBeVisible();
+  await page.click('#next');
+  await expect(page.locator('.pick')).toBeVisible(); await expect(pause).toBeHidden();
+  await app.question(); await expect(pause).toBeHidden();
+  await app.tap('hello');
+  await expect(page.locator('#guide li')).toHaveCount(3); await expect(pause).toBeVisible();
+  await toBuild(page); await expect(pause).toBeHidden();
+  await page.click('#cue');
+  for (const id of ['hello', 'polite-m']) await app.tap(id);
+  await expect(pause).toBeVisible(); await expect(page.locator('.grid')).toBeHidden(); // nothing left to choose
+  await page.click('.stops [aria-label="Dialog"]'); await expect(pause).toBeHidden();
+});
+
+test('a part ends with a screen of its own, then goes on by itself; leaving there continues with the next part', async ({ app }) => {
+  const { page } = app;
+  await app.open({ speed: 4 });
+  await page.click('#begin'); await toBuild(page); await page.click('#next'); await page.click('#next');
+  await expect(page.locator('h2')).toHaveText('Part 1 done');
+  await expect(page.locator('.lead')).toContainText('Next: Part 2');
+  expect(await app.step()).toBe('Part 1');
+  await page.click('#back'); await expect(page.locator('.slots')).toBeVisible();
+  await page.click('#next');
+  await expect(page.locator('h2')).toHaveText('Part 1 done');
+  await expect.poll(app.step).toBe('Part 2');
+  await page.click('.stops [aria-label="Part 1"]'); await toBuild(page); await page.click('#next'); await page.click('#next');
+  await page.click('#pause'); await page.reload(); await page.click('#go');
+  expect(await app.step()).toBe('Part 2');
 });
 
 test('nobody is asked who they are at the start; the part to play is chosen before the dialog', async ({ app }) => {
@@ -90,7 +148,7 @@ test('a wrong pick waits, counts as missed and is asked again; skipping counts a
 test('a mistake in a sentence counts at once', async ({ app }) => {
   const { page } = app;
   await app.open();
-  await page.click('#begin'); await toBuild(page);
+  await page.click('#begin'); await toBuild(page); await page.click('#cue');
   await app.tap('polite-m');
   expect((await app.saved()).lessons.lesson1.missed).toEqual(['hello']);
 });
@@ -280,7 +338,7 @@ test('a sound for every right and wrong answer, never over the Thai', async ({ a
   expect(await page.evaluate(() => log)).toEqual(['wrong']);
   expect(await app.said()).toBe(n); // the Thai waits for the sound to end
   await expect.poll(() => app.said()).toBe(n + 1);
-  await app.jump('Part 1'); await toBuild(page);
+  await app.jump('Part 1'); await toBuild(page); await page.click('#cue');
   await page.evaluate(() => { log.length = 0; });
   const parts = await page.evaluate(() => LESSONS[0].flow[0][0].m.parts);
   await app.tap(parts[1]); for (const p of parts) await app.tap(p);

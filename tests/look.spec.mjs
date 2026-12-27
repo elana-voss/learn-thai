@@ -3,7 +3,14 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from './help.mjs';
 
 const go = async (app, step, next = 0) => { await app.page.click('#begin'); await app.jump(step); for (let i = 0; i < next; i++) await app.page.click('#next'); };
-const quiet = async app => { await app.page.click('#pause'); await app.page.mouse.move(0, 0); };
+// A still picture: paused, or on a screen without Pause, waiting for the learner after the Thai was heard.
+const quick = async app => app.page.evaluate(() => { window.lag = window.length_ = 1; });
+const quiet = async app => {
+  const { page } = app;
+  if (await page.locator('#pause').isVisible()) await page.click('#pause');
+  else { await quick(app); await page.click('#cue'); await expect(page.locator('.grid')).not.toHaveClass(/held/); }
+  await page.mouse.move(0, 0);
+};
 const next = async (app, n) => { for (let i = 0; i < n; i++) await app.page.click('#next'); };
 const part = async (app, name) => { await app.page.click('#begin'); await app.jump(name); };
 const toBuild = async app => { while (!await app.page.locator('.slots').count()) await next(app, 1); };
@@ -11,14 +18,17 @@ const SCREENS = {
   start: async () => {},
   word: async app => { await part(app, 'Part 3'); await quiet(app); },
   question: async app => { await part(app, 'Part 3'); await next(app, 1); await quiet(app); },
-  answered: async app => { await part(app, 'Part 3'); await next(app, 1); await app.page.evaluate(() => [...document.querySelectorAll('.pick .tile')].find(x => x.dataset.id !== 'you').click()); await app.page.mouse.move(0, 0); },
+  answered: async app => { await part(app, 'Part 3'); await next(app, 1); await app.page.click('#cue'); await app.page.evaluate(() => [...document.querySelectorAll('.pick .tile')].find(x => x.dataset.id !== 'you').click()); await app.page.mouse.move(0, 0); },
   'say-word': async app => { await part(app, 'Part 3'); await next(app, 2); await app.page.click('.eye'); await quiet(app); },
   tones: async app => { await part(app, 'Part 6'); while (!await app.page.locator('.tone').count()) await next(app, 1); await quiet(app); },
   build: async app => { await part(app, 'Part 3'); await toBuild(app); await quiet(app); },
+  built: async app => { await part(app, 'Part 3'); await toBuild(app); await app.page.click('#cue'); for (const p of ['you', 'name', 'what', 'polite-f']) await app.tap(p); await expect(app.page.locator('#guide li')).toHaveCount(3); await quiet(app); },
+  done: async app => { await part(app, 'Part 3'); await next(app, 2); await quick(app); await expect(app.page.locator('#guide')).toHaveText('Done', { timeout: 9000 }); await quiet(app); },
+  'part-end': async app => { await part(app, 'Part 3'); await toBuild(app); await next(app, 1); await quiet(app); },
   choose: async app => { await app.page.click('#begin'); await app.page.click('.stops [aria-label="Dialog"]'); },
   listen: async app => { await go(app, 'Dialog', 1); await quiet(app); },
   'your-turn': async app => { await go(app, 'Your turn', 2); await app.page.click('.eye'); await quiet(app); },
-  end: async app => { await part(app, 'Part 1'); await toBuild(app); await app.tap('polite-m'); await app.jump('Your turn'); await next(app, 3); }
+  end: async app => { await part(app, 'Part 1'); await toBuild(app); await app.page.click('#cue'); await app.tap('polite-m'); await app.jump('Your turn'); await next(app, 3); }
 };
 // Lesson 2: what lesson 1 doesn't have.
 const SECOND = {

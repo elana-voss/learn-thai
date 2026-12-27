@@ -42,6 +42,7 @@ main:focus{outline:0}
 #guide{flex:none;height:44px;padding-inline:var(--edge);display:grid;align-items:center;border-bottom:1px solid var(--line)}
 #guide[hidden]{display:none}
 #guide p{text-align:center}
+#guide p .i{display:inline-block;width:22px;height:22px;margin-right:6px;vertical-align:-5px;color:var(--active)}
 #guide ol{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;width:100%;max-width:480px;justify-self:center;text-align:center;font-size:var(--small);color:var(--soft)}
 #guide li i{display:block;height:4px;margin-top:3px;background:linear-gradient(var(--soft) 0 0) no-repeat left/0 100% var(--line)}
 #guide .past i{background-size:100% 100%}
@@ -61,7 +62,7 @@ main:focus{outline:0}
 .tile:focus-visible{z-index:1}
 .held .tile:not(.right,.now),.tile.wrong{opacity:.35}
 .tile.right::after{content:"";position:absolute;inset:0;border:5px solid var(--active)}
-.tile.used{visibility:hidden}
+.tile.used,.gone,.key.off{visibility:hidden}
 .tone svg+svg{width:56%;margin:10px auto}
 /* Three or four tones make two rows with a melody under each: keep them above the control bar. */
 .grid:has(.tone:nth-child(3)){width:min(100%,(100vh - 276px)/1.28)}

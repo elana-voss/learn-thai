@@ -61,7 +61,7 @@ New way (lesson 1): one dot per part, then Dialog and Your turn. Older way (less
 The last step from lesson 2 on: only listening, made of known words, in three to five scenes. People keep their place within a scene; faces, poses and things on the table change. It ends with a small joke.
 
 ## Behaviour
-- Steps run by themselves. Pause and Back are always there.
+- Steps run by themselves. Back is always there, Pause only on screens that move on by themselves. When a word or sentence is finished, the instruction line says "Done"; a part ends with a screen of its own. Times are in `UX.md`.
 - A right answer moves on. A wrong one waits for Next.
 - A word may come back, but each time in a new task or a new sentence. The same question returns only after a mistake.
 - Every right and every wrong answer has its own short sound. It ends before any Thai starts. Speaking is not judged, so it has none.
