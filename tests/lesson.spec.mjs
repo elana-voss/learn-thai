@@ -408,6 +408,21 @@ test('the dialog runs with a break after each sentence; after Stop it goes sente
   await next.click(); await expect(page.locator('h2')).toHaveText('Dialog done');
 });
 
+test('a long row of pictures slides along with the voice, stops when moved by hand, and starts again with each sentence', async ({ app }) => {
+  const { page } = app, at = () => page.locator('#row').evaluate(e => [Math.round(e.scrollLeft), e.scrollWidth - e.clientWidth]);
+  await app.open({ speed: 1, lag: 5, length: 4000 });
+  await page.evaluate(() => { LESSONS[0].scene[0].parts = [...LESSONS[0].scene[0].parts, ...LESSONS[0].scene[0].parts]; }); // twelve pictures
+  await page.click('#begin'); await app.jump('Dialog');
+  const [start, far] = await at(); expect(start).toBe(0); expect(far).toBeGreaterThan(300);
+  await expect.poll(async () => (await at())[0], { timeout: 9000 }).toBe(far); // all of them were to be seen
+  await page.click('#pause'); await page.click('#cue');
+  await expect.poll(async () => (await at())[0]).toBeLessThan(far / 2);
+  await page.locator('#row').dispatchEvent('pointerdown');
+  const held = (await at())[0]; await page.waitForTimeout(400); expect((await at())[0]).toBe(held);
+  await page.evaluate(() => { LESSONS[0].scene[0].parts = LESSONS[0].scene[0].parts.slice(0, 3); });
+  await app.jump('Your turn'); expect(await at()).toEqual([0, 0]); // a short one stays where it is
+});
+
 test('a longer sentence gets a longer pause', async ({ app }) => {
   const { page } = app;
   await app.open();

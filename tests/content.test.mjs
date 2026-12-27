@@ -100,9 +100,6 @@ test('pictures are plain shapes, and whatever moves only uses transform and opac
   const css = readFileSync('style.css', 'utf8');
   for (const [, name, body] of css.matchAll(/@keyframes (\w+)\{((?:[^{}]*\{[^{}]*\})*)\}/g)) for (const [, prop] of body.matchAll(/([\w-]+):/g)) assert.ok(['transform', 'opacity'].includes(prop), `${name} moves ${prop}`);
 });
-for (const l of LESSONS.filter(l => l.flow)) test(`${l.id}: the pictures of every line in the dialog fit in one row`, () => {
-  for (const s of l.scene) for (const x of [s, s.m, s.f]) assert.ok(x.parts.length <= 7, x.th);
-});
 
 test('every line is recorded', () => {
   const clips = new Function(readFileSync('audio/clips.js', 'utf8') + '\nreturn CLIPS;')();

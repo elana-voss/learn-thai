@@ -44,7 +44,7 @@ One line of fixed height under the top bar, on every step. It says what to do no
 ## Pictures
 - Edge to edge, square, 3px apart, starting directly under the instruction line.
 - English: the EN button in the control bar, the text below the picture. Outlined is off, filled is on. It is not there while there is nothing to translate, or while the translation would give the answer away.
-- In a dialog a row below the scene shows the pictures of the sentence being said, in word order. Up to seven, always the same size, and the place is always kept, so nothing jumps. In "Your turn" it shows the answer while the learner answers.
+- In a dialog a row below the scene shows the pictures of the sentence being said, in word order. Always the same size, for any length: five fit, and half of a sixth shows that there is more. A longer row slides along while the sentence is said; the learner can also swipe it. The place is always kept, so nothing jumps. In "Your turn" it shows the answer while the learner answers.
 - Dimmed while Thai plays, full strength when it is time to tap.
 - Right answer: frame in the active colour. Wrong pick: dimmed.
 

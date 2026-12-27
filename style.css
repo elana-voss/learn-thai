@@ -70,9 +70,12 @@ main:focus{outline:0}
 .slots:has(.slot:nth-child(4)) .slot{flex-basis:calc((100% - 3*var(--gap))/4)}
 .slots:has(.slot:nth-child(5)) .slot{flex-basis:calc((100% - 4*var(--gap))/5)}
 .slot.full{border:0}
-/* The pictures of the sentence being said: up to seven, always the same size. */
-.row{flex:none;display:flex;justify-content:center;gap:var(--gap);padding-top:var(--gap)}
-.row>*{display:block;flex:none;width:calc((100% - 6*var(--gap))/7);aspect-ratio:1}
+/* The pictures of the sentence being said, always the same size. Five fit; half of a sixth shows that there is more. */
+.row{flex:none;display:flex;gap:var(--gap);padding-top:var(--gap);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.row>*{display:block;flex:none;width:calc((100% - 5*var(--gap))/5.5);aspect-ratio:1}
+.row>:first-child{margin-left:auto}.row>:last-child{margin-right:auto}
+.row:focus-visible{outline:2px solid var(--text);outline-offset:-2px}
 /* English: the text below the picture. Its button is in the control bar. */
 .caption{min-height:calc(var(--meaning)*1.3 + 16px);padding:8px var(--edge);text-align:center;font-size:var(--meaning);line-height:1.3;text-wrap:balance}
 .eye b{display:grid;place-items:center;width:28px;height:28px;border:1.5px solid currentColor;border-radius:50%;font:normal 600 12px/1 Sarabun,sans-serif}

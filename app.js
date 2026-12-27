@@ -137,9 +137,23 @@ const CHIME = 350; // the sound for right or wrong ends before any Thai starts
    It always belongs to what was said last. Where there is nothing to show, or it would give the answer away, the button is not there. */
 let english = '';
 function mean(text) { english = text; showMeaning(); }
-/* The pictures of the sentence being said, below the scene of a dialog. The place for them is always kept, so nothing jumps. */
-const row = '<div class="row" id="row"><i></i></div>';
-const showRow = parts => { const r = $('#row'); if (r) r.innerHTML = parts.map(pic).join(''); };
+/* The pictures of the sentence being said, below the scene of a dialog. The place for them is always kept, so nothing jumps.
+   Five fit. If there are more, the row slides along while the sentence is said, until the learner moves it by hand. */
+const row = '<div class="row" id="row" tabindex="0" role="group" aria-label="Pictures of the sentence"><i></i></div>';
+let slid = 0;
+function showRow(parts) { const r = $('#row'); slid++; if (r) { r.innerHTML = parts.map(pic).join(''); r.scrollLeft = 0; } }
+function slide(ms, delay = 0) {
+  const r = $('#row'), me = ++slid, from = performance.now() + delay, far = r ? r.scrollWidth - r.clientWidth : 0;
+  if (far < 1) return;
+  r.scrollLeft = 0;
+  requestAnimationFrame(function step() {
+    if (me !== slid || !r.isConnected) return;
+    const done = Math.min(1, Math.max(0, (performance.now() - from) / ms));
+    r.scrollLeft = far * done;
+    if (done < 1) requestAnimationFrame(step);
+  });
+}
+for (const by of ['pointerdown', 'wheel', 'keydown']) stage.addEventListener(by, e => { if (e.target.closest('#row')) slid++; }, { passive: true });
 function showMeaning() {
   const m = $('#meaning'); if (!m) return;
   m.textContent = S.meaning ? english : '';
@@ -173,7 +187,7 @@ async function turns(ask, reply, { think, started, heard, before, done } = {}) {
   return after(calm() ? REST : 1000);
 }
 const word = (id, o) => voice(W[id].th, whoSays(id), o);
-function hush() { turn++; Sound.stop(); runs(false); }
+function hush() { turn++; slid++; Sound.stop(); runs(false); }
 
 function drawRoad() {
   road.hidden = !here;
@@ -401,7 +415,7 @@ function tell(text, lines, draw, at, gap) {
       const l = lines[n];
       heard = false;
       bar(n / lines.length); keep(n);
-      if (!await voice(l.th, l.who, { rate: slow ? .68 : .8, then: 'listen', started: () => { $('#pic').innerHTML = draw(l, true); mean(l.en); if (calm()) showRow(l.parts); } })) { still(); return; }
+      if (!await voice(l.th, l.who, { rate: slow ? .68 : .8, then: 'listen', started: () => { $('#pic').innerHTML = draw(l, true); mean(l.en); if (calm()) { showRow(l.parts); slide(Sound.length(l.th, sexOf(l.who)) * (slow ? .8 / .68 : 1)); } } })) { still(); return; }
       still(); heard = true;
       if (single) { setPaused(true); stopped(); return; }
       if (!await after(calm() ? SINK : slow ? gap * 2 : gap)) return;
@@ -769,15 +783,15 @@ function talk(at) {
     const picture = $('#pic'), still = () => { picture.innerHTML = draw(); };
     const next = () => i + 1 < LESSON.scene.length ? show(i + 1) : complete();
     // The learner speaks, then hears the right answer, as in "Say it". The pictures of the answer help with what to say.
-    const reply = { th: mine.th, who: self }, before = () => { mean(mine.en); if (calm()) showRow(mine.parts); };
+    const reply = { th: mine.th, who: self }, long = Sound.length(mine.th, sexOf(self)), answer = () => { mean(mine.en); if (calm()) showRow(mine.parts); }, before = () => { answer(); slide(long); };
     const ask = async quiet => {
       mean(s.en); if (calm()) showRow(s.parts);
       if (quiet) { phase(0, 0); if (!await after(QUIET)) return; }
-      if (await turns({ th: s.th, who: host }, reply, { think: true, before, heard: ok => { still(); if (ok && calm()) before(); }, started: () => { picture.innerHTML = draw(true); } })) next();
+      if (await turns({ th: s.th, who: host }, reply, { think: true, before, heard: ok => { still(); if (ok && calm()) { answer(); slide(2 * long, 3000); } }, started: () => { picture.innerHTML = draw(true); slide(Sound.length(s.th, sexOf(host))); } })) next();
     };
     phases('Listen', 'Answer', 'Compare');
     nav({ next, again: () => ask() });
-    on('answer', async () => { setPaused(false); hush(); before(); if (await turns(reply, reply)) next(); });
+    on('answer', async () => { setPaused(false); hush(); before(); if (await turns(reply, reply, { before })) next(); });
     ask(fresh); fresh = false;
   }
   show(Math.min(at || 0, LESSON.scene.length - 1));
