@@ -62,7 +62,7 @@ const btn = (id, icon, label, cls = '') => `<button class="btn ${cls}" id="${id}
 const on = (id, f) => { const e = $('#' + id); if (e) e.onclick = f; };
 const announce = t => { $('#live').textContent = t; };
 /* One quiet bar for the whole step. It never starts over within a step. */
-const bar = part => { $('#bar i').style.width = part * 100 + '%'; };
+const bar = part => { $('#bar i').style.transform = `scaleX(${part})`; };
 const caption = '<p class="caption" id="meaning"></p>';
 /* The strip above the content is text only, in one language: grey says what to do now, colour is progress.
    While the learner repeats or answers aloud it has three sections (listen, repeat, listen again). Each fills with
@@ -136,6 +136,9 @@ const CHIME = 350; // the sound for right or wrong ends before any Thai starts
    It always belongs to what was said last. Where there is nothing to show, or it would give the answer away, the button is not there. */
 let english = '';
 function mean(text) { english = text; showMeaning(); }
+/* The pictures of the sentence being said, below the scene of a dialog. The place for them is always kept, so nothing jumps. */
+const row = '<div class="row" id="row"><i></i></div>';
+const showRow = parts => { const r = $('#row'); if (r) r.innerHTML = parts.map(pic).join(''); };
 function showMeaning() {
   const m = $('#meaning'); if (!m) return;
   m.textContent = S.meaning ? english : '';
@@ -159,7 +162,7 @@ async function turns(ask, reply, { think, started, heard, before, done } = {}) {
   const long = l => Sound.length(l.th, sexOf(l.who)), ms = speakTime(reply, reply.who, think);
   ready(false);
   const ok = await voice(ask.th, ask.who, { then: 'say', started: () => { phase(0, long(ask)); started?.(); } });
-  heard?.();
+  heard?.(ok);
   if (!ok) return false;
   phase(1, ms);
   if (!await after(ms)) return false;
@@ -382,15 +385,15 @@ function tell(text, lines, draw, at, gap) {
   const step = here;
   guide(text);
   let slow = false, n = Math.min(at || 0, lines.length - 1);
-  stage.innerHTML = `<div class="scene" id="pic">${draw(lines[n])}</div>${caption}${dock(key('slow', 'slow', 'Slower'))}`;
-  mean(lines[n].en);
+  stage.innerHTML = `<div class="scene" id="pic">${draw(lines[n])}</div>${calm() ? row : ''}${caption}${dock(key('slow', 'slow', 'Slower'))}`;
+  mean(lines[n].en); if (calm()) showRow(lines[n].parts);
   const still = () => { const p = $('#pic'); if (p && here === step) p.innerHTML = draw(lines[Math.min(n, lines.length - 1)]); };
   async function play(fresh) {
     if (fresh && calm() && !await after(QUIET)) return;
     for (; n < lines.length; n++) {
       const l = lines[n];
       bar(n / lines.length); keep(n);
-      if (!await voice(l.th, l.who, { rate: slow ? .68 : .8, then: 'listen', started: () => { $('#pic').innerHTML = draw(l, true); mean(l.en); } })) { still(); return; }
+      if (!await voice(l.th, l.who, { rate: slow ? .68 : .8, then: 'listen', started: () => { $('#pic').innerHTML = draw(l, true); mean(l.en); if (calm()) showRow(l.parts); } })) { still(); return; }
       still();
       if (!await after(slow ? gap * 2 : gap)) return;
     }
@@ -752,15 +755,15 @@ function talk(at) {
     bar(i / LESSON.scene.length); keep(i);
     const draw = talking => place((s.show ? person(s.show, { x: 318, y: 280, s: .95 }) : '') +
       person(host, { x: s.show ? 146 : 200, y: 262, s: 1.3, pose: talking || s.show ? s.pose : 'rest', mouth: talking ? 'talk' : 'smile' })) + (talking ? sounds(s.show ? 200 : 254, 206) : '');
-    stage.innerHTML = `<div class="scene" id="pic">${draw()}</div>${caption}${dock(key('answer', 'talk', 'Example'))}`;
+    stage.innerHTML = `<div class="scene" id="pic">${draw()}</div>${calm() ? row : ''}${caption}${dock(key('answer', 'talk', 'Example'))}`;
     const picture = $('#pic'), still = () => { picture.innerHTML = draw(); };
     const next = () => i + 1 < LESSON.scene.length ? show(i + 1) : complete();
-    // The learner speaks, then hears the right answer, as in "Say it".
-    const reply = { th: mine.th, who: self }, before = () => mean(mine.en);
+    // The learner speaks, then hears the right answer, as in "Say it". The pictures of the answer help with what to say.
+    const reply = { th: mine.th, who: self }, before = () => { mean(mine.en); if (calm()) showRow(mine.parts); };
     const ask = async quiet => {
-      mean(s.en);
+      mean(s.en); if (calm()) showRow(s.parts);
       if (quiet) { phase(0, 0); if (!await after(QUIET)) return; }
-      if (await turns({ th: s.th, who: host }, reply, { think: true, before, heard: still, started: () => { picture.innerHTML = draw(true); } })) next();
+      if (await turns({ th: s.th, who: host }, reply, { think: true, before, heard: ok => { still(); if (ok && calm()) before(); }, started: () => { picture.innerHTML = draw(true); } })) next();
     };
     phases('Listen', 'Answer', 'Compare');
     nav({ next, again: () => ask() });

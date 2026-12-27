@@ -378,6 +378,18 @@ test('in the dialog the right answer is said after the learner\'s turn', async (
   expect((await page.evaluate(() => said)).slice(-want.length)).toEqual(want);
 });
 
+test('in the dialog a row shows the pictures of the sentence being said, then those of the answer', async ({ app }) => {
+  const { page } = app, row = page.locator('#row svg'), scene = await (async () => { await app.open({ speed: 1, lag: 5, length: 900 }); return page.evaluate(() => LESSONS[0].scene[0]); })();
+  const shows = parts => page.evaluate(parts => document.querySelector('#row').innerHTML === (e => { e.innerHTML = parts.map(pic).join(''); return e.innerHTML; })(document.createElement('div')), parts);
+  await page.click('#begin'); await app.jump('Dialog');
+  await expect(row).toHaveCount(scene.parts.length); expect(await shows(scene.parts)).toBe(true);
+  await app.jump('Your turn');
+  expect(await shows(scene.parts)).toBe(true);
+  const top = () => page.locator('#row').evaluate(e => e.getBoundingClientRect().top), before = await top();
+  await expect(page.locator('#guide .now')).toHaveText('Answer', { timeout: 8000 });
+  expect(await shows(scene.m.parts)).toBe(true); expect(await top()).toBe(before);
+});
+
 test('a longer sentence gets a longer pause', async ({ app }) => {
   const { page } = app;
   await app.open();

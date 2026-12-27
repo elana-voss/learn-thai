@@ -26,6 +26,7 @@ Starting values. Only trying it out shows whether they are right.
 | End of a part | a screen of its own, 4 s |
 
 ## Check before the owner gets it
+0. New drawing or something new that moves? The rules against blinking white dots are in `DESIGN.md`, Pictures.
 1. `npm run walk -- "Part 1" 75` prints second by second what is seen and heard. Read it as somebody who has never seen the app. It shows the rhythm, which pictures can't.
 2. At every line, the four questions of a cognitive walkthrough:
    - Does the learner know what they are supposed to do here?

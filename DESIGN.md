@@ -44,9 +44,18 @@ One line of fixed height under the top bar, on every step. It says what to do no
 ## Pictures
 - Edge to edge, square, 3px apart, starting directly under the instruction line.
 - English: the EN button in the control bar, the text below the picture. Outlined is off, filled is on. It is not there while there is nothing to translate, or while the translation would give the answer away.
-- Nothing that moves lies inside a picture. The speech sign has a layer of its own above it: on the owner's phone white spots appeared in pictures with a moving part (likely cause, not reproduced here).
+- In a dialog a row below the scene shows the pictures of the sentence being said, in word order. Up to seven, always the same size, and the place is always kept, so nothing jumps. In "Your turn" it shows the answer while the learner answers.
 - Dimmed while Thai plays, full strength when it is time to tap.
 - Right answer: frame in the active colour. Wrong pick: dimmed.
+
+### Drawing: avoid blinking white dots
+On the owner's phone (Android) small white blocks blinked at the lower edge of the fruit row. Phones draw a page in tiles. When something moves on a tile, everything on it is drawn again, up to 60 times a second, and now and then a block of a complicated shape comes out white. Two things have to come together: a drawing trick, and drawing again and again. So:
+1. **Pictures are made of plain shapes only.** No repeating patterns (`<pattern>`), no filters, masks or gradients, no transparency inside a picture: use the mixed colour instead. Wide strips are rectangles.
+2. **Pictures are drawn once.** Each has a layer of its own (`will-change: transform`). Nothing that moves lies inside a picture.
+3. **Whatever moves only uses `transform` and `opacity`.** Never animate width, height, colour or background.
+4. **Checked by tests:** "nothing is drawn again while something moves" has to count zero, and `content.test.mjs` looks for the forbidden tricks. A computer doesn't show the dots; this count is the only sign of them here.
+5. Only pictures and what moves get a layer; layers cost memory. Sources: https://web.dev/articles/stick-to-compositor-only-properties-and-manage-layer-count, https://developer.chrome.com/blog/re-rastering-composite
+6. If dots still appear on a phone, the fallback is to turn the scenes into image files (WebP).
 
 ## Control bar
 Five fixed places: EN, a side action, the voice button, Pause, Next. Each is there only while it can be used. Icon with a label; only EN has a circle.

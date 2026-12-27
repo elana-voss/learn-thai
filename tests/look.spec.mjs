@@ -98,3 +98,17 @@ test('a very long name never moves anything', async ({ app }) => {
   await page.evaluate(() => { document.querySelector('#stepname').textContent = 'Long '.repeat(40) + 'x'.repeat(80); });
   expect(await places()).toEqual(before);
 });
+
+// White spots appeared on a phone in pictures that were drawn again and again while something moved (see DESIGN.md).
+for (const [lesson, step, moves] of [[1, 'Part 1', '.cue[data-is=listen]'], [1, 'Dialog', '.waves'], [1, 'Your turn', '.waves'], [1, 'Your turn', '#guide .run'], [2, 'Dialog', '.waves'], [2, 'Story', '.waves']]) test(`nothing is drawn again while something moves: lesson ${lesson}, ${step}, ${moves}`, async ({ app, browser }) => {
+  const { page } = app;
+  await app.open({ speed: 1, lag: 1, length: 60000, all: true, lesson });
+  await page.click('#begin'); await app.jump(step);
+  await expect(page.locator(moves)).toBeVisible({ timeout: 8000 });
+  await page.waitForTimeout(700);
+  await browser.startTracing(page, { categories: ['devtools.timeline', 'disabled-by-default-devtools.timeline'] });
+  await page.waitForTimeout(1500);
+  const { traceEvents } = JSON.parse(await browser.stopTracing());
+  const count = name => traceEvents.filter(e => e.name === name).length;
+  expect({ paint: count('Paint'), raster: count('RasterTask') }).toEqual({ paint: 0, raster: 0 });
+});
