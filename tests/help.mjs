@@ -15,6 +15,9 @@ const fakeVoice = ({ speed, lag, length }) => {
   let seed = 7; Math.random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 };
 
+// Learners see Next only when the lesson waits for it. The tests use it on every screen, to get to a place quickly.
+export const skip = page => page.evaluate(() => document.querySelector('#next').click());
+
 export const test = base.extend({
   // Opens the app with the stand-in voice and fails the test on any error on the page.
   app: async ({ page }, use) => {

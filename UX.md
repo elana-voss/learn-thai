@@ -7,7 +7,7 @@ Read before changing any screen. Nothing goes to the owner before the check at t
 2. **Only what is in use is on the screen.** Everything else competes with it. (Nielsen 8, coherence)
 3. **A change is announced before it happens.** New task, new word, new part: first the picture changes and the instruction can be read in silence, then the sound starts. Never a new screen and a sound at the same moment. (signaling)
 4. **Small pieces with a real break between them.** One word is one piece. Its end and the start of the next must be noticeable. (segmenting)
-5. **The learner sets the pace.** It runs by itself, but waits for answers, and Pause, Back, Next and hearing again always work. Nothing advances faster than it can be read and understood. (WCAG 2.2.1, 2.2.2, Nielsen 3)
+5. **The learner sets the pace.** It runs by itself, but waits for answers, and pausing, hearing again and going back with the dots work wherever they make sense. Next is there only when the lesson waits for it (the owner's decision). Nothing advances faster than it can be read and understood. (WCAG 2.2.1, 2.2.2, Nielsen 3)
 6. **Word and picture belong together:** the picture for a word is there while the word is heard. (temporal contiguity)
 7. **Every action gets an immediate answer:** seen and heard. (Nielsen 1)
 8. **The same thing looks, sounds and is called the same everywhere.** (Nielsen 4)

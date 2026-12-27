@@ -26,9 +26,11 @@ One line: house (goes to the lesson list), step name, dots.
 - The thin line at the bottom edge fills once per step and never starts over.
 
 ## Instruction line
-- It has a light fill and no line below, so that it belongs to the picture under it. Text and bars look the same in this.
+- Bold text only. No lines, no icons, nothing else inside.
+- Two backgrounds, and they always mean the same: grey says what to do now, the light colour is progress.
 One line of fixed height under the top bar, on every step. It says what to do now, in a few words.
-- Only while the learner speaks is it a bar in three parts: Listen, Repeat, Listen again (Listen, Answer, Compare in the role play). Each part fills up while it lasts; the active part has the active colour. Looking, tapping and building have a plain line.
+- Only while the learner speaks has it three sections: Listen, Repeat, Listen again (Listen, Answer, Compare in the role play). The section fills with the light colour while it lasts and stays filled; the text of what is still to come is a little lighter. "Done": the whole strip is filled.
+- Hearing is always called "Listen".
 - What isn't in use at a moment isn't on the screen. When a step changes, everything made for the old step is checked again.
 - No separate instruction screens.
 
@@ -41,13 +43,13 @@ One line of fixed height under the top bar, on every step. It says what to do no
 
 ## Pictures
 - Edge to edge, square, 3px apart, starting directly under the instruction line.
-- English: a round EN button below the picture on the left, the text to its right. Outlined is off, filled is on. It is not there while there is nothing to translate, or while the translation would give the answer away.
+- English: the EN button in the control bar, the text below the picture. Outlined is off, filled is on. It is not there while there is nothing to translate, or while the translation would give the answer away.
 - Nothing that moves lies inside a picture. The speech sign has a layer of its own above it: on the owner's phone white spots appeared in pictures with a moving part (likely cause, not reproduced here).
 - Dimmed while Thai plays, full strength when it is time to tap.
 - Right answer: frame in the active colour. Wrong pick: dimmed.
 
 ## Control bar
-Five fixed places: Back, a side action, the voice button, Pause, Next. Icon with a label, no circles or borders.
+Five fixed places: EN, a side action, the voice button, Pause, Next. Each is there only while it can be used. Icon with a label; only EN has a circle.
 
 The voice button is the only round, filled control. It never changes size.
 | State | Icon | Colour |
@@ -63,8 +65,8 @@ New way (lesson 1): one dot per part, then Dialog and Your turn. Older way (less
 The last step from lesson 2 on: only listening, made of known words, in three to five scenes. People keep their place within a scene; faces, poses and things on the table change. It ends with a small joke.
 
 ## Behaviour
-- Steps run by themselves. Back is always there, Pause only on screens that move on by themselves. When a word or sentence is finished, the instruction line says "Done"; a part ends with a screen of its own. Times are in `UX.md`.
-- A right answer moves on. A wrong one waits for Next.
+- Steps run by themselves. Going back is done with the dots. Pause is there only on screens that move on by themselves. When a word or sentence is finished, the instruction line says "Done"; a part ends with a screen of its own. Times are in `UX.md`.
+- A right answer moves on. Next is there only when the lesson waits for it: after a mistake and after recording oneself.
 - A word may come back, but each time in a new task or a new sentence. The same question returns only after a mistake.
 - Every right and every wrong answer has its own short sound. It ends before any Thai starts. Speaking is not judged, so it has none.
 - After the learner's turn to speak, the right sentence is always said.

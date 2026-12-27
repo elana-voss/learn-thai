@@ -23,7 +23,7 @@ await page.evaluate(() => {
   };
   let last = '';
   const look = () => {
-    const g = document.querySelector('#guide'), now = document.querySelector('#guide .now span')?.textContent;
+    const g = document.querySelector('#guide'), now = document.querySelector('#guide .now')?.textContent;
     const what = document.querySelector('.slots') ? 'sentence tiles' : document.querySelector('.pick') ? `${document.querySelectorAll('.pick .tile').length} pictures` : document.querySelector('.big') ? 'one big picture' : document.querySelector('.scene') ? 'scene' : document.querySelector('.who') ? 'choice of person' : '';
     const text = `${g.hidden ? '' : now ? `[${now}]` : g.innerText.replace(/\s+/g, ' ')} / ${what}`;
     if (text !== last) { last = text; log('SEE', text); }

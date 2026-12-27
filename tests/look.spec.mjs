@@ -1,8 +1,8 @@
 // Every screen at four sizes, compared with the approved pictures in tests/look, plus accessibility.
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from './help.mjs';
+import { expect, skip, test } from './help.mjs';
 
-const go = async (app, step, next = 0) => { await app.page.click('#begin'); await app.jump(step); for (let i = 0; i < next; i++) await app.page.click('#next'); };
+const go = async (app, step, next = 0) => { await app.page.click('#begin'); await app.jump(step); for (let i = 0; i < next; i++) await skip(app.page); };
 // A still picture: paused, or on a screen without Pause, waiting for the learner after the Thai was heard.
 const quick = async app => app.page.evaluate(() => { window.lag = window.length_ = 1; });
 const quiet = async app => {
@@ -11,7 +11,7 @@ const quiet = async app => {
   else { await quick(app); await page.click('#cue'); await expect(page.locator('.grid')).not.toHaveClass(/held/); }
   await page.mouse.move(0, 0);
 };
-const next = async (app, n) => { for (let i = 0; i < n; i++) await app.page.click('#next'); };
+const next = async (app, n) => { for (let i = 0; i < n; i++) await skip(app.page); };
 const part = async (app, name) => { await app.page.click('#begin'); await app.jump(name); };
 const nextTo = async (app, what) => { while (!await app.page.locator(what).count()) await next(app, 1); };
 const toBuild = app => nextTo(app, '.slots'), toTap = app => nextTo(app, '.pick'), toSay = app => nextTo(app, '#guide li');
@@ -54,7 +54,7 @@ const DUE = {
   'due-lesson': { second: true }, 'due-only': {},
   'start-review': { second: true, show: async app => { await app.page.click('#go'); } },
   review: { show: async app => { await app.page.click('#review'); await quiet(app); } },
-  'review-end': { show: async app => { await app.page.click('#review'); await wrong2(app); for (let i = 0; i < 17; i++) await app.page.click('#next'); } },
+  'review-end': { show: async app => { await app.page.click('#review'); await wrong2(app); for (let i = 0; i < 17; i++) await skip(app.page); } },
   fresh: { show: async app => { await app.page.click('#fresh'); } }
 };
 const wrong2 = async app => app.page.evaluate(() => [...document.querySelectorAll('.pick .tile')].find(x => x.dataset.id !== 'you').click());

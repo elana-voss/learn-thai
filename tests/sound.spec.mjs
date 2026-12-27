@@ -1,5 +1,6 @@
 // The real recordings, under the strict rules of phones.
 import { expect, test } from '@playwright/test';
+import { skip } from './help.mjs';
 
 // Notes every clip the library plays: how long it took to start, and whether it was ready in memory.
 const watch = page => page.addInitScript(() => {
@@ -39,13 +40,13 @@ test('a call that takes the sound away pauses the lesson, and it wakes up again'
   const n = await page.evaluate(() => plays.length);
   await page.click('#pause');
   await expect.poll(() => page.evaluate(() => plays.length)).toBe(n + 1);
-  await expect(page.locator('#guide')).toHaveText('Watch and listen'); // the next word
+  await expect.poll(() => page.evaluate(() => plays.length), { timeout: 8000 }).toBe(n + 2); // and goes on
 });
 
 test('recording yourself plays the original, then you', async ({ page, context }) => {
   await context.grantPermissions(['microphone']);
   await watch(page); await open(page);
-  await page.click('#begin'); while (!await page.locator('#rec').count()) await page.click('#next'); // to saying the first word
+  await page.click('#begin'); while (!await page.locator('#rec').count()) await skip(page); // to saying the first word
   await page.click('#rec');
   await expect(page.locator('#rec')).toHaveText('Stop');
   await page.waitForTimeout(800);

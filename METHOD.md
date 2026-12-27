@@ -33,7 +33,7 @@ The learner can't carry out or copy actions here, and there is no teacher to wat
 - The same question does not come again and again.
 
 ## What follows for a lesson
-- One continuous flow in small parts of 2-3 new words: see and hear all of them, point to them in mixed order with one older word, say each, then sentences with them. Then the next part.
+- One continuous flow in small parts of 2-3 new words: see and hear all of them, point to them in mixed order with one older word (never in the order they were heard), say each, then sentences with them. Then the next part.
 - Not all three actions for one word before the next comes: a word heard a moment ago is recognized without knowing it. Only when several come mixed does the learner have to know them. (Decided with the owner, 27 December 2026. The sources name three new words at a time, but not whether to go word by word.)
 - It ends with a role play of 4 to 6 lines, made only of known words: heard once, then the learner plays one part and hears the right answer. Classic TPR brings dialogs later; the owner wants this from the first lesson.
 - Everybody repeats everything, whoever says it in real life. The learner is not asked for their sex; they only choose whose part to play in the role play.
