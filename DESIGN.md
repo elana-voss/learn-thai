@@ -1,5 +1,7 @@
 # Design rules
 
+How it looks. How it must behave for the learner is in `UX.md`, which comes first.
+
 Every screen and every lesson follows these. The values live at the top of `style.css`.
 
 ## Principles

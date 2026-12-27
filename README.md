@@ -13,6 +13,8 @@ Open `index.html` in a browser. Nothing to install or build.
 GitHub runs them on every change in Chrome, Firefox and WebKit. After a wanted change of the look, put `[new look]` in the commit message; GitHub then makes new reference pictures.
 
 ## Files
+- `METHOD.md`: how the app teaches
+- `UX.md`: rules for using it, and the check before anything is shown
 - `COURSE.md`: the plan of all lessons, read by the tests. `npm run plan` prints it with the Thai sentences
 - `words.js`: every word of the course, once, with a permanent ID
 - `course.js`: the topics in order

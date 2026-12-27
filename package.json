@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "plan": "node tools/plan.mjs",
+    "walk": "node tools/walk.mjs",
     "test": "node --test tests/content.test.mjs tests/memory.test.mjs tests/plan.test.mjs && playwright test",
     "look": "playwright test look --project=chromium --update-snapshots=all",
     "lib": "echo \"export { fsrs, createEmptyCard, Rating } from 'ts-fsrs';\" | esbuild --bundle --minify --format=iife --global-name=FSRS --banner:js=\"/* ts-fsrs 6.0.1, MIT License, https://github.com/open-spaced-repetition/ts-fsrs */\" --outfile=lib/ts-fsrs.js"
