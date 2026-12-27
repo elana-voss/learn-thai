@@ -26,7 +26,7 @@ One line: house (goes to the lesson list), step name, dots, English.
 
 ## Instruction line
 One line of fixed height under the top bar, on every step. It says what to do now, in a few words.
-- Where the learner repeats or answers, it is a bar in three parts: Listen, Repeat (or Answer), Compare. Each part fills up while it lasts; the active part has the active colour.
+- Where the learner repeats or answers, it is a bar in three parts: Listen, Tap, Say for a word; Listen, Build, Say for a sentence; Listen, Answer, Compare in the role play. Each part fills up while it lasts; the active part has the active colour.
 - No separate instruction screens.
 
 ## Lesson list
@@ -52,7 +52,7 @@ The voice button is the only round, filled control. It never changes size.
 | Learner's turn | speaking person | active |
 
 ## Order of steps
-Review (from lesson 2 on), New words, Tones, Say it, Sentences, Dialog, Your turn, Story. The dialog comes only after its words are known.
+New way (lesson 1): one dot per part, then Dialog and Your turn. Older way (lesson 2 until it is changed): Review (from lesson 2 on), New words, Tones, Say it, Sentences, Dialog, Your turn, Story. The dialog comes only after its words are known.
 
 ## Story
 The last step from lesson 2 on: only listening, made of known words, in three to five scenes. People keep their place within a scene; faces, poses and things on the table change. It ends with a small joke.

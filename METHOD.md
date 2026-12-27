@@ -35,6 +35,8 @@ The learner can't carry out or copy actions here, and there is no teacher to wat
 ## What follows for a lesson
 - One continuous flow, not separate exercises: see and hear, point, say, then a sentence with it, then the next three words.
 - The learner points to and says every new word at once, before the next one comes.
+- It ends with a role play of 4 to 6 lines, made only of known words: heard once, then the learner plays one part and hears the right answer. Classic TPR brings dialogs later; the owner wants this from the first lesson.
+- The learner does not repeat words that only the other sex says.
 - Never open with something that can't be understood yet, such as a dialog full of new words.
 - At every moment it is clear what to do: listen, point, or speak.
 
@@ -46,8 +48,8 @@ The learner can't carry out or copy actions here, and there is no teacher to wat
 - [ ] Is there nothing in it that uses words not taught yet?
 - [ ] Is it always clear what to do now?
 
-## Not there yet
-The current lessons 1 and 2 do not follow this: they are seven separate exercises, and "New words" shows several words before the learner points or speaks.
+## Where the lessons stand
+Lesson 1 follows this: parts of 2-3 words, each word heard, tapped and said before the next, then mixed, then a sentence, and a role play at the end. Lesson 2 still has the older separate steps. It is changed only after the owner has played lesson 1 and says it teaches the right way.
 
 ## Sources
 - MTSU, TPR and TPRS overview: https://cala.mtsu.edu/wp-content/uploads/sites/13/2024/07/tpr-s_overview.pdf

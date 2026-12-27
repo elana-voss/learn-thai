@@ -4,22 +4,20 @@ import { expect, test } from './help.mjs';
 
 const go = async (app, step, next = 0) => { await app.page.click('#begin'); await app.jump(step); for (let i = 0; i < next; i++) await app.page.click('#next'); };
 const quiet = async app => { await app.page.click('#pause'); await app.page.mouse.move(0, 0); };
-const wrong = async app => {
-  const id = await app.page.evaluate(() => { const g = [...document.querySelectorAll('.pick .tile')].map(x => x.dataset.id), a = LESSONS[0].groups[0]; return g.find(x => a.includes(x)); });
-  await app.tap(id);
-};
+const next = async (app, n) => { for (let i = 0; i < n; i++) await app.page.click('#next'); };
+const part = async (app, name) => { await app.page.click('#begin'); await app.jump(name); };
+const toBuild = async app => { while (!await app.page.locator('.slots').count()) await next(app, 1); };
 const SCREENS = {
   start: async () => {},
+  word: async app => { await part(app, 'Part 3'); await quiet(app); },
+  question: async app => { await part(app, 'Part 3'); await next(app, 1); await quiet(app); },
+  answered: async app => { await part(app, 'Part 3'); await next(app, 1); await app.page.evaluate(() => [...document.querySelectorAll('.pick .tile')].find(x => x.dataset.id !== 'you').click()); await app.page.mouse.move(0, 0); },
+  'say-word': async app => { await part(app, 'Part 3'); await next(app, 2); await app.page.click('.eye'); await quiet(app); },
+  tones: async app => { await part(app, 'Part 6'); while (!await app.page.locator('.tone').count()) await next(app, 1); await quiet(app); },
+  build: async app => { await part(app, 'Part 3'); await toBuild(app); await quiet(app); },
   listen: async app => { await go(app, 'Dialog', 1); await quiet(app); },
-  word: async app => { await go(app, 'New words'); await quiet(app); },
-  question: async app => { await go(app, 'New words', 3); await quiet(app); },
-  answered: async app => { await go(app, 'New words', 3); await wrong(app); await app.page.mouse.move(0, 0); },
-  tones: async app => { await go(app, 'Tones'); await quiet(app); },
-  'say-word': async app => { await go(app, 'Say it'); await quiet(app); },
-  'say-sentence': async app => { await go(app, 'Say it', 5); await app.page.click('.eye'); await quiet(app); },
-  build: async app => { await go(app, 'Sentences'); await quiet(app); },
-  'your-turn': async app => { await go(app, 'Your turn', 3); await app.page.click('.eye'); await quiet(app); },
-  end: async app => { await go(app, 'Sentences'); await app.tap('what'); await app.jump('Your turn'); for (let i = 0; i < 5; i++) await app.page.click('#next'); }
+  'your-turn': async app => { await go(app, 'Your turn', 2); await app.page.click('.eye'); await quiet(app); },
+  end: async app => { await part(app, 'Part 1'); await toBuild(app); await app.tap('polite-m'); await app.jump('Your turn'); await next(app, 3); }
 };
 // Lesson 2: what lesson 1 doesn't have.
 const SECOND = {
@@ -33,11 +31,11 @@ const SECOND = {
   '2-story-spicy': async app => { await go(app, 'Story', 15); await quiet(app); }
 };
 const SAVED = {
-  lessons: { 'learn-thai': { v: 2, speaker: 'm', meaning: false, lessons: { lesson1: { step: 6, at: null, done: [0, 1, 2, 3, 4, 5], missed: [] }, lesson2: { step: 3, at: 2, done: [0, 1, 2], missed: [] } } } },
-  'lessons-done': { 'learn-thai': { v: 2, speaker: 'm', meaning: false, lessons: { lesson1: { step: 6, at: null, done: [0, 1, 2, 3, 4, 5], missed: [] } } } }
+  lessons: { 'learn-thai': { v: 5, speaker: 'm', meaning: false, words: {}, lessons: { lesson1: { step: 'end', at: null, done: ['part1', 'part2', 'part3', 'part4', 'part5', 'part6', 'dialog', 'talk'], missed: [] }, lesson2: { step: 'say', at: 2, done: ['review', 'words', 'tones'], missed: [] } } } },
+  'lessons-done': { 'learn-thai': { v: 5, speaker: 'm', meaning: false, words: {}, lessons: { lesson1: { step: 'end', at: null, done: ['part1', 'part2', 'part3', 'part4', 'part5', 'part6', 'dialog', 'talk'], missed: [] } } } }
 };
 // A learner with words due: 20 days after the first lesson, with a missed word.
-const LATER = { 'learn-thai': { v: 3, speaker: 'm', meaning: false, lessons: SAVED['lessons-done']['learn-thai'].lessons, words: Object.fromEntries('hello polite-m polite-f i-m i-f you name what who this friend fine thanks yes not question'.split(' ').map(id => [id, { since: 20000, last: null, due: 20001, again: id === 'you', card: null }])) } };
+const LATER = { 'learn-thai': { v: 5, speaker: 'm', meaning: false, lessons: SAVED['lessons-done']['learn-thai'].lessons, words: Object.fromEntries('hello polite-m polite-f i-m i-f you name what who this friend fine thanks yes not question'.split(' ').map(id => [id, { since: 20000, last: null, due: 20001, again: id === 'you', card: null }])) } };
 const DUE = {
   'due-lesson': { second: true }, 'due-only': {},
   'start-review': { second: true, show: async app => { await app.page.click('#go'); } },

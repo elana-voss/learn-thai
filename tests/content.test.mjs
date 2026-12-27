@@ -23,8 +23,9 @@ const Lesson = z.object({
   learner: z.object({ m: z.object({ who: z.string(), hello: thai }), f: z.object({ who: z.string(), hello: thai }) }),
   groups: z.array(z.array(z.string()).min(2).max(3)).min(1),
   intros: z.record(z.string(), z.array(Spoken)).optional(),
-  dialogue: z.array(Spoken).min(1), sentences: z.array(Spoken).min(1),
-  build: z.array(z.object({ ...line, who: z.string(), parts: z.array(z.string()).min(2).max(4) })).min(1),
+  dialogue: z.array(Spoken).min(1).optional(), sentences: z.array(Spoken).min(1).optional(),
+  flow: z.array(z.array(z.union([Spoken, z.object({ m: z.object(line), f: z.object(line) }).strict()])).min(1)).optional(),
+  build: z.array(z.object({ ...line, who: z.string(), parts: z.array(z.string()).min(2).max(4) })).min(1).optional(),
   tones: z.array(z.object({ id: z.string(), melody: z.string() })).min(2), notAsExtra: z.array(z.string()),
   things: z.array(Thing).optional(), story: z.array(Scene).optional(),
   scene: z.array(z.object({ ...line, m: z.object(line), f: z.object(line) }).passthrough()).min(1)
@@ -41,9 +42,9 @@ test('every word is complete and has a picture', () => {
 
 const known = new Set(Object.keys(NAMES)), taught = new Map(), seen = new Set();
 for (const l of LESSONS) {
-  const own = l.groups.flat(); own.forEach(id => known.add(id));
+  const taughtBefore = [...known], own = l.groups.flat(); own.forEach(id => known.add(id));
   const knownNow = new Set(known);
-  const story = (l.story || []).flatMap(s => s.lines), spoken = [...story, ...l.dialogue, ...l.sentences, ...l.build, ...l.scene, ...l.scene.flatMap(s => [s.m, s.f]), ...Object.values(l.intros || {}).flat()];
+  const story = (l.story || []).flatMap(s => s.lines), flow = (l.flow || []).map(p => p.flatMap(s => s.m ? [s.m, s.f] : [s])), spoken = [...story, ...flow.flat(), ...(l.dialogue || []), ...(l.sentences || []), ...(l.build || []), ...l.scene, ...l.scene.flatMap(s => [s.m, s.f]), ...Object.values(l.intros || {}).flat()];
   test(`${l.id}: file is valid`, () => {
     Lesson.parse(l);
     assert.ok(!seen.has(l.id)); seen.add(l.id);
@@ -71,10 +72,23 @@ for (const l of LESSONS) {
       assert.match(s.th.replaceAll(' ', ''), say, s.parts.join(' '));
     }
   });
+  if (l.flow) test(`${l.id}: each part has 2 or 3 new words and a sentence made only of words known by then`, () => {
+    assert.equal(l.flow.length, l.groups.length);
+    const sofar = new Set([...Object.keys(NAMES), ...taughtBefore]);
+    l.groups.forEach((g, i) => {
+      g.forEach(id => sofar.add(id));
+      for (const s of flow[i]) {
+        for (const p of s.parts) assert.ok(sofar.has(p), `part ${i + 1}: ${p} is not known yet`);
+        assert.ok(s.parts.length >= 2 && s.parts.length <= 4 && new Set(s.parts).size === s.parts.length, s.th);
+        assert.ok(s.parts.some(p => g.includes(p)), `part ${i + 1}: ${s.th} uses no new word`);
+      }
+    });
+    assert.ok(l.scene.length >= 2 && l.scene.length <= 3, 'the dialog has 4 to 6 lines');
+  });
   test(`${l.id}: every new word is used, and no sentence comes twice`, () => {
     const used = new Set(spoken.flatMap(s => s.parts));
     assert.deepEqual(own.filter(id => !used.has(id)), []);
-    const say = [...l.sentences, ...l.build].map(s => s.th);
+    const say = [...(l.sentences || []), ...(l.build || [])].map(s => s.th);
     assert.equal(new Set(say).size, say.length);
   });
 }
