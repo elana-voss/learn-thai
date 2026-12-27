@@ -7,6 +7,7 @@ How to read it: a word is its permanent ID, then the Thai, then the meaning. `wh
 Main words belong to the topic. Borrowed words come from other topics and make real sentences possible.
 Back = older words that the dialog, the story and the last step must use again, besides those in the examples. Every word comes back within four lessons.
 Example sentences leave out the polite endings. The lessons add them.
+The plan says which words a lesson has, not how they are divided into parts. That is decided when the lesson is built, by the rule in `METHOD.md`, "How many words in a part".
 
 ## Drawing rules from the review
 - Money: baht is one coin; cash is notes next to a crossed-out card; pay is a hand-over; total is several things in one bracket; reduce is a price tag dropping; cheap and expensive are the same thing with two tags; how-much is a shopper pointing at a blank tag.

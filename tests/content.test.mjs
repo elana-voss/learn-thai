@@ -21,7 +21,7 @@ const Lesson = z.object({
   id: z.string().regex(/^lesson\d+$/), topic: z.enum(COURSE), title: z.string().min(1).max(60), place: z.string(), left: z.string(), right: z.string(), guest: z.string(), partner: z.string(),
   cast: z.record(z.string(), z.object({ voice: z.enum(['m', 'f']) })),
   learner: z.object({ m: z.object({ who: z.string(), hello: thai }), f: z.object({ who: z.string(), hello: thai }) }),
-  groups: z.array(z.array(z.string()).min(2).max(3)).min(1),
+  groups: z.array(z.array(z.string()).min(2).max(5)).min(1), // the rule for the size is in METHOD.md
   intros: z.record(z.string(), z.array(Spoken)).optional(),
   dialogue: z.array(Spoken).min(1).optional(), sentences: z.array(Spoken).min(1).optional(),
   flow: z.array(z.array(z.union([Spoken, z.object({ m: z.object(line), f: z.object(line) }).strict()])).min(1)).optional(),

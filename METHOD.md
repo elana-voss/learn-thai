@@ -33,16 +33,31 @@ The learner can't carry out or copy actions here, and there is no teacher to wat
 - The same question does not come again and again.
 
 ## What follows for a lesson
-- One continuous flow in small parts of 2-3 new words: see and hear all of them, point to them in mixed order with one older word (never in the order they were heard), say each, then sentences with them. Then the next part.
+- One continuous flow in small parts of 2-5 new words (see "How many words in a part"): see and hear all of them, point to them in mixed order with one older word (never in the order they were heard), say each, then sentences with them. Then the next part.
 - Not all three actions for one word before the next comes: a word heard a moment ago is recognized without knowing it. Only when several come mixed does the learner have to know them. (Decided with the owner, 27 December 2026. The sources name three new words at a time, but not whether to go word by word.)
 - It ends with a role play of 4 to 6 lines, made only of known words: heard once, then the learner plays one part and hears the right answer. Classic TPR brings dialogs later; the owner wants this from the first lesson.
 - Everybody repeats everything, whoever says it in real life. The learner is not asked for their sex; they only choose whose part to play in the role play.
 - Never open with something that can't be understood yet, such as a dialog full of new words.
 - At every moment it is clear what to do: listen, point, or speak.
 
+## How many words in a part
+Agreed with the owner on 27 December 2026, from lesson 2 on. Parts of one lesson can have different sizes; this is a guide for each part, not a norm to fill.
+| Words | When |
+|---|---|
+| 4-5 | Clear pictures, and they neither sound nor mean alike |
+| 3 | Abstract, or they need a small scene |
+| 2 | Easily confused: they sound alike or differ only in tone, or mean nearly the same |
+
+- A mixed part takes the size of its hardest word.
+- Words that are easily confused don't come new in the same part, unless telling them apart is the point of that part.
+- The words of a part must be usable in a sentence at once, together with known ones. This comes before the size.
+- Too large if learners get more than about one in five taps wrong: split it.
+
+Why: three at a time is the custom in TPR, not a law; Asher gives 12 to 36 words an hour, depending on stage and class. In a study with parts of 3 and of 9, people knew about the same at the end but made far fewer mistakes while practising in threes; similar meanings hurt, similar sounds a little and later. The numbers in the table are our own choice.
+
 ## Check before a lesson is shown to the owner
 - [ ] Does the learner point to and say each new word before the next part begins?
-- [ ] Never more than three new words before they are mixed and used?
+- [ ] Does the size of each part follow the rule above, and never more than five new words before they are mixed and used?
 - [ ] Is each new word also said aloud, and used in a sentence?
 - [ ] Does it wait for the learner, and slow down after mistakes?
 - [ ] Is there nothing in it that uses words not taught yet?
@@ -52,6 +67,8 @@ The learner can't carry out or copy actions here, and there is no teacher to wat
 Lesson 1 follows this: parts of 2-3 words, all heard, then tapped in mixed order, then said, then used in sentences, and a role play at the end. Lesson 2 still has the older separate steps. It is changed only after the owner has played lesson 1 and says it teaches the right way.
 
 ## Sources
+- Three at a time: https://methodsoflanguageteaching.byu.edu/total-physical-response ; 12 to 36 an hour: https://www2.vobs.at/ball-online/manual/TPR_Design.htm
+- Parts of 3 and 9, similar words: https://par.nsf.gov/servlets/purl/10523494
 - MTSU, TPR and TPRS overview: https://cala.mtsu.edu/wp-content/uploads/sites/13/2024/07/tpr-s_overview.pdf
 - Quixotes, TPR as an instructional strategy (lesson steps, including repeating while acting): https://www.quixotes.org/kaizen/methods/total-physical-response-an-instructional-strategy/
 - Wikipedia, Total physical response: https://en.wikipedia.org/wiki/Total_physical_response
