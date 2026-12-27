@@ -8,9 +8,8 @@ export default defineConfig({
   expect: { toHaveScreenshot: { animations: 'disabled', maxDiffPixelRatio: process.env.CI ? 0.002 : 0.02 } },
   use: { baseURL: 'http://localhost:8123' },
   webServer: { command: 'python3 -m http.server 8123', port: 8123, reuseExistingServer: true, stderr: 'ignore', stdout: 'ignore' },
+  // Chrome only: the owner's decision, 27 December 2026.
   projects: [
-    { name: 'chromium', use: { ...devices['Desktop Chrome'], ...phone, launchOptions: { args: ['--autoplay-policy=user-gesture-required', '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] } } },
-    { name: 'firefox', testMatch: 'lesson.spec.mjs', use: { ...devices['Desktop Firefox'], ...phone } },
-    { name: 'webkit', testMatch: 'lesson.spec.mjs', use: { ...devices['Desktop Safari'], ...phone } }
+    { name: 'chromium', use: { ...devices['Desktop Chrome'], ...phone, launchOptions: { args: ['--autoplay-policy=user-gesture-required', '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] } } }
   ]
 });

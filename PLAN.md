@@ -65,7 +65,7 @@ Our own code: lesson steps, drawings.
 - Recordings: speech recognition hears the same words, so cut-off or wrong clips are caught.
 - Word memory: right, wrong, skipped, two lessons a day, a month's break, changed time zone, reset, old saved data, storage unavailable.
 - A robot plays every lesson from start to end, including pause, back, next, wrong answers, leaving and resuming, slow connection, no connection.
-- Chrome, WebKit and Firefox, at phone and PC sizes.
+- Chrome only, at phone and PC sizes (the owner's decision).
 
 **Real devices (by hand, one iPhone and one Android phone per release)**
 - Sound, silent switch, screen lock, incoming call, home-screen mode, offline, microphone.

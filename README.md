@@ -10,7 +10,7 @@ Open `index.html` in a browser. Nothing to install or build.
 
 ## Tests
 `npm ci`, then `npm test`: lesson files and recordings, every step played by a robot, every screen compared with its reference picture, accessibility.
-GitHub runs them on every change in Chrome, Firefox and WebKit. After a wanted change of the look, put `[new look]` in the commit message; GitHub then makes new reference pictures.
+GitHub runs them on every change in Chrome. After a wanted change of the look, put `[new look]` in the commit message; GitHub then makes new reference pictures.
 
 ## Files
 - `METHOD.md`: how the app teaches
