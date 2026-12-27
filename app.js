@@ -3,7 +3,8 @@ const $ = s => document.querySelector(s);
 const stage = $('#stage'), road = $('#road');
 const W = { ...WORDS, ...NAMES };
 const REVIEW = 9; // the review is a screen of its own, not a step
-const STEPS = ['Listen', 'New words', 'Tones', 'Say it', 'Sentences', 'Your turn'];
+const STEPS = ['Listen', 'New words', 'Tones', 'Say it', 'Sentences', 'Your turn', 'Story'];
+const stepsOf = l => l.story ? STEPS : STEPS.slice(0, 6); // the story comes last, and lesson 1 has none
 
 /* Saved progress. Raise the version and convert here whenever the shape changes. */
 const KEY = 'learn-thai';
@@ -109,9 +110,10 @@ function hush() { turn++; Sound.stop(); }
 
 function drawRoad() {
   road.hidden = here < 0;
-  const at = Math.min(here, 5);
-  if (!road.innerHTML) {
-    road.innerHTML = `<button class="home" aria-label="All lessons">${ICON.home}</button><p id="stepname"></p><nav class="stops" aria-label="Lesson steps">${STEPS.map(s => `<button aria-label="${s}" title="${s}"></button>`).join('')}</nav><button class="eye" aria-label="Show English"><span>English</span></button><div id="bar"><i></i></div>`;
+  const at = Math.min(here, stepsOf(LESSON).length - 1);
+  if (road.dataset.of !== LESSON.id) {
+    road.dataset.of = LESSON.id;
+    road.innerHTML = `<button class="home" aria-label="All lessons">${ICON.home}</button><p id="stepname"></p><nav class="stops" aria-label="Lesson steps">${stepsOf(LESSON).map(s => `<button aria-label="${s}" title="${s}"></button>`).join('')}</nav><button class="eye" aria-label="Show English"><span>English</span></button><div id="bar"><i></i></div>`;
     road.querySelector('.home').onclick = list;
     road.querySelectorAll('.stops button').forEach((b, i) => { b.onclick = () => go(i); });
     const eye = road.querySelector('.eye');
@@ -132,8 +134,8 @@ function go(step, at = null) {
   here = step;
   if (step >= 0) { P.step = step; P.at = at; }
   save(); drawRoad();
-  [start, listen, words, tones, speak, build, talk, finish][step + 1](at);
-  announce(STEPS[step] || LESSON.title);
+  step >= stepsOf(LESSON).length ? finish() : [start, listen, words, tones, speak, build, talk, story][step + 1](at);
+  announce(stepsOf(LESSON)[step] || LESSON.title);
   stage.focus({ preventScroll: true });
   scrollTo(0, 0);
 }
@@ -154,13 +156,14 @@ function stepLines(i) {
     () => LESSON.tones.map(t => line(W[t.id])).concat(LESSON.tones.map(t => [sexOf(LESSON.partner), W[t.id].th])),
     () => [...words.map(word), ...LESSON.sentences.map(line)],
     () => LESSON.build.map(line),
-    () => LESSON.scene.flatMap(s => [line(s), mine(s[me])])
+    () => LESSON.scene.flatMap(s => [line(s), mine(s[me])]),
+    () => storyLines(LESSON).map(line)
   ];
   return i === undefined ? steps.flatMap(f => f()) : steps[i]();
 }
 
 /* The list of lessons: the one to do now on top, then all of them. Nothing is locked. */
-const isDone = l => S.lessons[l.id]?.done.length === STEPS.length;
+const isDone = l => S.lessons[l.id]?.done.length >= stepsOf(l).length;
 /* The lesson to do now: the one opened last, or else the first that isn't done. */
 const current = () => LESSONS.find(l => l.id === S.last && !isDone(l)) || LESSONS.find(l => !isDone(l));
 function pickLesson(lesson) {
@@ -169,8 +172,8 @@ function pickLesson(lesson) {
 }
 /* Where to go on: the exact place, or the first step that was jumped over. Null if there is nothing to go on with. */
 function openAt() {
-  if (P.step < STEPS.length) return P.step || P.at ? [P.step, P.at] : null;
-  const left = STEPS.findIndex((s, i) => !P.done.includes(i));
+  if (P.step < stepsOf(LESSON).length) return P.step || P.at ? [P.step, P.at] : null;
+  const left = stepsOf(LESSON).findIndex((s, i) => !P.done.includes(i));
   return left < 0 ? null : [left, null];
 }
 function open(lesson) { pickLesson(lesson); S.last = lesson.id; go(-1); }
@@ -178,10 +181,10 @@ function list() {
   hush(); here = -1; road.hidden = true;
   const now = current(), due = Memory.due().length, first = due > Memory.MOST || !now, topics = COURSE.filter(t => LESSONS.some(l => l.topic === t)), coming = COURSE.filter(t => !topics.includes(t));
   pickLesson(now || LESSONS.at(-1));
-  const from = now && openAt(), steps = n => `${n} of ${STEPS.length} steps done`;
+  const from = now && openAt(), steps = (n, l) => `${n} of ${stepsOf(l).length} steps done`;
   const row = l => {
     const n = S.lessons[l.id]?.done.length || 0, is = isDone(l) ? 'done' : l === now ? 'now' : 'open';
-    return `<li><button data-id="${l.id}" class="${is}"${is === 'now' ? ' aria-current="true"' : ''}><i>${is === 'done' ? ICON.check : ''}</i><span>${l.title}</span><small>${is === 'done' ? 'Done' : n ? steps(n) : ''}</small></button></li>`;
+    return `<li><button data-id="${l.id}" class="${is}"${is === 'now' ? ' aria-current="true"' : ''}><i>${is === 'done' ? ICON.check : ''}</i><span>${l.title}</span><small>${is === 'done' ? 'Done' : n ? steps(n, l) : ''}</small></button></li>`;
   };
   stage.innerHTML = `<div class="scene low">${place(person(LESSON.right, { x: 276, y: 268, s: 1.15, pose: now ? 'rest' : 'wai', mouth: 'smile', flip: true }) + person(LESSON.left, { x: 116, y: 268, s: 1.15, pose: 'wai', mouth: 'smile' }))}</div>
   <div class="intro col">${now
@@ -297,37 +300,54 @@ function start() {
   wait(1500).then(check);
 }
 
-/* 1 Listen */
-function listen(at) {
-  const lines = LESSON.dialogue;
+/* Lines played one after the other over a picture. Used for the opening dialog and the story. */
+function tell(step, lines, draw, at, gap, toBack) {
   let slow = false, n = Math.min(at || 0, lines.length - 1);
-  const { left, right, guest } = LESSON;
-  const draw = (l, talking) => {
-    const three = l?.guest, says = who => talking && l.who === who;
-    const one = (who, at) => person(who, { y: 268, s: 1.15, pose: says(who) ? l.pose : 'rest', mouth: says(who) ? 'talk' : 'smile', ...at });
-    return place((three ? person(guest, { x: 344, y: 282, s: .92 }) : '') +
-      one(right, { x: three ? 236 : 276, flip: true }) + one(left, { x: three ? 88 : 116 }) +
-      (talking ? sounds(l.who === left ? (three ? 134 : 162) : (three ? 190 : 230), 218, l.who === right) : ''));
-  };
-  stage.innerHTML = `<div class="scene" id="pic">${draw()}</div>${caption}${dock(key('slow', 'slow', 'Slower'))}`;
+  stage.innerHTML = `<div class="scene" id="pic">${draw(lines[n])}</div>${caption}${dock(key('slow', 'slow', 'Slower'))}`;
+  const still = () => { const p = $('#pic'); if (p && here === step) p.innerHTML = draw(lines[Math.min(n, lines.length - 1)]); };
   async function play() {
     for (; n < lines.length; n++) {
       const l = lines[n];
       bar(n / lines.length); keep(n);
       if (!await voice(l.th, l.who, { rate: slow ? .68 : .8, then: ['listen'], started: () => { $('#pic').innerHTML = draw(l, true); mean(l.en); } })) { still(); return; }
       still();
-      if (!await after(slow ? 900 : 450)) return;
+      if (!await after(slow ? gap * 2 : gap)) return;
     }
-    if (await after(700)) complete(0);
+    if (await after(700)) complete(step);
   }
-  const still = () => { const p = $('#pic'); if (p && here === 0) p.innerHTML = draw(lines[Math.min(n, lines.length - 1)]); };
   nav({
-    back: () => { n = Math.max(0, n - 1); play(); },
-    next: () => { if (++n < lines.length) play(); else complete(0); },
+    back: () => { if (!n && toBack) toBack(); else { n = Math.max(0, n - 1); play(); } },
+    next: () => { if (++n < lines.length) play(); else complete(step); },
     again: play
   });
   on('slow', e => { slow = !slow; e.currentTarget.setAttribute('aria-pressed', slow); setPaused(false); hush(); play(); });
   play();
+}
+
+/* 1 Listen */
+function listen(at) {
+  const { left, right, guest } = LESSON;
+  tell(0, LESSON.dialogue, (l, talking) => {
+    const three = l?.guest, says = who => talking && l.who === who;
+    const one = (who, at) => person(who, { y: 268, s: 1.15, pose: says(who) ? l.pose : 'rest', mouth: says(who) ? 'talk' : 'smile', ...at });
+    return place((three ? person(guest, { x: 344, y: 282, s: .92 }) : '') +
+      one(right, { x: three ? 236 : 276, flip: true }) + one(left, { x: three ? 88 : 116 }) +
+      (talking ? sounds(l.who === left ? (three ? 134 : 162) : (three ? 190 : 230), 218, l.who === right) : ''));
+  }, at, 450);
+}
+
+/* 7 Story: only listening. A lesson may have one. Each scene has a place, people and things, and lines that can
+   change a face (faces), show a thing (add) or be told by someone who is not in the picture (off). */
+const storyLines = l => (l.story || []).flatMap(scene => scene.lines.map(line => ({ ...line, scene })));
+function story(at) {
+  tell(6, storyLines(LESSON), (l, talking) => {
+    const people = l.scene.people.map(p => {
+      const says = talking && l.who === p.who && !l.off, x = p.x, y = p.y || 268, s = p.s || 1;
+      return person(p.who, { ...p, y, s, pose: says && l.pose || l.poses?.[p.who] || p.pose || 'rest', mouth: says ? 'talk' : l.faces?.[p.who] || p.mouth || 'smile' }) +
+        (says ? sounds(x + (p.flip ? -42 : 42) * s, y - 46 * s, p.flip) : '');
+    }).join('');
+    return PLACES[l.scene.place](people, (l.scene.things || []).concat(l.add || []));
+  }, at, 900, () => go(5));
 }
 
 /* 2 New words */

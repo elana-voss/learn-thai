@@ -17,9 +17,9 @@ Milestone 1 also brought: central word list, lesson list, resuming at the exact 
 
 ## 3. Rules for all lessons
 - About 16 new words. Length: 15 minutes including review, to be corrected after timing real beginners. Leave at any point, resume at the same item.
-- One picture story per lesson, about 5 minutes, only listening, made of known words. It adds hearing time without repeating questions. Manna uses stories too.
+- One picture story per lesson from lesson 2 on, 2 to 5 minutes, only listening, made of known words. It adds hearing time without repeating questions. Manna uses stories too.
 - Sentences mix old and new words, and this is written into the lesson by hand, because sentences are recorded in advance.
-- The same question never comes twice, except after a mistake. The tones step gets several word pairs instead of one.
+- The same question never comes twice, except after a mistake. The tones step compares three or four words with different melodies.
 - Pictures must be understood without English. Abstract words are taught in a short scene.
 - Every lesson ends in something usable, such as agreeing a fare.
 
@@ -111,14 +111,5 @@ Each ends with something the owner can try.
 - **Synthetic voices teach a wrong tone:** Thai speaker before every release, human recording as a fallback.
 - **Drawing effort:** about 230 pictures to come for phase 1. People and places are reused.
 
-## 10. Phase 1 words
-Two lessons per topic. Lesson 1 is built. The Thai speaker approves this list before more is drawn. Already known gap: "to be located" (needed for "where is the toilet?"), and "where" itself comes too late.
-
-1. **First contact.** Lesson 1: hello, polite ending (m), polite ending (f), I (m), I (f), you, name, what, who, this, friend, fine, thank you, yes, not, question word. Lesson 2: sorry, never mind, he/she, is, that, have, want, like, can, understand, speak, Thai, English, again, slowly, good.
-2. **Actions and objects:** stand, sit, walk, stop, come, go, look, listen, point, pick up, put, give, take, open, close, touch, table, chair, door, window, book, pen, phone, bag, glass, key, on, under, in, here, there, and.
-3. **Numbers and money:** 0-10, twenty, hundred, thousand, ten thousand, half, how many, how much, baht, money, price, expensive, cheap, reduce, pay, cash, card, change, total, free.
-4. **Shopping:** buy, sell, shop, market, shirt, trousers, shoes, hat, soap, big, small, size, colour, red, white, black, blue, green, yellow, new, old, beautiful, try on, piece, other, same, or, but, only, broken.
-5. **Food:** eat, drink, water, rice, noodles, soup, chicken, pork, beef, fish, shrimp, egg, vegetable, fruit, mango, banana, spicy, sweet, salty, sour, delicious, hungry, thirsty, full, fried, grilled, chilli, garlic, bread, ice.
-6. **Ordering:** restaurant, menu, order, coffee, tea, milk, beer, juice, sugar, hot, cold, plate, bottle, spoon, fork, bill, takeaway, a little, very, enough, add, without, allergic, peanut, vegetarian, person, already, finished, recommend, reserve.
-7. **Taking rides:** taxi, tuk-tuk, songthaew, motorbike taxi, car, bus, train, boat, plane, airport, station, hotel, meter, driver, get on, get off, call, wait, now, fast, far, near, where, minute, hour, ticket, traffic jam, helmet, luggage, arrive.
-8. **Directions and places:** left, right, straight on, turn, go back, in front, behind, next to, opposite, road, side street, junction, traffic light, bridge, map, lost, home, toilet, hospital, pharmacy, bank, cash machine, temple, beach, police, help, danger, doctor, sick, passport, from, know.
+## 10. Lessons and words
+In `COURSE.md`: course 1 (lessons 1 to 16) in full, course 2 (17 to 32) in outline. Most lessons have a main topic and a few words from other topics, so real sentences are possible and question words are spread out. The plan was reviewed by a second agent. A Thai speaker still has to check it.

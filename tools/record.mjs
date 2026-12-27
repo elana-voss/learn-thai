@@ -23,7 +23,7 @@ export function lines({ WORDS, NAMES, LESSONS }) {
     const add = (th, s) => out.set(`${s}|${th}`, { th, sex: s });
     for (const id of l.groups.flat()) add(WORDS[id].th, sex(WORDS[id].who));
     for (const t of l.tones) add(WORDS[t.id].th, sex());
-    for (const x of [...l.dialogue, ...l.sentences, ...l.build, ...l.scene, ...Object.values(l.intros || {}).flat()]) add(x.th, sex(x.who));
+    for (const x of [...l.dialogue, ...l.sentences, ...l.build, ...l.scene, ...(l.story || []).flatMap(s => s.lines), ...Object.values(l.intros || {}).flat()]) add(x.th, sex(x.who));
     for (const s of l.scene) for (const k of ['m', 'f']) add(s[k].th, sex(l.learner[k].who));
     for (const x of Object.values(l.learner)) add(x.hello, sex(x.who));
   }

@@ -11,10 +11,16 @@ const ARMS = { // left elbow, left hand, right elbow, right hand (as seen by the
   give:    [-50, 62, -42, 112, 58, 48, 92, 14],
   giveOut: [-58, 48, -92, 14, 50, 62, 42, 112],
   thumb:   [-50, 62, -42, 112, 62, 50, 58, 2],
-  wai:     [-54, 56, -5, 22, 54, 56, 5, 22]
+  wai:     [-54, 56, -5, 22, 54, 56, 5, 22],
+  heart:   [-54, 58, -9, 48, 54, 58, 9, 48],
+  eat:     [-50, 62, -42, 112, 64, 50, 26, -14],
+  drink:   [-50, 62, -42, 112, 64, 52, 26, -10],
+  wave:    [-50, 62, -42, 112, 68, 30, 58, -34],
+  fan:     [-68, 30, -46, -22, 68, 30, 46, -22],
+  lift:    [-66, -12, -50, -88, 66, -12, 50, -88]
 };
-function person(who, { x = 0, y = 0, s = 1, pose = 'rest', mouth = 'smile', flip = false, dark = false } = {}) {
-  const p = dark ? { skin: C.ink, shade: C.ink, hair: C.ink, shirt: C.ink, fold: C.ink } : PEOPLE[who];
+function person(who, { x = 0, y = 0, s = 1, pose = 'rest', mouth = 'smile', flip = false, dark = false, red = false } = {}) {
+  const p = dark ? { skin: C.ink, shade: C.ink, hair: C.ink, shirt: C.ink, fold: C.ink } : red ? { ...PEOPLE[who], skin: '#ee7a5e', shade: '#d4573d' } : PEOPLE[who];
   const a = ARMS[pose];
   const arm = i => `<path d="M${i ? 30 : -30} 14Q${a[i * 4]} ${a[i * 4 + 1]} ${a[i * 4 + 2]} ${a[i * 4 + 3]}" fill="none" stroke="${i ? p.fold : p.shirt}" stroke-width="20" stroke-linecap="round"/>`;
   const hand = i => `<circle cx="${a[i * 4 + 2]}" cy="${a[i * 4 + 3]}" r="10.5" fill="${p.skin}"/>`;
@@ -32,8 +38,14 @@ function person(who, { x = 0, y = 0, s = 1, pose = 'rest', mouth = 'smile', flip
   const lips = { smile: `<path d="M-9-25q9 9 18 0" fill="none" stroke="${C.ink}" stroke-width="3" stroke-linecap="round"/>`,
     happy: `<path d="M-12-28h24q-3 15-12 15t-12-15Z" fill="${C.white}" stroke="${C.ink}" stroke-width="2.6" stroke-linejoin="round"/>`,
     talk: `<ellipse cx="0" cy="-22" rx="7" ry="6" fill="#7d1822"/>`,
+    open: `<ellipse cx="0" cy="-21" rx="9" ry="9" fill="#7d1822"/>`,
+    sad: `<path d="M-9-19q9-9 18 0" fill="none" stroke="${C.ink}" stroke-width="3" stroke-linecap="round"/>`,
+    hot: `<path d="M-11-27h22q-2 15-11 15t-11-15Z" fill="#7d1822"/><path d="M-5-19h10v11a5 5 0 0 1-10 0z" fill="#ff8d8d"/><path d="M36-62q7 10 0 14q-7-4 0-14z" fill="#7cc7e8"/>`,
     flat: `<path d="M-8-22h16" stroke="${C.ink}" stroke-width="3" stroke-linecap="round"/>` }[mouth];
   const extra = pose === 'wai' ? `<path d="M-9 34Q-10 8 0-6Q10 8 9 34Z" fill="${p.skin}"/><path d="M0-4V34" stroke="${p.shade}" stroke-width="2"/>`
+    : pose === 'heart' ? `<path d="M0 58C-34 34-22 12-8 14Q-2 15 0 22Q2 15 8 14C22 12 34 34 0 58z" fill="${C.white}"/><path d="M0 52C-26 33-17 18-7 19Q-2 20 0 27Q2 20 7 19C17 18 26 33 0 52z" fill="#f0486a"/>`
+    : pose === 'eat' ? `<path d="M30-12L8-20" stroke="#9aa3b5" stroke-width="5" stroke-linecap="round"/><ellipse cx="5" cy="-21" rx="8" ry="5" fill="#9aa3b5"/>`
+    : pose === 'drink' ? `<path d="M8-28L32-20L26 4L6-4z" fill="#fff" stroke="#9aa3b5" stroke-width="2.500" stroke-linejoin="round"/><path d="M11-17L28-12L24 0L9-6z" fill="#8a4b25"/>`
     : pose === 'thumb' ? `<path d="M55 0V-15" stroke="${p.skin}" stroke-width="9" stroke-linecap="round"/>`
     : pose === 'self' ? `<path d="M6 38H-8" stroke="${p.skin}" stroke-width="10" stroke-linecap="round"/>`
     : pose === 'give' ? `<path d="M92 14l17-9" stroke="${p.skin}" stroke-width="8" stroke-linecap="round"/>`
@@ -54,6 +66,17 @@ const bubble = (inner, x = 0) => `<path d="M${x + 88} 20h86a14 14 0 0 1 14 14v36
 const ending = c => bubble(`<path d="M90 52h44" stroke="#b9c0d6" stroke-width="9" stroke-linecap="round"/><circle cx="160" cy="52" r="13" fill="${c}"/>`);
 const nod = d => `<path d="${d}" fill="none" stroke="${C.ink}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
 
+// Things that stand on a table or are held up in a scene. Drawn around 0,0, about 60 wide.
+const THINGS = {
+  cup: `<path d="M-22-14h40v18a16 16 0 0 1-16 16h-8a16 16 0 0 1-16-16z" fill="#fff"/><path d="M18-8h6a9 9 0 0 1 0 18h-8" fill="none" stroke="#fff" stroke-width="6"/><ellipse cx="-2" cy="-14" rx="20" ry="5" fill="#6b3a1c"/><path d="M-10-26q-6-8 0-14t0-14M6-26q-6-8 0-14t0-14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/>`,
+  bowl: `<ellipse cx="0" cy="-10" rx="32" ry="10" fill="#fff"/><path d="M-32-10h64q-3 32-32 32t-32-32z" fill="#2b4aa0"/><path d="M-26-11q26-22 52 0z" fill="#ffc629"/><circle cx="-8" cy="-16" r="4" fill="#d81e2c"/><circle cx="9" cy="-15" r="4" fill="#7dbb3c"/>`,
+  hotbowl: `<ellipse cx="0" cy="-10" rx="32" ry="10" fill="#fff"/><path d="M-32-10h64q-3 32-32 32t-32-32z" fill="#2b4aa0"/><path d="M-26-11q26-22 52 0z" fill="#e4521b"/><path d="M-16-14q10-14 26-8M-6-20q14-2 20 8" fill="none" stroke="#d81e2c" stroke-width="7" stroke-linecap="round"/><path d="M-14-32q-10-12 0-22q2 8 8 4q6 12-8 18zM10-34q-8-10 2-20q2 8 7 5q4 11-9 15z" fill="#ff8a1c"/>`,
+  chilli: `<path d="M-26-12C-10 2 14 6 30 26C6 26-22 14-34-4z" fill="#d81e2c"/><path d="M-36-16q-2 12 10 12q4-8-2-12z" fill="#157a6e"/><path d="M-32-14q-6-6-4-14" fill="none" stroke="#157a6e" stroke-width="5" stroke-linecap="round"/>`
+};
+const thing = (id, x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">${THINGS[id]}</g>`;
+const heart = (x, y, s) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 26C-40-4-26-28-11-26Q-3-25 0-15Q3-25 11-26C26-28 40-4 0 26z" fill="#f0486a"/>`;
+const speech = (inner, clip) => `<clipPath id="${clip}"><path d="M88 14h84a16 16 0 0 1 16 16v44a16 16 0 0 1-16 16h-58l-22 20l2-20h-6a16 16 0 0 1-16-16V30a16 16 0 0 1 16-16z"/></clipPath><g clip-path="url(#${clip})">${inner}</g>`;
+
 const PICS = {
   'hello': ['#8fd3e8', () => person('nok', { x: 100, y: 120, s: 1.1, pose: 'wai' })],
   'polite-m': ['#ff9d5c', () => person('tom', { x: 56, y: 146, s: .92, mouth: 'talk' }) + ending(C.red)],
@@ -71,6 +94,22 @@ const PICS = {
   'yes': ['#a6d8a8', () => person('tom', { x: 74, y: 128, s: .95, mouth: 'happy' }) + nod('M22 62v44M12 94l10 12l10-12') + `<circle cx="150" cy="62" r="36" fill="#fff"/>` + tick(149, 63, 1.1)],
   'not': ['#ff9d5c', () => person('tom', { x: 74, y: 128, s: .95, mouth: 'flat' }) + nod('M46 28h54M58 18L46 28l12 10M88 18l12 10l-12 10') + `<circle cx="150" cy="66" r="36" fill="#fff"/>` + cross(150, 66, 1.1)],
   'question': ['#d9b8ee', () => `<path d="M34 24h132a18 18 0 0 1 18 18v84a18 18 0 0 1-18 18H98l-32 32l2-32H34a18 18 0 0 1-18-18V42a18 18 0 0 1 18-18z" fill="#fff"/>` + tick(50, 86, .9) + q(100, 80, 1.15, C.ink) + cross(150, 86, .85)],
+  'sorry': ['#8fd3e8', () => person('tom', { x: 88, y: 116, s: 1, pose: 'wai', mouth: 'sad' }) + `<ellipse cx="156" cy="180" rx="38" ry="10" fill="#6b3a1c"/><g transform="translate(152 162) rotate(-68) scale(.9)"><path d="M-22-14h40v18a16 16 0 0 1-16 16h-8a16 16 0 0 1-16-16z" fill="#fff"/><path d="M18-8h6a9 9 0 0 1 0 18h-8" fill="none" stroke="#fff" stroke-width="6"/></g>`],
+  'never-mind': ['#a6d8a8', () => person('nok', { x: 84, y: 118, s: 1, pose: 'wave', mouth: 'happy' }) + `<path d="M158 58q10 12 0 26M170 50q16 20 0 42" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><ellipse cx="156" cy="184" rx="32" ry="8" fill="#6b3a1c"/><g transform="translate(152 168) rotate(-68) scale(.75)"><path d="M-22-14h40v18a16 16 0 0 1-16 16h-8a16 16 0 0 1-16-16z" fill="#fff"/></g>`],
+  'he-she': ['#ffe07a', () => spot(152, 84, 46) + person('lek', { x: 152, y: 106, s: .56 }) + person('tom', { x: 84, y: 156, s: .66, pose: 'give', mouth: 'talk' }) + person('nok', { x: 26, y: 158, s: .66 })],
+  'speak': ['#f7a8bd', () => person('lek', { x: 72, y: 132, s: 1.2, mouth: 'open' }) + `<path d="M124 88q14 18 0 36M142 74q26 32 0 64M160 60q38 46 0 92" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>`],
+  'thai': ['#d9b8ee', () => person('nok', { x: 50, y: 150, s: .9, mouth: 'talk' }) + speech(`<path d="M60 0h140v24H60z" fill="#d81e2c"/><path d="M60 24h140v14H60z" fill="#fff"/><path d="M60 38h140v28H60z" fill="#26377f"/><path d="M60 66h140v12H60z" fill="#fff"/><path d="M60 78h140v40H60z" fill="#d81e2c"/>`, 'c-th')],
+  'english': ['#a6d8a8', () => person('tom', { x: 50, y: 150, s: .9, mouth: 'talk' }) + speech(`<path d="M60 0h140v120H60z" fill="#26377f"/><path d="M66 6L194 98M194 6L66 98" stroke="#fff" stroke-width="15"/><path d="M66 6L194 98M194 6L66 98" stroke="#d81e2c" stroke-width="5"/><path d="M130 0v120M60 52h140" stroke="#fff" stroke-width="24"/><path d="M130 0v120M60 52h140" stroke="#d81e2c" stroke-width="13"/>`, 'c-en')],
+  'can': ['#ff9d5c', () => `<path d="M18 46h164" stroke="${C.ink}" stroke-width="7" stroke-linecap="round"/><path d="M26 18h16v56H26zM158 18h16v56h-16zM10 28h12v36H10zM178 28h12v36h-12z" fill="${C.ink}"/>` + person('lek', { x: 100, y: 132, s: .98, pose: 'lift', mouth: 'happy' }) + `<circle cx="166" cy="146" r="25" fill="#fff"/>` + tick(165, 147, .75)],
+  'understand': ['#8fd3e8', () => person('tom', { x: 100, y: 156, s: 1.05, mouth: 'happy' }) + `<path d="M100 4v-10M58 18l-9-8M142 18l9-8M50 44H38M150 44h12" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M100 10a24 24 0 0 1 13 44v8H87v-8a24 24 0 0 1 13-44z" fill="${C.gold}"/><path d="M88 62h24v6H88z" fill="${C.ink}"/>`],
+  'slowly': ['#a6d8a8', () => `<path d="M0 156h200v44H0z" fill="#7dbb3c"/><path d="M26 160Q40 168 150 160Q172 156 172 118" fill="none" stroke="#f3c39a" stroke-width="22" stroke-linecap="round"/><circle cx="172" cy="112" r="15" fill="#f3c39a"/><path d="M166 100l-8-20M178 100l8-20" stroke="#f3c39a" stroke-width="5" stroke-linecap="round"/><circle cx="158" cy="78" r="5" fill="${C.ink}"/><circle cx="186" cy="78" r="5" fill="${C.ink}"/><path d="M166 120q8 6 14 0" fill="none" stroke="${C.ink}" stroke-width="3" stroke-linecap="round"/><circle cx="88" cy="106" r="48" fill="#c98b4e"/><path d="M88 106m-6 0a10 10 0 0 1 18-4a22 22 0 0 1-36 20a34 34 0 0 1 24-56a40 40 0 0 1 40 40" fill="none" stroke="#a96f38" stroke-width="9" stroke-linecap="round"/>`],
+  'again': ['#ffe07a', () => `<path d="M168 104a68 68 0 1 1-22-52" fill="none" stroke="${C.red}" stroke-width="15" stroke-linecap="round"/><path d="M160 14v46h-46z" fill="${C.red}"/><path d="M72 72h56a12 12 0 0 1 12 12v30a12 12 0 0 1-12 12h-32l-16 16v-16h-8a12 12 0 0 1-12-12V84a12 12 0 0 1 12-12z" fill="#fff"/><path d="M78 92h44M78 107h28" stroke="${C.ink}" stroke-width="7" stroke-linecap="round"/>`],
+  'a-little': ['#f7a8bd', () => `<path d="M58 36h84l-8 128a14 14 0 0 1-14 12H80a14 14 0 0 1-14-12z" fill="#fff" opacity=".85"/><path d="M65 148h70l-1 16a14 14 0 0 1-14 12H80a14 14 0 0 1-14-12z" fill="${C.red}"/><path d="M58 36h84" stroke="${C.ink}" stroke-width="6" stroke-linecap="round"/><path d="M178 116v24M168 132l10 12l10-12" fill="none" stroke="${C.ink}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`],
+  'like': ['#8fd3e8', () => person('nok', { x: 88, y: 126, s: 1.12, pose: 'heart', mouth: 'happy' }) + heart(164, 52, .8) + heart(182, 104, .45)],
+  'eat': ['#ff9d5c', () => person('tom', { x: 92, y: 112, s: 1.1, pose: 'eat', mouth: 'open' }) + thing('bowl', 100, 176, 1.25)],
+  'drink': ['#a6d8a8', () => person('nok', { x: 92, y: 124, s: 1.15, pose: 'drink' })],
+  'spicy': ['#ffe07a', () => person('tom', { x: 80, y: 134, s: 1.15, mouth: 'hot', red: true }) + `<path d="M118 112q32-34 66-22q-12 8-4 18q-14 0-10 14q-26 10-52-4z" fill="#ff8a1c"/><path d="M120 114q22-20 42-14q-8 6-2 12q-20 8-40 6z" fill="#ffd94a"/>` + thing('chilli', 160, 44, .95)],
+  'coffee': ['#d9b8ee', () => `<ellipse cx="100" cy="164" rx="76" ry="16" fill="#fff"/><ellipse cx="100" cy="161" rx="52" ry="9" fill="#dcd3e6"/>` + thing('cup', 104, 122, 2.1) + `<path d="M34 176q8-16 22-8q-2 14-22 8zM150 178q4-16 20-12q2 14-20 12z" fill="#6b3a1c"/>`],
   tom: ['#ffe07a', () => person('tom', { x: 100, y: 128, s: 1.15 })],
   nok: ['#ffe07a', () => person('nok', { x: 100, y: 128, s: 1.15 })],
   lek: ['#ffe07a', () => person('lek', { x: 100, y: 128, s: 1.15 })]
@@ -83,7 +122,7 @@ function duo(a, left, right) {
 const pic = id => `<svg viewBox="0 0 200 200" aria-hidden="true"><path fill="${PICS[id][0]}" d="M0 0h200v200H0z"/>${PICS[id][1]()}</svg>`;
 
 // Morning street: mountain with its golden chedi, a shophouse row, a fruit stall in front.
-const PLACES = { street };
+const PLACES = { street, eatery };
 function street(front) {
   // One stretch of fruit, repeated along the whole stall.
   const fruit = Array.from({ length: 7 }, (_, i) => `<ellipse cx="${i * 30 - 13}" cy="${17 + (i % 2) * 5}" rx="17" ry="14" fill="${['#ffb01f', '#d81e2c', '#7dbb3c'][(i + 2) % 3]}"/><ellipse cx="${i * 30 - 18}" cy="${11 + (i % 2) * 5}" rx="5" ry="3" fill="#fff" opacity=".45"/>`).join('');
@@ -97,6 +136,17 @@ function street(front) {
   <path d="M316 206h2484v180H316z" fill="#f7a8bd"/><path d="M304 194h2496v22H314z" fill="${C.teal}"/><path d="M338 244h52v66h-52z" fill="#fff3c4"/>
   ${front}
   <path d="M-2400 392h5200v60h-5200z" fill="#a96f38"/><path d="M-2400 384h5200v16h-5200z" fill="#c98b4e"/><pattern id="fruit" x="-400" y="360" width="180" height="40" patternUnits="userSpaceOnUse">${fruit}</pattern><path d="M-2400 360h5200v40h-5200z" fill="url(#fruit)"/></svg>`;
+}
+// A small open-air eatery: lamps, a shelf of bowls, a table in front. Things stand on the table.
+function eatery(front, things = []) {
+  const lamp = x => `<path d="M${x}-300V52" stroke="${C.ink}" stroke-width="3"/><path d="M${x - 26} 78q2-28 26-28t26 28z" fill="${C.red}"/><ellipse cx="${x}" cy="79" rx="13" ry="6" fill="#fff3c4"/>`;
+  const shelf = `${[-2, -1, 0, 1, 2].map(i => `<path d="M${200 + i * 62 - 20} 124h40q-2 20-20 20t-20-20z" fill="${['#2b4aa0', '#ffc629', '#fff'][(i + 5) % 3]}"/>`).join('')}`;
+  return `<svg class="street" viewBox="0 0 400 440" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <path d="M-2400-300h5200v740h-5200z" fill="#ffd9a0"/><path d="M-2400 230h5200v220h-5200z" fill="#f2b56b"/>
+  <path d="M-900 100h500v130h-500zM800 100h500v130h-500zM-260 60h150v170h-150zM510 60h150v170h-150z" fill="#8fd3e8"/>
+  <path d="M40 144h320v9H40z" fill="#a96f38"/>${shelf}${[-300, -100, 90, 310, 500, 700].map(lamp).join('')}
+  ${front}
+  <path d="M-2400 392h5200v60h-5200z" fill="#a96f38"/><path d="M-2400 372h5200v28h-5200z" fill="#c98b4e"/>${things.map(t => thing(...t)).join('')}</svg>`;
 }
 const sounds = (x, y, flip) => `<g class="waves" transform="translate(${x} ${y}) scale(${flip ? -1 : 1} 1)" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"><path d="M0-9q8 9 0 18"/><path d="M13-18q15 18 0 36"/></g>`;
 // Melody shapes of the Thai tones that have been needed so far.

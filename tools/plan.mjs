@@ -9,14 +9,14 @@ export function plan() {
   for (const row of readFileSync('COURSE.md', 'utf8').split('\n')) {
     let m;
     if (/^# Course/.test(row)) course++;
-    else if (m = row.match(/^## (\d+)\. (.+)/)) lessons.push(l = { n: +m[1], title: m[2], course, main: [], borrowed: [], sentences: [] });
+    else if (course && (m = row.match(/^## (\d+)\. (.+)/))) lessons.push(l = { n: +m[1], title: m[2], course, main: [], borrowed: [], sentences: [] });
     else if (m = row.match(/^(Main|Borrowed|Words): (.+)/)) {
       const found = [...m[2].matchAll(word)].map(([, id, th, en]) => ({ id, th: th.split('/'), en }));
       l[m[1] === 'Borrowed' ? 'borrowed' : 'main'] = found;
     }
-    else if (m = row.match(/^(Topic|Can do|Pure|Patterns|Story|Back): (.+)/)) l[m[1].toLowerCase()] = m[2];
+    else if (m = row.match(/^(Topic|Can do|Pure|Patterns|Story|Back|Note): (.+)/)) l[m[1].toLowerCase()] = m[2];
     else if (m = row.match(/^- (.+) \| (.+)/)) l.sentences.push({ parts: m[1].split(' '), en: m[2] });
-    else if (l && row.trim() && !row.startsWith('#')) throw new Error(`COURSE.md: can't read "${row}"`);
+    else if (course && l && row.trim() && !row.startsWith('#')) throw new Error(`COURSE.md: can't read "${row}"`);
   }
   for (const x of lessons) x.words = [...x.main, ...x.borrowed];
   const byId = Object.fromEntries(lessons.flatMap(x => x.words).map(w => [w.id, w]));
