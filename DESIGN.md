@@ -46,6 +46,9 @@ The voice button is the only round, filled control. It never changes size.
 | Can be replayed | replay arrow | black |
 | Learner's turn | speaking person, ring shows time left | active |
 
+## Story
+The last step from lesson 2 on: only listening, made of known words, in three to five scenes. People keep their place within a scene; faces, poses and things on the table change. It ends with a small joke.
+
 ## Behaviour
 - Steps run by themselves. Pause and Back are always there.
 - A right answer moves on. A wrong one waits for Next.

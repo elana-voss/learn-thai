@@ -7,10 +7,16 @@ import { lines, read } from '../tools/record.mjs';
 
 const data = read(), { WORDS, NAMES, COURSE, LESSONS } = data, ALL = { ...WORDS, ...NAMES };
 const art = readFileSync('art.js', 'utf8');
-const { PICS, PLACES, MELODY } = new Function(art + '\nreturn { PICS, PLACES, MELODY };')();
+const { PICS, PLACES, MELODY, ARMS, THINGS, PEOPLE } = new Function(art + '\nreturn { PICS, PLACES, MELODY, ARMS, THINGS, PEOPLE };')();
 const thai = z.string().regex(/^[\u0E00-\u0E7F ]+$/);
 const line = { th: thai, en: z.string().min(1), parts: z.array(z.string()).min(1) };
 const Spoken = z.object({ ...line, who: z.string() }).passthrough();
+const Thing = z.tuple([z.string(), z.number(), z.number()]);
+const Scene = z.object({
+  place: z.string(), things: z.array(Thing).optional(),
+  people: z.array(z.object({ who: z.string(), x: z.number(), flip: z.boolean().optional(), mouth: z.string().optional(), pose: z.string().optional(), red: z.boolean().optional() }).strict()).min(1),
+  lines: z.array(z.object({ ...line, who: z.string(), pose: z.string().optional(), off: z.boolean().optional(), add: z.array(Thing).optional(), faces: z.record(z.string(), z.string()).optional(), poses: z.record(z.string(), z.string()).optional() }).strict()).min(1)
+}).strict();
 const Lesson = z.object({
   id: z.string().regex(/^lesson\d+$/), topic: z.enum(COURSE), title: z.string().min(1).max(60), place: z.string(), left: z.string(), right: z.string(), guest: z.string(), partner: z.string(),
   cast: z.record(z.string(), z.object({ voice: z.enum(['m', 'f']) })),
@@ -18,8 +24,9 @@ const Lesson = z.object({
   groups: z.array(z.array(z.string()).min(2).max(3)).min(1),
   intros: z.record(z.string(), z.array(Spoken)).optional(),
   dialogue: z.array(Spoken).min(1), sentences: z.array(Spoken).min(1),
-  build: z.array(z.object({ ...line, who: z.string(), parts: z.array(z.string()).min(2).max(3) })).min(1),
+  build: z.array(z.object({ ...line, who: z.string(), parts: z.array(z.string()).min(2).max(4) })).min(1),
   tones: z.array(z.object({ id: z.string(), melody: z.string() })).min(2), notAsExtra: z.array(z.string()),
+  things: z.array(Thing).optional(), story: z.array(Scene).optional(),
   scene: z.array(z.object({ ...line, m: z.object(line), f: z.object(line) }).passthrough()).min(1)
 }).strict();
 
@@ -36,11 +43,20 @@ const known = new Set(Object.keys(NAMES)), taught = new Map(), seen = new Set();
 for (const l of LESSONS) {
   const own = l.groups.flat(); own.forEach(id => known.add(id));
   const knownNow = new Set(known);
-  const spoken = [...l.dialogue, ...l.sentences, ...l.build, ...l.scene, ...l.scene.flatMap(s => [s.m, s.f]), ...Object.values(l.intros || {}).flat()];
+  const story = (l.story || []).flatMap(s => s.lines), spoken = [...story, ...l.dialogue, ...l.sentences, ...l.build, ...l.scene, ...l.scene.flatMap(s => [s.m, s.f]), ...Object.values(l.intros || {}).flat()];
   test(`${l.id}: file is valid`, () => {
     Lesson.parse(l);
     assert.ok(!seen.has(l.id)); seen.add(l.id);
     assert.ok(PLACES[l.place]);
+    for (const w of Object.keys(l.cast)) assert.ok(PEOPLE[w], w);
+    const things = [...(l.things || []), ...(l.story || []).flatMap(s => [...(s.things || []), ...s.lines.flatMap(x => x.add || [])])];
+    for (const [t] of things) assert.ok(THINGS[t], t);
+    for (const s of l.story || []) {
+      const here = s.people.map(p => p.who);
+      assert.ok(PLACES[s.place], s.place);
+      for (const x of s.lines) for (const w of [...(x.off ? [] : [x.who]), ...Object.keys(x.faces || {}), ...Object.keys(x.poses || {})]) assert.ok(here.includes(w), `${x.th}: ${w} is not in the picture`);
+    }
+    for (const x of spoken) assert.ok(!x.pose || ARMS[x.pose], x.pose);
     for (const t of l.tones) assert.ok(MELODY[t.melody] && knownNow.has(t.id));
     for (const w of [l.left, l.right, l.guest, l.partner, l.learner.m.who, l.learner.f.who]) assert.ok(l.cast[w], w);
   });

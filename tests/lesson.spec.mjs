@@ -13,20 +13,22 @@ const answers = async (app, until) => {
   }
 };
 
-test('a whole lesson runs by itself from start to end', async ({ app }) => {
+for (const lesson of [1, 2]) test(`lesson ${lesson} runs by itself from start to end`, async ({ app }) => {
   const { page } = app;
-  await app.open();
+  await app.open({ all: true, lesson });
   await page.click('#begin');
   await expect.poll(app.step, { timeout: 30000 }).toBe('New words');
   await answers(app, 'Say it');
   await expect.poll(app.step, { timeout: 30000 }).toBe('Sentences');
-  for (const parts of await page.evaluate(() => LESSONS[0].build.map(s => s.parts))) {
+  for (const parts of await page.evaluate(n => LESSONS[n - 1].build.map(s => s.parts), lesson)) {
     await page.waitForFunction(p => p.every(id => document.querySelector(`.grid .tile[data-id="${id}"]:not(.used)`)) && !document.querySelector('.slot.full'), parts);
     for (const id of parts) await app.tap(id);
   }
   await expect(page.locator('#all')).toBeVisible({ timeout: 30000 });
-  const p = (await app.saved()).lessons.lesson1;
-  expect(p.done).toEqual([0, 1, 2, 3, 4, 5]);
+  const p = (await app.saved()).lessons['lesson' + lesson];
+  const story = await page.evaluate(n => (LESSONS[n - 1].story || []).flatMap(s => s.lines.map(l => l.th)), lesson);
+  expect(p.done).toEqual(story.length ? [0, 1, 2, 3, 4, 5, 6] : [0, 1, 2, 3, 4, 5]);
+  if (story.length) expect((await page.evaluate(() => said)).slice(-story.length)).toEqual(story);
   expect(p.missed).toEqual([]);
 });
 

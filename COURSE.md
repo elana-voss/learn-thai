@@ -240,7 +240,7 @@ Can do: say how you want your food, warn about an allergy
 Main: sweet หวาน sweet, salty เค็ม salty, sour เปรี้ยว sour, chilli พริก chilli, sugar น้ำตาล sugar, egg ไข่ egg, vegetable ผัก vegetable, fruit ผลไม้ fruit, banana กล้วย banana, full อิ่ม full, allergic แพ้ allergic, peanut ถั่วลิสง peanut, put-in ใส่ put in, less น้อย little, not much, kilo กิโล kilo
 Borrowed: too เกินไป/ไป too much, morning ตอนเช้า in the morning
 Patterns: not put-in X; X too; allergic X
-Back: rice noodles pork fish deep-fried hungry with yet understand green yellow now taxi hotel market blue than-this beef
+Back: rice noodles pork fish deep-fried hungry and yet understand green yellow now taxi hotel market blue than-this beef
 Story: Tom says "a little chilli". The cook understands something else.
 - not put-in chilli | No chilli, please.
 - put-in sugar a-little | Just a little sugar.

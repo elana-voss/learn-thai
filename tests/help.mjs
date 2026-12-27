@@ -23,16 +23,18 @@ export const test = base.extend({
     page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
     const app = {
       page,
-      async open({ speed = 20, lag = 3, length = 8, saved, second, list } = {}) {
+      async open({ speed = 20, lag = 3, length = 8, saved, second, all, list, lesson = 1 } = {}) {
         await page.addInitScript(fakeVoice, { speed, lag, length });
         if (saved) await page.addInitScript(s => { if (!localStorage.length) for (const [k, v] of Object.entries(s)) localStorage.setItem(k, JSON.stringify(v)); }, saved);
         await page.route('**/audio/clips.js', r => r.fulfill({ body: 'const CLIPS = {};', contentType: 'text/javascript' }));
-        if (second) await page.route('**/lessons/01.js', async r => {
-          const body = await (await r.fetch()).text();
-          await r.fulfill({ contentType: 'text/javascript', body: body + body.replace("id: 'lesson1'", "id: 'lesson2'").replace("title: 'Meeting someone'", "title: 'A second lesson with quite a long name'") });
+        // Only lesson 1 unless asked: most tests are about one lesson. second gives lesson 2 a long name.
+        await page.route(/lessons\/(?!01)\d+\.js/, async r => {
+          if (all) return r.continue();
+          const body = second && r.request().url().endsWith('02.js') ? (await (await r.fetch()).text()).replace("title: 'Getting along'", "title: 'A second lesson with quite a long name'") : '';
+          await r.fulfill({ contentType: 'text/javascript', body });
         });
         await page.goto('/');
-        if (!list) await page.click('.list li:first-child button'); // to the start of lesson 1
+        if (!list) await page.click(`.list [data-id="lesson${lesson}"]`); // to the start of a lesson
       },
       step: () => page.locator('.stops [aria-current]').getAttribute('aria-label'),
       saved: () => page.evaluate(() => JSON.parse(localStorage.getItem('learn-thai'))),

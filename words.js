@@ -18,11 +18,31 @@ const WORDS = {
   'thanks':   { th: 'ขอบคุณ', en: 'thank you', look: 'A woman receiving a present, palms together' },
   'yes':      { th: 'ใช่', en: 'yes, that is right', look: 'A man nodding, with a tick' },
   'not':      { th: 'ไม่', en: 'not', look: 'A man shaking his head, with a cross' },
-  'question': { th: 'ไหม', en: 'makes a yes-or-no question', look: 'A speech bubble with a question mark between a tick and a cross' }
+  'question': { th: 'ไหม', en: 'makes a yes-or-no question', look: 'A speech bubble with a question mark between a tick and a cross' },
+
+  // Lesson 2
+  'sorry':     { th: 'ขอโทษ', en: 'sorry', look: 'A man bowing his head, palms together, beside a spilled cup' },
+  'never-mind':{ th: 'ไม่เป็นไร', en: 'never mind, no problem', look: 'A laughing woman waving it off beside a spilled cup' },
+  'he-she':    { th: 'เขา', en: 'he, she', look: 'Two people talking, one pointing to a third person further away' },
+  'speak':     { th: 'พูด', en: 'speak', look: 'A man with his mouth open and sound coming out' },
+  'thai':      { th: 'ไทย', en: 'Thai', look: 'A woman with a speech bubble in the colours of the Thai flag' },
+  'english':   { th: 'อังกฤษ', en: 'English', look: 'A man with a speech bubble in the colours of the British flag' },
+  'can':       { th: 'ได้', en: 'can', look: 'A man lifting a heavy weight, with a tick' },
+  'understand':{ th: 'เข้าใจ', en: 'understand', look: 'A smiling man with a light bulb over his head' },
+  'slowly':    { th: 'ช้าๆ', en: 'slowly', look: 'A snail' },
+  'again':     { th: 'อีกครั้ง', en: 'once more', look: 'An arrow going round a speech bubble' },
+  'a-little':  { th: 'นิดหน่อย', en: 'a little', look: 'A tall glass with very little in it' },
+  'like':      { th: 'ชอบ', en: 'like', look: 'A happy woman holding a heart' },
+  'eat':       { th: 'กิน', en: 'eat', look: 'A man putting a spoon in his mouth' },
+  'drink':     { th: 'ดื่ม', en: 'drink', look: 'A woman with a glass at her lips' },
+  'spicy':     { th: 'เผ็ด', en: 'spicy', look: 'A man with a red face, his tongue out, and a flame' },
+  'coffee':    { th: 'กาแฟ', en: 'coffee', look: 'A steaming cup on a saucer' },
+  'and-you':   { th: 'แล้วคุณล่ะ', en: 'and you?', look: 'A man pointing to himself and then to the woman, with a question mark' }
 };
 // People's names: used in sentences, not counted as vocabulary.
 const NAMES = {
   'tom':  { th: 'ทอม', en: 'Tom', look: 'Tom', who: 'tom' },
   'nok':  { th: 'นก', en: 'Nok', look: 'Nok', who: 'nok' },
-  'mali': { th: 'มะลิ', en: 'Mali', look: 'Mali' }
+  'lek':  { th: 'เล็ก', en: 'Lek', look: 'Lek', who: 'lek' },
+  'mali': { th: 'มะลิ', en: 'Mali', look: 'Mali', who: 'mali' }
 };

@@ -52,8 +52,12 @@ main:focus{outline:0}
 .tile.right::after{content:"";position:absolute;inset:0;border:5px solid var(--active)}
 .tile.used{visibility:hidden}
 .tone svg+svg{width:56%;margin:10px auto}
+/* Three or four tones make two rows with a melody under each: keep them above the control bar. */
+.grid:has(.tone:nth-child(3)){width:min(100%,(100vh - 232px)/1.28)}
 .slots{display:flex;justify-content:center;gap:var(--gap)}
 .slot{flex:0 0 calc((100% - 2*var(--gap))/3);aspect-ratio:1;border:1px solid var(--line)}
+.slots:has(.slot:nth-child(4)) .slot{flex-basis:calc((100% - 3*var(--gap))/4)}
+.slots:has(.slot:nth-child(5)) .slot{flex-basis:calc((100% - 4*var(--gap))/5)}
 .slot.full{border:0}
 .meaning{min-height:calc(var(--meaning)*1.3 + 16px);padding:8px var(--edge);text-align:center;font-size:var(--meaning);line-height:1.3;text-wrap:balance}
 

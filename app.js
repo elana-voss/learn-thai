@@ -34,7 +34,7 @@ const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { cons
 const home = id => LESSONS.find(l => l.groups.flat().includes(id));
 const whoSays = id => W[id].who || (home(id) || LESSON).partner;
 const sexOf = who => (LESSON.cast[who] || LESSONS.find(l => l.cast[who]).cast[who]).voice;
-const place = front => PLACES[LESSON.place](front);
+const place = front => PLACES[LESSON.place](front, LESSON.things);
 const btn = (id, icon, label, cls = '') => `<button class="btn ${cls}" id="${id}">${icon ? ICON[icon] : ''}${label}</button>`;
 const on = (id, f) => { const e = $('#' + id); if (e) e.onclick = f; };
 const announce = t => { $('#live').textContent = t; };

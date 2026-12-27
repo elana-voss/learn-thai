@@ -3,7 +3,8 @@ const C = { ink: '#1b2a5c', gold: '#ffc629', red: '#d81e2c', teal: '#157a6e', wh
 const PEOPLE = {
   tom: { skin: '#f3c39a', shade: '#dfa577', hair: '#8a4b25', shirt: '#2b4aa0', fold: '#1f3780' },
   nok: { skin: '#dc9c68', shade: '#c17f4c', hair: '#1c1a2b', shirt: '#d81e2c', fold: '#ae1420' },
-  lek: { skin: '#c98652', shade: '#ab6b3c', hair: '#1c1a2b', shirt: '#157a6e', fold: '#0e5c53' }
+  lek: { skin: '#c98652', shade: '#ab6b3c', hair: '#1c1a2b', shirt: '#157a6e', fold: '#0e5c53' },
+  mali: { skin: '#e8b083', shade: '#cf9264', hair: '#5a2f1c', shirt: '#8557b0', fold: '#694190' }
 };
 const ARMS = { // left elbow, left hand, right elbow, right hand (as seen by the viewer)
   rest:    [-50, 62, -42, 112, 50, 62, 42, 112],
@@ -25,10 +26,10 @@ function person(who, { x = 0, y = 0, s = 1, pose = 'rest', mouth = 'smile', flip
   const arm = i => `<path d="M${i ? 30 : -30} 14Q${a[i * 4]} ${a[i * 4 + 1]} ${a[i * 4 + 2]} ${a[i * 4 + 3]}" fill="none" stroke="${i ? p.fold : p.shirt}" stroke-width="20" stroke-linecap="round"/>`;
   const hand = i => `<circle cx="${a[i * 4 + 2]}" cy="${a[i * 4 + 3]}" r="10.5" fill="${p.skin}"/>`;
   const longHair = who === 'nok';
-  const back = longHair ? `<path d="M-37-48C-42-96 42-96 37-48L41 10Q0 26-41 10Z" fill="${p.hair}"/>` : '';
+  const back = who === 'mali' ? `<path d="M-37-46C-42-94 42-94 37-46L38-22Q30-12 22-14H-22Q-30-12-38-22Z" fill="${p.hair}"/>` : longHair ? `<path d="M-37-48C-42-96 42-96 37-48L41 10Q0 26-41 10Z" fill="${p.hair}"/>` : '';
   const fringe = who === 'tom'
     ? `<path d="M-32-46C-40-90 6-98 22-82C38-80 36-56 32-46C28-62 14-64 2-66C-12-66-26-62-32-46Z" fill="${p.hair}"/>`
-    : longHair
+    : longHair || who === 'mali'
       ? `<path d="M-33-42C-38-90 38-90 33-42C30-62 18-70 4-72C-6-62-24-60-33-42Z" fill="${p.hair}"/>`
       : `<path d="M-33-50C-36-94 36-94 33-50L27-62L16-58L6-66L-6-58L-18-65L-27-58Z" fill="${p.hair}"/>`;
   const eyes = mouth === 'happy'
@@ -110,6 +111,8 @@ const PICS = {
   'drink': ['#a6d8a8', () => person('nok', { x: 92, y: 124, s: 1.15, pose: 'drink' })],
   'spicy': ['#ffe07a', () => person('tom', { x: 80, y: 134, s: 1.15, mouth: 'hot', red: true }) + `<path d="M118 112q32-34 66-22q-12 8-4 18q-14 0-10 14q-26 10-52-4z" fill="#ff8a1c"/><path d="M120 114q22-20 42-14q-8 6-2 12q-20 8-40 6z" fill="#ffd94a"/>` + thing('chilli', 160, 44, .95)],
   'coffee': ['#d9b8ee', () => `<ellipse cx="100" cy="164" rx="76" ry="16" fill="#fff"/><ellipse cx="100" cy="161" rx="52" ry="9" fill="#dcd3e6"/>` + thing('cup', 104, 122, 2.1) + `<path d="M34 176q8-16 22-8q-2 14-22 8zM150 178q4-16 20-12q2 14-20 12z" fill="#6b3a1c"/>`],
+  'and-you': ['#ff9d5c', () => person('tom', { x: 50, y: 126, s: .82, pose: 'self', mouth: 'talk' }) + person('nok', { x: 152, y: 126, s: .82 }) + `<path d="M58 34Q100 2 140 30" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M122 34l24 4l0-25" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>` + spot(100, 160, 30) + q(100, 156, .85)],
+  mali: ['#ffe07a', () => person('mali', { x: 100, y: 128, s: 1.15 })],
   tom: ['#ffe07a', () => person('tom', { x: 100, y: 128, s: 1.15 })],
   nok: ['#ffe07a', () => person('nok', { x: 100, y: 128, s: 1.15 })],
   lek: ['#ffe07a', () => person('lek', { x: 100, y: 128, s: 1.15 })]
@@ -150,7 +153,7 @@ function eatery(front, things = []) {
 }
 const sounds = (x, y, flip) => `<g class="waves" transform="translate(${x} ${y}) scale(${flip ? -1 : 1} 1)" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"><path d="M0-9q8 9 0 18"/><path d="M13-18q15 18 0 36"/></g>`;
 // Melody shapes of the Thai tones that have been needed so far.
-const MELODY = { falling: 'M10 16Q46 0 68 16T110 52', rising: 'M10 40Q46 62 70 40T110 8' };
+const MELODY = { mid: 'M10 32H110', low: 'M10 40Q50 44 110 54', high: 'M10 26Q60 24 110 8', falling: 'M10 16Q46 0 68 16T110 52', rising: 'M10 40Q46 62 70 40T110 8' };
 const contour = shape => `<svg viewBox="0 0 120 60" aria-hidden="true"><path d="${MELODY[shape]}" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>`;
 const ICON = Object.fromEntries(Object.entries({
   play: 'M7 4l13 8-13 8z', pause: 'M6 4h4v16H6zM14 4h4v16h-4z', next: 'M5 4l10 8-10 8zM16 4h3v16h-3z', stop: 'M6 6h12v12H6z'

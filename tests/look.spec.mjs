@@ -21,6 +21,17 @@ const SCREENS = {
   'your-turn': async app => { await go(app, 6, 3); await app.page.click('.eye'); await quiet(app); },
   end: async app => { await go(app, 5); await app.tap('what'); await app.jump(6); for (let i = 0; i < 5; i++) await app.page.click('#next'); }
 };
+// Lesson 2: what lesson 1 doesn't have.
+const SECOND = {
+  '2-start': async () => {},
+  '2-listen': async app => { await go(app, 1, 1); await quiet(app); },
+  '2-tones': async app => { await go(app, 3); await quiet(app); },
+  '2-say': async app => { await go(app, 4, 1); await quiet(app); },
+  '2-build': async app => { await go(app, 5, 1); await quiet(app); },
+  '2-your-turn': async app => { await go(app, 6, 1); await quiet(app); },
+  '2-story': async app => { await go(app, 7, 8); await app.page.click('.eye'); await quiet(app); },
+  '2-story-spicy': async app => { await go(app, 7, 15); await quiet(app); }
+};
 const SAVED = {
   lessons: { 'learn-thai': { v: 2, speaker: 'm', meaning: false, lessons: { lesson1: { step: 6, at: null, done: [0, 1, 2, 3, 4, 5], missed: [] }, lesson2: { step: 3, at: 2, done: [0, 1, 2], missed: [] } } } },
   'lessons-done': { 'learn-thai': { v: 2, speaker: 'm', meaning: false, lessons: { lesson1: { step: 6, at: null, done: [0, 1, 2, 3, 4, 5], missed: [] } } } }
@@ -37,17 +48,19 @@ const DUE = {
 const wrong2 = async app => app.page.evaluate(() => [...document.querySelectorAll('.pick .tile')].find(x => x.dataset.id !== 'you').click());
 const SIZES = [[320, 568], [360, 640], [390, 700], [1280, 800]];
 
-for (const [name, show] of [...Object.entries(SCREENS), ['lessons', null], ['lessons-done', null], ...Object.keys(DUE).map(k => [k, DUE[k].show || null])]) for (const [width, height] of SIZES)
+for (const [name, show] of [...Object.entries(SCREENS), ...Object.entries(SECOND), ['lessons', null], ['lessons-done', null], ...Object.keys(DUE).map(k => [k, DUE[k].show || null])]) for (const [width, height] of SIZES)
   test(`${name} at ${width}`, async ({ app }) => {
     const { page } = app;
     await page.setViewportSize({ width, height });
-    await app.open({ speed: 1, lag: 60000, second: name === 'lessons' || DUE[name]?.second, list: !show || !!DUE[name], saved: DUE[name] ? LATER : SAVED[name] });
+    await app.open({ speed: 1, lag: 60000, all: !!SECOND[name], lesson: SECOND[name] ? 2 : 1, second: name === 'lessons' || DUE[name]?.second, list: !show || !!DUE[name], saved: DUE[name] ? LATER : SAVED[name] });
     await show?.(app);
     if (!show) await expect(page.locator('#go:disabled')).toHaveCount(0);
     await page.evaluate(() => document.fonts.ready);
     const loose = await page.evaluate(() => {
       const out = [], w = document.documentElement.clientWidth;
       if (document.documentElement.scrollWidth > w) out.push('scrolls sideways');
+      const h = document.documentElement;
+      if (document.querySelector('.dock') && h.scrollHeight > h.clientHeight + 1) out.push('scrolls down by ' + (h.scrollHeight - h.clientHeight));
       for (const e of document.querySelectorAll('button, h1, h2, p:not(.sr)')) {
         const r = e.getBoundingClientRect();
         if (r.width && (r.left < -1 || r.right > w + 1)) out.push('outside: ' + (e.id || e.textContent));
