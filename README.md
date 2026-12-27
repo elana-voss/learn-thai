@@ -3,7 +3,7 @@
 Browser app for learning spoken Thai with pictures and sound. No reading, writing or grammar lessons.
 Modelled on Total Physical Response lessons. Goal: A1 listening and speaking (about 500 words in two phases).
 
-Status: lesson 1 of phase 1, as a test. The Thai wording and the recordings still need a native speaker's check.
+Status: lesson 1 of phase 1, as a test. The Thai is checked by AI only, see "Language" in `PLAN.md`.
 
 ## Run
 Open `index.html` in a browser. Nothing to install or build.

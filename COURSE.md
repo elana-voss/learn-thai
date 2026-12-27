@@ -20,7 +20,7 @@ The plan says which words a lesson has, not how they are divided into parts. Tha
 - Weekdays are one week strip with the place lit, in the Thai day colours.
 - Family is one tree with the person lit.
 
-## For the Thai speaker
+## Points to settle in the language check
 - โท for two in phone numbers; ตัว for clothes instead of อัน; เจ or มังสวิรัติ; หน้าฝน.
 - Phrases of two parts (ขอโทษ ไม่เข้าใจ; ไม่ไกล สิบนาที) are recorded with a pause.
 - Recordings to listen to first: เผ็ดครับ (tone), นี่เพื่อน (heard as มีเพื่อน), ทอม and มะลิ (names).

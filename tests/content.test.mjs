@@ -113,13 +113,13 @@ test('recordings are heard as what they should say', () => {
   const heard = JSON.parse(readFileSync('audio/heard.json', 'utf8'));
   const plain = s => s.replace(/[\s.,?!ๆ]/g, '').replaceAll('คะ', 'ค่ะ').replaceAll('มั้ย', 'ไหม').replaceAll('ชั้น', 'ฉัน');
   const distance = (a, b) => { let row = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const next = [i]; for (let j = 1; j <= b.length; j++) next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] !== b[j - 1])); row = next; } return row[b.length]; };
-  // Heard as another word, but measured and found right. Also on the Thai speaker's list in COURSE.md.
+  // Heard as another word, but measured and found right. Also listed in COURSE.md.
   const measured = { 'เผ็ดครับ': 'เพชรครับ' }; // same sounds; the recording has the low tone it should have (130 Hz against 160)
   const off = [];
   for (const [file, h] of Object.entries(heard)) {
     const want = plain(h.said), got = plain(h.heard);
     if (measured[want] === got) continue;
-    // A single syllable has too many sound-alikes to judge. Those are left to the Thai speaker.
+    // A single syllable has too many sound-alikes to judge. Their tones are measured, see "Language" in PLAN.md.
     if (want.length < 8) { if (!got) off.push(`${file} ${h.said}: nothing heard`); continue; }
     if (distance(want, got) / want.length > .34) off.push(`${file} ${h.said}: heard "${h.heard}"`);
   }
