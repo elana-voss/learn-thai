@@ -17,9 +17,9 @@ for (const lesson of [1, 2]) test(`lesson ${lesson} runs by itself from start to
   const { page } = app;
   await app.open({ all: true, lesson });
   await page.click('#begin');
-  await expect.poll(app.step, { timeout: 30000 }).toBe('New words');
+  await expect.poll(app.step, { timeout: 30000 }).toBe('New words'); // with nothing to review, that step passes by itself
   await answers(app, 'Say it');
-  await expect.poll(app.step, { timeout: 30000 }).toBe('Sentences');
+  await expect.poll(app.step, { timeout: 60000 }).toBe('Sentences');
   for (const parts of await page.evaluate(n => LESSONS[n - 1].build.map(s => s.parts), lesson)) {
     await page.waitForFunction(p => p.every(id => document.querySelector(`.grid .tile[data-id="${id}"]:not(.used)`)) && !document.querySelector('.slot.full'), parts);
     for (const id of parts) await app.tap(id);
@@ -27,7 +27,7 @@ for (const lesson of [1, 2]) test(`lesson ${lesson} runs by itself from start to
   await expect(page.locator('#all')).toBeVisible({ timeout: 30000 });
   const p = (await app.saved()).lessons['lesson' + lesson];
   const story = await page.evaluate(n => (LESSONS[n - 1].story || []).flatMap(s => s.lines.map(l => l.th)), lesson);
-  expect(p.done).toEqual(story.length ? [0, 1, 2, 3, 4, 5, 6] : [0, 1, 2, 3, 4, 5]);
+  expect(p.done).toEqual([...(lesson > 1 ? ['review'] : []), 'words', 'tones', 'say', 'build', 'dialog', 'talk', ...(story.length ? ['story'] : [])]);
   if (story.length) expect((await page.evaluate(() => said)).slice(-story.length)).toEqual(story);
   expect(p.missed).toEqual([]);
 });
@@ -35,7 +35,7 @@ for (const lesson of [1, 2]) test(`lesson ${lesson} runs by itself from start to
 test('a wrong pick waits, counts as missed and is asked again; skipping counts as nothing', async ({ app }) => {
   const { page } = app;
   await app.open();
-  await page.click('#begin'); await app.jump(2);
+  await page.click('#begin'); await app.jump('New words');
   for (let i = 0; i < 3; i++) await page.click('#next');
   await app.question();
   const missed = await app.asked(), other = await page.evaluate(m => [...document.querySelectorAll('.pick .tile')].find(x => x.dataset.id !== m).dataset.id, missed);
@@ -54,7 +54,7 @@ test('a wrong pick waits, counts as missed and is asked again; skipping counts a
 test('a mistake in a sentence counts at once', async ({ app }) => {
   const { page } = app;
   await app.open();
-  await page.click('#begin'); await app.jump(5);
+  await page.click('#begin'); await app.jump('Sentences');
   await app.tap('what');
   expect((await app.saved()).lessons.lesson1.missed).toEqual(['friend']);
 });
@@ -69,11 +69,11 @@ test('pause, resume, back and replay', async ({ app }) => {
   expect(await app.said()).toBe(1);
   await page.click('#pause');
   await expect.poll(app.said).toBe(2);
-  await app.jump(2);
+  await app.jump('Dialog');
   await page.click('#next');
   await page.click('#back'); await page.click('#back');
-  expect(await app.step()).toBe('Listen');
-  await app.jump(4);
+  expect(await app.step()).toBe('Sentences');
+  await app.jump('Say it');
   const n = await app.said();
   await expect.poll(app.said).toBeGreaterThan(n);
   const before = await app.said();
@@ -93,7 +93,7 @@ test('the lesson waits while the app is hidden', async ({ app }) => {
   await expect(page.locator('#pause')).toHaveText('Resume');
 });
 
-for (const [step, forward] of [[1, 4], [2, 5], [4, 6], [5, 2], [6, 3]]) test(`leaving step ${step} and coming back continues at the same item`, async ({ app }) => {
+for (const [step, forward] of [['Dialog', 4], ['New words', 5], ['Say it', 6], ['Sentences', 2], ['Your turn', 3]]) test(`leaving "${step}" and coming back continues at the same item`, async ({ app }) => {
   const { page } = app;
   await app.open({ speed: 1, lag: 5000 });
   await page.click('#begin'); await app.jump(step);
@@ -103,7 +103,7 @@ for (const [step, forward] of [[1, 4], [2, 5], [4, 6], [5, 2], [6, 3]]) test(`le
   await page.reload();
   await page.click('#go');
   expect((await app.saved()).lessons.lesson1.at).toEqual(at);
-  if (step !== 2 && step !== 5) expect(await screen()).toBe(before);
+  if (step !== 'New words' && step !== 'Sentences') expect(await screen()).toBe(before);
 });
 
 test('progress saved by the first version is kept', async ({ app }) => {
@@ -118,7 +118,8 @@ test('works when the browser refuses to save', async ({ app }) => {
   await app.page.addInitScript(() => { Object.defineProperty(window, 'localStorage', { get() { throw new Error('refused'); } }); });
   await app.open();
   await app.page.click('#begin');
-  await expect.poll(app.step, { timeout: 30000 }).toBe('New words');
+  await app.question();
+  expect(await app.step()).toBe('New words');
 });
 
 test('the list: what is done, what is next, and each lesson keeps its own progress', async ({ app }) => {
@@ -128,7 +129,7 @@ test('the list: what is done, what is next, and each lesson keeps its own progre
   await expect(row(1)).toHaveClass('now');
   await expect(page.locator('#go')).toHaveText('Start');
   await row(2).click(); // nothing is locked
-  await page.click('#begin'); await app.jump(4);
+  await page.click('#begin'); await app.jump('Say it');
   await page.click('.home');
   await expect(row(2)).toHaveClass('now');
   await expect(row(1)).toHaveClass('open');
@@ -141,7 +142,7 @@ test('steps that were jumped over are offered again, and only then is the lesson
   await app.open({ list: true, saved: { 'learn-thai': { v: 2, speaker: 'm', meaning: false, lessons: { lesson1: { step: 6, at: null, done: [3, 4, 5], missed: [] } } } } });
   await expect(page.locator('.list small').first()).toHaveText('3 of 6 steps done');
   await page.click('#go');
-  expect(await app.step()).toBe('Listen');
+  expect(await app.step()).toBe('New words');
 });
 
 test('a finished lesson stays marked when it is repeated', async ({ app }) => {
@@ -208,11 +209,11 @@ test('the second lesson begins with the words of the first, on the same day too,
   await page.click('#go');
   await expect(page.locator('.intro')).toContainText('It begins with 16 words from before.');
   await page.click('#begin');
-  await expect(page.locator('#stepname')).toHaveText('Review');
+  expect(await app.step()).toBe('Review'); // a step of the lesson, with its own dot
   await reply(app);
   for (let i = 0; i < 15; i++) { await app.question(); await page.click('#next'); }
-  await expect(page.locator('#stepname')).toHaveText('Listen');
-  await page.click('.home'); await page.click('.list li:nth-child(2) button');
+  expect(await app.step()).toBe('New words');
+  expect((await app.saved()).lessons.lesson2.done).toEqual(['review']);
 });
 
 test('start fresh asks first, then erases everything', async ({ app }) => {
@@ -235,7 +236,7 @@ const listenIn = page => page.evaluate(() => { window.log = []; const chime = So
 test('a sound for every right and wrong answer, never over the Thai', async ({ app }) => {
   const { page } = app;
   await app.open(); await page.click('#begin'); await listenIn(page);
-  await app.jump(3); await page.click('#next');
+  await app.jump('Tones'); await page.click('#next');
   await app.question();
   const id = await app.asked(), n = await app.said();
   await page.evaluate(() => { window.speed = 1; });
@@ -243,7 +244,7 @@ test('a sound for every right and wrong answer, never over the Thai', async ({ a
   expect(await page.evaluate(() => log)).toEqual(['wrong']);
   expect(await app.said()).toBe(n); // the Thai waits for the sound to end
   await expect.poll(() => app.said()).toBe(n + 1);
-  await app.jump(5); await page.waitForFunction(() => document.querySelector('.slots'));
+  await app.jump('Sentences'); await page.waitForFunction(() => document.querySelector('.slots'));
   await page.evaluate(() => { log.length = 0; });
   const parts = await page.evaluate(() => LESSONS[0].build[0].parts);
   await app.tap(parts[1]); for (const p of parts) await app.tap(p);
@@ -252,7 +253,7 @@ test('a sound for every right and wrong answer, never over the Thai', async ({ a
 
 test('in the dialog the right answer is said after the learner\'s turn', async ({ app }) => {
   const { page } = app;
-  await app.open(); await page.click('#begin'); await app.jump(6);
+  await app.open(); await page.click('#begin'); await app.jump('Your turn');
   await expect(page.locator('h2')).toContainText('Lesson done', { timeout: 20000 });
   const want = await page.evaluate(() => LESSONS[0].scene.flatMap(s => [s.th, s.m.th]));
   expect((await page.evaluate(() => said)).slice(-want.length)).toEqual(want);
@@ -261,9 +262,43 @@ test('in the dialog the right answer is said after the learner\'s turn', async (
 test('a longer sentence gets a longer pause', async ({ app }) => {
   const { page } = app;
   await app.open();
-  const ring = async n => { await app.jump(6); for (let i = 1; i < n; i++) await page.click('#next'); await page.waitForFunction(() => document.querySelector('.cue.run')); return page.evaluate(() => parseInt(document.querySelector('.cue').style.getPropertyValue('--t'))); };
+  const ring = async n => { await app.jump('Your turn'); for (let i = 1; i < n; i++) await page.click('#next'); await page.waitForFunction(() => document.querySelector('#guide li:nth-child(2).run')); return page.evaluate(() => parseInt(document.querySelector('#guide li:nth-child(2)').style.getPropertyValue('--t'))); };
   await page.click('#begin'); await page.evaluate(() => { window.speed = 1; });
   const long = await ring(3), short = await ring(5);
   expect(long).toBeGreaterThan(short + 500);
   expect(short).toBeGreaterThan(3000);
+});
+
+test('new words: hear it, time to repeat, hear it again; the bar shows which', async ({ app }) => {
+  const { page } = app, now = () => page.locator('#guide .now span').textContent();
+  await app.open({ speed: 1, lag: 5, length: 300 });
+  await page.click('#begin');
+  await expect(page.locator('#guide .now span')).toHaveText('Listen');
+  await expect(page.locator('#guide .now span')).toHaveText('Repeat');
+  const pause = await page.evaluate(() => parseInt(document.querySelector('#guide .now').style.getPropertyValue('--t')));
+  expect(pause).toBeGreaterThanOrEqual(2000);
+  expect(await app.said()).toBe(1);
+  await page.waitForTimeout(1500);
+  expect(await app.said()).toBe(1); // still the learner's time
+  await expect(page.locator('#guide .now span')).toHaveText('Compare');
+  expect(await app.said()).toBe(2);
+  await page.click('#pause');
+  await expect(page.locator('#guide .now')).toHaveCount(0);
+});
+
+test('every step says what to do', async ({ app }) => {
+  const { page } = app;
+  await app.open({ all: true, lesson: 2, speed: 1, lag: 5000 });
+  await page.click('#begin');
+  const want = { 'New words': 'ListenRepeatCompare', Tones: 'Listen to the melodies', 'Say it': 'ListenRepeatCompare', Sentences: 'Tap the pictures in the order you hear', Dialog: 'Just listen', 'Your turn': 'ListenAnswerCompare', Story: 'Just listen to the story' };
+  for (const [step, text] of Object.entries(want)) { await app.jump(step); await expect(page.locator('#guide')).toHaveText(text); }
+});
+
+test('progress of the version before is kept in the new order', async ({ app }) => {
+  const words = {};
+  await app.open({ all: true, list: true, saved: { 'learn-thai': { v: 3, speaker: 'm', meaning: false, words, last: 'lesson2', lessons: { lesson1: { step: 6, at: null, done: [0, 1, 2, 3, 4, 5], missed: [] }, lesson2: { step: 3, at: 2, done: [0, 1, 2], missed: [] } } } } });
+  await expect(app.page.locator('.list small').first()).toHaveText('Done');
+  await app.page.click('#go');
+  expect(await app.step()).toBe('Say it');
+  expect((await app.saved()).lessons.lesson2).toMatchObject({ at: 2, done: ['review', 'dialog', 'words', 'tones'] });
 });

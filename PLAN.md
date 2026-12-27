@@ -43,6 +43,7 @@ A plain web app without a framework: small, fast, no server. A library is used w
 | Job | Choice |
 |---|---|
 | Scheduling words | `ts-fsrs` (MIT), a fixed version stored in the repo, daily intervals only |
+| Playing sound | `howler` (MIT), a fixed version stored in the repo |
 | Offline use | `workbox-build` (MIT) |
 | Checking lesson files | `zod` (MIT), in tests only |
 | Logic tests | Node's built-in test runner |
@@ -50,7 +51,7 @@ A plain web app without a framework: small, fast, no server. A library is used w
 | Accessibility checks | `@axe-core/playwright` (MPL 2.0), in tests only |
 | Voices | Azure Speech, recorded in advance |
 
-Our own code: lesson steps, drawings, player.
+Our own code: lesson steps, drawings.
 
 - **One central word list** with permanent, unique IDs. Lessons refer to it. Without it, words can't be followed across lessons.
 - **Saved progress** has a version number, so later changes can convert old data. The app asks the browser to keep it permanently.

@@ -24,6 +24,11 @@ One line: house (goes to the lesson list), step name, dots, English.
 - English: outlined is off, filled is on.
 - The thin line at the bottom edge fills once per step and never starts over.
 
+## Instruction line
+One line of fixed height under the top bar, on every step. It says what to do now, in a few words.
+- Where the learner repeats or answers, it is a bar in three parts: Listen, Repeat (or Answer), Compare. Each part fills up while it lasts; the active part has the active colour.
+- No separate instruction screens.
+
 ## Lesson list
 - On top the one lesson to do now, with a single button that continues at the exact place. Below, all lessons by topic.
 - Marks: tick is done, active colour is the lesson to do now, hollow is not done.
@@ -32,7 +37,7 @@ One line: house (goes to the lesson list), step name, dots, English.
 - Topics without a lesson are listed under "Coming later".
 
 ## Pictures
-- Edge to edge, square, 3px apart, starting directly under the top bar.
+- Edge to edge, square, 3px apart, starting directly under the instruction line.
 - Dimmed while Thai plays, full strength when it is time to tap.
 - Right answer: frame in the active colour. Wrong pick: dimmed.
 
@@ -44,7 +49,10 @@ The voice button is the only round, filled control. It never changes size.
 |---|---|---|
 | Thai is playing | speaker | active, soft glow |
 | Can be replayed | replay arrow | black |
-| Learner's turn | speaking person, ring shows time left | active |
+| Learner's turn | speaking person | active |
+
+## Order of steps
+Review (from lesson 2 on), New words, Tones, Say it, Sentences, Dialog, Your turn, Story. The dialog comes only after its words are known.
 
 ## Story
 The last step from lesson 2 on: only listening, made of known words, in three to five scenes. People keep their place within a scene; faces, poses and things on the table change. It ends with a small joke.

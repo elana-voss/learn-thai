@@ -12,41 +12,29 @@ const Sound = (() => {
 
   const clips = typeof CLIPS === 'undefined' ? {} : CLIPS;
   const NORMAL = 0.8; // 0.8 is the app's normal rate, and the pace the clips are recorded at
-  const ready = {}, loading = {}, lengths = {};
-  let playing = null, latest = 0;
-  // Whole clips are held in memory, so playing never waits for the network.
-  function loadOne(id) {
-    return loading[id] ??= fetch('audio/' + clips[id]).then(x => x.ok ? x.blob() : null)
-      .then(b => { ready[id] = b ? URL.createObjectURL(b) : 'audio/' + clips[id]; }, () => { ready[id] = 'audio/' + clips[id]; })
-      .then(() => soon(measure(id), 1500));
-  }
-  const measure = id => new Promise(done => {
-    const a = new Audio();
-    a.preload = 'metadata';
-    a.onloadedmetadata = () => { if (isFinite(a.duration)) lengths[id] = a.duration * 1000; done(); };
-    a.onerror = done;
-    a.src = ready[id];
-  });
-  // How long a line takes to say, in ms. Taken from its recording, or guessed from its letters if there is none.
-  const length = (th, sex) => lengths[`${sex}|${th}`] || 400 + th.replace(/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E ]/g, '').length * 95;
 
-  // Short sounds for right (two bright notes up) and wrong (one soft low note).
-  let tones = null;
-  function chime(right) {
-    try {
-      tones ??= new (window.AudioContext || window.webkitAudioContext)();
-      if (tones.state !== 'running') tones.resume().catch(() => {});
-      for (const [at, hz, long] of right ? [[0, 784, .1], [.09, 1175, .2]] : [[0, 208, .26]]) {
-        const o = tones.createOscillator(), g = tones.createGain(), t = tones.currentTime + at;
-        o.type = right ? 'sine' : 'triangle'; o.frequency.value = hz;
-        g.gain.setValueAtTime(0, t);
-        g.gain.linearRampToValueAtTime(right ? .16 : .24, t + .012);
-        g.gain.exponentialRampToValueAtTime(.001, t + long);
-        o.connect(g).connect(tones.destination);
-        o.start(t); o.stop(t + long + .02);
-      }
-    } catch {} // no sound output: the picture frame still shows it
-  }
+  // Recordings are played by Howler: fully decoded in memory, on the browser's own sound thread.
+  // A larger buffer keeps the sound smooth while a phone is busy drawing. The output stays open between
+  // clips, because opening it again can swallow the first syllable.
+  const Context = window.AudioContext;
+  if (Context) window.AudioContext = class extends Context { constructor(o) { super({ latencyHint: 'playback', ...o }); } };
+  Howler.autoSuspend = false;
+  const session = type => { try { navigator.audioSession.type = type; } catch {} }; // iPhone: play despite the silent switch
+  session('playback');
+
+  const ready = {}, loading = {}, slow = {};
+  let playing = null, latest = 0;
+  const open = (src, more) => new Promise(done => {
+    const h = new Howl({ src: [src], onload: () => done(h), onloaderror: () => done(null), ...more });
+  });
+  const loadOne = id => loading[id] ??= open('audio/' + clips[id]).then(h => { if (h) ready[id] = h; else delete loading[id]; });
+  // How long a line takes to say, in ms. Taken from its recording, or guessed from its letters if there is none.
+  const length = (th, sex) => ready[`${sex}|${th}`]?.duration() * 1000 || 400 + th.replace(/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E ]/g, '').length * 95;
+
+  // Short sounds for right and wrong.
+  const chimes = { true: new Howl({ src: ['sounds/right.mp3'] }), false: new Howl({ src: ['sounds/wrong.mp3'] }) };
+  const chime = right => { chimes[!!right].play(); };
+
   const soon = (work, ms) => Promise.race([work, new Promise(r => setTimeout(r, ms))]);
   const load = lines => soon(Promise.all(lines.map(l => l.join('|')).filter(id => clips[id]).map(loadOne)), 10000);
   const voice = () => voices.length ? 'device' : claudeVoice ? 'claude' : synth ? 'untested' : 'none';
@@ -57,7 +45,7 @@ const Sound = (() => {
   const begin = () => { const f = started; started = null; f?.(); };
   function stop() {
     started = null; latest++;
-    if (playing) { playing = null; player.pause(); }
+    if (playing) { const p = playing; playing = null; p.howl.stop(p.id); }
     synth?.cancel();
     try { claudeVoice?.stop(); } catch {}
     current = null;
@@ -68,29 +56,32 @@ const Sound = (() => {
     stop();
     const id = `${sex}|${th}`, me = latest;
     if (clips[id] && !ready[id]) { await soon(loadOne(id), 5000); if (me !== latest) return; }
-    const src = ready[id];
-    if (src && await playClip(src, rate / NORMAL, onstart)) return;
+    let howl = ready[id];
+    // Slower needs the browser's stretching player, which keeps the pitch.
+    if (howl && rate < NORMAL) { howl = await (slow[id] ??= open('audio/' + clips[id], { html5: true, rate: rate / NORMAL })) || howl; if (me !== latest) return; }
+    if (howl && await playClip(howl, onstart)) return;
     return speak(th, { sex, rate, onstart });
   }
-  // One player for everything: phones only let a player start by itself after a tap has started it once.
-  const player = new Audio();
   // True when the clip was played or stopped on purpose, false when it could not be played.
-  function playClip(src, speed, onstart) {
+  function playClip(howl, onstart) {
     return new Promise(resolve => {
-      const me = playing = {};
-      const done = ok => { if (finish === end) finish = null; resolve(ok); };
-      const end = () => done(true);
-      finish = end;
-      const mine = f => () => { if (playing === me) f(); };
-      player.onplaying = mine(() => { player.onplaying = null; onstart?.(); });
-      player.onended = mine(end);
-      player.onerror = mine(() => done(false));
-      // Stopped by something else, such as a phone call: tell the app instead of hanging.
-      player.onpause = mine(() => { if (!player.ended) api.onInterrupt?.(); });
-      player.src = src;
-      player.defaultPlaybackRate = player.playbackRate = speed;
-      player.play().catch(() => done(playing !== me));
+      wake();
+      const id = howl.play(), me = playing = { howl, id };
+      const end = ok => { if (finish === stopped) finish = null; if (playing === me) playing = null; resolve(ok); };
+      const stopped = () => end(true);
+      finish = stopped;
+      howl.once('play', () => { if (playing === me) onstart?.(); }, id);
+      howl.once('end', stopped, id);
+      howl.once('playerror', () => end(playing !== me), id);
     });
+  }
+  // A phone call or another app can take the sound away: tell the app instead of hanging, and wake up at the next clip.
+  let watched = null;
+  function wake() {
+    const c = Howler.ctx;
+    if (!c) return;
+    if (watched !== c) { watched = c; c.addEventListener('statechange', () => { if (c.state !== 'running' && playing) api.onInterrupt?.(); }); }
+    if (c.state !== 'running') c.resume().catch(() => {});
   }
   function speak(th, { sex, rate, onstart }) {
     return new Promise(resolve => {
@@ -118,24 +109,27 @@ const Sound = (() => {
     });
   }
 
-  let rec = null, stream = null, clip = null;
+  let rec = null, stream = null, own = null;
   const canRecord = () => !!(navigator.mediaDevices?.getUserMedia && window.MediaRecorder);
   async function record() {
     stop();
+    session('play-and-record');
     stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     const bits = [];
     rec = new MediaRecorder(stream);
     rec.ondataavailable = e => bits.push(e.data);
     rec.ended = new Promise(r => { rec.onstop = () => {
-      if (clip) URL.revokeObjectURL(clip);
-      clip = URL.createObjectURL(new Blob(bits, { type: rec.mimeType }));
+      const type = rec.mimeType, url = URL.createObjectURL(new Blob(bits, { type }));
+      const format = [/mp4|aac/.test(type) ? 'mp4' : /ogg/.test(type) ? 'ogg' : 'webm'];
+      own = open(url, { format }).then(h => h || open(url, { format, html5: true }));
+      session('playback');
       stream.getTracks().forEach(t => t.stop());
       rec = null; r();
     }; });
     rec.start();
   }
   async function stopRecording() { if (rec) { const e = rec.ended; if (rec.state !== 'inactive') rec.stop(); await e; } }
-  const playRecording = () => { stop(); return playClip(clip, 1); };
+  const playRecording = async () => { stop(); const me = latest, howl = await own; if (howl && me === latest) await playClip(howl); };
   const quiet = () => { stop(); if (rec) stopRecording(); };
   const api = { say, load, length, chime, stop: quiet, engine, canRecord, record, stopRecording, playRecording };
   return api;

@@ -10,27 +10,27 @@ const wrong = async app => {
 };
 const SCREENS = {
   start: async () => {},
-  listen: async app => { await go(app, 1, 1); await quiet(app); },
-  word: async app => { await go(app, 2); await quiet(app); },
-  question: async app => { await go(app, 2, 3); await quiet(app); },
-  answered: async app => { await go(app, 2, 3); await wrong(app); await app.page.mouse.move(0, 0); },
-  tones: async app => { await go(app, 3); await quiet(app); },
-  'say-word': async app => { await go(app, 4); await quiet(app); },
-  'say-sentence': async app => { await go(app, 4, 5); await app.page.click('.eye'); await quiet(app); },
-  build: async app => { await go(app, 5); await quiet(app); },
-  'your-turn': async app => { await go(app, 6, 3); await app.page.click('.eye'); await quiet(app); },
-  end: async app => { await go(app, 5); await app.tap('what'); await app.jump(6); for (let i = 0; i < 5; i++) await app.page.click('#next'); }
+  listen: async app => { await go(app, 'Dialog', 1); await quiet(app); },
+  word: async app => { await go(app, 'New words'); await quiet(app); },
+  question: async app => { await go(app, 'New words', 3); await quiet(app); },
+  answered: async app => { await go(app, 'New words', 3); await wrong(app); await app.page.mouse.move(0, 0); },
+  tones: async app => { await go(app, 'Tones'); await quiet(app); },
+  'say-word': async app => { await go(app, 'Say it'); await quiet(app); },
+  'say-sentence': async app => { await go(app, 'Say it', 5); await app.page.click('.eye'); await quiet(app); },
+  build: async app => { await go(app, 'Sentences'); await quiet(app); },
+  'your-turn': async app => { await go(app, 'Your turn', 3); await app.page.click('.eye'); await quiet(app); },
+  end: async app => { await go(app, 'Sentences'); await app.tap('what'); await app.jump('Your turn'); for (let i = 0; i < 5; i++) await app.page.click('#next'); }
 };
 // Lesson 2: what lesson 1 doesn't have.
 const SECOND = {
   '2-start': async () => {},
-  '2-listen': async app => { await go(app, 1, 1); await quiet(app); },
-  '2-tones': async app => { await go(app, 3); await quiet(app); },
-  '2-say': async app => { await go(app, 4, 1); await quiet(app); },
-  '2-build': async app => { await go(app, 5, 1); await quiet(app); },
-  '2-your-turn': async app => { await go(app, 6, 1); await quiet(app); },
-  '2-story': async app => { await go(app, 7, 8); await app.page.click('.eye'); await quiet(app); },
-  '2-story-spicy': async app => { await go(app, 7, 15); await quiet(app); }
+  '2-listen': async app => { await go(app, 'Dialog', 1); await quiet(app); },
+  '2-tones': async app => { await go(app, 'Tones'); await quiet(app); },
+  '2-say': async app => { await go(app, 'Say it', 1); await quiet(app); },
+  '2-build': async app => { await go(app, 'Sentences', 1); await quiet(app); },
+  '2-your-turn': async app => { await go(app, 'Your turn', 1); await quiet(app); },
+  '2-story': async app => { await go(app, 'Story', 8); await app.page.click('.eye'); await quiet(app); },
+  '2-story-spicy': async app => { await go(app, 'Story', 15); await quiet(app); }
 };
 const SAVED = {
   lessons: { 'learn-thai': { v: 2, speaker: 'm', meaning: false, lessons: { lesson1: { step: 6, at: null, done: [0, 1, 2, 3, 4, 5], missed: [] }, lesson2: { step: 3, at: 2, done: [0, 1, 2], missed: [] } } } },

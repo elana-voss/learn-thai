@@ -2,30 +2,47 @@
 const $ = s => document.querySelector(s);
 const stage = $('#stage'), road = $('#road');
 const W = { ...WORDS, ...NAMES };
-const REVIEW = 9; // the review is a screen of its own, not a step
-const STEPS = ['Listen', 'New words', 'Tones', 'Say it', 'Sentences', 'Your turn', 'Story'];
-const stepsOf = l => l.story ? STEPS : STEPS.slice(0, 6); // the story comes last, and lesson 1 has none
+/* The steps of a lesson. Progress is stored under these names, so the order can change. */
+const STEP = {
+  review: ['Review', at => review()], words: ['New words', at => words(at)], tones: ['Tones', at => tones()], say: ['Say it', at => speak(at)],
+  build: ['Sentences', at => build(at)], dialog: ['Dialog', at => listen(at)], talk: ['Your turn', at => talk(at)], story: ['Story', at => story(at)]
+};
+// Lesson 1 has nothing to review and no story.
+const stepsOf = l => Object.keys(STEP).filter(k => k === 'review' ? l !== LESSONS[0] : k !== 'story' || l.story);
+const END = 'end';
 
 /* Saved progress. Raise the version and convert here whenever the shape changes. */
 const KEY = 'learn-thai';
-const S = Object.assign({ v: 3, speaker: 'm', meaning: false, lessons: {} }, load());
+const S = Object.assign({ v: 4, speaker: 'm', meaning: false, lessons: {} }, load());
 function load() {
   try {
     const now = JSON.parse(localStorage.getItem(KEY));
     if (now) return now;
     const old = JSON.parse(localStorage.getItem('learn-thai:lesson1')); // version 1 knew one lesson only
-    if (old) return { speaker: old.speaker, meaning: old.meaning, lessons: { lesson1: { step: old.lastStep || 0, at: null, done: old.done || [], missed: [] } } };
+    if (old) return { v: 1, speaker: old.speaker, meaning: old.meaning, lessons: { lesson1: { step: old.lastStep || 0, at: null, done: old.done || [], missed: [] } } };
   } catch {}
   return {};
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} }
 if (!S.words) { // version 2 had no word memory: start it with the words already taught
-  S.words = {}; S.v = 3;
+  S.words = {};
   Memory.use(S.words, save);
   for (const l of LESSONS) if (S.lessons[l.id]?.done.includes(1)) Memory.teach(l.groups.flat(), S.lessons[l.id].missed);
 }
 Memory.use(S.words, save);
-let LESSON, P, here = -1; // the open lesson, its progress, the step on screen (-1 = its start)
+if (S.v < 4) { // versions 2 and 3 stored the steps as numbers, in another order
+  const OLD = ['dialog', 'words', 'tones', 'say', 'build', 'talk', 'story'];
+  LESSONS.forEach((l, i) => {
+    const p = S.lessons[l.id];
+    if (!p || typeof p.done[0] === 'string') return;
+    const all = l.story ? 7 : 6;
+    p.step = p.step >= all ? END : p.step === 0 && !p.done.length ? null : OLD[p.step];
+    if (!p.step) p.at = null;
+    p.done = [...(i && p.done.length ? ['review'] : []), ...p.done.map(n => OLD[n])];
+  });
+  S.v = 4;
+}
+let LESSON, P, here = null, alone = false; // the open lesson, its progress, the step on screen (null = none), a review outside a lesson
 const keep = at => { P.at = at; save(); }; // the exact place within a step
 
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -41,21 +58,30 @@ const announce = t => { $('#live').textContent = t; };
 /* One quiet bar for the whole step. It never starts over within a step. */
 const bar = part => { $('#bar i').style.width = part * 100 + '%'; };
 const caption = '<p class="meaning" id="meaning"></p>';
+/* The line above the content says what to do now. Where the learner repeats or answers, it is a bar in three parts
+   that fill up while they last. */
+const line = $('#guide');
+function guide(text) { line.hidden = !text; line.innerHTML = text ? `<p>${text}</p>` : ''; }
+function phases(...names) { line.hidden = false; line.innerHTML = `<ol>${names.map(n => `<li><span>${n}</span><i></i></li>`).join('')}</ol>`; }
+function phase(n, ms) {
+  line.querySelectorAll('li').forEach((li, i) => {
+    li.className = i < n ? 'past' : '';
+    if (i === n) { li.style.setProperty('--t', ms + 'ms'); void li.offsetWidth; li.className = 'now' + (ms ? ' run' : ''); }
+  });
+}
 
 /* The dock is the same on every step: Back, a side action, the voice button, Pause, Next.
    The voice button always repeats the last thing said. Its icon: a speaker while Thai is heard,
    a replay arrow once it can be repeated, a speaking person when it is the learner's turn. */
 const key = (id, icon, label) => `<button class="key" id="${id}"><i>${ICON[icon]}</i><span>${label}</span></button>`;
-const dock = side => `<div class="dock">${key('back', 'back', 'Back')}${side || '<span></span>'}<button class="cue" id="cue" aria-label="Hear again"><i>${ICON.ear}</i><svg class="ring" viewBox="0 0 90 90" aria-hidden="true"><circle cx="45" cy="45" r="41" pathLength="100"/></svg></button>${key('pause', 'pause', 'Pause')}${key('next', 'next', 'Next')}</div>`;
-function cue(is, ms) {
+const dock = side => `<div class="dock">${key('back', 'back', 'Back')}${side || '<span></span>'}<button class="cue" id="cue" aria-label="Hear again"><i>${ICON.ear}</i></button>${key('pause', 'pause', 'Pause')}${key('next', 'next', 'Next')}</div>`;
+function cue(is) {
   const e = $('#cue'); if (!e) return;
   if (e.dataset.is !== is) {
     e.firstChild.innerHTML = ICON[{ listen: 'ear', idle: 'again', say: 'talk' }[is]];
     e.setAttribute('aria-label', is === 'say' ? 'Your turn to speak. Hear again' : 'Hear again');
   }
   e.dataset.is = is;
-  e.classList.remove('run');
-  if (ms) { e.style.setProperty('--t', ms + 'ms'); void e.offsetWidth; e.classList.add('run'); }
 }
 /* Pictures are dimmed until it is time to tap them. */
 const hold = yes => $('.grid')?.classList.toggle('held', yes);
@@ -78,7 +104,7 @@ function nav({ back, next, again, resume }) {
     else pauseNow();
   });
 }
-function pauseNow() { if (paused || !$('#pause')) return; setPaused(true); hush(); cue('idle'); }
+function pauseNow() { if (paused || !$('#pause')) return; setPaused(true); hush(); cue('idle'); phase(-1); }
 /* The lesson waits when the app is hidden or something else, such as a call, stops the sound. */
 document.addEventListener('visibilitychange', () => { if (document.hidden) pauseNow(); });
 Sound.onInterrupt = pauseNow;
@@ -96,53 +122,67 @@ function showMeaning() { const m = $('#meaning'); if (m) m.textContent = S.meani
 
 /* Speak, keep the cue true to the sound, then hand over. Resolves false if something newer took over. */
 let turn = 0;
-async function voice(th, who, { rate, then = ['idle'], started } = {}) {
+async function voice(th, who, { rate, then = 'idle', started } = {}) {
   const me = ++turn;
   hold(true);
   await Sound.say(th, { sex: sexOf(who), rate, onstart: () => { if (me === turn) { cue('listen'); started?.(); } } });
   if (me !== turn) return false;
-  cue(...then);
+  cue(then);
   hold(false);
   return true;
+}
+/* Hear it, speak, hear it again. The three parts of the bar run along. */
+async function turns(ask, reply, { think, started, heard, before } = {}) {
+  const long = l => Sound.length(l.th, sexOf(l.who)), ms = speakTime(reply, reply.who, think);
+  const ok = await voice(ask.th, ask.who, { then: 'say', started: () => { phase(0, long(ask)); started?.(); } });
+  heard?.();
+  if (!ok) return false;
+  phase(1, ms);
+  if (!await after(ms)) return false;
+  before?.();
+  return await voice(reply.th, reply.who, { started: () => phase(2, long(reply)) }) && after(1000);
 }
 const word = (id, o) => voice(W[id].th, whoSays(id), o);
 function hush() { turn++; Sound.stop(); }
 
 function drawRoad() {
-  road.hidden = here < 0;
-  const at = Math.min(here, stepsOf(LESSON).length - 1);
+  road.hidden = !here;
+  const steps = stepsOf(LESSON), at = here === END ? steps.length - 1 : steps.indexOf(here);
   if (road.dataset.of !== LESSON.id) {
     road.dataset.of = LESSON.id;
-    road.innerHTML = `<button class="home" aria-label="All lessons">${ICON.home}</button><p id="stepname"></p><nav class="stops" aria-label="Lesson steps">${stepsOf(LESSON).map(s => `<button aria-label="${s}" title="${s}"></button>`).join('')}</nav><button class="eye" aria-label="Show English"><span>English</span></button><div id="bar"><i></i></div>`;
+    road.innerHTML = `<button class="home" aria-label="All lessons">${ICON.home}</button><p id="stepname"></p><nav class="stops" aria-label="Lesson steps">${steps.map(s => `<button aria-label="${STEP[s][0]}" title="${STEP[s][0]}"></button>`).join('')}</nav><button class="eye" aria-label="Show English"><span>English</span></button><div id="bar"><i></i></div>`;
     road.querySelector('.home').onclick = list;
-    road.querySelectorAll('.stops button').forEach((b, i) => { b.onclick = () => go(i); });
+    road.querySelectorAll('.stops button').forEach((b, i) => { b.onclick = () => go(steps[i]); });
     const eye = road.querySelector('.eye');
     const paint = () => eye.setAttribute('aria-pressed', S.meaning);
     eye.onclick = () => { S.meaning = !S.meaning; save(); paint(); showMeaning(); };
     paint();
   }
   road.querySelectorAll('.stops button').forEach((b, i) => {
-    b.classList.toggle('done', P.done.includes(i));
+    b.classList.toggle('done', P.done.includes(steps[i]));
     i === at ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current');
   });
-  road.querySelector('.stops').hidden = here === REVIEW;
-  $('#stepname').textContent = $('#stepname').title = here === REVIEW ? 'Review' : STEPS[at];
+  road.querySelector('.stops').hidden = alone;
+  $('#stepname').textContent = $('#stepname').title = STEP[here === END ? steps.at(-1) : here]?.[0] || '';
 }
 function go(step, at = null) {
   hush();
   english = '';
-  here = step;
-  if (step >= 0) { P.step = step; P.at = at; }
-  save(); drawRoad();
-  step >= stepsOf(LESSON).length ? finish() : [start, listen, words, tones, speak, build, talk, story][step + 1](at);
-  announce(stepsOf(LESSON)[step] || LESSON.title);
+  here = step; alone = false;
+  if (step) { P.step = step; P.at = at; }
+  guide(''); save(); drawRoad();
+  if (!step) start(); else if (step === END) finish(); else STEP[step][1](at);
+  if (here !== step) return; // a review with nothing to ask went straight on
+  announce(step && step !== END ? `${STEP[step][0]}. ${line.textContent}` : LESSON.title);
   stage.focus({ preventScroll: true });
   scrollTo(0, 0);
 }
-function complete(step) {
-  if (!P.done.includes(step)) P.done.push(step);
-  if (step === 1) Memory.teach(LESSON.groups.flat(), P.missed);
-  go(step + 1);
+const beside = n => { const all = stepsOf(LESSON), i = all.indexOf(here) + n; return i < 0 ? null : all[i] || END; };
+const back = () => go(beside(-1));
+function complete() {
+  if (!P.done.includes(here)) P.done.push(here);
+  if (here === 'words') Memory.teach(LESSON.groups.flat(), P.missed);
+  go(beside(1));
 }
 function miss(id) { if (WORDS[id] && !P.missed.includes(id)) P.missed.push(id); Memory.miss(id); save(); }
 
@@ -150,16 +190,17 @@ function miss(id) { if (WORDS[id] && !P.missed.includes(id)) P.missed.push(id); 
 function stepLines(i) {
   const line = l => [sexOf(l.who || LESSON.partner), l.th], word = id => [sexOf(whoSays(id)), W[id].th];
   const words = LESSON.groups.flat(), me = S.speaker, mine = l => [sexOf(LESSON.learner[me].who), l.th];
-  const steps = [
-    () => LESSON.dialogue.map(line),
-    () => [...words.map(word), ...Object.values(LESSON.intros || {}).flat().map(line)],
-    () => LESSON.tones.map(t => line(W[t.id])).concat(LESSON.tones.map(t => [sexOf(LESSON.partner), W[t.id].th])),
-    () => [...words.map(word), ...LESSON.sentences.map(line)],
-    () => LESSON.build.map(line),
-    () => LESSON.scene.flatMap(s => [line(s), mine(s[me])]),
-    () => storyLines(LESSON).map(line)
-  ];
-  return i === undefined ? steps.flatMap(f => f()) : steps[i]();
+  const steps = {
+    review: () => dueHere().map(word),
+    words: () => [...words.map(word), ...Object.values(LESSON.intros || {}).flat().map(line)],
+    tones: () => LESSON.tones.map(t => line(W[t.id])).concat(LESSON.tones.map(t => [sexOf(LESSON.partner), W[t.id].th])),
+    say: () => [...words.map(word), ...LESSON.sentences.map(line)],
+    build: () => LESSON.build.map(line),
+    dialog: () => LESSON.dialogue.map(line),
+    talk: () => LESSON.scene.flatMap(s => [line(s), mine(s[me])]),
+    story: () => storyLines(LESSON).map(line)
+  };
+  return i ? steps[i]() : Object.values(steps).flatMap(f => f());
 }
 
 /* The list of lessons: the one to do now on top, then all of them. Nothing is locked. */
@@ -168,17 +209,21 @@ const isDone = l => S.lessons[l.id]?.done.length >= stepsOf(l).length;
 const current = () => LESSONS.find(l => l.id === S.last && !isDone(l)) || LESSONS.find(l => !isDone(l));
 function pickLesson(lesson) {
   LESSON = lesson;
-  P = S.lessons[lesson.id] ??= { step: 0, at: null, done: [], missed: [] };
+  P = S.lessons[lesson.id] ??= { step: null, at: null, done: [], missed: [] };
 }
 /* Where to go on: the exact place, or the first step that was jumped over. Null if there is nothing to go on with. */
 function openAt() {
-  if (P.step < stepsOf(LESSON).length) return P.step || P.at ? [P.step, P.at] : null;
-  const left = stepsOf(LESSON).findIndex((s, i) => !P.done.includes(i));
-  return left < 0 ? null : [left, null];
+  const steps = stepsOf(LESSON);
+  if (steps.includes(P.step)) return P.step !== steps[0] || P.at ? [P.step, P.at] : null;
+  if (P.step !== END) return null;
+  const left = steps.find(s => !P.done.includes(s) && (s !== 'review' || dueHere().length));
+  return left ? [left, null] : null;
 }
-function open(lesson) { pickLesson(lesson); S.last = lesson.id; go(-1); }
+/* Words from earlier lessons to ask at the start of this one. */
+const dueHere = () => Memory.due({ lesson: true }).filter(id => home(id) !== LESSON).slice(0, Memory.MOST);
+function open(lesson) { pickLesson(lesson); S.last = lesson.id; go(null); }
 function list() {
-  hush(); here = -1; road.hidden = true;
+  hush(); here = null; guide(''); road.hidden = true;
   const now = current(), due = Memory.due().length, first = due > Memory.MOST || !now, topics = COURSE.filter(t => LESSONS.some(l => l.topic === t)), coming = COURSE.filter(t => !topics.includes(t));
   pickLesson(now || LESSONS.at(-1));
   const from = now && openAt(), steps = (n, l) => `${n} of ${stepsOf(l).length} steps done`;
@@ -200,7 +245,7 @@ function list() {
   if (now) {
     if (from) loadThen('go', from[0], () => { S.last = now.id; go(...from); }); else on('go', () => open(now));
   }
-  if (due) on('review', () => review(null));
+  if (due) on('review', reviewAlone);
   on('fresh', startFresh);
   announce('All lessons');
   stage.focus({ preventScroll: true }); scrollTo(0, 0);
@@ -228,33 +273,33 @@ function startFresh() {
   });
 }
 
-/* Review: words from earlier lessons that are due, hear one and tap its picture.
-   Opens a lesson, or stands alone when then is null. Every answer is saved at once, so it can be left at any time. */
-function review(then) {
-  hush(); english = ''; here = REVIEW;
-  const ids = Memory.due({ lesson: !!then }).filter(id => !then || home(id) !== LESSON).slice(0, Memory.MOST);
+/* Review: words from earlier lessons that are due, hear one and tap its picture. The first step of a lesson,
+   or alone from the list. Every answer is saved at once, so it can be left at any time. */
+function reviewAlone() { hush(); english = ''; here = 'review'; alone = true; drawRoad(); announce('Review'); scrollTo(0, 0); review(); }
+function review() {
+  const ids = alone ? Memory.due().slice(0, Memory.MOST) : dueHere();
+  if (!ids.length) { complete(); return; }
   const queue = [...ids], missed = [], known = Object.keys(S.words);
-  drawRoad(); announce('Review'); scrollTo(0, 0);
   function show(i) {
-    if (i >= queue.length) { then ? then() : end(); return; }
+    if (i >= queue.length) { alone ? end() : complete(); return; }
     bar(i / queue.length);
     const id = queue[i], again = missed.includes(id);
     // Pictures from the same lesson are the most useful wrong answers.
     const others = shuffle(known.filter(x => x !== id)).sort((a, b) => (home(b) === home(id)) - (home(a) === home(id))).slice(0, 3);
-    pick(id, shuffle([id, ...others]), { back: () => i ? show(i - 1) : then ? go(-1) : list() }, ok => {
+    pick(id, shuffle([id, ...others]), { back: () => i ? show(i - 1) : alone ? list() : back() }, ok => {
       if (ok !== null && !again) Memory.answer(id, ok);
       if (ok === false && !again) { missed.push(id); queue.splice(Math.min(i + 4, queue.length), 0, id); }
       show(i + 1);
     });
   }
   function end() {
-    bar(1);
+    bar(1); guide('');
     const left = Memory.due().length;
     stage.innerHTML = `<div class="lead col"><h2>${missed.length ? 'Review done. Hear these once more.' : 'Review done.'}</h2></div>
     <div class="grid small sheet">${missed.slice(0, 9).map(x => `<button class="tile" data-id="${x}" aria-label="${W[x].en}">${pic(x)}</button>`).join('')}</div>
     <div class="end">${left ? btn('more', 'again', `Review ${Math.min(left, Memory.MOST)} more`, 'plain') : ''}${btn('all', '', 'All lessons')}</div>`;
     stage.querySelectorAll('.tile').forEach(b => { b.onclick = () => word(b.dataset.id); });
-    on('all', list); on('more', () => review(null));
+    on('all', list); on('more', reviewAlone);
   }
   Sound.load(ids.map(id => [sexOf(whoSays(id)), W[id].th]));
   show(0);
@@ -269,7 +314,7 @@ function loadThen(id, step, f) {
 
 /* Start */
 function start() {
-  const from = openAt(), fromBefore = from || isDone(LESSON) ? 0 : Math.min(Memory.MOST, Memory.due({ lesson: true }).filter(id => home(id) !== LESSON).length);
+  const from = openAt(), first = stepsOf(LESSON)[0], fromBefore = from || first !== 'review' ? 0 : dueHere().length;
   stage.innerHTML = `<div class="start"><div class="scene">${place(person(LESSON.right, { x: 270, y: 268, s: 1.15, pose: 'wai' }) + person(LESSON.left, { x: 128, y: 268, s: 1.15, pose: 'wai' }))}</div>
   <div class="intro col"><button class="all" id="all">All lessons</button><h1>${LESSON.title}</h1><p>You will hear only Thai. The pictures show what it means, and the English button adds a translation. Tap a dot at the top to jump ahead.</p>
   <div class="who" role="group" aria-label="Who are you?">
@@ -285,8 +330,8 @@ function start() {
     S.speaker = b.dataset.s; save(); mark();
     const me = LESSON.learner[S.speaker]; Sound.say(me.hello, { sex: sexOf(me.who) });
   }; });
-  loadThen('begin', from ? from[0] : 0, () => { if (!from) P.missed = []; fromBefore ? review(() => go(0)) : go(...(from || [0])); });
-  on('skip', () => go(0));
+  loadThen('begin', from ? from[0] : first, () => { if (!from) P.missed = []; go(...(from || [first])); });
+  on('skip', () => { here = 'review'; complete(); });
   const check = () => {
     const e = Sound.engine(), n = $('#note');
     if (!n) return;
@@ -301,7 +346,9 @@ function start() {
 }
 
 /* Lines played one after the other over a picture. Used for the opening dialog and the story. */
-function tell(step, lines, draw, at, gap, toBack) {
+function tell(text, lines, draw, at, gap) {
+  const step = here;
+  guide(text);
   let slow = false, n = Math.min(at || 0, lines.length - 1);
   stage.innerHTML = `<div class="scene" id="pic">${draw(lines[n])}</div>${caption}${dock(key('slow', 'slow', 'Slower'))}`;
   const still = () => { const p = $('#pic'); if (p && here === step) p.innerHTML = draw(lines[Math.min(n, lines.length - 1)]); };
@@ -309,25 +356,25 @@ function tell(step, lines, draw, at, gap, toBack) {
     for (; n < lines.length; n++) {
       const l = lines[n];
       bar(n / lines.length); keep(n);
-      if (!await voice(l.th, l.who, { rate: slow ? .68 : .8, then: ['listen'], started: () => { $('#pic').innerHTML = draw(l, true); mean(l.en); } })) { still(); return; }
+      if (!await voice(l.th, l.who, { rate: slow ? .68 : .8, then: 'listen', started: () => { $('#pic').innerHTML = draw(l, true); mean(l.en); } })) { still(); return; }
       still();
       if (!await after(slow ? gap * 2 : gap)) return;
     }
-    if (await after(700)) complete(step);
+    if (await after(700)) complete();
   }
   nav({
-    back: () => { if (!n && toBack) toBack(); else { n = Math.max(0, n - 1); play(); } },
-    next: () => { if (++n < lines.length) play(); else complete(step); },
+    back: () => { if (n) { n--; play(); } else back(); },
+    next: () => { if (++n < lines.length) play(); else complete(); },
     again: play
   });
   on('slow', e => { slow = !slow; e.currentTarget.setAttribute('aria-pressed', slow); setPaused(false); hush(); play(); });
   play();
 }
 
-/* 1 Listen */
+/* Dialog: only listening. By now its words are known. */
 function listen(at) {
   const { left, right, guest } = LESSON;
-  tell(0, LESSON.dialogue, (l, talking) => {
+  tell('Just listen', LESSON.dialogue, (l, talking) => {
     const three = l?.guest, says = who => talking && l.who === who;
     const one = (who, at) => person(who, { y: 268, s: 1.15, pose: says(who) ? l.pose : 'rest', mouth: says(who) ? 'talk' : 'smile', ...at });
     return place((three ? person(guest, { x: 344, y: 282, s: .92 }) : '') +
@@ -340,14 +387,14 @@ function listen(at) {
    change a face (faces), show a thing (add) or be told by someone who is not in the picture (off). */
 const storyLines = l => (l.story || []).flatMap(scene => scene.lines.map(line => ({ ...line, scene })));
 function story(at) {
-  tell(6, storyLines(LESSON), (l, talking) => {
+  tell('Just listen to the story', storyLines(LESSON), (l, talking) => {
     const people = l.scene.people.map(p => {
       const says = talking && l.who === p.who && !l.off, x = p.x, y = p.y || 268, s = p.s || 1;
       return person(p.who, { ...p, y, s, pose: says && l.pose || l.poses?.[p.who] || p.pose || 'rest', mouth: says ? 'talk' : l.faces?.[p.who] || p.mouth || 'smile' }) +
         (says ? sounds(x + (p.flip ? -42 : 42) * s, y - 46 * s, p.flip) : '');
     }).join('');
     return PLACES[l.scene.place](people, (l.scene.things || []).concat(l.add || []));
-  }, at, 900, () => go(5));
+  }, at, 900);
 }
 
 /* 2 New words */
@@ -367,15 +414,17 @@ function words(at) {
     mean(W[id].en);
     const next = () => i + 1 < G[g].length ? present(g, i + 1) : quiz(g);
     const big = $('.big');
+    const it = { th: W[id].th, who: whoSays(id) };
     const play = async () => {
+      if (acts.length) guide('Watch and listen');
       for (const a of acts) {
-        if (!await voice(a.th, a.who, { then: ['listen'], started: () => { big.innerHTML = duo(a, LESSON.left, LESSON.right); mean(a.en); } }) || !await after(900)) return;
+        if (!await voice(a.th, a.who, { then: 'listen', started: () => { big.innerHTML = duo(a, LESSON.left, LESSON.right); mean(a.en); } }) || !await after(900)) return;
       }
       big.innerHTML = pic(id); mean(W[id].en);
-      if (!acts.length && (!await word(id, { then: ['listen'] }) || !await after(900))) return;
-      if (await word(id) && await after(900)) next();
+      phases('Listen', 'Repeat', 'Compare');
+      if (await turns(it, it)) next();
     };
-    nav({ back: () => i ? present(g, i - 1) : g ? present(g - 1, G[g - 1].length - 1) : go(0), next, again: play });
+    nav({ back: () => i ? present(g, i - 1) : g ? present(g - 1, G[g - 1].length - 1) : back(), next, again: play });
     play();
   }
   function quiz(g, left, was) {
@@ -384,7 +433,7 @@ function words(at) {
     const queue = left || [...shuffle(group), ...older];
     let done = was || 0;
     (function round() {
-      if (!queue.length) { if (g + 1 < G.length) present(g + 1, 0); else complete(1); return; }
+      if (!queue.length) { if (g + 1 < G.length) present(g + 1, 0); else complete(); return; }
       step(g, group.length + done); keep({ g, left: [...queue], was: done });
       const id = queue.shift();
       asked[id] = performance.now();
@@ -402,9 +451,10 @@ function words(at) {
    A right answer moves on by itself. A wrong one stays until Next. */
 function pick(id, ids, { back, tile = pic, who = whoSays(id) }, done) {
   let answer = null;
+  guide('Tap the picture you hear');
   stage.innerHTML = `<div class="work"><div class="grid pick">${ids.map(x => `<button class="tile ${tile === pic ? '' : 'tone'}" data-id="${x}" aria-label="${W[x].look}">${tile(x)}</button>`).join('')}</div>${caption}</div>${dock()}`;
   mean('');
-  const say = () => voice(W[id].th, who, { then: ['idle'] });
+  const say = () => voice(W[id].th, who, { then: 'idle' });
   nav({ back, next: () => done(answer), again: say, resume: () => answer ? done(true) : say() });
   stage.querySelectorAll('.tile').forEach(b => { b.onclick = async () => {
     if (answer !== null) return;
@@ -416,7 +466,7 @@ function pick(id, ids, { back, tile = pic, who = whoSays(id) }, done) {
     announce(answer ? 'Right' : `It was: ${W[id].en}`);
     mean(W[id].en);
     if (answer) { cue('idle'); hold(false); if (await after(S.meaning ? 1200 : 650)) done(true); }
-    else { ready(true); if (await after(CHIME)) say(); }
+    else { ready(true); guide('This is the right one. Tap Next.'); if (await after(CHIME)) say(); }
   }; });
   say();
 }
@@ -426,18 +476,18 @@ function tones() {
   const melody = Object.fromEntries(LESSON.tones.map(x => [x.id, x.melody])), ids = Object.keys(melody);
   const tile = x => pic(x) + contour(melody[x]);
   function intro() {
-    bar(0);
+    bar(0); guide('Listen to the melodies');
     stage.innerHTML = `<div class="work"><div class="grid">${ids.map(x => `<button class="tile tone" data-id="${x}" aria-label="${W[x].en}">${tile(x)}</button>`).join('')}</div>${caption}</div>${dock()}`;
     const one = id => {
       stage.querySelectorAll('.tile').forEach(b => b.classList.toggle('now', b.dataset.id === id));
       mean(W[id].en);
-      return voice(W[id].th, LESSON.partner, { then: ['listen'] });
+      return voice(W[id].th, LESSON.partner, { then: 'listen' });
     };
     const play = async () => {
       for (const id of [...ids, ...ids]) if (!await one(id) || !await after(700)) return;
       rounds();
     };
-    nav({ back: () => go(1), next: rounds, again: play });
+    nav({ back, next: rounds, again: play });
     stage.querySelectorAll('.tile').forEach(b => { b.onclick = async () => {
       setPaused(false); hush();
       if (await one(b.dataset.id) && await after(4000)) rounds();
@@ -449,7 +499,7 @@ function tones() {
     const NEED = 3, order = shuffle(ids);
     let right = 0, best = 0, n = 0;
     (function round() {
-      if (right === NEED || n === 8) { complete(2); return; }
+      if (right === NEED || n === 8) { complete(); return; }
       bar(best / NEED);
       const id = n < order.length ? order[n] : shuffle(ids)[0];
       n++;
@@ -474,14 +524,11 @@ function speak(at) {
     bar(i / items.length); keep(i);
     stage.innerHTML = `<div class="work">${x.pics.length > 1 ? `<div class="slots">${x.pics.map(p => `<div class="slot full">${pic(p)}</div>`).join('')}</div>` : `<div class="big">${pic(x.pics[0])}</div>`}${caption}</div>${dock(mic ? key('rec', 'mic', 'Record') : '')}`;
     mean(x.en);
-    const next = () => i + 1 < items.length ? show(i + 1) : complete(3);
-    const ms = speakTime(x, x.who);
+    const next = () => i + 1 < items.length ? show(i + 1) : complete();
     const say = then => voice(x.th, x.who, { then });
-    const play = async () => {
-      if (!await say(['say', ms]) || !await after(ms)) return;
-      if (await say(['idle']) && await after(800)) next();
-    };
-    nav({ back: () => i ? show(i - 1) : go(2), next, again: play });
+    const play = async () => { if (await turns(x, x)) next(); };
+    phases('Listen', 'Repeat', 'Compare');
+    nav({ back: () => i ? show(i - 1) : back(), next, again: play });
     on('rec', () => { setPaused(false); recordMe(x, say); });
     play();
   }
@@ -499,10 +546,11 @@ function speak(at) {
     }
     b.disabled = false;
     if (old() || me !== turn) { Sound.stopRecording(); return; }
-    cue('say');
+    cue('say'); phase(1);
     b.classList.add('live'); face('stop', 'Stop');
     const compare = async () => {
-      if (!await say(['say']) || old()) return;
+      phase(2);
+      if (!await say('say') || old()) return;
       const now = turn; await Sound.playRecording();
       if (!old() && now === turn) { cue('idle'); ready(true); }
     };
@@ -524,16 +572,17 @@ function build(from) {
     const s = all[n];
     const extra = shuffle(LESSON.groups.flat().filter(x => !s.parts.includes(x) && !LESSON.notAsExtra.includes(x))).slice(0, 6 - s.parts.length);
     let at = 0, wrong = 0;
+    guide('Tap the pictures in the order you hear');
     bar(n / all.length); keep(n);
     stage.innerHTML = `<div class="work"><div class="slots">${s.parts.map(() => '<div class="slot"></div>').join('')}</div>${caption}
     <div class="grid small">${shuffle([...s.parts, ...extra]).map(x => `<button class="tile" data-id="${x}" aria-label="${W[x].look}">${pic(x)}</button>`).join('')}</div></div>${dock()}`;
     mean(s.en);
-    const next = () => n + 1 < all.length ? show(n + 1) : complete(4);
+    const next = () => n + 1 < all.length ? show(n + 1) : complete();
     const full = () => at === s.parts.length;
     const say = async () => {
-      if (await voice(s.th, s.who, { then: ['idle'] }) && full() && await after(1000)) next();
+      if (await voice(s.th, s.who, { then: 'idle' }) && full() && await after(1000)) next();
     };
-    nav({ back: () => n ? show(n - 1) : go(3), next, again: say });
+    nav({ back: () => n ? show(n - 1) : back(), next, again: say });
     stage.querySelectorAll('.tile').forEach(b => { b.onclick = () => {
       if (full()) return;
       if (paused) setPaused(false);
@@ -566,26 +615,16 @@ function talk(at) {
       person(host, { x: s.show ? 146 : 200, y: 262, s: 1.3, pose: talking || s.show ? s.pose : 'rest', mouth: talking ? 'talk' : 'smile' }) + (talking ? sounds(s.show ? 200 : 254, 206) : ''));
     stage.innerHTML = `<div class="scene" id="pic">${draw()}</div>${caption}${dock(key('answer', 'talk', 'Example'))}`;
     const picture = $('#pic'), still = () => { picture.innerHTML = draw(); };
-    const next = () => i + 1 < LESSON.scene.length ? show(i + 1) : complete(5);
+    const next = () => i + 1 < LESSON.scene.length ? show(i + 1) : complete();
     // The learner speaks, then hears the right answer, as in "Say it".
-    const answer = async ms => {
-      if (!await after(ms)) return;
-      mean(mine.en);
-      if (await voice(mine.th, self) && await after(1000)) next();
-    };
+    const reply = { th: mine.th, who: self }, before = () => mean(mine.en);
     const ask = async () => {
       mean(s.en);
-      const ms = speakTime(mine, self, true);
-      const ok = await voice(s.th, host, { then: ['say', ms], started: () => { picture.innerHTML = draw(true); } });
-      still();
-      if (ok) answer(ms);
+      if (await turns({ th: s.th, who: host }, reply, { think: true, before, heard: still, started: () => { picture.innerHTML = draw(true); } })) next();
     };
-    nav({ back: () => i ? show(i - 1) : go(4), next, again: ask });
-    on('answer', async () => {
-      setPaused(false); hush(); mean(mine.en);
-      const ms = speakTime(mine, self);
-      if (await voice(mine.th, self, { then: ['say', ms] })) answer(ms);
-    });
+    phases('Listen', 'Answer', 'Compare');
+    nav({ back: () => i ? show(i - 1) : back(), next, again: ask });
+    on('answer', async () => { setPaused(false); hush(); before(); if (await turns(reply, reply)) next(); });
     ask();
   }
   show(Math.min(at || 0, LESSON.scene.length - 1));

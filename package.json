@@ -12,6 +12,7 @@
     "@axe-core/playwright": "4.12.1",
     "@playwright/test": "1.63.0",
     "esbuild": "0.28.2",
+    "howler": "2.2.4",
     "ts-fsrs": "6.0.1",
     "zod": "4.6.7"
   }

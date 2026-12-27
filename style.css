@@ -38,6 +38,17 @@ main:focus{outline:0}
 #bar i{display:block;width:0;height:100%;background:var(--soft);transition:width .3s}
 
 /* Pictures: edge to edge, no corners, a hairline of paper between them. */
+/* What to do now: one line, or three parts that fill up while they last. Always the same height. */
+#guide{flex:none;height:44px;padding-inline:var(--edge);display:grid;align-items:center;border-bottom:1px solid var(--line)}
+#guide[hidden]{display:none}
+#guide p{text-align:center}
+#guide ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;max-width:480px;justify-self:center;text-align:center;font-size:var(--small);color:var(--soft)}
+#guide li i{display:block;height:4px;margin-top:3px;background:linear-gradient(var(--soft) 0 0) no-repeat left/0 100% var(--line)}
+#guide .past i{background-size:100% 100%}
+#guide .now{color:var(--active);font-weight:600}
+#guide .now i{background-image:linear-gradient(var(--active) 0 0)}
+#guide .run i{animation:fill var(--t) linear forwards}
+@keyframes fill{to{background-size:100% 100%}}
 .scene{flex:1;display:flex;flex-direction:column;min-height:200px}
 .street{display:block;width:100%;flex:1 1 0;min-height:0}
 .work{flex:1;display:flex;flex-direction:column}
@@ -53,7 +64,7 @@ main:focus{outline:0}
 .tile.used{visibility:hidden}
 .tone svg+svg{width:56%;margin:10px auto}
 /* Three or four tones make two rows with a melody under each: keep them above the control bar. */
-.grid:has(.tone:nth-child(3)){width:min(100%,(100vh - 232px)/1.28)}
+.grid:has(.tone:nth-child(3)){width:min(100%,(100vh - 276px)/1.28)}
 .slots{display:flex;justify-content:center;gap:var(--gap)}
 .slot{flex:0 0 calc((100% - 2*var(--gap))/3);aspect-ratio:1;border:1px solid var(--line)}
 .slots:has(.slot:nth-child(4)) .slot{flex-basis:calc((100% - 3*var(--gap))/4)}
@@ -73,11 +84,6 @@ main:focus{outline:0}
 .cue i::after{content:"";position:absolute;inset:-8px;border-radius:50%;background:var(--active);opacity:0;z-index:-1}
 .cue[data-is=listen] i::after{opacity:.25;animation:glow .7s infinite alternate}
 @keyframes glow{from{opacity:.1}to{opacity:.35}}
-.ring{position:absolute;inset:4px;width:76px;height:76px;transform:rotate(-90deg);opacity:0}
-.ring circle{fill:none;stroke:var(--active);stroke-width:4;stroke-dasharray:100}
-.cue.run .ring{opacity:1}
-.cue.run .ring circle{animation:drain var(--t) linear forwards}
-@keyframes drain{to{stroke-dashoffset:100}}
 .waves path{animation:wave .7s infinite alternate}.waves path+path{animation-delay:.2s}
 @keyframes wave{from{opacity:.25}to{opacity:1}}
 

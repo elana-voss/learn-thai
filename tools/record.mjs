@@ -6,7 +6,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 
 const VOICES = { m: 'th-TH-NiwatNeural', f: 'th-TH-PremwadeeNeural' };
 const RATE = '-15%'; // stronger slowing makes the voice jitter
-const PAUSE = '300ms'; // between two parts of a line. The space after ๆ is only spelling.
+const PAUSE = '300ms'; // between two parts of a line. The voice adds more, so longer silences are cut (see trim). The space after ๆ is only spelling.
 const withPauses = th => th.replace(/(?<!ๆ) /g, `<break time="${PAUSE}"/>`);
 const TAKE = 3; // raise this to record every clip again
 const REGIONS = ['westeurope', 'northeurope', 'germanywestcentral', 'swedencentral', 'francecentral', 'switzerlandnorth', 'switzerlandwest', 'norwayeast', 'uksouth', 'ukwest', 'italynorth',
@@ -54,7 +54,7 @@ async function record(region, key, { th, sex }) {
 // Azure pads its clips with silence. Without it the app answers at once.
 function trim(wav) {
   const edge = keep => `silenceremove=start_periods=1:start_threshold=-58dB:start_silence=${keep},areverse`;
-  return execFileSync('ffmpeg', ['-loglevel', 'error', '-i', 'pipe:0', '-af', `${edge(0.08)},${edge(0.2)}`, '-b:a', '96k', '-f', 'mp3', 'pipe:1'], { input: wav, maxBuffer: 1 << 26 });
+  return execFileSync('ffmpeg', ['-loglevel', 'error', '-i', 'pipe:0', '-af', `${edge(0.08)},${edge(0.2)},silenceremove=stop_periods=-1:stop_duration=0.4:stop_threshold=-45dB`, '-b:a', '96k', '-f', 'mp3', 'pipe:1'], { input: wav, maxBuffer: 1 << 26 });
 }
 
 // Speech recognition listens to each new clip, so that cut-off or wrong recordings are noticed.
@@ -79,7 +79,7 @@ if (process.argv[1]?.endsWith('record.mjs')) {
   const clips = {}, heard = existsSync('audio/heard.json') ? JSON.parse(readFileSync('audio/heard.json', 'utf8')) : {};
   let region, made = 0;
   for (const [id, line] of all) {
-    const file = `${line.sex}-${createHash('sha256').update([line.th, VOICES[line.sex], RATE, TAKE, ...(withPauses(line.th) !== line.th ? [PAUSE] : [])].join('|')).digest('hex').slice(0, 10)}.mp3`;
+    const file = `${line.sex}-${createHash('sha256').update([line.th, VOICES[line.sex], RATE, TAKE, ...(withPauses(line.th) !== line.th ? [PAUSE, 'cut'] : [])].join('|')).digest('hex').slice(0, 10)}.mp3`;
     clips[id] = file;
     const have = existsSync('audio/' + file);
     if (have && heard[file]?.heard) continue;
