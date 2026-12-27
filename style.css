@@ -119,5 +119,6 @@ dialog p{margin:6px 0 16px}
 .list ul li{padding:3px 0}
 .end .all{display:block;margin:8px auto 0}
 .end{padding:14px var(--edge) max(14px,env(safe-area-inset-bottom));width:100%;max-width:480px;margin-inline:auto}
+@media(max-width:350px){#road{padding-inline:8px;column-gap:4px}#stepname{font-size:var(--small)}.eye span{font-size:0}.eye span::after{content:"EN";font-size:var(--small)}}
 @media(max-height:640px){:root{--sheet:min(100%,56vh)}.start .scene{min-height:150px}.who svg{height:80px}}
 @media(prefers-reduced-motion:reduce){#bar i,.tile{transition:none}.waves path,.cue i::after{animation:none!important}}

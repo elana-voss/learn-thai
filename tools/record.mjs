@@ -6,6 +6,8 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 
 const VOICES = { m: 'th-TH-NiwatNeural', f: 'th-TH-PremwadeeNeural' };
 const RATE = '-15%'; // stronger slowing makes the voice jitter
+const PAUSE = '300ms'; // between two parts of a line. The space after ๆ is only spelling.
+const withPauses = th => th.replace(/(?<!ๆ) /g, `<break time="${PAUSE}"/>`);
 const TAKE = 3; // raise this to record every clip again
 const REGIONS = ['westeurope', 'northeurope', 'germanywestcentral', 'swedencentral', 'francecentral', 'switzerlandnorth', 'switzerlandwest', 'norwayeast', 'uksouth', 'ukwest', 'italynorth',
   'southeastasia', 'eastasia', 'japaneast', 'japanwest', 'koreacentral', 'centralindia', 'australiaeast', 'eastus', 'eastus2', 'westus', 'westus2', 'westus3', 'centralus', 'northcentralus',
@@ -38,7 +40,7 @@ async function findRegion(key) {
   throw new Error('The key was not accepted in any known region.');
 }
 async function record(region, key, { th, sex }) {
-  const body = `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="th-TH"><voice name="${VOICES[sex]}"><prosody rate="${RATE}">${th}</prosody></voice></speak>`;
+  const body = `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="th-TH"><voice name="${VOICES[sex]}"><prosody rate="${RATE}">${withPauses(th)}</prosody></voice></speak>`;
   for (let i = 0; i < 6; i++) {
     const r = await fetch(`https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`, { method: 'POST', body,
       headers: { 'Ocp-Apim-Subscription-Key': key, 'Content-Type': 'application/ssml+xml', 'X-Microsoft-OutputFormat': 'riff-24khz-16bit-mono-pcm', 'User-Agent': 'learn-thai' } });
@@ -77,7 +79,7 @@ if (process.argv[1]?.endsWith('record.mjs')) {
   const clips = {}, heard = existsSync('audio/heard.json') ? JSON.parse(readFileSync('audio/heard.json', 'utf8')) : {};
   let region, made = 0;
   for (const [id, line] of all) {
-    const file = `${line.sex}-${createHash('sha256').update([line.th, VOICES[line.sex], RATE, TAKE].join('|')).digest('hex').slice(0, 10)}.mp3`;
+    const file = `${line.sex}-${createHash('sha256').update([line.th, VOICES[line.sex], RATE, TAKE, ...(withPauses(line.th) !== line.th ? [PAUSE] : [])].join('|')).digest('hex').slice(0, 10)}.mp3`;
     clips[id] = file;
     const have = existsSync('audio/' + file);
     if (have && heard[file]?.heard) continue;

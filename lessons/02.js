@@ -125,7 +125,7 @@ LESSONS.push({
       people: [{ who: 'tom', x: 88, red: true, mouth: 'hot' }, { who: 'nok', x: 200, flip: true, mouth: 'flat' }, { who: 'lek', x: 312, flip: true, mouth: 'happy' }],
       things: [['hotbowl', 88, 370], ['bowl', 200, 370], ['hotbowl', 312, 370]],
       lines: [
-        { who: 'tom', th: 'เผ็ด เผ็ด', en: 'Spicy! Spicy!', parts: ['spicy', 'spicy'], pose: 'fan' },
+        { who: 'tom', th: 'เผ็ดครับ', en: 'Spicy!', parts: ['spicy', 'polite-m'], pose: 'fan' },
         { who: 'nok', th: 'คุณสบายดีไหมคะ', en: 'Are you all right?', parts: ['you', 'fine', 'question', 'polite-f'], pose: 'give', poses: { tom: 'fan' } },
         { who: 'tom', th: 'พูดไม่ได้ครับ', en: "I can't speak.", parts: ['speak', 'not', 'can', 'polite-m'], pose: 'fan' },
         { who: 'lek', th: 'ดื่มกาแฟไหมครับ', en: 'Would you like some coffee?', parts: ['drink', 'coffee', 'question', 'polite-m'], pose: 'give', add: [['cup', 146, 366]] }
