@@ -59,7 +59,7 @@ test('recording yourself plays the original, then you', async ({ page, context }
 
 test('slower keeps the pitch and still plays', async ({ page }) => {
   await watch(page); await open(page);
-  await page.click('#begin'); await page.click('.stops [aria-label="Dialog"]');
+  await page.click('#begin'); await page.click('.stops [aria-label="Dialog"]'); await page.click('[data-s=m]');
   await page.click('#slow');
   await expect.poll(() => page.evaluate(() => plays.some(p => !p.memory && p.lag > 0)), { timeout: 10000 }).toBe(true);
   expect(await page.evaluate(() => spoken)).toEqual([]);

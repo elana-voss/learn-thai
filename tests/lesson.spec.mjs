@@ -4,6 +4,7 @@ import { expect, test } from './help.mjs';
 const play = async app => {
   for (let i = 0; i < 6000 && !await app.page.locator('#all').count(); i++) {
     await app.page.evaluate(() => {
+      document.querySelector('.who button')?.click();
       const last = said.at(-1), grid = document.querySelector('.grid:not(.held)');
       if (!grid || document.querySelector('.pick .tile.right')) return;
       let id;
@@ -54,12 +55,17 @@ test('each word is heard, tapped and said before the next one comes', async ({ a
   await expect(page.locator('#guide')).toContainText('Watch and listen'); // the next word, with its scene
 });
 
-test('a man taps the words only women say, but does not repeat them', async ({ app }) => {
+test('nobody is asked who they are at the start; the part to play is chosen before the dialog', async ({ app }) => {
   const { page } = app;
-  await app.open({ speed: 5 });
-  await page.click('#begin'); await page.click('#next'); await page.click('#next'); await page.click('#next'); // hello
-  await page.click('#next'); await page.click('#next'); await page.click('#next'); // khrap
-  await expect(page.locator('#guide li')).toHaveText(['Listen', 'Tap'], { timeout: 15000 });
+  await app.open();
+  await expect(page.locator('[data-s]')).toHaveCount(0);
+  await page.click('#begin');
+  await page.click('.stops [aria-label="Dialog"]');
+  await expect(page.locator('#guide')).toHaveText('Who do you want to play?');
+  await page.click('[data-s=f]');
+  await expect(page.locator('h2')).toContainText('Lesson done', { timeout: 20000 });
+  const want = await page.evaluate(() => LESSONS[0].scene.flatMap(s => [s.th, s.f.th]));
+  expect(await page.evaluate(() => said.filter((x, i) => i))).toEqual([...want, ...want]); // heard once, then played
 });
 
 test('a wrong pick waits, counts as missed and is asked again; skipping counts as nothing', async ({ app }) => {
@@ -138,9 +144,9 @@ for (const [step, forward] of [['Part 1', 5], ['Part 3', 8], ['Dialog', 4], ['Yo
 test('from the first version, the settings and the learned words are kept; the rebuilt lesson starts again', async ({ app }) => {
   await app.open({ saved: { 'learn-thai:lesson1': { step: 3, speaker: 'f', done: [0, 1, 2], missed: ['what'], meaning: true, lastStep: 3 } } });
   await expect(app.page.locator('#begin')).toHaveText('Start the lesson');
-  await expect(app.page.locator('[data-s=f]')).toHaveAttribute('aria-pressed', 'true');
   await app.page.click('#begin');
   expect(await app.step()).toBe('Part 1');
+  expect((await app.saved()).speaker).toBe('f');
   expect(Object.keys((await app.saved()).words)).toHaveLength(16);
 });
 

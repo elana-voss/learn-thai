@@ -22,15 +22,15 @@ LESSONS.push({
     ['fine', 'question', 'thanks'],
     ['yes', 'not']
   ],
-  // m and f: what the learner says as a man or as a woman.
+  // m and f: the same sentence as a man and as a woman says it. Both are built where the words differ;
+  // after that Tom and Mali take turns, so that no sentence comes twice.
   flow: [
     [{ m: { th: 'สวัสดีครับ', en: 'Hello.', parts: ['hello', 'polite-m'] }, f: { th: 'สวัสดีค่ะ', en: 'Hello.', parts: ['hello', 'polite-f'] } }],
     [{ m: { th: 'ผมชื่อทอมครับ', en: 'My name is Tom.', parts: ['i-m', 'name', 'tom', 'polite-m'] }, f: { th: 'ฉันชื่อมะลิค่ะ', en: 'My name is Mali.', parts: ['i-f', 'name', 'mali', 'polite-f'] } }],
-    [{ m: { th: 'คุณชื่ออะไรครับ', en: 'What is your name?', parts: ['you', 'name', 'what', 'polite-m'] }, f: { th: 'คุณชื่ออะไรคะ', en: 'What is your name?', parts: ['you', 'name', 'what', 'polite-f'] } }],
-    [{ m: { th: 'นี่ใครครับ', en: 'Who is this?', parts: ['this', 'who', 'polite-m'] }, f: { th: 'นี่ใครคะ', en: 'Who is this?', parts: ['this', 'who', 'polite-f'] } },
-      { m: { th: 'นี่เพื่อนครับ', en: 'This is a friend.', parts: ['this', 'friend', 'polite-m'] }, f: { th: 'นี่เพื่อนค่ะ', en: 'This is a friend.', parts: ['this', 'friend', 'polite-f'] } }],
-    [{ m: { th: 'คุณสบายดีไหมครับ', en: 'How are you?', parts: ['you', 'fine', 'question', 'polite-m'] }, f: { th: 'คุณสบายดีไหมคะ', en: 'How are you?', parts: ['you', 'fine', 'question', 'polite-f'] } }],
-    [{ m: { th: 'ไม่ใช่ครับ', en: "No, that's not right.", parts: ['not', 'yes', 'polite-m'] }, f: { th: 'ไม่ใช่ค่ะ', en: "No, that's not right.", parts: ['not', 'yes', 'polite-f'] } }]
+    [{ who: 'mali', th: 'คุณชื่ออะไรคะ', en: 'What is your name?', parts: ['you', 'name', 'what', 'polite-f'] }],
+    [{ who: 'tom', th: 'นี่ใครครับ', en: 'Who is this?', parts: ['this', 'who', 'polite-m'] }, { who: 'mali', th: 'นี่เพื่อนค่ะ', en: 'This is a friend.', parts: ['this', 'friend', 'polite-f'] }],
+    [{ who: 'tom', th: 'คุณสบายดีไหมครับ', en: 'How are you?', parts: ['you', 'fine', 'question', 'polite-m'] }],
+    [{ who: 'mali', th: 'ไม่ใช่ค่ะ', en: "No, that's not right.", parts: ['not', 'yes', 'polite-f'] }]
   ],
   // Words that need a short scene before their picture makes sense. react = the listener's face.
   intros: {

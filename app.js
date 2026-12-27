@@ -15,7 +15,7 @@ const nameOf = step => partOf(step) >= 0 ? `Part ${partOf(step) + 1}` : STEP[ste
 
 /* Saved progress. Raise the version and convert here whenever the shape changes. */
 const KEY = 'learn-thai';
-const S = Object.assign({ v: 5, speaker: 'm', meaning: false, lessons: {} }, load());
+const S = Object.assign({ v: 6, speaker: 'm', meaning: false, lessons: {} }, load());
 function load() {
   try {
     const now = JSON.parse(localStorage.getItem(KEY));
@@ -47,6 +47,7 @@ if (S.v < 5) { // lesson 1 was rebuilt: it starts again, the word memory stays
   if (S.lessons.lesson1) { S.lessons.lesson1 = { step: null, at: null, done: [], missed: [] }; S.last = 'lesson1'; }
   S.v = 5;
 }
+if (S.v < 6) { if (S.lessons.lesson1) S.lessons.lesson1.at = null; S.v = 6; } // its sentences changed
 let LESSON, P, here = null, alone = false; // the open lesson, its progress, the step on screen (null = none), a review outside a lesson
 const keep = at => { P.at = at; save(); }; // the exact place within a step
 
@@ -195,11 +196,12 @@ function miss(id) { if (WORDS[id] && !P.missed.includes(id)) P.missed.push(id); 
 /* What each step can say, so that it is loaded before the step begins. Without a step: the whole lesson. */
 function stepLines(i) {
   const line = l => [sexOf(l.who || LESSON.partner), l.th], word = id => [sexOf(whoSays(id)), W[id].th];
-  const words = LESSON.groups.flat(), me = S.speaker, mine = l => [sexOf(LESSON.learner[me].who), l.th];
+  const words = LESSON.groups.flat();
   if (LESSON.flow) {
-    const own = x => x.m ? mine(x[me]) : line(x), scene = () => LESSON.scene.flatMap(s => [line(s), mine(s[me])]);
+    const both = x => x.m ? ['m', 'f'].map(k => [sexOf(LESSON.learner[k].who), x[k].th]) : [line(x)];
+    const scene = () => LESSON.scene.flatMap(s => [line(s), ...both(s)]);
     const lines = k => partOf(k) < 0 ? scene() : [...LESSON.groups[partOf(k)].map(word), ...LESSON.groups[partOf(k)].flatMap(id => LESSON.intros?.[id] || []).map(line),
-      ...LESSON.flow[partOf(k)].map(own), ...LESSON.tones.map(t => [sexOf(LESSON.partner), W[t.id].th])];
+      ...LESSON.flow[partOf(k)].flatMap(both), ...LESSON.tones.map(t => [sexOf(LESSON.partner), W[t.id].th])];
     return i ? lines(i) : stepsOf(LESSON).flatMap(lines);
   }
   const steps = {
@@ -209,7 +211,7 @@ function stepLines(i) {
     say: () => [...words.map(word), ...LESSON.sentences.map(line)],
     build: () => LESSON.build.map(line),
     dialog: () => LESSON.dialogue.map(line),
-    talk: () => LESSON.scene.flatMap(s => [line(s), mine(s[me])]),
+    talk: () => LESSON.scene.flatMap(s => [line(s), ...['m', 'f'].map(k => [sexOf(LESSON.learner[k].who), s[k].th])]),
     story: () => storyLines(LESSON).map(line)
   };
   return i ? steps[i]() : Object.values(steps).flatMap(f => f());
@@ -329,19 +331,10 @@ function start() {
   const from = openAt(), first = stepsOf(LESSON)[0], fromBefore = from || first !== 'review' ? 0 : dueHere().length;
   stage.innerHTML = `<div class="start"><div class="scene">${place(person(LESSON.right, { x: 270, y: 268, s: 1.15, pose: 'wai' }) + person(LESSON.left, { x: 128, y: 268, s: 1.15, pose: 'wai' }))}</div>
   <div class="intro col"><button class="all" id="all">All lessons</button><h1>${LESSON.title}</h1><p>You will hear only Thai. The pictures show what it means, and the English button adds a translation. Tap a dot at the top to jump ahead.</p>
-  <div class="who" role="group" aria-label="Who are you?">
-  <button data-s="m"><svg viewBox="0 0 200 104" preserveAspectRatio="xMidYMid slice"><path fill="#e9ecee" d="M-200 0h600v104h-600z"/>${person(LESSON.learner.m.who, { x: 100, y: 92 })}</svg><span>I’m a man</span></button>
-  <button data-s="f"><svg viewBox="0 0 200 104" preserveAspectRatio="xMidYMid slice"><path fill="#e9ecee" d="M-200 0h600v104h-600z"/>${person(LESSON.learner.f.who, { x: 100, y: 92 })}</svg><span>I’m a woman</span></button></div>
   <p class="note" id="note" hidden></p>
   ${btn('begin', 'play', from ? 'Continue the lesson' : 'Start the lesson')}
   ${fromBefore ? `<p>It begins with ${count(fromBefore)} from before. <button class="all" id="skip">Skip them</button></p>` : ''}</div></div>`;
-  const mark = () => stage.querySelectorAll('[data-s]').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === S.speaker));
-  mark();
   on('all', list);
-  stage.querySelectorAll('[data-s]').forEach(b => { b.onclick = () => {
-    S.speaker = b.dataset.s; save(); mark();
-    const me = LESSON.learner[S.speaker]; Sound.say(me.hello, { sex: sexOf(me.who) });
-  }; });
   loadThen('begin', from ? from[0] : first, () => { if (!from) P.missed = []; go(...(from || [first])); });
   on('skip', () => { here = 'review'; complete(); });
   const check = () => {
@@ -351,7 +344,7 @@ function start() {
     if (n.hidden) return;
     n.textContent = e === 'none'
       ? 'There is no sound here. Open this page in Chrome or Safari to hear the Thai.'
-      : 'No Thai voice was found. Tap a person above to test the sound. If you hear nothing, add Thai in your device’s text-to-speech settings.';
+      : 'No Thai voice was found. Add Thai in your device’s text-to-speech settings.';
     wait(1500).then(check);
   };
   wait(1500).then(check);
@@ -383,8 +376,20 @@ function tell(text, lines, draw, at, gap) {
   play();
 }
 
+/* Before the role play: whose part to play. */
+function choose(then) {
+  const { m, f } = LESSON.learner, face = who => `${pic(who)}<span>${W[who].en}</span>`;
+  guide('Who do you want to play?');
+  stage.innerHTML = `<div class="work"><div class="who" role="group" aria-label="Who do you want to play?"><button data-s="m">${face(m.who)}</button><button data-s="f">${face(f.who)}</button></div>${caption}</div>${dock()}`;
+  mean('');
+  stage.querySelectorAll('[data-s]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.s === S.speaker); b.onclick = () => { hush(); S.speaker = b.dataset.s; save(); then(); }; });
+  nav({ back, next: then, again: () => voice(LESSON.learner[S.speaker].hello, LESSON.learner[S.speaker].who) });
+  cue('idle');
+}
+
 /* Dialog: only listening. By now its words are known. */
 function listen(at) {
+  if (LESSON.flow && at === null) { choose(() => listen(0)); return; }
   const me = S.speaker, self = LESSON.learner[me].who, { flow, partner } = LESSON;
   const left = flow ? self : LESSON.left, right = flow ? partner : LESSON.right, guest = LESSON.guest;
   // In a lesson with a flow it is the learner's own dialog: first heard, then played.
@@ -415,14 +420,13 @@ function story(at) {
 /* A part of the flow: 2-3 words. Each word is heard, tapped and said before the next one comes.
    Then the words come mixed with an older one, and go straight into a sentence that is built and said. */
 function part(n, at) {
-  const set = LESSON.groups[n], before = LESSON.groups.slice(0, n).flat(), known = [...before, ...set], me = S.speaker;
-  const notMine = id => id.endsWith(me === 'm' ? '-f' : '-m'); // words that only the other sex says: understood, not repeated
-  const own = x => x.m ? { ...x[me], who: LESSON.learner[me].who } : x;
+  const set = LESSON.groups[n], before = LESSON.groups.slice(0, n).flat(), known = [...before, ...set];
+  const sentences = LESSON.flow[n].flatMap(x => x.m ? ['m', 'f'].map(k => ({ ...x[k], who: LESSON.learner[k].who })) : [x]);
   const melody = Object.fromEntries(LESSON.tones.map(t => [t.id, t.melody])), pair = Object.keys(melody);
   const fresh = () => {
     const older = shuffle(before.filter(id => !pair.includes(id))).sort((a, b) => P.missed.includes(b) - P.missed.includes(a)).slice(0, 1);
     const tones = pair.every(id => known.includes(id)) && pair.some(id => set.includes(id)) ? shuffle(pair) : [];
-    return [...set.map(id => ['word', id]), ...shuffle([...set.filter(id => !tones.includes(id)), ...older]).map(id => ['tap', id]), ...tones.map(id => ['tone', id]), ...LESSON.flow[n].map((x, i) => ['build', i])];
+    return [...set.map(id => ['word', id]), ...shuffle([...set.filter(id => !tones.includes(id)), ...older]).map(id => ['tap', id]), ...tones.map(id => ['tone', id]), ...sentences.map((x, i) => ['build', i])];
   };
   const list = at?.list || fresh();
   // Four pictures to choose from, or two while hardly any words are known.
@@ -431,12 +435,12 @@ function part(n, at) {
     if (i >= list.length) { complete(); return; }
     bar(i / list.length); keep({ i, list });
     const [kind, x] = list[i], step = { back: () => i ? show(i - 1) : back(), next: () => show(i + 1) };
-    if (kind === 'word') oneWord(x, step); else if (kind === 'build') sentence(own(LESSON.flow[n][x]), step);
+    if (kind === 'word') oneWord(x, step); else if (kind === 'build') sentence(sentences[x], step);
     else ask(x, kind === 'tone', i, step);
   }
   function oneWord(id, { back, next }) {
     const it = { th: W[id].th, who: whoSays(id) }, acts = LESSON.intros?.[id] || [];
-    const names = notMine(id) ? ['Listen', 'Tap'] : ['Listen', 'Tap', 'Say'];
+    const names = ['Listen', 'Tap', 'Say'];
     const show = side => { stage.innerHTML = `<div class="work"><div class="big">${pic(id)}</div>${caption}</div>${dock(side)}`; mean(W[id].en); };
     async function hear() {
       show();
@@ -451,7 +455,7 @@ function part(n, at) {
     }
     function tap() {
       phases(...names); phase(1);
-      pick(id, few(id), { back: hear, quiet: true }, ok => { if (ok === false) miss(id); notMine(id) ? next() : say(); });
+      pick(id, few(id), { back: hear, quiet: true }, ok => { if (ok === false) miss(id); say(); });
     }
     async function say() {
       show(mic ? key('rec', 'mic', 'Record') : '');
@@ -697,6 +701,7 @@ function buildOne(s, words, { back, next, full, heard }) {
 
 /* 6 Your turn */
 function talk(at) {
+  if (!LESSON.flow && at === null) { choose(() => talk(0)); return; }
   function show(i) {
     const s = LESSON.scene[i], me = S.speaker, host = LESSON.partner, mine = s[me], self = LESSON.learner[me].who;
     bar(i / LESSON.scene.length); keep(i);

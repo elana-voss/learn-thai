@@ -44,7 +44,8 @@ export const test = base.extend({
       asked: () => page.evaluate(() => { const t = said.at(-1); return [...document.querySelectorAll('.pick .tile')].map(x => x.dataset.id).find(id => WORDS[id].th === t); }),
       question: () => page.waitForFunction(() => document.querySelector('.pick:not(.held)') && !document.querySelector('.tile.right') && said.length),
       tap: id => page.locator(`.grid .tile[data-id="${id}"]:not(.used)`).click(),
-      jump: name => page.locator(`.stops [aria-label="${name}"]`).click()
+      // Before a role play it takes the first person offered, Tom.
+      jump: async name => { await page.locator(`.stops [aria-label="${name}"]`).click(); const tom = page.locator('.who button').first(); if (await tom.count()) await tom.click(); }
     };
     await use(app);
     expect(errors).toEqual([]);

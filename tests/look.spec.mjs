@@ -15,6 +15,7 @@ const SCREENS = {
   'say-word': async app => { await part(app, 'Part 3'); await next(app, 2); await app.page.click('.eye'); await quiet(app); },
   tones: async app => { await part(app, 'Part 6'); while (!await app.page.locator('.tone').count()) await next(app, 1); await quiet(app); },
   build: async app => { await part(app, 'Part 3'); await toBuild(app); await quiet(app); },
+  choose: async app => { await app.page.click('#begin'); await app.page.click('.stops [aria-label="Dialog"]'); },
   listen: async app => { await go(app, 'Dialog', 1); await quiet(app); },
   'your-turn': async app => { await go(app, 'Your turn', 2); await app.page.click('.eye'); await quiet(app); },
   end: async app => { await part(app, 'Part 1'); await toBuild(app); await app.tap('polite-m'); await app.jump('Your turn'); await next(app, 3); }

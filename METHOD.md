@@ -36,7 +36,7 @@ The learner can't carry out or copy actions here, and there is no teacher to wat
 - One continuous flow, not separate exercises: see and hear, point, say, then a sentence with it, then the next three words.
 - The learner points to and says every new word at once, before the next one comes.
 - It ends with a role play of 4 to 6 lines, made only of known words: heard once, then the learner plays one part and hears the right answer. Classic TPR brings dialogs later; the owner wants this from the first lesson.
-- The learner does not repeat words that only the other sex says.
+- Everybody repeats everything, whoever says it in real life. The learner is not asked for their sex; they only choose whose part to play in the role play.
 - Never open with something that can't be understood yet, such as a dialog full of new words.
 - At every moment it is clear what to do: listen, point, or speak.
 
