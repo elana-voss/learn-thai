@@ -160,10 +160,11 @@ const at = (page, date) => page.clock.setFixedTime(new Date(`${date}T09:00:00`))
 const reply = async (app, right = true) => {
   await app.question();
   const id = await app.asked();
+  // The question is marked, so a quick change to the next one can't be missed.
+  await app.page.evaluate(() => { document.querySelector('.pick').dataset.old = 1; });
   await app.tap(right ? id : await app.page.evaluate(m => [...document.querySelectorAll('.pick .tile')].find(x => x.dataset.id !== m).dataset.id, id));
-  await app.page.waitForFunction(() => document.querySelector('.tile.right'));
   if (!right) await app.page.click('#next');
-  await app.page.waitForFunction(() => !document.querySelector('.tile.right'));
+  await app.page.waitForFunction(() => !document.querySelector('.pick[data-old]'));
   return id;
 };
 
