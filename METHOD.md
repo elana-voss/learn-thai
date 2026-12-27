@@ -20,6 +20,12 @@ Rules:
 - It suits things you can see or do. Abstract words need a small scene or a story.
 - Mistakes in speaking are tolerated.
 
+## On a phone
+The learner can't carry out or copy actions here, and there is no teacher to watch. So:
+- The people in the pictures do the action. That shows the meaning.
+- The learner answers by pointing (tapping the right picture) and by speaking.
+- Never ask the learner to act something out.
+
 ## The owner's variation
 - **The learner repeats and speaks from the first lesson.** Classic TPR waits with speaking. This app does not. Never remove the repeating.
 - Model: Thai schools in Chiang Mai (Manna): pointing, repeating, forming basic sentences, hardly any grammar. No reading or writing.
@@ -27,14 +33,13 @@ Rules:
 - The same question does not come again and again.
 
 ## What follows for a lesson
-- One continuous flow, not separate exercises: hear and see, do, say, then a sentence with it, then the next three words.
-- The learner acts on every new word at once, before the next one comes.
+- One continuous flow, not separate exercises: see and hear, point, say, then a sentence with it, then the next three words.
+- The learner points to and says every new word at once, before the next one comes.
 - Never open with something that can't be understood yet, such as a dialog full of new words.
-- At every moment it is clear what to do: listen, do, or speak.
-- Every action shows a result on screen, so understanding has an effect.
+- At every moment it is clear what to do: listen, point, or speak.
 
 ## Check before a lesson is shown to the owner
-- [ ] Does the learner act on each new word before the next word appears?
+- [ ] Does the learner point to and say each new word before the next word appears?
 - [ ] Never more than three new words before they are mixed and used?
 - [ ] Is each new word also said aloud, and used in a sentence?
 - [ ] Does it wait for the learner, and slow down after mistakes?
@@ -42,7 +47,7 @@ Rules:
 - [ ] Is it always clear what to do now?
 
 ## Not there yet
-The current lessons 1 and 2 do not follow this: they are seven separate exercises, and "New words" shows several words before the learner acts.
+The current lessons 1 and 2 do not follow this: they are seven separate exercises, and "New words" shows several words before the learner points or speaks.
 
 ## Sources
 - MTSU, TPR and TPRS overview: https://cala.mtsu.edu/wp-content/uploads/sites/13/2024/07/tpr-s_overview.pdf
