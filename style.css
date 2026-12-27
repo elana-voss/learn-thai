@@ -3,7 +3,7 @@
 @font-face{font-family:Sarabun;font-weight:600;src:url(fonts/sarabun-latin-600-normal.woff2) format("woff2");font-display:swap}
 :root{
   color-scheme:light;
-  --paper:#fff; --text:#1d1f21; --soft:#6b7075; --line:#d9dcde; --active:#b4125f;
+  --paper:#fff; --text:#1d1f21; --soft:#6b7075; --line:#d9dcde; --fill:#eceeef; --active:#b4125f;
   --small:14px; --body:16px; --meaning:20px; --title:30px;
   --corner:3px; --gap:3px; --edge:14px;
   --sheet:min(100%,60vh)
@@ -23,7 +23,7 @@ main{flex:1;display:flex;flex-direction:column;min-height:0;width:100%}
 main:focus{outline:0}
 
 /* Top bar: one line. Only the name may shrink; it ends in an ellipsis. */
-#road{flex:none;position:relative;height:52px;padding-inline:12px;display:grid;grid-template-columns:28px minmax(0,1fr) auto auto;column-gap:6px;align-items:center}
+#road{flex:none;position:relative;height:52px;padding-inline:12px;display:grid;grid-template-columns:28px minmax(0,1fr) auto;column-gap:6px;align-items:center}
 .home{height:52px;color:var(--soft)}
 #stepname{font-size:var(--body);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stops{display:flex}
@@ -31,26 +31,23 @@ main:focus{outline:0}
 .stops button::after{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid var(--soft)}
 .stops button.done::after{background:var(--soft)}
 .stops button[aria-current]::after{background:var(--active);border-color:var(--active)}
-.eye{height:52px;font-size:var(--small);line-height:1;white-space:nowrap}
-.eye span{display:block;padding:6px 7px;border:1px solid var(--soft);border-radius:var(--corner);color:var(--soft)}
-.eye[aria-pressed=true] span{background:var(--text);border-color:var(--text);color:var(--paper)}
 #bar{position:absolute;inset:auto 0 0;height:2px;background:var(--line)}
 #bar i{display:block;width:0;height:100%;background:var(--soft);transition:width .3s}
 
 /* Pictures: edge to edge, no corners, a hairline of paper between them. */
 /* What to do now: one line, or three parts that fill up while they last. Always the same height. */
-#guide{flex:none;height:44px;padding-inline:var(--edge);display:grid;align-items:center;border-bottom:1px solid var(--line)}
+#guide{flex:none;height:44px;padding-inline:var(--edge);display:grid;align-items:center;background:var(--fill)}
 #guide[hidden]{display:none}
 #guide p{text-align:center}
 #guide p .i{display:inline-block;width:22px;height:22px;margin-right:6px;vertical-align:-5px;color:var(--active)}
-#guide ol{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;width:100%;max-width:480px;justify-self:center;text-align:center;font-size:var(--small);color:var(--soft)}
-#guide li i{display:block;height:4px;margin-top:3px;background:linear-gradient(var(--soft) 0 0) no-repeat left/0 100% var(--line)}
+#guide ol{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;width:100%;max-width:480px;justify-self:center;text-align:center;font-size:var(--small);color:#55595e}
+#guide li i{display:block;height:4px;margin-top:3px;background:linear-gradient(var(--soft) 0 0) no-repeat left/0 100% #c6cace}
 #guide .past i{background-size:100% 100%}
 #guide .now{color:var(--active);font-weight:600}
 #guide .now i{background-image:linear-gradient(var(--active) 0 0)}
 #guide .run i{animation:fill var(--t) linear forwards}
 @keyframes fill{to{background-size:100% 100%}}
-.scene{flex:1;display:flex;flex-direction:column;min-height:200px}
+.scene{position:relative;flex:1;display:flex;flex-direction:column;min-height:200px}
 .street{display:block;width:100%;flex:1 1 0;min-height:0}
 .work{flex:1;display:flex;flex-direction:column}
 .big,.grid,.slots{width:var(--sheet);margin-inline:auto}
@@ -62,7 +59,7 @@ main:focus{outline:0}
 .tile:focus-visible{z-index:1}
 .held .tile:not(.right,.now),.tile.wrong{opacity:.35}
 .tile.right::after{content:"";position:absolute;inset:0;border:5px solid var(--active)}
-.tile.used,.gone,.key.off{visibility:hidden}
+.tile.used,.gone,.key.off,.eye.off{visibility:hidden}
 .tone svg+svg{width:56%;margin:10px auto}
 /* Three or four tones make two rows with a melody under each: keep them above the control bar. */
 .grid:has(.tone:nth-child(3)){width:min(100%,(100vh - 276px)/1.28)}
@@ -71,7 +68,11 @@ main:focus{outline:0}
 .slots:has(.slot:nth-child(4)) .slot{flex-basis:calc((100% - 3*var(--gap))/4)}
 .slots:has(.slot:nth-child(5)) .slot{flex-basis:calc((100% - 4*var(--gap))/5)}
 .slot.full{border:0}
-.meaning{min-height:calc(var(--meaning)*1.3 + 16px);padding:8px var(--edge);text-align:center;font-size:var(--meaning);line-height:1.3;text-wrap:balance}
+/* English: a round button below the picture, its text to the right. */
+.caption{width:var(--sheet);margin-inline:auto;padding:2px 6px;display:grid;grid-template-columns:48px 1fr;column-gap:6px;align-items:center;font-size:var(--meaning);line-height:1.3;text-wrap:balance}
+.eye{height:44px;display:grid;place-items:center}
+.eye span{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--soft);border-radius:50%;color:var(--soft);font-size:var(--small);line-height:1}
+.eye[aria-pressed=true] span{background:var(--text);border-color:var(--text);color:var(--paper)}
 
 /* Control bar: the same five places on every step. */
 .dock{flex:none;display:grid;grid-template-columns:repeat(2,minmax(0,84px)) 92px repeat(2,minmax(0,84px));justify-content:center;align-items:center;justify-items:center;border-top:1px solid var(--line);padding:4px 6px max(4px,env(safe-area-inset-bottom))}
@@ -85,6 +86,8 @@ main:focus{outline:0}
 .cue i::after{content:"";position:absolute;inset:-8px;border-radius:50%;background:var(--active);opacity:0;z-index:-1}
 .cue[data-is=listen] i::after{opacity:.25;animation:glow .7s infinite alternate}
 @keyframes glow{from{opacity:.1}to{opacity:.35}}
+/* The speech sign lies on a layer of its own above the picture, so that the picture isn't drawn again while it moves. */
+.waves{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;will-change:transform}
 .waves path{animation:wave .7s infinite alternate}.waves path+path{animation-delay:.2s}
 @keyframes wave{from{opacity:.25}to{opacity:1}}
 
@@ -127,6 +130,6 @@ dialog p{margin:6px 0 16px}
 .list ul li{padding:3px 0}
 .end .all{display:block;margin:8px auto 0}
 .end{padding:14px var(--edge) max(14px,env(safe-area-inset-bottom));width:100%;max-width:480px;margin-inline:auto}
-@media(max-width:350px){#road{padding-inline:8px;column-gap:4px}#stepname{font-size:var(--small)}.eye span{font-size:0}.eye span::after{content:"EN";font-size:var(--small)}}
+@media(max-width:350px){#road{padding-inline:8px;column-gap:4px}#stepname{font-size:var(--small)}}
 @media(max-height:640px){:root{--sheet:min(100%,56vh)}.start .scene{min-height:150px}}
 @media(prefers-reduced-motion:reduce){#bar i,.tile{transition:none}.waves path,.cue i::after{animation:none!important}}

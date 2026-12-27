@@ -20,13 +20,13 @@ Every screen and every lesson follows these. The values live at the top of `styl
 | Lines | 1px |
 
 ## Top bar
-One line: house (goes to the lesson list), step name, dots, English.
+One line: house (goes to the lesson list), step name, dots.
 - Only the name may shrink. It never wraps and ends in "…".
 - Dots: filled grey is done, active colour is current, hollow is still to come.
-- English: outlined is off, filled is on.
 - The thin line at the bottom edge fills once per step and never starts over.
 
 ## Instruction line
+- It has a light fill and no line below, so that it belongs to the picture under it. Text and bars look the same in this.
 One line of fixed height under the top bar, on every step. It says what to do now, in a few words.
 - Only while the learner speaks is it a bar in three parts: Listen, Repeat, Listen again (Listen, Answer, Compare in the role play). Each part fills up while it lasts; the active part has the active colour. Looking, tapping and building have a plain line.
 - What isn't in use at a moment isn't on the screen. When a step changes, everything made for the old step is checked again.
@@ -41,6 +41,8 @@ One line of fixed height under the top bar, on every step. It says what to do no
 
 ## Pictures
 - Edge to edge, square, 3px apart, starting directly under the instruction line.
+- English: a round EN button below the picture on the left, the text to its right. Outlined is off, filled is on. It is not there while there is nothing to translate, or while the translation would give the answer away.
+- Nothing that moves lies inside a picture. The speech sign has a layer of its own above it: on the owner's phone white spots appeared in pictures with a moving part (likely cause, not reproduced here).
 - Dimmed while Thai plays, full strength when it is time to tap.
 - Right answer: frame in the active colour. Wrong pick: dimmed.
 

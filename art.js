@@ -151,7 +151,7 @@ function eatery(front, things = []) {
   ${front}
   <path d="M-2400 392h5200v60h-5200z" fill="#a96f38"/><path d="M-2400 372h5200v28h-5200z" fill="#c98b4e"/>${things.map(t => thing(...t)).join('')}</svg>`;
 }
-const sounds = (x, y, flip) => `<g class="waves" transform="translate(${x} ${y}) scale(${flip ? -1 : 1} 1)" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"><path d="M0-9q8 9 0 18"/><path d="M13-18q15 18 0 36"/></g>`;
+const sounds = (x, y, flip) => `<svg class="waves" viewBox="0 0 400 440" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g transform="translate(${x} ${y}) scale(${flip ? -1 : 1} 1)" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"><path d="M0-9q8 9 0 18"/><path d="M13-18q15 18 0 36"/></g></svg>`;
 // Melody shapes of the Thai tones that have been needed so far.
 const MELODY = { mid: 'M10 32H110', low: 'M10 40Q50 44 110 54', high: 'M10 26Q60 24 110 8', falling: 'M10 16Q46 0 68 16T110 52', rising: 'M10 40Q46 62 70 40T110 8' };
 const contour = shape => `<svg viewBox="0 0 120 60" aria-hidden="true"><path d="${MELODY[shape]}" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>`;

@@ -13,20 +13,23 @@ const quiet = async app => {
 };
 const next = async (app, n) => { for (let i = 0; i < n; i++) await app.page.click('#next'); };
 const part = async (app, name) => { await app.page.click('#begin'); await app.jump(name); };
-const toBuild = async app => { while (!await app.page.locator('.slots').count()) await next(app, 1); };
+const nextTo = async (app, what) => { while (!await app.page.locator(what).count()) await next(app, 1); };
+const toBuild = app => nextTo(app, '.slots'), toTap = app => nextTo(app, '.pick'), toSay = app => nextTo(app, '#guide li');
 const SCREENS = {
   start: async () => {},
   word: async app => { await part(app, 'Part 3'); await quiet(app); },
-  question: async app => { await part(app, 'Part 3'); await next(app, 1); await quiet(app); },
-  answered: async app => { await part(app, 'Part 3'); await next(app, 1); await app.page.click('#cue'); await app.page.evaluate(() => [...document.querySelectorAll('.pick .tile')].find(x => x.dataset.id !== 'you').click()); await app.page.mouse.move(0, 0); },
-  'say-word': async app => { await part(app, 'Part 3'); await next(app, 2); await app.page.click('.eye'); await quiet(app); },
+  question: async app => { await part(app, 'Part 3'); await toTap(app); await quiet(app); },
+  answered: async app => { await part(app, 'Part 3'); await toTap(app); await quiet(app); const id = await app.asked(); await app.page.evaluate(id => [...document.querySelectorAll('.pick .tile')].find(x => x.dataset.id !== id).click(), id); await quiet(app); await app.page.click('.eye'); await app.page.mouse.move(0, 0); },
+  'say-word': async app => { await part(app, 'Part 3'); await toSay(app); await app.page.click('.eye'); await quiet(app); },
   tones: async app => { await part(app, 'Part 6'); while (!await app.page.locator('.tone').count()) await next(app, 1); await quiet(app); },
   build: async app => { await part(app, 'Part 3'); await toBuild(app); await quiet(app); },
   built: async app => { await part(app, 'Part 3'); await toBuild(app); await app.page.click('#cue'); for (const p of ['you', 'name', 'what', 'polite-f']) await app.tap(p); await expect(app.page.locator('#guide li')).toHaveCount(3); await quiet(app); },
-  done: async app => { await part(app, 'Part 3'); await next(app, 2); await quick(app); await expect(app.page.locator('#guide')).toHaveText('Done', { timeout: 9000 }); await quiet(app); },
+  done: async app => { await part(app, 'Part 3'); await toSay(app); await quick(app); await expect(app.page.locator('#guide')).toHaveText('Done', { timeout: 9000 }); await quiet(app); },
   'part-end': async app => { await part(app, 'Part 3'); await toBuild(app); await next(app, 1); await quiet(app); },
   choose: async app => { await app.page.click('#begin'); await app.page.click('.stops [aria-label="Dialog"]'); },
   listen: async app => { await go(app, 'Dialog', 1); await quiet(app); },
+  // Somebody speaks: the speech sign is on.
+  talking: async app => { await go(app, 'Your turn', 2); await app.page.evaluate(() => { window.lag = 1; window.length_ = 60000; }); await app.page.click('#cue'); await expect(app.page.locator('.waves')).toBeVisible(); },
   'your-turn': async app => { await go(app, 'Your turn', 2); await app.page.click('.eye'); await quiet(app); },
   end: async app => { await part(app, 'Part 1'); await toBuild(app); await app.page.click('#cue'); await app.tap('polite-m'); await app.jump('Your turn'); await next(app, 3); }
 };
@@ -90,7 +93,7 @@ test('a very long name never moves anything', async ({ app }) => {
   await page.setViewportSize({ width: 320, height: 568 });
   await app.open({ speed: 1, lag: 60000 });
   await page.click('#begin');
-  const places = () => page.evaluate(() => [...document.querySelectorAll('.home, .stops, .eye')].map(e => e.getBoundingClientRect().toJSON()));
+  const places = () => page.evaluate(() => [...document.querySelectorAll('.home, .stops')].map(e => e.getBoundingClientRect().toJSON()));
   const before = await places();
   await page.evaluate(() => { document.querySelector('#stepname').textContent = 'Long '.repeat(40) + 'x'.repeat(80); });
   expect(await places()).toEqual(before);
