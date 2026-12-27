@@ -50,6 +50,7 @@ Agreed with the owner on 27 December 2026, from lesson 2 on. Parts of one lesson
 
 - A mixed part takes the size of its hardest word.
 - Words that are easily confused don't come new in the same part, unless telling them apart is the point of that part.
+- Numbers, weekdays and months are sets that belong together: three to a part.
 - The words of a part must be usable in a sentence at once, together with known ones. This comes before the size.
 - Too large if learners get more than about one in five taps wrong: split it.
 
@@ -59,8 +60,8 @@ Why: three at a time is the custom in TPR, not a law; Asher gives 12 to 36 words
 Agreed with the owner on 27 December 2026.
 - A clear picture is possible: draw it.
 - No clear picture (but, already, too, will): show the short English word in large letters on a plain tile of the same size. No scene that people have to guess at. It works wherever a picture does.
-- No English word for it (polite endings, the question word): a symbol.
-- `COURSE.md` lists the word tiles of every lesson. The pictures of lesson 1 stay as they are.
+- No English word for it (polite endings, the question word, the word that makes a request friendly): a symbol.
+- `COURSE.md` lists the word tiles of every lesson. Each tile has its own text, never the same twice. The pictures of lesson 1 stay as they are.
 
 ## Questions, taken from TPR Storytelling
 Agreed with the owner on 27 December 2026. **Tried in one lesson first; the owner decides then whether they stay.**

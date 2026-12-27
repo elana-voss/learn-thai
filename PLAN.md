@@ -116,4 +116,4 @@ Each ends with something the owner can try.
 - **Drawing effort:** about 230 pictures to come for phase 1. People and places are reused.
 
 ## 10. Lessons and words
-In `COURSE.md`: course 1 (lessons 1 to 16) in full, course 2 (17 to 32) in outline. Most lessons have a main topic and a few words from other topics, so real sentences are possible and question words are spread out. The plan is reviewed by independent AI, see "Language" above.
+In `COURSE.md`: course 1 (lessons 1 to 16) in full, course 2 (17 to 32) in outline. Most lessons have a main topic and a few words from other topics, so real sentences are possible and question words are spread out. The plan was reviewed by independent AI on 27 December 2026: the Thai twice, once of it blind, and the teaching twice. Lines changed after that (43 of 431) and the sentences of lessons 17 to 32, which are not written yet, get the language check above when their lesson is built.

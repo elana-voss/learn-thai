@@ -9,7 +9,7 @@ const names = Object.keys(byId).filter(x => byId[x].name);
 
 test('32 lessons, 14 to 18 new words each, no word taught twice', () => {
   assert.deepEqual(lessons.map(l => l.n), Array.from({ length: 32 }, (_, i) => i + 1));
-  const seen = new Map(), thai = new Map(), twice = ['hair', 'face', 'trip', 'wear']; // sound like an earlier word: only asked inside a phrase
+  const tiles = new Set(), seen = new Map(), thai = new Map(), twice = ['hair', 'face', 'trip', 'wear']; // sound like an earlier word: only asked inside a phrase
   for (const l of lessons) {
     assert.ok(l.words.length >= 14 && l.words.length <= 18, `${l.n}: ${l.words.length} words`);
     for (const w of l.words) {
@@ -17,7 +17,11 @@ test('32 lessons, 14 to 18 new words each, no word taught twice', () => {
       const same = thai.get(w.th[0]); thai.set(w.th[0], w.id);
       if (same) assert.ok(twice.includes(w.id), `${w.id} sounds the same as ${same}`);
     }
-    for (const t of (l.tiles || '').split(' ').filter(Boolean)) assert.ok(l.words.some(w => w.id === t), `${l.n}: ${t} is not a word of this lesson`);
+    for (const [w, text] of (l.tiles || '').split('; ').filter(Boolean).map(x => x.split('='))) {
+      assert.ok(l.words.some(x => x.id === w), `${l.n}: ${w} is not a word of this lesson`);
+      assert.ok(text && text.length <= 12 && !tiles.has(text), `${l.n}: tile "${text}" is too long or used twice`); tiles.add(text);
+    }
+    for (const w of (l.confusable || '').replace(/[();:,]/g, ' ').split(/ +/).filter(x => x && !/^\d+$/.test(x))) assert.ok(byId[w], `${l.n}: confusable ${w}`);
     assert.ok(l.dialog, `${l.n}: no dialog`);
   }
 });
