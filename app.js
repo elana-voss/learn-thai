@@ -77,13 +77,13 @@ function phase(n, ms) {
   });
 }
 
-/* The dock has the same five places on every step: English, a side action, the voice button, Pause, Next.
+/* The dock has the same five places on every step: English, a side action, the voice button, Stop, Next.
    Each is there only while it can be used. Next comes only when the lesson waits for it: after a mistake or a recording.
    To go back or ahead there are the dots at the top.
    The voice button always repeats the last thing said. Its icon: a speaker while Thai is heard,
    a replay arrow once it can be repeated, a speaking person when it is the learner's turn. */
 const key = (id, icon, label, off) => `<button class="key ${off ? 'off' : ''}" id="${id}"><i>${ICON[icon]}</i><span>${label}</span></button>`;
-const dock = (side, sound = true) => `<div class="dock"><button class="key eye off" aria-label="Show English" aria-pressed="false"><i><b>EN</b></i><span>English</span></button>${side || '<span></span>'}${sound ? `<button class="cue" id="cue" aria-label="Hear again"><i>${ICON.ear}</i></button>` : '<span></span>'}${key('pause', 'pause', 'Pause', true)}${key('next', 'next', 'Next', true)}</div>`;
+const dock = (side, sound = true) => `<div class="dock"><button class="key eye off" aria-label="Show English" aria-pressed="false"><i><b>EN</b></i><span>English</span></button>${side || '<span></span>'}${sound ? `<button class="cue" id="cue" aria-label="Hear again"><i>${ICON.ear}</i></button>` : '<span></span>'}${key('pause', 'stop', 'Stop', true)}${key('next', 'next', 'Next', true)}</div>`;
 function cue(is) {
   const e = $('#cue'); if (!e) return;
   if (e.dataset.is !== is) {
@@ -102,26 +102,27 @@ const QUIET = 1500, SINK = 2000, REST = 1500, STOP = 4000;
 const calm = () => !!LESSON.flow && !alone;
 
 /* Steps run by themselves. Every screen says what comes next and what the voice button and resuming do.
-   Pause is there only while something runs that it can stop. Screens that wait for the learner (waits) go without it. */
-let paused = false, running = false, waits = false;
+   Stop is there only while something runs that it can stop. It ends what is being said, and Play says it again from its start.
+   Screens that wait for the learner (waits) go without it. What else happens on Stop is up to the screen (onStop). */
+let paused = false, running = false, waits = false, onStop = null;
 function runs(yes) { running = yes; $('#pause')?.classList.toggle('off', !paused && (waits || !running)); }
 function setPaused(yes) {
   paused = yes;
   const b = $('#pause'); if (!b) return;
-  b.firstChild.innerHTML = ICON[yes ? 'play' : 'pause'];
-  b.lastChild.textContent = yes ? 'Resume' : 'Pause';
+  b.firstChild.innerHTML = ICON[yes ? 'play' : 'stop'];
+  b.lastChild.textContent = yes ? 'Play' : 'Stop';
   runs(running);
 }
-function nav({ next, again, resume, wait = false }) {
-  paused = false; waits = wait; runs(running);
-  const act = f => () => { const was = paused; setPaused(false); hush(); was && f === again ? (resume || again)() : f(); };
+function nav({ next, again, resume, stopped, wait = false }) {
+  paused = false; waits = wait; onStop = stopped; runs(running);
+  const act = f => () => { const was = paused; setPaused(false); hush(); was && f === again && !stopped ? (resume || again)() : f(); };
   on('next', act(next)); on('cue', act(again));
   on('pause', () => {
     if (paused) { setPaused(false); (resume || again)(); }
     else pauseNow();
   });
 }
-function pauseNow() { if (paused || !$('#pause') || !running) return; setPaused(true); hush(); cue('idle'); phase(-1); }
+function pauseNow() { if (paused || !$('#pause') || !running) return; setPaused(true); hush(); cue('idle'); phase(-1); onStop?.(); }
 /* The lesson waits when the app is hidden or something else, such as a call, stops the sound. */
 document.addEventListener('visibilitychange', () => { if (document.hidden) pauseNow(); });
 Sound.onInterrupt = pauseNow;
@@ -160,7 +161,7 @@ async function voice(th, who, { rate, then = 'idle', started } = {}) {
 /* Hear it, speak, hear it again. The three parts of the bar run along. done shows that this one is finished. */
 async function turns(ask, reply, { think, started, heard, before, done } = {}) {
   const long = l => Sound.length(l.th, sexOf(l.who)), ms = speakTime(reply, reply.who, think);
-  ready(false);
+  ready(false); waits = false;
   const ok = await voice(ask.th, ask.who, { then: 'say', started: () => { phase(0, long(ask)); started?.(); } });
   heard?.(ok);
   if (!ok) return false;
@@ -380,28 +381,37 @@ function start() {
   wait(1500).then(check);
 }
 
-/* Lines played one after the other over a picture. Used for the opening dialog and the story. */
+/* Lines played one after the other over a picture. Used for the dialog and the story. After Stop it goes on
+   sentence by sentence: Next says one and waits, the voice button repeats it, Play lets it run on. */
 function tell(text, lines, draw, at, gap) {
   const step = here;
   guide(text);
-  let slow = false, n = Math.min(at || 0, lines.length - 1);
+  let slow = false, n = Math.min(at || 0, lines.length - 1), single = false, heard = false;
   stage.innerHTML = `<div class="scene" id="pic">${draw(lines[n])}</div>${calm() ? row : ''}${caption}${dock(key('slow', 'slow', 'Slower'))}`;
   mean(lines[n].en); if (calm()) showRow(lines[n].parts);
   const still = () => { const p = $('#pic'); if (p && here === step) p.innerHTML = draw(lines[Math.min(n, lines.length - 1)]); };
+  function stopped() {
+    single = true; cue('idle'); ready(true);
+    guide(n < lines.length - 1 ? 'Tap Next for the next sentence' : 'Tap Next to go on');
+  }
   async function play(fresh) {
+    guide(text); ready(false);
     if (fresh && calm() && !await after(QUIET)) return;
     for (; n < lines.length; n++) {
       const l = lines[n];
+      heard = false;
       bar(n / lines.length); keep(n);
       if (!await voice(l.th, l.who, { rate: slow ? .68 : .8, then: 'listen', started: () => { $('#pic').innerHTML = draw(l, true); mean(l.en); if (calm()) showRow(l.parts); } })) { still(); return; }
-      still();
-      if (!await after(slow ? gap * 2 : gap)) return;
+      still(); heard = true;
+      if (single) { setPaused(true); stopped(); return; }
+      if (!await after(calm() ? SINK : slow ? gap * 2 : gap)) return;
     }
     if (await after(calm() ? REST : 700)) complete();
   }
   nav({
     next: () => { if (++n < lines.length) play(); else complete(); },
-    again: play
+    again: () => play(), stopped,
+    resume: () => { single = false; if (heard && ++n >= lines.length) complete(); else play(); }
   });
   on('slow', e => { slow = !slow; e.currentTarget.setAttribute('aria-pressed', slow); setPaused(false); hush(); play(); });
   play(true);
@@ -660,10 +670,10 @@ async function recordMe(x, say) {
   }
   b.disabled = false;
   if (old() || me !== turn) { Sound.stopRecording(); return; }
-  cue('say'); phase(1); runs(true);
+  cue('say'); phase(1); waits = true; runs(true); // the recording has a Stop of its own
   b.classList.add('live'); face('stop', 'Stop');
   const compare = async () => {
-    phase(2); ready(false);
+    phase(2); ready(false); waits = false;
     if (!await say('say') || old()) return;
     const now = turn; runs(true); await Sound.playRecording();
     if (!old() && now === turn) { cue('idle'); ready(true); runs(false); }

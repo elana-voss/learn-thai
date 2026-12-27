@@ -58,7 +58,7 @@ On the owner's phone (Android) small white blocks blinked at the lower edge of t
 6. If dots still appear on a phone, the fallback is to turn the scenes into image files (WebP).
 
 ## Control bar
-Five fixed places: EN, a side action, the voice button, Pause, Next. Each is there only while it can be used. Icon with a label; only EN has a circle.
+Five fixed places: EN, a side action, the voice button, Stop, Next. Each is there only while it can be used. Icon with a label; only EN has a circle.
 
 The voice button is the only round, filled control. It never changes size.
 | State | Icon | Colour |
@@ -74,7 +74,7 @@ New way (lesson 1): one dot per part, then Dialog and Your turn. Older way (less
 The last step from lesson 2 on: only listening, made of known words, in three to five scenes. People keep their place within a scene; faces, poses and things on the table change. It ends with a small joke.
 
 ## Behaviour
-- Steps run by themselves. Going back is done with the dots. Pause is there only on screens that move on by themselves. When a word or sentence is finished, the instruction line says "Done"; a part ends with a screen of its own. Times are in `UX.md`.
+- Steps run by themselves. Going back is done with the dots. Stop is there only on screens that move on by themselves. It ends the current sentence; it then says Play, which says it again from the start. In the dialog that is listened to, Stop leads to sentence by sentence: Next says one and waits, the voice button repeats it, Play lets it run on. While a recording runs only its own Stop is there. When a word or sentence is finished, the instruction line says "Done"; a part ends with a screen of its own. Times are in `UX.md`.
 - A right answer moves on. Next is there only when the lesson waits for it: after a mistake and after recording oneself.
 - A word may come back, but each time in a new task or a new sentence. The same question returns only after a mistake.
 - Every right and every wrong answer has its own short sound. It ends before any Thai starts. Speaking is not judged, so it has none.

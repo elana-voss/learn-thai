@@ -86,7 +86,7 @@ test('a new screen is silent first, a word can sink in, and what is finished say
   expect(await gap('Done')).toBeGreaterThan(1400); // the break before the next word
 });
 
-test('Pause is there only while something runs that it can stop', async ({ app }) => {
+test('Stop is there only while something runs that it can stop', async ({ app }) => {
   const { page } = app, pause = page.locator('#pause');
   await app.open({ speed: 1, lag: 5, length: 100 });
   await page.click('#begin');
@@ -180,7 +180,7 @@ test('a mistake in a sentence counts at once', async ({ app }) => {
   expect((await app.saved()).lessons.lesson1.missed).toEqual(['hello']);
 });
 
-test('pause, resume, the dots and replay', async ({ app }) => {
+test('stop, play, the dots and replay', async ({ app }) => {
   const { page } = app;
   await app.open({ speed: 1, lag: 30, length: 200 });
   await page.click('#begin');
@@ -209,7 +209,7 @@ test('the lesson waits while the app is hidden', async ({ app }) => {
   const n = await app.said();
   await page.waitForTimeout(1200);
   expect(await app.said()).toBe(n);
-  await expect(page.locator('#pause')).toHaveText('Resume');
+  await expect(page.locator('#pause')).toHaveText('Play');
 });
 
 for (const [step, forward] of [['Part 1', 5], ['Part 3', 6], ['Dialog', 4], ['Your turn', 2]]) test(`leaving "${step}" and coming back continues at the same item`, async ({ app }) => {
@@ -388,6 +388,24 @@ test('in the dialog a row shows the pictures of the sentence being said, then th
   const top = () => page.locator('#row').evaluate(e => e.getBoundingClientRect().top), before = await top();
   await expect(page.locator('#guide .now')).toHaveText('Answer', { timeout: 8000 });
   expect(await shows(scene.m.parts)).toBe(true); expect(await top()).toBe(before);
+});
+
+test('the dialog runs with a break after each sentence; after Stop it goes sentence by sentence until Play', async ({ app }) => {
+  const { page } = app, guide = page.locator('#guide'), next = page.locator('#next'), pause = page.locator('#pause');
+  await app.open({ speed: 4, lag: 5, length: 120 });
+  const lines = await page.evaluate(() => LESSONS[0].scene.flatMap(s => [s.th, s.m.th])), last = n => page.waitForFunction(x => said.at(-1) === x, lines[n], { timeout: 8000 });
+  await page.click('#begin'); await app.jump('Dialog');
+  await last(0); await expect(guide).toHaveText('Listen'); await expect(next).toBeHidden(); await expect(pause).toHaveText('Stop');
+  await pause.click();
+  await expect(pause).toHaveText('Play'); await expect(next).toBeVisible(); await expect(guide).toHaveText('Tap Next for the next sentence');
+  await next.click(); await last(1); await expect(guide).toHaveText('Tap Next for the next sentence'); // one, then it waits
+  const n = await app.said();
+  await page.waitForTimeout(900); expect(await app.said()).toBe(n);
+  await page.click('#cue'); await expect.poll(app.said).toBe(n + 1); await last(1); await expect(next).toBeVisible(); // the same one again
+  await pause.click(); await last(2); await expect(next).toBeHidden(); await expect(guide).toHaveText('Listen'); // Play goes on with the next one
+  await last(4); await pause.click(); await next.click(); await last(5);
+  await expect(guide).toHaveText('Tap Next to go on');
+  await next.click(); await expect(page.locator('h2')).toHaveText('Dialog done');
 });
 
 test('a longer sentence gets a longer pause', async ({ app }) => {

@@ -36,7 +36,7 @@ test('a call that takes the sound away pauses the lesson, and it wakes up again'
   await page.click('#begin');
   await expect(page.locator('#cue[data-is=listen]')).toBeVisible();
   await page.evaluate(() => Howler.ctx.suspend());
-  await expect(page.locator('#pause')).toHaveText('Resume');
+  await expect(page.locator('#pause')).toHaveText('Play');
   const n = await page.evaluate(() => plays.length);
   await page.click('#pause');
   await expect.poll(() => page.evaluate(() => plays.length)).toBe(n + 1);
@@ -49,6 +49,7 @@ test('recording yourself plays the original, then you', async ({ page, context }
   await page.click('#begin'); while (!await page.locator('#rec').count()) await skip(page); // to saying the first word
   await page.click('#rec');
   await expect(page.locator('#rec')).toHaveText('Stop');
+  await expect(page.locator('#pause')).toBeHidden(); // one Stop, not two
   await page.waitForTimeout(800);
   const n = await page.evaluate(() => plays.length);
   await page.click('#rec');

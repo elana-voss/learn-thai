@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, skip, test } from './help.mjs';
 
 const go = async (app, step, next = 0) => { await app.page.click('#begin'); await app.jump(step); for (let i = 0; i < next; i++) await skip(app.page); };
-// A still picture: paused, or on a screen without Pause, waiting for the learner after the Thai was heard.
+// A still picture: paused, or on a screen without Stop, waiting for the learner after the Thai was heard.
 const quick = async app => app.page.evaluate(() => { window.lag = window.length_ = 1; });
 const quiet = async app => {
   const { page } = app;
