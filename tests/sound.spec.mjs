@@ -49,3 +49,13 @@ test('recording yourself plays the original, then you', async ({ page, context }
   await expect.poll(() => page.evaluate(() => plays.length), { timeout: 10000 }).toBe(n + 2);
   await expect(page.locator('#next.ready')).toBeVisible({ timeout: 10000 });
 });
+
+test('the pause is worked out from the real length of the recording', async ({ page }) => {
+  await page.goto('/');
+  const [short, long, none] = await page.evaluate(async () => {
+    await Sound.load([['m', 'ไม่ใช่ครับ'], ['f', 'คุณสบายดีไหมคะ']]);
+    return [Sound.length('ไม่ใช่ครับ', 'm'), Sound.length('คุณสบายดีไหมคะ', 'f'), Sound.length('ไม่มีเสียง', 'm')];
+  });
+  expect(short).toBeGreaterThan(400); expect(long).toBeGreaterThan(short + 200); expect(long).toBeLessThan(2500);
+  expect(none).toBeGreaterThan(400);
+});

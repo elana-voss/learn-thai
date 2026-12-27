@@ -225,3 +225,42 @@ test('start fresh asks first, then erases everything', async ({ app }) => {
   await expect(page.locator('#go')).toHaveText('Start');
   expect((await app.saved())?.words ?? {}).toEqual({});
 });
+
+/* Sounds and pauses */
+const listenIn = page => page.evaluate(() => { window.log = []; const chime = Sound.chime; Sound.chime = ok => { log.push(ok ? 'right' : 'wrong'); chime(ok); }; });
+
+test('a sound for every right and wrong answer, never over the Thai', async ({ app }) => {
+  const { page } = app;
+  await app.open(); await page.click('#begin'); await listenIn(page);
+  await app.jump(3); await page.click('#next');
+  await app.question();
+  const id = await app.asked(), n = await app.said();
+  await page.evaluate(() => { window.speed = 1; });
+  await app.tap(await page.evaluate(m => [...document.querySelectorAll('.pick .tile')].find(x => x.dataset.id !== m).dataset.id, id));
+  expect(await page.evaluate(() => log)).toEqual(['wrong']);
+  expect(await app.said()).toBe(n); // the Thai waits for the sound to end
+  await expect.poll(() => app.said()).toBe(n + 1);
+  await app.jump(5); await page.waitForFunction(() => document.querySelector('.slots'));
+  await page.evaluate(() => { log.length = 0; });
+  const parts = await page.evaluate(() => LESSONS[0].build[0].parts);
+  await app.tap(parts[1]); for (const p of parts) await app.tap(p);
+  expect(await page.evaluate(() => log)).toEqual(['wrong', 'right', 'right', 'right']);
+});
+
+test('in the dialog the right answer is said after the learner\'s turn', async ({ app }) => {
+  const { page } = app;
+  await app.open(); await page.click('#begin'); await app.jump(6);
+  await expect(page.locator('h2')).toContainText('Lesson done', { timeout: 20000 });
+  const want = await page.evaluate(() => LESSONS[0].scene.flatMap(s => [s.th, s.m.th]));
+  expect((await page.evaluate(() => said)).slice(-want.length)).toEqual(want);
+});
+
+test('a longer sentence gets a longer pause', async ({ app }) => {
+  const { page } = app;
+  await app.open();
+  const ring = async n => { await app.jump(6); for (let i = 1; i < n; i++) await page.click('#next'); await page.waitForFunction(() => document.querySelector('.cue.run')); return page.evaluate(() => parseInt(document.querySelector('.cue').style.getPropertyValue('--t'))); };
+  await page.click('#begin'); await page.evaluate(() => { window.speed = 1; });
+  const long = await ring(3), short = await ring(5);
+  expect(long).toBeGreaterThan(short + 500);
+  expect(short).toBeGreaterThan(3000);
+});

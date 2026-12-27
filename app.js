@@ -84,6 +84,10 @@ Sound.onInterrupt = pauseNow;
 /* Wait, but give up if the learner did something or the screen changed meanwhile. */
 async function after(ms) { const me = turn; await wait(ms); return me === turn; }
 
+/* Time to speak fits the sentence: twice as long as its recording, plus time to react, or to think of an answer. */
+const speakTime = (s, who, think) => Math.round((think ? 3000 : 1000) + 2 * Sound.length(s.th, sexOf(who)));
+const CHIME = 350; // the sound for right or wrong ends before any Thai starts
+
 /* English is one switch for the whole lesson. It always belongs to what was said last. */
 let english = '';
 function mean(text) { english = text; showMeaning(); }
@@ -386,12 +390,13 @@ function pick(id, ids, { back, tile = pic, who = whoSays(id) }, done) {
     if (answer !== null) return;
     setPaused(false); hush();
     answer = b.dataset.id === id;
+    Sound.chime(answer);
     if (!answer) b.classList.add('wrong');
     stage.querySelector(`.tile[data-id="${id}"]`).classList.add('right');
     announce(answer ? 'Right' : `It was: ${W[id].en}`);
     mean(W[id].en);
     if (answer) { cue('idle'); hold(false); if (await after(S.meaning ? 1200 : 650)) done(true); }
-    else { ready(true); say(); }
+    else { ready(true); if (await after(CHIME)) say(); }
   }; });
   say();
 }
@@ -450,7 +455,7 @@ function speak(at) {
     stage.innerHTML = `<div class="work">${x.pics.length > 1 ? `<div class="slots">${x.pics.map(p => `<div class="slot full">${pic(p)}</div>`).join('')}</div>` : `<div class="big">${pic(x.pics[0])}</div>`}${caption}</div>${dock(mic ? key('rec', 'mic', 'Record') : '')}`;
     mean(x.en);
     const next = () => i + 1 < items.length ? show(i + 1) : complete(3);
-    const ms = 2200 + x.pics.length * 600;
+    const ms = speakTime(x, x.who);
     const say = then => voice(x.th, x.who, { then });
     const play = async () => {
       if (!await say(['say', ms]) || !await after(ms)) return;
@@ -516,14 +521,16 @@ function build(from) {
       stage.querySelectorAll('.tile').forEach(x => x.classList.remove('wrong', 'right'));
       if (id !== s.parts[at]) {
         void b.offsetWidth; b.classList.add('wrong');
+        Sound.chime(false);
         miss(s.parts[at]);
         if (++wrong >= 2) stage.querySelector(`.tile[data-id="${s.parts[at]}"]`).classList.add('right');
         return;
       }
       wrong = 0;
+      Sound.chime(true);
       const slot = stage.querySelectorAll('.slot')[at++];
       slot.innerHTML = pic(id); slot.classList.add('full'); b.classList.add('used');
-      if (full()) say();
+      if (full()) { hush(); after(CHIME).then(ok => ok && say()); }
     }; });
     say();
   }
@@ -532,26 +539,32 @@ function build(from) {
 
 /* 6 Your turn */
 function talk(at) {
-  const TIME = 6000;
   function show(i) {
-    const s = LESSON.scene[i], me = S.speaker, host = LESSON.partner;
+    const s = LESSON.scene[i], me = S.speaker, host = LESSON.partner, mine = s[me], self = LESSON.learner[me].who;
     bar(i / LESSON.scene.length); keep(i);
     const draw = talking => place((s.show ? person(s.show, { x: 318, y: 280, s: .95 }) : '') +
       person(host, { x: s.show ? 146 : 200, y: 262, s: 1.3, pose: talking || s.show ? s.pose : 'rest', mouth: talking ? 'talk' : 'smile' }) + (talking ? sounds(s.show ? 200 : 254, 206) : ''));
     stage.innerHTML = `<div class="scene" id="pic">${draw()}</div>${caption}${dock(key('answer', 'talk', 'Example'))}`;
     const picture = $('#pic'), still = () => { picture.innerHTML = draw(); };
     const next = () => i + 1 < LESSON.scene.length ? show(i + 1) : complete(5);
-    const then = ['say', TIME];
+    // The learner speaks, then hears the right answer, as in "Say it".
+    const answer = async ms => {
+      if (!await after(ms)) return;
+      mean(mine.en);
+      if (await voice(mine.th, self) && await after(1000)) next();
+    };
     const ask = async () => {
       mean(s.en);
-      const ok = await voice(s.th, host, { then, started: () => { picture.innerHTML = draw(true); } });
+      const ms = speakTime(mine, self, true);
+      const ok = await voice(s.th, host, { then: ['say', ms], started: () => { picture.innerHTML = draw(true); } });
       still();
-      if (ok && await after(TIME)) next();
+      if (ok) answer(ms);
     };
     nav({ back: () => i ? show(i - 1) : go(4), next, again: ask });
     on('answer', async () => {
-      setPaused(false); hush(); mean(s[me].en);
-      if (await voice(s[me].th, LESSON.learner[me].who, { then }) && await after(TIME)) next();
+      setPaused(false); hush(); mean(mine.en);
+      const ms = speakTime(mine, self);
+      if (await voice(mine.th, self, { then: ['say', ms] })) answer(ms);
     });
     ask();
   }

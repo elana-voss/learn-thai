@@ -50,6 +50,9 @@ The voice button is the only round, filled control. It never changes size.
 - Steps run by themselves. Pause and Back are always there.
 - A right answer moves on. A wrong one waits for Next.
 - A word may come back, but each time in a new task or a new sentence. The same question returns only after a mistake.
+- Every right and every wrong answer has its own short sound. It ends before any Thai starts. Speaking is not judged, so it has none.
+- After the learner's turn to speak, the right sentence is always said.
+- Time to speak is worked out from the recording: twice its length plus 1 second to repeat, plus 3 seconds to answer.
 - Recording is optional and never blocks.
 - "Next" is the only word for going on.
 

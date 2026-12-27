@@ -12,12 +12,40 @@ const Sound = (() => {
 
   const clips = typeof CLIPS === 'undefined' ? {} : CLIPS;
   const NORMAL = 0.8; // 0.8 is the app's normal rate, and the pace the clips are recorded at
-  const ready = {}, loading = {};
+  const ready = {}, loading = {}, lengths = {};
   let playing = null, latest = 0;
   // Whole clips are held in memory, so playing never waits for the network.
   function loadOne(id) {
     return loading[id] ??= fetch('audio/' + clips[id]).then(x => x.ok ? x.blob() : null)
-      .then(b => { ready[id] = b ? URL.createObjectURL(b) : 'audio/' + clips[id]; }, () => { ready[id] = 'audio/' + clips[id]; });
+      .then(b => { ready[id] = b ? URL.createObjectURL(b) : 'audio/' + clips[id]; }, () => { ready[id] = 'audio/' + clips[id]; })
+      .then(() => soon(measure(id), 1500));
+  }
+  const measure = id => new Promise(done => {
+    const a = new Audio();
+    a.preload = 'metadata';
+    a.onloadedmetadata = () => { if (isFinite(a.duration)) lengths[id] = a.duration * 1000; done(); };
+    a.onerror = done;
+    a.src = ready[id];
+  });
+  // How long a line takes to say, in ms. Taken from its recording, or guessed from its letters if there is none.
+  const length = (th, sex) => lengths[`${sex}|${th}`] || 400 + th.replace(/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E ]/g, '').length * 95;
+
+  // Short sounds for right (two bright notes up) and wrong (one soft low note).
+  let tones = null;
+  function chime(right) {
+    try {
+      tones ??= new (window.AudioContext || window.webkitAudioContext)();
+      if (tones.state !== 'running') tones.resume().catch(() => {});
+      for (const [at, hz, long] of right ? [[0, 784, .1], [.09, 1175, .2]] : [[0, 208, .26]]) {
+        const o = tones.createOscillator(), g = tones.createGain(), t = tones.currentTime + at;
+        o.type = right ? 'sine' : 'triangle'; o.frequency.value = hz;
+        g.gain.setValueAtTime(0, t);
+        g.gain.linearRampToValueAtTime(right ? .16 : .24, t + .012);
+        g.gain.exponentialRampToValueAtTime(.001, t + long);
+        o.connect(g).connect(tones.destination);
+        o.start(t); o.stop(t + long + .02);
+      }
+    } catch {} // no sound output: the picture frame still shows it
   }
   const soon = (work, ms) => Promise.race([work, new Promise(r => setTimeout(r, ms))]);
   const load = lines => soon(Promise.all(lines.map(l => l.join('|')).filter(id => clips[id]).map(loadOne)), 10000);
@@ -109,6 +137,6 @@ const Sound = (() => {
   async function stopRecording() { if (rec) { const e = rec.ended; if (rec.state !== 'inactive') rec.stop(); await e; } }
   const playRecording = () => { stop(); return playClip(clip, 1); };
   const quiet = () => { stop(); if (rec) stopRecording(); };
-  const api = { say, load, stop: quiet, engine, canRecord, record, stopRecording, playRecording };
+  const api = { say, load, length, chime, stop: quiet, engine, canRecord, record, stopRecording, playRecording };
   return api;
 })();
