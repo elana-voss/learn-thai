@@ -21,6 +21,7 @@ Example sentences leave out the polite endings. The lessons add them.
 ## For the Thai speaker
 - โท for two in phone numbers; ตัว for clothes instead of อัน; เจ or มังสวิรัติ; หน้าฝน.
 - Phrases of two parts (ขอโทษ ไม่เข้าใจ; ไม่ไกล สิบนาที) are recorded with a pause.
+- Recordings to listen to first: เผ็ดครับ (tone), นี่เพื่อน (heard as มีเพื่อน), ทอม and มะลิ (names).
 
 # Course 1
 
