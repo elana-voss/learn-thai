@@ -5,7 +5,8 @@ Course 1 (lessons 1-16) in full, course 2 (lessons 17-32) in outline. Together a
 
 How to read it: a word is its permanent ID, then the Thai, then the meaning. `where:2` means the second spelling of a word.
 Main words belong to the topic. Borrowed words come from other topics and make real sentences possible.
-Back = older words that the dialog, the story and the last step must use again, besides those in the examples. Every word comes back within four lessons.
+Dialog = the setting of the dialog that ends the lesson: 4 to 6 lines between a partner and the learner, only known words. It is heard first, then the learner plays their part.
+Back = older words that the sentences and the dialog must use again, besides those in the examples. Every word comes back within four lessons.
 Example sentences leave out the polite endings. The lessons add them.
 The plan says which words a lesson has, not how they are divided into parts. That is decided when the lesson is built, by the rule in `METHOD.md`, "How many words in a part".
 
@@ -29,6 +30,7 @@ The plan says which words a lesson has, not how they are divided into parts. Tha
 ## 1. Meeting someone
 Topic: First contact
 Can do: greet, ask a name, say how you are
+Dialog: You meet Nok in the street. You say your names, ask how things are, and she asks who the friend beside you is.
 Main: hello สวัสดี hello, polite-m ครับ polite ending (man), polite-f ค่ะ/คะ polite ending (woman), i-m ผม I (man), i-f ฉัน I (woman), you คุณ you, name ชื่อ name, what อะไร what, who ใคร who, this นี่ this, friend เพื่อน friend, fine สบายดี fine, thanks ขอบคุณ thank you, yes ใช่ that is right, not ไม่ not, question ไหม yes-or-no question
 Patterns: X name what; this who; X question; not X
 - you name what | What is your name?
@@ -45,7 +47,7 @@ Main: sorry ขอโทษ sorry, never-mind ไม่เป็นไร never 
 Borrowed: eat กิน eat, drink ดื่ม drink, spicy เผ็ด spicy, coffee กาแฟ coffee, and-you แล้วคุณล่ะ and you?
 Patterns: X can question; not X; X can a-little
 Back: hello polite-m polite-f thanks fine this who yes
-Story: Tom has lunch with Nok and Lek. They ask what he can say, eat and drink. He is a little too brave with the chilli.
+Dialog: Lunch with Lek. He asks what you can say, eat and drink. You try his food, and it is spicy.
 - speak thai can question | Can you speak Thai?
 - speak thai can a-little | I can speak a little Thai.
 - sorry not understand | Sorry, I don't understand.
@@ -69,7 +71,7 @@ Main: stand ยืน stand, sit นั่ง sit, walk เดิน walk, stop 
 Borrowed: where ที่ไหน/ไหน where, be-at อยู่ be somewhere, toilet ห้องน้ำ toilet, water น้ำ water, from จาก from
 Patterns: do X (requests); X be-at where; X here can question
 Back: hello sorry never-mind speak thai understand english thanks friend spicy and-you
-Story: Tom visits Nok at home. She shows him around, he looks for the toilet.
+Dialog: You visit Nok at home. She asks you in and offers a chair and water. You ask where the toilet is.
 - toilet be-at where | Where is the toilet?
 - toilet be-at there | The toilet is over there.
 - come here:2 | Come here.
@@ -95,7 +97,7 @@ Main: pick-up หยิบ pick up, put วาง put down, give ให้ give,
 Borrowed: ask-for ขอ may I have, have มี have, and กับ and, with, softly หน่อย makes a request friendly
 Patterns: ask-for X; X be-at on/in/under Y; have X question
 Back: sit stand look stop there come listen chair slowly toilet table
-Story: Lek has lost his phone. Everyone searches the room.
+Dialog: Lek can't find his phone. You ask where he put things, and find it in his bag under the chair.
 - ask-for water | May I have some water?
 - ask-for water and coffee | May I have water and coffee?
 - have water question | Do you have water?
@@ -119,7 +121,7 @@ Main: zero ศูนย์ 0, one หนึ่ง/เอ็ด 1 (the second for
 Borrowed: person คน person, bottle ขวด bottle, take เอา take, want, phone-number เบอร์โทร phone number
 Patterns: X number unit; how-many unit; take X
 Back: there sit stand listen open close door give pick-up on under like look eat and from
-Story: Nok's friends arrive, more and more of them. How many bottles of water?
+Dialog: Nok has friends coming. She asks how many people and how many bottles of water, and you count with her.
 - have how-many person | How many people are there?
 - four person | Four people.
 - have friend ten person | I have ten friends.
@@ -140,7 +142,7 @@ Main: twenty ยี่สิบ 20, hundred ร้อย 100, thousand พัน
 Borrowed: very มาก very, but แต่ but, taxi แท็กซี่ taxi, hotel โรงแรม hotel
 Patterns: X how-much; X very; go X how-much
 Back: zero four six seven nine person phone window put phone-number walk here a-little
-Story: Tom takes a taxi and agrees the fare. Then he finds he has no cash.
+Dialog: You agree the fare with a taxi driver. It is too much at first.
 - this how-much | How much is this?
 - total how-much | How much is it altogether?
 - twenty baht | Twenty baht.
@@ -169,7 +171,7 @@ Main: buy ซื้อ buy, market ตลาด market, shirt เสื้อ sh
 Borrowed: that นั่น that, this-one อันนี้ this one, that-one อันนั้น that one, want-to อยาก would like to, or หรือ or
 Patterns: want-to X; have colour X question; X or Y
 Back: cheap reduce twenty hundred pay but look person table stop how-many cash
-Story: Nok helps Tom buy a shirt. He likes the hat much more.
+Dialog: At the market you look for a shirt. The seller has other colours and sizes, but you like the hat more.
 - want-to buy shirt | I'd like to buy a shirt.
 - want-to go market | I'd like to go to the market.
 - market be-at where | Where is the market?
@@ -192,7 +194,7 @@ Main: try-on ลอง try, size ไซส์ size, trousers กางเกง 
 Borrowed: which-one อันไหน which one, good ดี good, today วันนี้ today, already แล้ว already, than-this กว่านี้ more than this
 Patterns: X already; have X other question; which-one X
 Back: shirt hat red white black small beautiful that-one thousand card door pick-up total baht money
-Story: Tom's new phone is broken. The shop is closed today.
+Dialog: Your new phone is broken. You ask the seller to exchange or repair it.
 - try-on can question | Can I try it on?
 - have size big question | Do you have a big size?
 - have big than-this question | Do you have a bigger one?
@@ -216,7 +218,7 @@ Main: hungry หิว hungry, rice ข้าว rice, noodles ก๋วยเ�
 Borrowed: we เรา we, now ตอนนี้ now, yet หรือยัง/ยัง yet? / not yet, food อาหาร food
 Patterns: X yet; food + way of cooking; go with who
 Back: person six try-on other old thai or pay glass seven sit which-one new three eight bottle that
-Story: Everyone is hungry, and nobody can agree what to eat.
+Dialog: You and Nok are hungry. You agree on what to eat.
 - hungry question | Are you hungry?
 - hungry already | I'm hungry now.
 - eat rice yet | Have you eaten yet?
@@ -243,7 +245,7 @@ Main: sweet หวาน sweet, salty เค็ม salty, sour เปรี้�
 Borrowed: too เกินไป/ไป too much, morning ตอนเช้า in the morning
 Patterns: not put-in X; X too; allergic X
 Back: rice noodles pork fish deep-fried hungry and yet understand green yellow now taxi hotel market blue than-this beef
-Story: Tom says "a little chilli". The cook understands something else.
+Dialog: You order food, not too spicy. The cook asks how you want it and what you can't eat.
 - not put-in chilli | No chilli, please.
 - put-in sugar a-little | Just a little sugar.
 - put-in egg question | Would you like egg in it?
@@ -271,7 +273,7 @@ Main: restaurant ร้านอาหาร restaurant, menu เมนู menu,
 Borrowed: wait รอ wait, minute นาที minute, enough พอ enough, more อีก another, more
 Patterns: ask-for X number unit; have what X question; wait number minute
 Back: noodles beef sweet sour salty peanut chilli fruit allergic delicious person full egg grilled trousers broken vegetable less kilo
-Story: A slow restaurant: the drinks come, the food doesn't.
+Dialog: At the restaurant the drinks came, the food didn't. You ask the waiter, then you pay.
 - ask-for menu | May I have the menu?
 - have what recommend question | What do you recommend?
 - order already | I've ordered.
@@ -296,7 +298,7 @@ Main: takeaway ห่อกลับบ้าน wrap it to take home, spoon ช
 Borrowed: tomorrow พรุ่งนี้ tomorrow, tonight คืนนี้ tonight, room ห้อง room, night คืน night, key กุญแจ key, aircon แอร์ air conditioning, vacant ว่าง free, not taken
 Patterns: reserve X number unit; X run-out already; tomorrow X
 Back: menu order wait recommend beer tea cold plate milk enough more morning vegetarian banana phone-number size bill exchange shop
-Story: Tom has booked a room. The hotel has never heard of him.
+Dialog: You booked a room. The hotel can't find it. In the end there is one.
 - takeaway can question | Can you wrap it to take home?
 - ask-for spoon and fork | A spoon and fork, please.
 - want-to reserve table tonight | I'd like to book a table for tonight.
@@ -319,7 +321,7 @@ Main: tuk-tuk ตุ๊กตุ๊ก tuk-tuk, songthaew สองแถว son
 Borrowed: hour ชั่วโมง hour, day วัน day, on-holiday เที่ยว travel for fun
 Patterns: go X how-many minute; X here can question; come on-holiday
 Back: room reserve change stop slowly tonight tomorrow key hot free exchange trousers aircon
-Story: The tuk-tuk driver chats all the way, and drives past the hotel.
+Dialog: You take a tuk-tuk. The driver chats, and nearly drives past your hotel.
 - go airport how-much | How much to the airport?
 - open meter can question | Can you turn on the meter?
 - park here can question | Can you stop here?
@@ -345,7 +347,7 @@ Main: car รถ car, any vehicle, bus รถเมล์ bus, train รถไ�
 Borrowed: when เมื่อไหร่ when, sea ทะเล sea, rain ฝนตก it is raining, tired เหนื่อย tired
 Patterns: X leave how-many oclock; X when; go X how-many minute
 Back: tuk-tuk motorbike helmet in-front long-time vacant get-on get-off fast hour day far bread juice run-out blue night on-holiday tomorrow
-Story: A day trip to the sea: rain, traffic, and a boat that has already left.
+Dialog: You want a ticket for the boat. It has already left. When does the next one leave?
 - train leave how-many oclock | What time does the train leave?
 - boat leave eight oclock | The boat leaves at eight in the morning.
 - arrive when | When do we arrive?
@@ -368,7 +370,7 @@ Main: left ซ้าย left, right ขวา right, straight ตรงไป st
 Borrowed: how ยังไง how, home บ้าน home, temple วัด temple
 Patterns: turn X; X be-at next-to Y; arrive X turn Y
 Back: car bus train boat ticket rain sea tired when station plane traffic-jam leave songthaew meter restaurant takeaway
-Story: Tom follows the map to the temple. He ends up at Nok's house.
+Dialog: You ask Nok the way to the temple. It is not far, but there are some turns.
 - temple be-at where | Where is the temple?
 - go temple how | How do I get to the temple?
 - straight already turn left | Straight on, then turn left.
@@ -392,7 +394,7 @@ Main: help ช่วย/ช่วยด้วย help, hospital โรงพย�
 Borrowed: around-here แถวนี้ around here, know รู้ know, need ต้อง have to, phone-call โทร make a call
 Patterns: help X can question; need X; X gone
 Back: left right straight turn near how behind next-to road soi traffic-light map lost home go-back spoon fork temple broken
-Story: Tom's bag is gone, with his passport. Then the police phone: the bag is here, and the passport is in it.
+Dialog: Your bag is gone, with your passport. You tell the police, and they have found it.
 - help:2 | Help!
 - help i-m softly can question | Can you help me, please?
 - help call doctor can question | Can you call a doctor?

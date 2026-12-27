@@ -14,7 +14,7 @@ export function plan() {
       const found = [...m[2].matchAll(word)].map(([, id, th, en]) => ({ id, th: th.split('/'), en }));
       l[m[1] === 'Borrowed' ? 'borrowed' : 'main'] = found;
     }
-    else if (m = row.match(/^(Topic|Can do|Pure|Patterns|Story|Back|Note): (.+)/)) l[m[1].toLowerCase()] = m[2];
+    else if (m = row.match(/^(Topic|Can do|Pure|Patterns|Dialog|Back|Note): (.+)/)) l[m[1].toLowerCase()] = m[2];
     else if (m = row.match(/^- (.+) \| (.+)/)) l.sentences.push({ parts: m[1].split(' '), en: m[2] });
     else if (course && l && row.trim() && !row.startsWith('#')) throw new Error(`COURSE.md: can't read "${row}"`);
   }

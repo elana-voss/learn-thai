@@ -17,7 +17,7 @@ Milestone 1 also brought: central word list, lesson list, resuming at the exact 
 
 ## 3. Rules for all lessons
 - About 16 new words. Length: 15 minutes including review, to be corrected after timing real beginners. Leave at any point, resume at the same item.
-- One picture story per lesson from lesson 2 on, 2 to 5 minutes, only listening, made of known words. It adds hearing time without repeating questions. Manna uses stories too.
+- Every lesson ends with one dialog, made of known words: heard first, then the learner plays a part. The setting is in `COURSE.md`. No separate story that is only listened to (decided with the owner, 27 December 2026).
 - Sentences mix old and new words, and this is written into the lesson by hand, because sentences are recorded in advance.
 - The same question never comes twice, except after a mistake. The tones step compares three or four words with different melodies.
 - Pictures must be understood without English. Abstract words are taught in a short scene.
@@ -89,7 +89,7 @@ Each ends with something the owner can try.
 
 1. **Foundation.** Bug fixes, central word list, lesson list, tests running on every change, paid Azure key and all lines recorded again. *Done when lesson 1 passes the software and UI gates.*
 2. **Word memory.** FSRS, review, start fresh. *Done when a simulated month behaves as described in section 4.*
-3. **Lesson 2,** with review, old words and a picture story. Thai speaker checks the phase 1 word list and lessons 1 and 2. *Done when the owner likes both lessons.*
+3. **Lesson 2,** in the new flow, with review, old words and a dialog at the end. Thai speaker checks the phase 1 word list and lessons 1 and 2. *Done when the owner likes both lessons.*
 4. **First beginner test** with lessons 1 and 2, including the check after a week. Method, length and pace are corrected here, before more lessons are made.
 5. **Lessons 3 to 8,** through all gates.
 6. **Own address, offline use, home screen, backup file, feedback contact, error reports.** *Done when it works on the owner's phone without a connection.*
