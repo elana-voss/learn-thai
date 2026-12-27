@@ -20,7 +20,8 @@ export const test = base.extend({
   app: async ({ page }, use) => {
     const errors = [];
     page.on('pageerror', e => errors.push(String(e)));
-    page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+    // Firefox notes every sound that was still loading when a test reloads the page.
+    page.on('console', m => { if (m.type() === 'error' && !m.text().includes('Navigated away from page')) errors.push(m.text()); });
     const app = {
       page,
       async open({ speed = 20, lag = 3, length = 8, saved, second, all, list, lesson = 1 } = {}) {
