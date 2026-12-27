@@ -38,21 +38,22 @@ for (const lesson of [1, 2]) test(`lesson ${lesson} runs by itself from start to
   expect(Object.keys(saved.words).sort()).toEqual(words.sort());
 });
 
-test('each word is heard, tapped and said before the next one comes', async ({ app }) => {
-  const { page } = app, guide = page.locator('#guide .now span');
+test('each word is heard, tapped and repeated before the next; the bars appear only while repeating', async ({ app }) => {
+  const { page } = app, guide = page.locator('#guide'), bars = page.locator('#guide li');
   await app.open({ speed: 1, lag: 5, length: 150 });
   await page.click('#begin');
-  await expect(guide).toHaveText('Listen');
+  await expect(guide).toHaveText('Look and listen'); await expect(bars).toHaveCount(0);
   await app.question();
-  await expect(guide).toHaveText('Tap');
+  await expect(guide).toHaveText('Tap the picture you hear'); await expect(bars).toHaveCount(0);
   expect(await app.asked()).toBe('hello');
   await app.tap('hello');
-  await expect(guide).toHaveText('Say');
+  await expect(bars).toHaveText(['Listen', 'Repeat', 'Listen again']);
+  await expect(page.locator('#guide .now span')).toHaveText('Repeat');
   const n = await app.said();
-  await page.waitForTimeout(1500);
+  await page.waitForTimeout(1200);
   expect(await app.said()).toBe(n); // the learner's time to speak
-  await expect.poll(app.said, { timeout: 5000 }).toBe(n + 1); // then the word again
-  await expect(page.locator('#guide')).toContainText('Watch and listen'); // the next word, with its scene
+  await expect(page.locator('#guide .now span')).toHaveText('Listen again', { timeout: 5000 });
+  await expect(guide).toHaveText('Watch and listen', { timeout: 5000 }); await expect(bars).toHaveCount(0); // the next word
 });
 
 test('nobody is asked who they are at the start; the part to play is chosen before the dialog', async ({ app }) => {
@@ -315,7 +316,7 @@ test('new words: hear it, time to repeat, hear it again; the bar shows which', a
   expect(await app.said()).toBe(1);
   await page.waitForTimeout(1500);
   expect(await app.said()).toBe(1); // still the learner's time
-  await expect(page.locator('#guide .now span')).toHaveText('Compare');
+  await expect(page.locator('#guide .now span')).toHaveText('Listen again');
   expect(await app.said()).toBe(2);
   await page.click('#pause');
   await expect(page.locator('#guide .now')).toHaveCount(0);
@@ -325,7 +326,7 @@ test('every step says what to do', async ({ app }) => {
   const { page } = app;
   await app.open({ all: true, lesson: 2, speed: 1, lag: 5000 });
   await page.click('#begin');
-  const want = { 'New words': 'ListenRepeatCompare', Tones: 'Listen to the melodies', 'Say it': 'ListenRepeatCompare', Sentences: 'Tap the pictures in the order you hear', Dialog: 'Just listen', 'Your turn': 'ListenAnswerCompare', Story: 'Just listen to the story' };
+  const want = { 'New words': 'ListenRepeatListen again', Tones: 'Listen to the melodies', 'Say it': 'ListenRepeatListen again', Sentences: 'Tap the pictures in the order you hear', Dialog: 'Just listen', 'Your turn': 'ListenAnswerCompare', Story: 'Just listen to the story' };
   for (const [step, text] of Object.entries(want)) { await app.jump(step); await expect(page.locator('#guide')).toHaveText(text); }
 });
 

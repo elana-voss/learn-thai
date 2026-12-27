@@ -26,7 +26,8 @@ One line: house (goes to the lesson list), step name, dots, English.
 
 ## Instruction line
 One line of fixed height under the top bar, on every step. It says what to do now, in a few words.
-- Where the learner repeats or answers, it is a bar in three parts: Listen, Tap, Say for a word; Listen, Build, Say for a sentence; Listen, Answer, Compare in the role play. Each part fills up while it lasts; the active part has the active colour.
+- Only while the learner speaks is it a bar in three parts: Listen, Repeat, Listen again (Listen, Answer, Compare in the role play). Each part fills up while it lasts; the active part has the active colour. Looking, tapping and building have a plain line.
+- What isn't in use at a moment isn't on the screen. When a step changes, everything made for the old step is checked again.
 - No separate instruction screens.
 
 ## Lesson list
