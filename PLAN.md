@@ -1,7 +1,7 @@
 # Plan: from lesson 1 to a production-ready app
 
 ## 1. Goal
-A complete beginner can hold simple everyday conversations in Thailand by listening and speaking: CEFR A1, about 500 words, no reading, writing or grammar lessons. The method follows Manna school in Chiang Mai (Total Physical Response): hear, see, respond, repeat, build sentences, use them in a scene.
+A complete beginner can hold simple everyday conversations in Thailand by listening and speaking: CEFR A1, about 500 words, no reading, writing or grammar lessons. The method is written down in `METHOD.md`, which comes before everything in this plan.
 
 Success is not "lessons finished" but **words still understood and said weeks later**.
 

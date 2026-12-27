@@ -1,0 +1,51 @@
+# How this app teaches: TPR, with speaking from the start
+
+Read this before any work on a lesson. Where another file or the app differs, this file is right and the other has to change.
+
+## What TPR is
+Total Physical Response, by James Asher. The learner hears an instruction in the new language and responds by doing it. Meaning comes from the action, not from a translation.
+
+How a lesson runs:
+1. The teacher says it and shows it. The learner watches.
+2. The teacher says it and shows it. The learner does it too.
+3. The teacher only says it. The learner does it.
+4. The teacher only says it. The learner repeats it aloud and does it.
+5. The learner says it, others do it.
+
+Rules:
+- Three new words at a time. The next three come only when the learner responds without hesitation.
+- Known words keep coming back, in the same lesson and on the following days.
+- Known words are put together in new, unexpected instructions, later two or three in a row.
+- Go on only when most answers are right (about 80%). The learner sets the pace, not a timer.
+- It suits things you can see or do. Abstract words need a small scene or a story.
+- Mistakes in speaking are tolerated.
+
+## The owner's variation
+- **The learner repeats and speaks from the first lesson.** Classic TPR waits with speaking. This app does not. Never remove the repeating.
+- Model: Thai schools in Chiang Mai (Manna): pointing, repeating, forming basic sentences, hardly any grammar. No reading or writing.
+- Recording oneself is optional and never blocks.
+- The same question does not come again and again.
+
+## What follows for a lesson
+- One continuous flow, not separate exercises: hear and see, do, say, then a sentence with it, then the next three words.
+- The learner acts on every new word at once, before the next one comes.
+- Never open with something that can't be understood yet, such as a dialog full of new words.
+- At every moment it is clear what to do: listen, do, or speak.
+- Every action shows a result on screen, so understanding has an effect.
+
+## Check before a lesson is shown to the owner
+- [ ] Does the learner act on each new word before the next word appears?
+- [ ] Never more than three new words before they are mixed and used?
+- [ ] Is each new word also said aloud, and used in a sentence?
+- [ ] Does it wait for the learner, and slow down after mistakes?
+- [ ] Is there nothing in it that uses words not taught yet?
+- [ ] Is it always clear what to do now?
+
+## Not there yet
+The current lessons 1 and 2 do not follow this: they are seven separate exercises, and "New words" shows several words before the learner acts.
+
+## Sources
+- MTSU, TPR and TPRS overview: https://cala.mtsu.edu/wp-content/uploads/sites/13/2024/07/tpr-s_overview.pdf
+- Quixotes, TPR as an instructional strategy (lesson steps, including repeating while acting): https://www.quixotes.org/kaizen/methods/total-physical-response-an-instructional-strategy/
+- Wikipedia, Total physical response: https://en.wikipedia.org/wiki/Total_physical_response
+- Manna uses TPR: https://www.chiangmailocator.com/chiang-mai-language-schools-6904:manna-thai-language-school
