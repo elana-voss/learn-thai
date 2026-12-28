@@ -5,14 +5,14 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['lessons/**', 'words.js', 'tools/record.mjs']
+    paths: ['lessons/**', 'words.js', 'tools/record.mjs', 'audio/again.json']
 permissions:
   contents: write
 concurrency: record
 jobs:
   record:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -21,11 +21,13 @@ jobs:
       - run: node tools/record.mjs
         env:
           AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+      # The takes go to a branch of their own that is replaced every time, so that they never fill the history of the app.
       - run: |
-          git add audio
-          git diff --cached --quiet && exit 0
+          test -s takes/heard.json && [ "$(ls takes | wc -l)" -gt 1 ] || exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Record Thai audio"
-          git pull --rebase -q
-          git push
+          git checkout -q --orphan takes
+          git rm -rfq --cached .
+          git add -f takes
+          git commit -qm "Takes for $GITHUB_SHA"
+          git push -qf origin takes
