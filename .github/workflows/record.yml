@@ -1,0 +1,31 @@
+# The only thing that runs on GitHub: recording new Thai lines, because the Azure key is kept there as a secret.
+# It starts only when spoken lines may have changed. Tests run where the app is built, never here (the owner's decision, 28 December 2026).
+name: Record
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['lessons/**', 'words.js', 'tools/record.mjs']
+permissions:
+  contents: write
+concurrency: record
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - run: node tools/record.mjs
+        env:
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+      - run: |
+          git add audio
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Record Thai audio"
+          git pull --rebase -q
+          git push

@@ -10,7 +10,7 @@ Open `index.html` in a browser. Nothing to install or build.
 
 ## Tests
 `npm ci`, then `npm test`: lesson files and recordings, every step played by a robot, every screen compared with its reference picture, accessibility.
-GitHub runs them on every change in Chrome. After a wanted change of the look, put `[new look]` in the commit message; GitHub then makes new reference pictures.
+Tests run in Chrome where the app is built, never on GitHub: failed runs there send the owner emails. After a wanted change of the look, `npm run look` makes new reference pictures; do that before a new lesson is finished, not after every change.
 
 ## Files
 - `METHOD.md`: how the app teaches
@@ -21,7 +21,7 @@ GitHub runs them on every change in Chrome. After a wanted change of the look, p
 - `lessons/`: one file per lesson, with everything that belongs to it
 - `art.js`: pictures
 - `audio.js`: plays the clips, optional recording of the learner
-- `audio/`: recorded clips. GitHub makes them again whenever a lesson file changes (`tools/record.mjs`, needs the `AZURE_SPEECH_KEY` secret)
+- `audio/`: recorded clips. GitHub records new lines when `lessons/` or `words.js` change; that is all that runs there (`tools/record.mjs`, needs the `AZURE_SPEECH_KEY` secret)
 - `audio.js`: plays the recordings with `lib/howler.js` (Howler, MIT)
 - `memory.js`: word memory, decides when a word comes back. Scheduling by `lib/ts-fsrs.js` (`npm run lib` makes it again)
 - `app.js`: lesson steps, the same for every lesson

@@ -28,7 +28,7 @@ LESSONS.push({
     [{ m: { th: 'สวัสดีครับ', en: 'Hello.', parts: ['hello', 'polite-m'] }, f: { th: 'สวัสดีค่ะ', en: 'Hello.', parts: ['hello', 'polite-f'] } }],
     [{ m: { th: 'ผมชื่อทอมครับ', en: 'My name is Tom.', parts: ['i-m', 'name', 'tom', 'polite-m'] }, f: { th: 'ฉันชื่อมะลิค่ะ', en: 'My name is Mali.', parts: ['i-f', 'name', 'mali', 'polite-f'] } }],
     [{ who: 'mali', th: 'คุณชื่ออะไรคะ', en: 'What is your name?', parts: ['you', 'name', 'what', 'polite-f'] }],
-    [{ who: 'tom', th: 'นี่ใครครับ', en: 'Who is this?', parts: ['this', 'who', 'polite-m'] }, { who: 'mali', th: 'นี่เพื่อนฉันค่ะ', en: 'This is my friend.', parts: ['this', 'friend', 'i-f', 'polite-f'] }],
+    [{ who: 'tom', th: 'นี่ใครครับ', en: 'Who is this?', parts: ['this', 'who', 'polite-m'] }, { who: 'mali', th: 'นี่ เพื่อนฉันค่ะ', en: 'This is my friend.', parts: ['this', 'friend', 'i-f', 'polite-f'] }],
     [{ who: 'tom', th: 'คุณสบายดีไหมครับ', en: 'How are you?', parts: ['you', 'fine', 'question', 'polite-m'] }],
     [{ who: 'mali', th: 'ไม่ใช่ค่ะ', en: "No, that's not right.", parts: ['not', 'yes', 'polite-f'] }]
   ],
@@ -58,7 +58,7 @@ LESSONS.push({
       f: { th: 'สบายดีค่ะ ขอบคุณค่ะ', en: "I'm fine, thank you.", parts: ['fine', 'polite-f', 'thanks', 'polite-f'], pose: 'thumb' } },
     { th: 'นี่ใครคะ เพื่อนใช่ไหมคะ', en: 'Who is this? A friend, right?', parts: ['this', 'who', 'polite-f', 'friend', 'yes', 'question', 'polite-f'], pose: 'give', show: 'lek',
       m: { th: 'ใช่ครับ นี่เพื่อนผมครับ', en: 'Yes, this is my friend.', parts: ['yes', 'polite-m', 'this', 'friend', 'i-m', 'polite-m'], pose: 'give' },
-      f: { th: 'ใช่ค่ะ นี่เพื่อนฉันค่ะ', en: 'Yes, this is my friend.', parts: ['yes', 'polite-f', 'this', 'friend', 'i-f', 'polite-f'], pose: 'give' } },
+      f: { th: 'ใช่ค่ะ นี่ เพื่อนฉันค่ะ', en: 'Yes, this is my friend.', parts: ['yes', 'polite-f', 'this', 'friend', 'i-f', 'polite-f'], pose: 'give' } },
     { th: 'ชื่ออะไรคะ', en: 'What is his name?', parts: ['name', 'what', 'polite-f'], pose: 'give', show: 'lek',
       m: { th: 'ชื่อเล็กครับ', en: 'His name is Lek.', parts: ['name', 'lek', 'polite-m'], pose: 'give' },
       f: { th: 'ชื่อเล็กค่ะ', en: 'His name is Lek.', parts: ['name', 'lek', 'polite-f'], pose: 'give' } }

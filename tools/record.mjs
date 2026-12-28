@@ -1,5 +1,5 @@
 // Records every Thai line of every lesson once, with one male and one female voice.
-// Runs in GitHub (see .github/workflows/check.yml), where the Azure key is kept as a secret.
+// Runs in GitHub (see .github/workflows/record.yml), where the Azure key is kept as a secret.
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
