@@ -47,6 +47,7 @@ One line of fixed height under the top bar, on every step. It says what to do no
 - English: the EN button in the control bar, the text below the picture. Outlined is off, filled is on. It is not there while there is nothing to translate, or while the translation would give the answer away.
 - In a dialog a row below the scene shows the pictures of the sentence being said, in word order. Always the same size, for any length: five fit, and half of a sixth shows that there is more. A longer row slides along while the sentence is said; the learner can also swipe it. The place is always kept, so nothing jumps. In "Your turn" it shows the answer while the learner answers.
 - Dimmed while Thai plays, full strength when it is time to tap.
+- Word tiles (see `METHOD.md`): the English word in black, 600, on plain light blue `#d3e2f8`, the same for all of them. Not grey: grey is the instruction bar. `tile` in `words.js` holds the word.
 - Right answer: frame in the active colour. Wrong pick: dimmed.
 
 ### Drawing: avoid blinking white dots
@@ -69,10 +70,7 @@ The voice button is the only round, filled control. It never changes size.
 | Learner's turn | speaking person | active |
 
 ## Order of steps
-New way (lesson 1): one dot per part, then Dialog and Your turn. Older way (lesson 2 until it is changed): Review (from lesson 2 on), New words, Tones, Say it, Sentences, Dialog, Your turn, Story. The dialog comes only after its words are known.
-
-## Story
-The last step from lesson 2 on: only listening, made of known words, in three to five scenes. People keep their place within a scene; faces, poses and things on the table change. It ends with a small joke.
+One dot each: Review (from lesson 2 on), Part 1, Part 2 and so on, Dialog, Your turn. The same for every lesson. The dialog comes only after its words are known.
 
 ## Behaviour
 - Steps run by themselves. Going back is done with the dots. Stop is there only on screens that move on by themselves. It ends the current sentence; it then says Play, which says it again from the start. In the dialog that is listened to, Stop leads to sentence by sentence: Next says one and waits, the voice button repeats it, Play lets it run on. While a recording runs only its own Stop is there. When a word or sentence is finished, the instruction line says "Done"; a part ends with a screen of its own. Times are in `UX.md`.

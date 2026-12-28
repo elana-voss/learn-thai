@@ -124,7 +124,7 @@ function duo(a, left, right) {
 // A word without a clear picture is shown as the short English word on a plain tile (see METHOD.md).
 const tile = text => {
   const lines = text.split(' '), size = Math.min(66, 320 / Math.max(...lines.map(l => l.length))), top = 100 + size * (.35 - (lines.length - 1) * .55);
-  return `<path fill="#eceeef" d="M0 0h200v200H0z"/><g font-weight="600" font-size="${size}" text-anchor="middle" fill="#1c1d1f">${lines.map((l, i) => `<text x="100" y="${top + i * size * 1.1}">${l}</text>`).join('')}</g>`;
+  return `<path fill="#d3e2f8" d="M0 0h200v200H0z"/><g font-weight="600" font-size="${size}" text-anchor="middle" fill="#1c1d1f">${lines.map((l, i) => `<text x="100" y="${top + i * size * 1.1}">${l}</text>`).join('')}</g>`;
 };
 const pic = id => `<svg viewBox="0 0 200 200" aria-hidden="true">${WORDS[id]?.tile ? tile(WORDS[id].tile) : `<path fill="${PICS[id][0]}" d="M0 0h200v200H0z"/>${PICS[id][1]()}`}</svg>`;
 

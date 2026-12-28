@@ -38,7 +38,7 @@ Starting values. Only trying it out shows whether they are right.
 5. **Limits:** Claude can't hear the app or feel its rhythm. This check finds breaks of the rules, not whether it feels right. Only a person trying it can tell.
 
 ## Findings in lesson 1, 27 December 2026
-Fixed the same day in lesson 1 (times: `QUIET`, `SINK`, `REST`, `STOP` in `app.js`). Lesson 2 still has the old pace.
+Fixed the same day (times: `QUIET`, `SINK`, `REST`, `STOP` in `app.js`), and the same for every lesson.
 1. New screens spoke in the moment they appeared. Now 1.5 s to read first; taps count only after the question was heard.
 2. The task changed 0.7 s after a word. Now 2 s.
 3. Words ran into each other. Now the instruction line says "Done", then 1.5 s, then the next word. Scenes are shown still before they start.

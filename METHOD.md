@@ -64,7 +64,7 @@ Agreed with the owner on 27 December 2026.
 - `COURSE.md` lists the word tiles of every lesson. Each tile has its own text, never the same twice. The pictures of lesson 1 stay as they are.
 
 ## Questions, taken from TPR Storytelling
-Agreed with the owner on 27 December 2026. **Tried in lesson 1 since 28 December 2026; the owner decides then whether they stay.**
+Agreed with the owner on 27 December 2026. The owner tried them in lesson 1 on 28 December 2026 and wants to keep them: every lesson has them.
 - After the dialog was heard and before it is played: one or two short questions about it. The learner answers aloud with the short answer Thai uses: the verb or the thing asked for, not "yes".
 - At the end: one question about the learner's own life. It has no right answer and is not judged.
 - Never the same question twice in a lesson. Not taken over: reading, and repeating the same phrase 50 times.
@@ -78,7 +78,9 @@ Agreed with the owner on 27 December 2026. **Tried in lesson 1 since 28 December
 - [ ] Is it always clear what to do now?
 
 ## Where the lessons stand
-Lesson 1 follows this: parts of 2-3 words, all heard, then tapped in mixed order, then said, then used in sentences, and a role play at the end. Lesson 2 still has the older separate steps. It is changed only after the owner has played lesson 1 and says it teaches the right way.
+All lessons use one template: parts, then the dialog and the role play, each with its questions. From lesson 2 on a review comes first. A lesson file holds only content.
+- Lesson 1 has parts of 2-3 words, made before the rule for the size. The owner likes it (28 December 2026).
+- Lesson 2 follows the rule: 5, 3, 3, 3, 3. The five are clear pictures (eat, drink, spicy, coffee, like); every other part has a word that needs a sentence to be understood. he-she and understand sound alike and are kept apart. The owner has not tried it yet; lesson 3 waits for that.
 
 ## Sources
 - Three at a time: https://methodsoflanguageteaching.byu.edu/total-physical-response ; 12 to 36 an hour: https://www2.vobs.at/ball-online/manual/TPR_Design.htm
