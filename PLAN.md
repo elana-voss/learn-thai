@@ -49,7 +49,7 @@ A plain web app without a framework: small, fast, no server. A library is used w
 | Logic tests | Node's built-in test runner |
 | Browser tests, screenshots | Playwright (Apache 2.0) |
 | Accessibility checks | `@axe-core/playwright` (MPL 2.0), in tests only |
-| Voices | Azure Speech, recorded in advance |
+| Voices | Azure Speech, recorded in advance: Pattara (man) and New Premwadee (woman), see "Voices" |
 
 Our own code: lesson steps, drawings.
 
@@ -62,7 +62,7 @@ Our own code: lesson steps, drawings.
 ## 6. Quality gates
 **Software (automatic, on every change; nothing goes live if one fails)**
 - Lesson files: every line lists its words, all words are known by then, pictures and recordings exist.
-- Recordings: speech recognition hears the same words, so cut-off or wrong clips are caught.
+- Recordings: each one has passed `tools/choose.py`, see "Voices".
 - Word memory: right, wrong, skipped, two lessons a day, a month's break, changed time zone, reset, old saved data, storage unavailable.
 - A robot plays every lesson from start to end, including pause, back, next, wrong answers, leaving and resuming, slow connection, no connection.
 - Chrome only, at phone and PC sizes (the owner's decision).
@@ -86,7 +86,18 @@ No Thai person will check anything. So before a lesson is recorded:
 2. **Blind check:** another AI gets only the Thai and says what it means and in which situation a Thai person would say it. If that differs from what is meant, the sentence is wrong.
 3. **Sources:** every doubtful point is looked up in dictionaries and real examples.
 4. **No doubtful Thai in the app:** if the checks disagree or no source is found, the sentence is replaced by one that is certain.
-5. **Recordings:** speech recognition has to hear what was meant. Doubtful tones are measured, single syllables too.
+5. **Recordings:** every line passes the check under "Voices".
+
+## Voices
+Chosen by the owner on 28 December 2026, by ear, out of 14: **Pattara** for all men (`th-TH-Pattara:DragonLatestNeural`) and **New Premwadee** for all women (`th-TH-Premwadee:DragonHDOmniLatestNeural`). Both are previews at Azure. The recordings are ours, so the app keeps working if they disappear, but later lessons would then need another voice.
+- They speak at their natural speed. Slowing by Azure left audible fragments, so it is never used again.
+- They say a line a little differently every time, so each line is recorded three times and the best take is used. All takes get the same loudness.
+- He can't judge the Thai, so every line is checked, single words too:
+  1. Two recognition systems of different makers must hear exactly what was meant.
+  2. The melody is compared with the same line in Azure's older voices. Where it differs, the pitch is looked at: is it the tone the word should have? The woman's "kha" must fall in statements and must not fall in questions.
+  3. A line that fails or stays doubtful is recorded again (`audio/again.json`). If that doesn't help, it is reworded.
+- Known and right: the man says the question word with the high tone ("mái"), as people do when they speak. A single "khrap" rises.
+- Limit: this finds wrong words and clearly wrong tones, not a slight accent.
 
 ## 7. Milestones
 Each ends with something the owner can try.

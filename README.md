@@ -21,7 +21,7 @@ Tests run in Chrome where the app is built, never on GitHub: failed runs there s
 - `lessons/`: one file per lesson, with everything that belongs to it
 - `art.js`: pictures
 - `audio.js`: plays the clips, optional recording of the learner
-- `audio/`: recorded clips. GitHub records new lines when `lessons/` or `words.js` change; that is all that runs there (`tools/record.mjs`, needs the `AZURE_SPEECH_KEY` secret)
+- `audio/`: recorded clips. GitHub records new lines when `lessons/` or `words.js` change and puts the takes on the branch `takes`; that is all that runs there (`tools/record.mjs`, needs the `AZURE_SPEECH_KEY` secret). Then `tools/choose.py` checks them here and puts the best ones into the app
 - `audio.js`: plays the recordings with `lib/howler.js` (Howler, MIT)
 - `memory.js`: word memory, decides when a word comes back. Scheduling by `lib/ts-fsrs.js` (`npm run lib` makes it again)
 - `app.js`: lesson steps, the same for every lesson

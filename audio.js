@@ -11,7 +11,7 @@ const Sound = (() => {
   window.claude?.use?.('tts').then(t => { claudeVoice = t; t?.onState?.(({ state }) => { if (state === 'speaking') begin(); }); }, () => {});
 
   const clips = typeof CLIPS === 'undefined' ? {} : CLIPS;
-  const NORMAL = 0.8; // 0.8 is the app's normal rate, and the pace the clips are recorded at
+  const NORMAL = 0.8; // the app's normal rate: recordings play as they are, a browser voice is slowed to this
 
   // Recordings are played by Howler: fully decoded in memory, on the browser's own sound thread.
   // A larger buffer keeps the sound smooth while a phone is busy drawing. The output stays open between
