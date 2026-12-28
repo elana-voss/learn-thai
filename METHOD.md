@@ -79,7 +79,8 @@ Agreed with the owner on 27 December 2026. The owner tried them in lesson 1 on 2
 ## Where the lessons stand
 All lessons use one template: parts, then the dialog and the role play, each with its questions. From lesson 2 on a review comes first. A lesson file holds only content.
 - Lesson 1 has parts of 2-3 words. The owner likes it (28 December 2026).
-- Lesson 2 has 3, 2, 3, 3, 3, 3. he-she and understand sound alike and are kept apart. The owner has not tried it yet; lesson 3 waits for that.
+- Lesson 2 has 3, 2, 3, 3, 3, 3. he-she and understand sound alike and are kept apart. The owner tried it on 28 December 2026.
+- Lesson 3 has six parts of three. It is the first with many new pictures; an AI that didn't know the words guessed 14 of 15 ("bye" was drawn again). Not built: choosing one's own country. The other lessons wait for the owner's OK, then come in groups of about four.
 
 ## Sources
 - Three at a time: https://methodsoflanguageteaching.byu.edu/total-physical-response ; 12 to 36 an hour: https://www2.vobs.at/ball-online/manual/TPR_Design.htm

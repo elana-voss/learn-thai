@@ -14,10 +14,10 @@ await page.click(`.list [data-id="lesson${lesson}"]`);
 await page.evaluate(() => {
   const t0 = performance.now(); window.out = [];
   const log = (kind, text) => out.push([(performance.now() - t0) / 1000, kind, text]);
-  const say = Sound.say; let asked;
+  const say = Sound.say; let asked, heard;
   Sound.say = async (th, o) => {
     const w = Object.entries({ ...WORDS, ...NAMES }).find(([, x]) => x.th === th);
-    asked = w?.[0];
+    asked = w?.[0]; heard = th;
     await say(th, { ...o, onstart: () => { log('HEAR', w ? w[0] : th); o.onstart?.(); } });
     log('quiet', '');
   };
@@ -32,7 +32,7 @@ await page.evaluate(() => {
     if (grid && !document.querySelector('.pick .tile.right') && !grid.dataset.soon) {
       grid.dataset.soon = 1;
       setTimeout(() => {
-        const sentence = LESSONS.flatMap(l => [...l.flow.flat().flatMap(s => s.m ? [s.m, s.f] : [s])]).find(s => document.querySelectorAll('.slot').length === s.parts.length && s.parts.every(p => grid.querySelector(`[data-id="${p}"]`)));
+        const sentence = LESSONS.flatMap(l => [...l.flow.flat().flatMap(s => s.m ? [s.m, s.f] : [s])]).find(s => s.th === heard);
         const id = grid.matches('.pick') ? asked : sentence?.parts[document.querySelectorAll('.slot.full').length];
         const tile = grid.querySelector(`[data-id="${id}"]:not(.used)`);
         delete grid.dataset.soon;
