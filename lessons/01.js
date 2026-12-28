@@ -28,7 +28,7 @@ LESSONS.push({
     [{ m: { th: 'สวัสดีครับ', en: 'Hello.', parts: ['hello', 'polite-m'] }, f: { th: 'สวัสดีค่ะ', en: 'Hello.', parts: ['hello', 'polite-f'] } }],
     [{ m: { th: 'ผมชื่อทอมครับ', en: 'My name is Tom.', parts: ['i-m', 'name', 'tom', 'polite-m'] }, f: { th: 'ฉันชื่อมะลิค่ะ', en: 'My name is Mali.', parts: ['i-f', 'name', 'mali', 'polite-f'] } }],
     [{ who: 'mali', th: 'คุณชื่ออะไรคะ', en: 'What is your name?', parts: ['you', 'name', 'what', 'polite-f'] }],
-    [{ who: 'tom', th: 'นี่ใครครับ', en: 'Who is this?', parts: ['this', 'who', 'polite-m'] }, { who: 'mali', th: 'นี่เพื่อนค่ะ', en: 'This is a friend.', parts: ['this', 'friend', 'polite-f'] }],
+    [{ who: 'tom', th: 'นี่ใครครับ', en: 'Who is this?', parts: ['this', 'who', 'polite-m'] }, { who: 'mali', th: 'นี่เพื่อนฉันค่ะ', en: 'This is my friend.', parts: ['this', 'friend', 'i-f', 'polite-f'] }],
     [{ who: 'tom', th: 'คุณสบายดีไหมครับ', en: 'How are you?', parts: ['you', 'fine', 'question', 'polite-m'] }],
     [{ who: 'mali', th: 'ไม่ใช่ค่ะ', en: "No, that's not right.", parts: ['not', 'yes', 'polite-f'] }]
   ],
@@ -50,16 +50,27 @@ LESSONS.push({
   tones: [{ id: 'not', melody: 'falling' }, { id: 'question', melody: 'rising' }],
   // Too close to the right answer to be offered as a wrong picture in sentences.
   notAsExtra: ['polite-m', 'polite-f', 'i-m', 'i-f'],
-  // The dialog at the end: first heard, then the learner plays one part.
+  // The dialog at the end: first heard, then the learner plays one part. Nok already knows the learner:
+  // nobody asks a stranger "How are you?" in Thai.
   scene: [
-    { th: 'สวัสดีค่ะ คุณชื่ออะไรคะ', en: 'Hello. What is your name?', parts: ['hello', 'polite-f', 'you', 'name', 'what', 'polite-f'], pose: 'wai',
-      m: { th: 'สวัสดีครับ ผมชื่อทอมครับ', en: 'Hello. My name is Tom.', parts: ['hello', 'polite-m', 'i-m', 'name', 'tom', 'polite-m'] },
-      f: { th: 'สวัสดีค่ะ ฉันชื่อมะลิค่ะ', en: 'Hello. My name is Mali.', parts: ['hello', 'polite-f', 'i-f', 'name', 'mali', 'polite-f'] } },
-    { th: 'คุณสบายดีไหมคะ', en: 'How are you?', parts: ['you', 'fine', 'question', 'polite-f'], pose: 'give',
-      m: { th: 'สบายดีครับ ขอบคุณครับ', en: "I'm fine, thank you.", parts: ['fine', 'polite-m', 'thanks', 'polite-m'] },
-      f: { th: 'สบายดีค่ะ ขอบคุณค่ะ', en: "I'm fine, thank you.", parts: ['fine', 'polite-f', 'thanks', 'polite-f'] } },
+    { th: 'สวัสดีค่ะ คุณสบายดีไหมคะ', en: 'Hello. How are you?', parts: ['hello', 'polite-f', 'you', 'fine', 'question', 'polite-f'], pose: 'wai',
+      m: { th: 'สบายดีครับ ขอบคุณครับ', en: "I'm fine, thank you.", parts: ['fine', 'polite-m', 'thanks', 'polite-m'], pose: 'thumb' },
+      f: { th: 'สบายดีค่ะ ขอบคุณค่ะ', en: "I'm fine, thank you.", parts: ['fine', 'polite-f', 'thanks', 'polite-f'], pose: 'thumb' } },
     { th: 'นี่ใครคะ เพื่อนใช่ไหมคะ', en: 'Who is this? A friend, right?', parts: ['this', 'who', 'polite-f', 'friend', 'yes', 'question', 'polite-f'], pose: 'give', show: 'lek',
-      m: { th: 'ใช่ครับ นี่เพื่อนครับ', en: 'Yes, this is a friend.', parts: ['yes', 'polite-m', 'this', 'friend', 'polite-m'] },
-      f: { th: 'ใช่ค่ะ นี่เพื่อนค่ะ', en: 'Yes, this is a friend.', parts: ['yes', 'polite-f', 'this', 'friend', 'polite-f'] } }
-  ]
+      m: { th: 'ใช่ครับ นี่เพื่อนผมครับ', en: 'Yes, this is my friend.', parts: ['yes', 'polite-m', 'this', 'friend', 'i-m', 'polite-m'], pose: 'give' },
+      f: { th: 'ใช่ค่ะ นี่เพื่อนฉันค่ะ', en: 'Yes, this is my friend.', parts: ['yes', 'polite-f', 'this', 'friend', 'i-f', 'polite-f'], pose: 'give' } },
+    { th: 'ชื่ออะไรคะ', en: 'What is his name?', parts: ['name', 'what', 'polite-f'], pose: 'give', show: 'lek',
+      m: { th: 'ชื่อเล็กครับ', en: 'His name is Lek.', parts: ['name', 'lek', 'polite-m'], pose: 'give' },
+      f: { th: 'ชื่อเล็กค่ะ', en: 'His name is Lek.', parts: ['name', 'lek', 'polite-f'], pose: 'give' } }
+  ],
+  // Tried in this lesson first, see METHOD.md. m and f: whose part the learner plays; somebody else asks.
+  // about: asked once the dialog was heard. own: at the very end, about the learner's own life; the answer is only an example.
+  questions: {
+    about: [{ show: 'lek',
+      m: { who: 'mali', th: 'เพื่อนชื่ออะไรคะ', en: "What is your friend's name?", parts: ['friend', 'name', 'what', 'polite-f'], pose: 'give', answer: { th: 'ชื่อเล็กครับ', en: 'His name is Lek.', parts: ['name', 'lek', 'polite-m'] } },
+      f: { who: 'tom', th: 'เพื่อนชื่ออะไรครับ', en: "What is your friend's name?", parts: ['friend', 'name', 'what', 'polite-m'], pose: 'give', answer: { th: 'ชื่อเล็กค่ะ', en: 'His name is Lek.', parts: ['name', 'lek', 'polite-f'] } } }],
+    own: [{
+      m: { who: 'mali', th: 'คุณชื่ออะไรคะ', en: 'What is your name?', parts: ['you', 'name', 'what', 'polite-f'], pose: 'give', answer: { th: 'ผมชื่อทอมครับ', en: 'My name is Tom.', parts: ['i-m', 'name', 'tom', 'polite-m'] } },
+      f: { who: 'tom', th: 'คุณชื่ออะไรครับ', en: 'What is your name?', parts: ['you', 'name', 'what', 'polite-m'], pose: 'give', answer: { th: 'ฉันชื่อมะลิค่ะ', en: 'My name is Mali.', parts: ['i-f', 'name', 'mali', 'polite-f'] } } }]
+  }
 });

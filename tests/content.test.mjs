@@ -17,6 +17,7 @@ const Scene = z.object({
   people: z.array(z.object({ who: z.string(), x: z.number(), flip: z.boolean().optional(), mouth: z.string().optional(), pose: z.string().optional(), red: z.boolean().optional() }).strict()).min(1),
   lines: z.array(z.object({ ...line, who: z.string(), pose: z.string().optional(), off: z.boolean().optional(), add: z.array(Thing).optional(), faces: z.record(z.string(), z.string()).optional(), poses: z.record(z.string(), z.string()).optional() }).strict()).min(1)
 }).strict();
+const Asked = z.object({ ...line, who: z.string(), pose: z.string().optional(), answer: z.object(line).strict() }).strict(), Ask = z.object({ show: z.string().optional(), m: Asked, f: Asked }).strict();
 const Lesson = z.object({
   id: z.string().regex(/^lesson\d+$/), topic: z.enum(COURSE), title: z.string().min(1).max(60), place: z.string(), left: z.string(), right: z.string(), guest: z.string(), partner: z.string(),
   cast: z.record(z.string(), z.object({ voice: z.enum(['m', 'f']) })),
@@ -28,7 +29,8 @@ const Lesson = z.object({
   build: z.array(z.object({ ...line, who: z.string(), parts: z.array(z.string()).min(2).max(4) })).min(1).optional(),
   tones: z.array(z.object({ id: z.string(), melody: z.string() })).min(2), notAsExtra: z.array(z.string()),
   things: z.array(Thing).optional(), story: z.array(Scene).optional(),
-  scene: z.array(z.object({ ...line, m: z.object(line), f: z.object(line) }).passthrough()).min(1)
+  scene: z.array(z.object({ ...line, m: z.object(line), f: z.object(line) }).passthrough()).min(1),
+  questions: z.object({ about: z.array(Ask).min(1).max(2), own: z.array(Ask).length(1) }).strict().optional()
 }).strict();
 
 test('every word is complete and has a picture', () => {
@@ -44,7 +46,7 @@ const known = new Set(Object.keys(NAMES)), taught = new Map(), seen = new Set();
 for (const l of LESSONS) {
   const taughtBefore = [...known], own = l.groups.flat(); own.forEach(id => known.add(id));
   const knownNow = new Set(known);
-  const story = (l.story || []).flatMap(s => s.lines), flow = (l.flow || []).map(p => p.flatMap(s => s.m ? [s.m, s.f] : [s])), spoken = [...story, ...flow.flat(), ...(l.dialogue || []), ...(l.sentences || []), ...(l.build || []), ...l.scene, ...l.scene.flatMap(s => [s.m, s.f]), ...Object.values(l.intros || {}).flat()];
+  const story = (l.story || []).flatMap(s => s.lines), flow = (l.flow || []).map(p => p.flatMap(s => s.m ? [s.m, s.f] : [s])), spoken = [...story, ...flow.flat(), ...(l.dialogue || []), ...(l.sentences || []), ...(l.build || []), ...l.scene, ...l.scene.flatMap(s => [s.m, s.f]), ...Object.values(l.questions || {}).flat().flatMap(q => [q.m, q.f, q.m.answer, q.f.answer]), ...Object.values(l.intros || {}).flat()];
   test(`${l.id}: file is valid`, () => {
     Lesson.parse(l);
     assert.ok(!seen.has(l.id)); seen.add(l.id);

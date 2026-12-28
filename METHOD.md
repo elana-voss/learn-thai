@@ -64,7 +64,7 @@ Agreed with the owner on 27 December 2026.
 - `COURSE.md` lists the word tiles of every lesson. Each tile has its own text, never the same twice. The pictures of lesson 1 stay as they are.
 
 ## Questions, taken from TPR Storytelling
-Agreed with the owner on 27 December 2026. **Tried in one lesson first; the owner decides then whether they stay.**
+Agreed with the owner on 27 December 2026. **Tried in lesson 1 since 28 December 2026; the owner decides then whether they stay.**
 - After the dialog was heard and before it is played: one or two short questions about it. The learner answers aloud with the short answer Thai uses: the verb or the thing asked for, not "yes".
 - At the end: one question about the learner's own life. It has no right answer and is not judged.
 - Never the same question twice in a lesson. Not taken over: reading, and repeating the same phrase 50 times.

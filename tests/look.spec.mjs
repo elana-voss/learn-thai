@@ -31,7 +31,9 @@ const SCREENS = {
   // Somebody speaks: the speech sign is on.
   talking: async app => { await go(app, 'Your turn', 2); await app.page.evaluate(() => { window.lag = 1; window.length_ = 60000; }); await app.page.click('#cue'); await expect(app.page.locator('.waves')).toBeVisible(); },
   'your-turn': async app => { await go(app, 'Your turn', 2); await app.page.click('.eye'); await quiet(app); },
-  end: async app => { await part(app, 'Part 1'); await toBuild(app); await app.page.click('#cue'); await app.tap('polite-m'); await app.jump('Your turn'); await next(app, 3); }
+  end: async app => { await part(app, 'Part 1'); await toBuild(app); await app.page.click('#cue'); await app.tap('polite-m'); await app.jump('Your turn'); await next(app, 4); },
+  'ask-dialog': async app => { await go(app, 'Dialog', 6); await quiet(app); },
+  'ask-you': async app => { await go(app, 'Your turn', 3); await app.page.click('.eye'); await quiet(app); }
 };
 // Lesson 2: what lesson 1 doesn't have.
 const SECOND = {

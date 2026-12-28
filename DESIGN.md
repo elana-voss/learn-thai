@@ -31,6 +31,7 @@ One line: house (goes to the lesson list), step name, dots.
 One line of fixed height under the top bar, on every step. It says what to do now, in a few words.
 - Only while the learner speaks has it three sections: Listen, Repeat, Listen again (Listen, Answer, Compare in the role play). The section fills with the light colour while it lasts and stays filled; the text of what is still to come is a little lighter. "Done": the whole strip is filled.
 - Hearing is always called "Listen".
+- A question is announced in grey first ("A question about the dialog", "A question about you"), then come the sections. A question about oneself has only two, Listen and Answer: there is nothing to compare with.
 - What isn't in use at a moment isn't on the screen. When a step changes, everything made for the old step is checked again.
 - No separate instruction screens.
 
