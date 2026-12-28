@@ -57,7 +57,7 @@ const WORDS = {
   'go':        { th: 'ไป', en: 'go', look: 'A man walking away from a woman' },
   'water':     { th: 'น้ำ', en: 'water', look: 'A glass filled with something clear and blue' },
   'from':      { th: 'จาก', en: 'from', look: 'The word from', tile: 'from' },
-  'bye':       { th: 'บ๊ายบาย', en: 'bye', look: 'Two people waving to each other from far apart' }
+  'bye':       { th: 'บ๊ายบาย', en: 'bye', look: 'A man waving after a woman who walks away' }
 };
 // People's names: used in sentences, not counted as vocabulary.
 const NAMES = {

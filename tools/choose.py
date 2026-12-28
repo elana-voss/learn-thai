@@ -34,7 +34,7 @@ def hear(x):  # it sometimes adds a polite ending or misses a short word, so it 
     return out
 
 # Spellings of the same sound. The ending ค่ะ or คะ is told apart by its melody, not by its spelling.
-SAME = [('คะ', 'ค่ะ'), ('มั้ย', 'ไหม'), ('ชั้น', 'ฉัน'), ('ธอม', 'ทอม'), ('มลิ', 'มะลิ'), ('มะมะลิ', 'มะลิ'), ('หนี้', 'นี่')]
+SAME = [('\u0E4D\u0E32', '\u0E33'), ('9', 'เก้า'), ('คะ', 'ค่ะ'), ('มั้ย', 'ไหม'), ('ชั้น', 'ฉัน'), ('ธอม', 'ทอม'), ('มลิ', 'มะลิ'), ('มะมะลิ', 'มะลิ'), ('หนี้', 'นี่')]
 def plain(s):
     s = re.sub(r'[\s.,?!]', '', s); s = re.sub(r'([\u0E40-\u0E44]?[\u0E01-\u0E2E][\u0E30-\u0E4E]*)ๆ', r'\1', s)
     for a, b in SAME: s = s.replace(a, b)
