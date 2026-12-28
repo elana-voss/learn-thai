@@ -88,7 +88,7 @@ With: lek, a man
 > eat spicy can question | Can you eat spicy food?
 < sorry speak again can question | Sorry, can you say that again?
 > you eat spicy can question | Can you eat spicy food?
-< can i-m like eat spicy | Yes, I like spicy food.
+< can like eat spicy | Yes, I like spicy food.
 ? tom speak thai can question | Can Tom speak Thai? > can a-little
 ? tom like eat spicy question | Does Tom like spicy food? > like
 ! like coffee question | Do you like coffee?

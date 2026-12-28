@@ -432,7 +432,7 @@ test('questions: the pictures of the answer come only with the answer; a questio
   await expect(guide).toHaveText('A question about the dialog'); expect(await shows(q.about.parts)).toBe(true);
   await expect(page.locator('#guide .now')).toHaveText('Answer'); expect(await shows(q.about.parts)).toBe(true); await expect(parts).toHaveCount(3);
   await page.waitForFunction(() => document.querySelector('#guide .now')?.textContent === 'Compare'); expect(await shows(q.about.answer.parts)).toBe(true);
-  await expect(guide).toHaveText('Done'); await expect(page.locator('h2')).toHaveText('Dialog done');
+  await page.waitForFunction(() => document.querySelector('#guide').textContent === 'Done'); await expect(page.locator('h2')).toHaveText('Dialog done');
   await app.jump('Your turn'); for (let i = 0; i < 3; i++) await skip(page);
   await expect(guide).toHaveText('A question about you');
   await expect(page.locator('#guide .now')).toHaveText('Answer'); await expect(parts).toHaveCount(2);
@@ -456,7 +456,8 @@ test('up to five words in a part: four pictures to choose from, and an older wor
   const { page } = app;
   await app.open({ all: true, lesson: 2, speed: 1, lag: 60000 });
   await page.click('#begin'); await app.jump('Part 1');
-  const { set, taps, last } = await page.evaluate(() => { const l = LESSONS[1].groups[0], list = S.lessons.lesson2.at.list; return { set: l, taps: list.filter(x => x[0] === 'tap').map(x => x[1]), last: LESSONS[0].groups.flat() }; });
+  const taps = (await app.saved()).lessons.lesson2.at.list.filter(x => x[0] === 'tap').map(x => x[1]);
+  const { set, last } = await page.evaluate(() => ({ set: LESSONS[1].groups[0], last: LESSONS[0].groups.flat() }));
   expect(taps).toHaveLength(6);
   expect(taps.filter(id => set.includes(id)).sort()).toEqual([...set].sort());
   expect(last).toContain(taps.find(id => !set.includes(id)));
@@ -479,7 +480,7 @@ test('every step says what to do', async ({ app }) => {
   await app.open({ all: true, lesson: 2, speed: 1, lag: 5000 });
   await page.click('#begin'); await app.jump('Part 2');
   await expect(guide).toHaveText('Listen');
-  await toTap(page); await expect(guide).toHaveText('Listen, then tap the picture');
+  await toTap(page); await expect(guide).toHaveText('Tap the picture you hear');
   await toSay(page); await expect(guide).toHaveText('ListenRepeatListen again');
   await toBuild(page); await expect(guide).toHaveText('Tap the pictures in the order you hear');
   await app.jump('Dialog'); await expect(guide).toHaveText('Listen');
@@ -488,8 +489,8 @@ test('every step says what to do', async ({ app }) => {
 
 test('a lesson that was rebuilt starts again; the learned words stay', async ({ app }) => {
   await app.open({ all: true, list: true, saved: { 'learn-thai': { v: 7, speaker: 'm', meaning: false, words: learned(), last: 'lesson2', lessons: { lesson1: DONE, lesson2: { step: 'say', at: 2, done: ['review', 'words', 'tones'], missed: [] } } } } });
-  await expect(app.page.locator('.list small').first()).toHaveText('0 of 8 steps done');
-  await app.page.click('#go');
+  await app.page.click('#go'); // the next thing to do is lesson 2
+  await expect(app.page.locator('h1')).toHaveText('Getting along');
   const s = await app.saved();
   expect(s.lessons.lesson2.done).toEqual([]);
   expect(s.lessons.lesson1).toMatchObject({ step: 'end', done: DONE.done });

@@ -42,16 +42,16 @@ LESSONS.push({
       m: { th: 'ขอโทษครับ พูดอีกครั้งได้ไหมครับ', en: 'Sorry, can you say that again?', parts: ['sorry', 'polite-m', 'speak', 'again', 'can', 'question', 'polite-m'], pose: 'wai' },
       f: { th: 'ขอโทษค่ะ พูดอีกครั้งได้ไหมคะ', en: 'Sorry, can you say that again?', parts: ['sorry', 'polite-f', 'speak', 'again', 'can', 'question', 'polite-f'], pose: 'wai' } },
     { th: 'คุณกินเผ็ดได้ไหมครับ', en: 'Can you eat spicy food?', parts: ['you', 'eat', 'spicy', 'can', 'question', 'polite-m'], pose: 'eat',
-      m: { th: 'ได้ครับ ผมชอบกินเผ็ดครับ', en: 'Yes, I like spicy food.', parts: ['can', 'polite-m', 'i-m', 'like', 'eat', 'spicy', 'polite-m'], pose: 'thumb' },
-      f: { th: 'ได้ค่ะ ฉันชอบกินเผ็ดค่ะ', en: 'Yes, I like spicy food.', parts: ['can', 'polite-f', 'i-f', 'like', 'eat', 'spicy', 'polite-f'], pose: 'thumb' } }
+      m: { th: 'ได้ครับ ชอบกินเผ็ดครับ', en: 'Yes, I like spicy food.', parts: ['can', 'polite-m', 'like', 'eat', 'spicy', 'polite-m'], pose: 'thumb' },
+      f: { th: 'ได้ค่ะ ชอบกินเผ็ดค่ะ', en: 'Yes, I like spicy food.', parts: ['can', 'polite-f', 'like', 'eat', 'spicy', 'polite-f'], pose: 'thumb' } }
   ],
   // Nok asks. She calls the learner by name, as Thai people do instead of saying "you".
   questions: {
     about: [
       { m: { who: 'nok', th: 'ทอมพูดไทยได้ไหมคะ', en: 'Can you speak Thai, Tom?', parts: ['tom', 'speak', 'thai', 'can', 'question', 'polite-f'], pose: 'give', answer: { th: 'ได้นิดหน่อยครับ', en: 'Yes, a little.', parts: ['can', 'a-little', 'polite-m'] } },
         f: { who: 'nok', th: 'มะลิพูดไทยได้ไหมคะ', en: 'Can you speak Thai, Mali?', parts: ['mali', 'speak', 'thai', 'can', 'question', 'polite-f'], pose: 'give', answer: { th: 'ได้นิดหน่อยค่ะ', en: 'Yes, a little.', parts: ['can', 'a-little', 'polite-f'] } } },
-      { m: { who: 'nok', th: 'ทอมชอบกินเผ็ดไหมคะ', en: 'Do you like spicy food, Tom?', parts: ['tom', 'like', 'eat', 'spicy', 'question', 'polite-f'], pose: 'give', answer: { th: 'ชอบครับ', en: 'Yes, I do.', parts: ['like', 'polite-m'] } },
-        f: { who: 'nok', th: 'มะลิชอบกินเผ็ดไหมคะ', en: 'Do you like spicy food, Mali?', parts: ['mali', 'like', 'eat', 'spicy', 'question', 'polite-f'], pose: 'give', answer: { th: 'ชอบค่ะ', en: 'Yes, I do.', parts: ['like', 'polite-f'] } } }
+      { m: { who: 'nok', th: 'ทอม ชอบกินเผ็ดไหมคะ', en: 'Do you like spicy food, Tom?', parts: ['tom', 'like', 'eat', 'spicy', 'question', 'polite-f'], pose: 'give', answer: { th: 'ชอบครับ', en: 'Yes, I do.', parts: ['like', 'polite-m'] } },
+        f: { who: 'nok', th: 'มะลิ ชอบกินเผ็ดไหมคะ', en: 'Do you like spicy food, Mali?', parts: ['mali', 'like', 'eat', 'spicy', 'question', 'polite-f'], pose: 'give', answer: { th: 'ชอบค่ะ', en: 'Yes, I do.', parts: ['like', 'polite-f'] } } }
     ],
     own: [{
       m: { who: 'nok', th: 'ชอบกาแฟไหมคะ', en: 'Do you like coffee?', parts: ['like', 'coffee', 'question', 'polite-f'], pose: 'give', answer: { th: 'ชอบครับ', en: 'Yes, I do.', parts: ['like', 'polite-m'] } },
