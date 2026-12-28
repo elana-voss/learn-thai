@@ -37,7 +37,7 @@ export function lines({ WORDS, NAMES, LESSONS }) {
   return out;
 }
 
-async function findRegion(key) {
+export async function findRegion(key) {
   for (const r of [process.env.AZURE_SPEECH_REGION, ...REGIONS].filter(Boolean)) {
     const ok = await fetch(`https://${r}.api.cognitive.microsoft.com/sts/v1.0/issueToken`, { method: 'POST', headers: { 'Ocp-Apim-Subscription-Key': key, 'Content-Length': '0' } }).then(x => x.ok, () => false);
     if (ok) return r;
@@ -58,7 +58,7 @@ async function record(region, key, { th, sex }, voices = VOICES) {
 
 // Azure pads its clips with silence. Without it the app answers at once. The takes also differ in loudness: all are brought to the same.
 const LOUD = .12;
-function trim(wav) {
+export function trim(wav) {
   const pcm = new Int16Array(wav.buffer.slice(wav.byteOffset + 44, wav.byteOffset + wav.length - wav.length % 2)), frames = [];
   let top = 1;
   for (let i = 0; i + 480 <= pcm.length; i += 480) { let e = 0; for (let k = i; k < i + 480; k++) { e += pcm[k] ** 2; top = Math.max(top, Math.abs(pcm[k])); } frames.push(e / 480 / 32768 ** 2); }

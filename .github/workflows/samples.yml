@@ -1,0 +1,25 @@
+name: Samples
+on:
+  push:
+    branches: [samples]
+permissions:
+  contents: write
+jobs:
+  samples:
+    if: github.event.head_commit.author.name == 'Claude'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - run: node tools/samples.mjs
+        continue-on-error: true
+        env:
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+      - run: |
+          git add -f samples
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "Samples" && git push -q
