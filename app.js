@@ -4,14 +4,14 @@ const stage = $('#stage'), road = $('#road');
 const W = { ...WORDS, ...NAMES };
 /* The steps of a lesson. Progress is stored under these names, so the order can change. */
 const STEP = { review: ['Review', at => review()], dialog: ['Dialog', at => listen(at)], talk: ['Your turn', at => talk(at)] };
-// A lesson runs in small parts, each with 2-5 words, then a dialog (see METHOD.md). Lesson 1 has nothing to review.
+// A lesson runs in small parts, each with 2-3 words, then a dialog (see METHOD.md). Lesson 1 has nothing to review.
 const stepsOf = l => [...(l === LESSONS[0] ? [] : ['review']), ...l.flow.map((x, i) => 'part' + (i + 1)), 'dialog', 'talk'];
 const END = 'end', partOf = step => /^part/.test(step) ? step.slice(4) - 1 : -1;
 const nameOf = step => partOf(step) >= 0 ? `Part ${partOf(step) + 1}` : STEP[step]?.[0] || '';
 
 /* Saved progress. Raise the version and convert here whenever the shape changes. */
 const KEY = 'learn-thai';
-const S = Object.assign({ v: 8, speaker: 'm', meaning: false, lessons: {} }, load());
+const S = Object.assign({ v: 9, speaker: 'm', meaning: false, lessons: {} }, load());
 function load() {
   try {
     const now = JSON.parse(localStorage.getItem(KEY));
@@ -30,10 +30,10 @@ if (!S.words) { // version 2 had no word memory: start it with the words already
 Memory.use(S.words, save);
 // When a lesson is rebuilt it starts again; the word memory stays.
 const restart = id => { if (S.lessons[id]) { S.lessons[id] = { step: null, at: null, done: [], missed: [] }; S.last = id; } };
-if (S.v < 8) restart('lesson2');
+if (S.v < 9) restart('lesson2');
 if (S.v < 5) restart('lesson1');
 if (S.v < 7 && S.lessons.lesson1) S.lessons.lesson1.at = null; // what a part consists of changed: it starts again
-S.v = 8;
+S.v = 9;
 let LESSON, P, here = null, alone = false; // the open lesson, its progress, the step on screen (null = none), a review outside a lesson
 const keep = at => { P.at = at; save(); }; // the exact place within a step
 
@@ -428,7 +428,7 @@ function listen(at) {
   }, at, asked);
 }
 
-/* A part of the lesson: 2-5 words. All of them are heard, then tapped in mixed order with an older one among them,
+/* A part of the lesson: 2-3 words. All of them are heard, then tapped in mixed order with an older one among them,
    then each is said. They go straight into a sentence that is built and said. */
 // The older word that is tapped along with the new ones: from this lesson, one that was missed first; in its first part from the lesson before.
 function older(n) {
@@ -455,7 +455,8 @@ function part(n, at) {
   }
   const list = at?.list || fresh();
   // Up to four pictures to choose from, those of this part first.
-  const few = id => shuffle([id, ...shuffle(known.filter(x => x !== id)).sort((a, b) => set.includes(b) - set.includes(a)).slice(0, 3)]);
+  const pool = [...new Set([...known, ...list.filter(x => x[0] === 'tap').map(x => x[1])])];
+  const few = id => shuffle([id, ...shuffle(pool.filter(x => x !== id)).sort((a, b) => set.includes(b) - set.includes(a)).slice(0, 3)]);
   function show(i) {
     if (i >= list.length) { complete(); return; }
     bar(i / list.length); keep({ i, list });

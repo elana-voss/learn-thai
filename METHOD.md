@@ -33,7 +33,7 @@ The learner can't carry out or copy actions here, and there is no teacher to wat
 - The same question does not come again and again.
 
 ## What follows for a lesson
-- One continuous flow in small parts of 2-5 new words (see "How many words in a part"): see and hear all of them, point to them in mixed order with one older word (never in the order they were heard), say each, then sentences with them. Then the next part.
+- One continuous flow in small parts of 2-3 new words (see "How many words in a part"): see and hear all of them, point to them in mixed order with one older word (never in the order they were heard), say each, then sentences with them. Then the next part.
 - Not all three actions for one word before the next comes: a word heard a moment ago is recognized without knowing it. Only when several come mixed does the learner have to know them. (Decided with the owner, 27 December 2026. The sources name three new words at a time, but not whether to go word by word.)
 - It ends with a dialog of six lines in turns, made only of known words: heard once, then the learner plays one part and hears the right answer. Classic TPR brings dialogs later; the owner wants this from the first lesson.
 - Everybody repeats everything, whoever says it in real life. The learner is not asked for their sex; they only choose whose part to play in the role play.
@@ -41,12 +41,11 @@ The learner can't carry out or copy actions here, and there is no teacher to wat
 - At every moment it is clear what to do: listen, point, or speak.
 
 ## How many words in a part
-Agreed with the owner on 27 December 2026, from lesson 2 on. Parts of one lesson can have different sizes; this is a guide for each part, not a norm to fill.
+Never more than three new words, in every lesson. Decided with the owner on 28 December 2026, after trying five in lesson 2: they were easy for him, but he knew the words already.
 | Words | When |
 |---|---|
-| 4-5 | Clear pictures, and they neither sound nor mean alike |
-| 3 | Abstract, or they need a small scene |
-| 2 | Easily confused: they sound alike or differ only in tone, or mean nearly the same |
+| 3 | The usual size |
+| 2 | Easily confused: they sound alike or differ only in tone, or mean nearly the same. Also when three don't make a sentence together |
 
 - A mixed part takes the size of its hardest word.
 - Words that are easily confused don't come new in the same part, unless telling them apart is the point of that part.
@@ -71,7 +70,7 @@ Agreed with the owner on 27 December 2026. The owner tried them in lesson 1 on 2
 
 ## Check before a lesson is shown to the owner
 - [ ] Does the learner point to and say each new word before the next part begins?
-- [ ] Does the size of each part follow the rule above, and never more than five new words before they are mixed and used?
+- [ ] Does the size of each part follow the rule above, and never more than three new words before they are mixed and used?
 - [ ] Is each new word also said aloud, and used in a sentence?
 - [ ] Does it wait for the learner, and slow down after mistakes?
 - [ ] Is there nothing in it that uses words not taught yet?
@@ -79,8 +78,8 @@ Agreed with the owner on 27 December 2026. The owner tried them in lesson 1 on 2
 
 ## Where the lessons stand
 All lessons use one template: parts, then the dialog and the role play, each with its questions. From lesson 2 on a review comes first. A lesson file holds only content.
-- Lesson 1 has parts of 2-3 words, made before the rule for the size. The owner likes it (28 December 2026).
-- Lesson 2 follows the rule: 5, 3, 3, 3, 3. The five are clear pictures (eat, drink, spicy, coffee, like); every other part has a word that needs a sentence to be understood. he-she and understand sound alike and are kept apart. The owner has not tried it yet; lesson 3 waits for that.
+- Lesson 1 has parts of 2-3 words. The owner likes it (28 December 2026).
+- Lesson 2 has 3, 2, 3, 3, 3, 3. he-she and understand sound alike and are kept apart. The owner has not tried it yet; lesson 3 waits for that.
 
 ## Sources
 - Three at a time: https://methodsoflanguageteaching.byu.edu/total-physical-response ; 12 to 36 an hour: https://www2.vobs.at/ball-online/manual/TPR_Design.htm

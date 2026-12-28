@@ -34,7 +34,7 @@ for (const lesson of [1, 2]) test(`lesson ${lesson} runs by itself from start to
   await expect(page.locator('h2')).toContainText('Lesson done');
   const saved = await app.saved(), p = saved.lessons['lesson' + lesson];
   const words = await page.evaluate(n => LESSONS[n - 1].groups.flat(), lesson);
-  expect(p.done).toEqual(lesson === 1 ? PARTS : ['review', ...PARTS.filter(x => x !== 'part6')]);
+  expect(p.done).toEqual(lesson === 1 ? PARTS : ['review', ...PARTS]);
   expect(p.missed).toEqual([]);
   expect(Object.keys(saved.words).sort()).toEqual(words.sort());
 });
@@ -452,13 +452,13 @@ test('a longer sentence gets a longer pause', async ({ app }) => {
   expect(short).toBeGreaterThan(3000);
 });
 
-test('up to five words in a part: four pictures to choose from, and an older word from the lesson before', async ({ app }) => {
+test('the first part also asks a word from the lesson before', async ({ app }) => {
   const { page } = app;
   await app.open({ all: true, lesson: 2, speed: 1, lag: 60000 });
   await page.click('#begin'); await app.jump('Part 1');
   const taps = (await app.saved()).lessons.lesson2.at.list.filter(x => x[0] === 'tap').map(x => x[1]);
   const { set, last } = await page.evaluate(() => ({ set: LESSONS[1].groups[0], last: LESSONS[0].groups.flat() }));
-  expect(taps).toHaveLength(6);
+  expect(taps).toHaveLength(4);
   expect(taps.filter(id => set.includes(id)).sort()).toEqual([...set].sort());
   expect(last).toContain(taps.find(id => !set.includes(id)));
   await toTap(page);
@@ -468,7 +468,7 @@ test('up to five words in a part: four pictures to choose from, and an older wor
 test('a word without a clear picture is its short English word, on a tile of the same size', async ({ app }) => {
   const { page } = app;
   await app.open({ all: true, lesson: 2, speed: 1, lag: 60000 });
-  await page.click('#begin'); await app.jump('Part 2');
+  await page.click('#begin'); await app.jump('Part 3');
   await toBuild(page);
   const can = page.locator('.grid .tile[data-id="can"]'), speak = page.locator('.grid .tile[data-id="speak"]');
   await expect(can).toHaveText('can');

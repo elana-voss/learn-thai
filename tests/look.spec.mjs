@@ -35,19 +35,19 @@ const SCREENS = {
   'ask-dialog': async app => { await go(app, 'Dialog', 6); await quiet(app); },
   'ask-you': async app => { await go(app, 'Your turn', 3); await app.page.click('.eye'); await quiet(app); }
 };
-// Lesson 2: what lesson 1 doesn't have, a table, words shown as English words and a part with five words.
+// Lesson 2: what lesson 1 doesn't have, a table and words shown as English words.
 const SECOND = {
   '2-start': async () => {},
-  '2-word': async app => { await part(app, 'Part 4'); await next(app, 2); await quiet(app); },
-  '2-question': async app => { await part(app, 'Part 2'); await toTap(app); await quiet(app); },
-  '2-build': async app => { await part(app, 'Part 5'); await toBuild(app); await quiet(app); },
+  '2-word': async app => { await part(app, 'Part 5'); await next(app, 2); await quiet(app); },
+  '2-question': async app => { await part(app, 'Part 3'); await toTap(app); await quiet(app); },
+  '2-build': async app => { await part(app, 'Part 6'); await toBuild(app); await quiet(app); },
   '2-listen': async app => { await go(app, 'Dialog', 1); await quiet(app); },
   '2-your-turn': async app => { await go(app, 'Your turn', 1); await app.page.click('.eye'); await quiet(app); },
   '2-ask-dialog': async app => { await go(app, 'Dialog', 6); await quiet(app); },
   '2-ask-you': async app => { await go(app, 'Your turn', 3); await quiet(app); }
 };
 const SAVED = {
-  lessons: { 'learn-thai': { v: 8, speaker: 'm', meaning: false, words: {}, lessons: { lesson1: { step: 'end', at: null, done: ['part1', 'part2', 'part3', 'part4', 'part5', 'part6', 'dialog', 'talk'], missed: [] }, lesson2: { step: 'part3', at: null, done: ['review', 'part1', 'part2'], missed: [] } } } },
+  lessons: { 'learn-thai': { v: 9, speaker: 'm', meaning: false, words: {}, lessons: { lesson1: { step: 'end', at: null, done: ['part1', 'part2', 'part3', 'part4', 'part5', 'part6', 'dialog', 'talk'], missed: [] }, lesson2: { step: 'part3', at: null, done: ['review', 'part1', 'part2'], missed: [] } } } },
   'lessons-done': { 'learn-thai': { v: 5, speaker: 'm', meaning: false, words: {}, lessons: { lesson1: { step: 'end', at: null, done: ['part1', 'part2', 'part3', 'part4', 'part5', 'part6', 'dialog', 'talk'], missed: [] } } } }
 };
 // A learner with words due: 20 days after the first lesson, with a missed word.

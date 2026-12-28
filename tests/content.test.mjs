@@ -17,7 +17,7 @@ const Lesson = z.object({
   id: z.string().regex(/^lesson\d+$/), topic: z.enum(COURSE), title: z.string().min(1).max(60), place: z.string(), left: z.string(), right: z.string(), guest: z.string(), partner: z.string(),
   cast: z.record(z.string(), z.object({ voice: z.enum(['m', 'f']) })),
   learner: z.object({ m: Who, f: Who }).strict(),
-  groups: z.array(z.array(z.string()).min(2).max(5)).min(1), // the rule for the size is in METHOD.md
+  groups: z.array(z.array(z.string()).min(2).max(3)).min(1), // the rule for the size is in METHOD.md
   intros: z.record(z.string(), z.array(Spoken)).optional(),
   flow: z.array(z.array(z.union([Spoken, z.object({ m: z.object(line), f: z.object(line) }).strict()])).min(1)),
   tones: z.array(z.object({ id: z.string(), melody: z.string() })).min(2).optional(), notAsExtra: z.array(z.string()),
@@ -61,7 +61,7 @@ for (const l of LESSONS) {
       assert.match(s.th.replaceAll(' ', ''), say, s.parts.join(' '));
     }
   });
-  test(`${l.id}: each part has 2 to 5 new words and a sentence made only of words known by then`, () => {
+  test(`${l.id}: each part has 2 or 3 new words and a sentence made only of words known by then`, () => {
     assert.equal(l.flow.length, l.groups.length);
     const sofar = new Set([...Object.keys(NAMES), ...taughtBefore]);
     l.groups.forEach((g, i) => {

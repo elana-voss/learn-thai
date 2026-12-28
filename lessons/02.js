@@ -9,18 +9,19 @@ LESSONS.push({
   left: 'tom', right: 'lek', guest: 'nok',
   partner: 'lek',
   learner: { m: { who: 'tom' }, f: { who: 'mali' } },
-  // Sizes by the rule in METHOD.md: five clear pictures first, then threes, because each has an abstract word in it.
+  // Sizes by the rule in METHOD.md: never more than three.
   // he-she and understand sound alike at the start, so they are in different parts.
   groups: [
-    ['eat', 'drink', 'spicy', 'coffee', 'like'],
+    ['eat', 'drink', 'coffee'],
+    ['spicy', 'like'],
     ['speak', 'thai', 'can'],
     ['he-she', 'english', 'a-little'],
     ['sorry', 'understand', 'never-mind'],
     ['slowly', 'again', 'and-you']
   ],
   flow: [
-    [{ who: 'tom', th: 'ผมชอบกินเผ็ดครับ', en: 'I like spicy food.', parts: ['i-m', 'like', 'eat', 'spicy', 'polite-m'] },
-      { who: 'mali', th: 'ฉันไม่ดื่มกาแฟค่ะ', en: "I don't drink coffee.", parts: ['i-f', 'not', 'drink', 'coffee', 'polite-f'] }],
+    [{ who: 'mali', th: 'ฉันไม่ดื่มกาแฟค่ะ', en: "I don't drink coffee.", parts: ['i-f', 'not', 'drink', 'coffee', 'polite-f'] }],
+    [{ who: 'tom', th: 'ผมชอบกินเผ็ดครับ', en: 'I like spicy food.', parts: ['i-m', 'like', 'eat', 'spicy', 'polite-m'] }],
     [{ who: 'tom', th: 'พูดไทยได้ไหมครับ', en: 'Can you speak Thai?', parts: ['speak', 'thai', 'can', 'question', 'polite-m'] },
       { who: 'mali', th: 'ไม่ได้ค่ะ', en: "No, I can't.", parts: ['not', 'can', 'polite-f'] }],
     [{ who: 'tom', th: 'เขาพูดอังกฤษได้ครับ', en: 'She can speak English.', parts: ['he-she', 'speak', 'english', 'can', 'polite-m'] },
