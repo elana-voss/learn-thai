@@ -90,12 +90,14 @@ No Thai person will check anything. So before a lesson is recorded:
 
 ## Voices
 Chosen by the owner on 28 December 2026, by ear, out of 14: **Pattara** for all men (`th-TH-Pattara:DragonLatestNeural`) and **New Premwadee** for all women (`th-TH-Premwadee:DragonHDOmniLatestNeural`). Both are previews at Azure. The recordings are ours, so the app keeps working if they disappear, but later lessons would then need another voice.
-- They speak at their natural speed. Slowing by Azure left audible fragments, so it is never used again.
-- They say a line a little differently every time, so each line is recorded three times and the best take is used. All takes get the same loudness.
+- **The audio is never altered** (decided on 28 December 2026, after the owner asked why it is altered at all). Azure gets the plain Thai: no pause tags, no speed, no pitch, no volume. Nothing is changed in the recording. Only the silence before and after it is cut, so that the app answers at once. Why: slowing left fragments, and a pause tag after "Tom" made the voice drag his name to three times its length. For the same reason a line has a space only between two sentences.
+- **A fault found in one line is taken as a fault of all lines:** find the cause, look in our own work first, fix the cause, then check every line of every lesson.
+- They say a line a little differently every time, so each line is recorded three times and the best take is used.
 - He can't judge the Thai, so every line is checked, single words too:
   1. Two recognition systems of different makers must hear exactly what was meant.
   2. The melody is compared with the same line in Azure's older voices. Where it differs, the pitch is looked at: is it the tone the word should have? The woman's "kha" must fall in statements and must not fall in questions.
-  3. A line that fails or stays doubtful is recorded again (`audio/again.json`). If that doesn't help, it is reworded.
+  3. No word may be dragged: the length of every part of the line is compared with the same line in the older voices.
+  4. A line that fails or stays doubtful is recorded again (`audio/again.json`). If that doesn't help, it is reworded.
 - Known and right: the man says the question word with the high tone ("mái"), as people do when they speak. A single "khrap" rises.
 - Limit: this finds wrong words and clearly wrong tones, not a slight accent.
 

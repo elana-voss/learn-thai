@@ -9,10 +9,8 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 const VOICES = { m: 'th-TH-Pattara:DragonLatestNeural', f: 'th-TH-Premwadee:DragonHDOmniLatestNeural' };
 const REFERENCE = { m: 'th-TH-NiwatNeural', f: 'th-TH-PremwadeeNeural' }; // Azure's older voices: never in the app, only to compare the melody
 const TAKES = 3; // these voices say a line a little differently every time
-const PAUSE = '300ms'; // between two parts of a line. The voice adds more, so longer silences are cut (see trim). The space after ๆ is only spelling.
-const withPauses = th => th.replace(/(?<!ๆ) /g, `<break time="${PAUSE}"/>`);
 const AGAIN = existsSync('audio/again.json') ? JSON.parse(readFileSync('audio/again.json', 'utf8')) : {}; // lines of which no take was good enough: how often they were sent back
-export const fileOf = ({ th, sex }) => `${sex}-${createHash('sha256').update([th, VOICES[sex], PAUSE, AGAIN[`${sex}|${th}`] || 0].join('|')).digest('hex').slice(0, 10)}`;
+export const fileOf = ({ th, sex }) => `${sex}-${createHash('sha256').update([th, VOICES[sex], 'plain', AGAIN[`${sex}|${th}`] || 0].join('|')).digest('hex').slice(0, 10)}`;
 const REGIONS = ['westeurope', 'northeurope', 'germanywestcentral', 'swedencentral', 'francecentral', 'switzerlandnorth', 'switzerlandwest', 'norwayeast', 'uksouth', 'ukwest', 'italynorth',
   'southeastasia', 'eastasia', 'japaneast', 'japanwest', 'koreacentral', 'centralindia', 'australiaeast', 'eastus', 'eastus2', 'westus', 'westus2', 'westus3', 'centralus', 'northcentralus',
   'southcentralus', 'westcentralus', 'canadacentral', 'canadaeast', 'brazilsouth', 'southafricanorth', 'uaenorth', 'qatarcentral'];
@@ -45,7 +43,7 @@ async function findRegion(key) {
   throw new Error('The key was not accepted in any known region.');
 }
 async function record(region, key, { th, sex }, voices = VOICES) {
-  const body = `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="th-TH"><voice name="${voices[sex]}">${withPauses(th)}</voice></speak>`;
+  const body = `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="th-TH"><voice name="${voices[sex]}">${th}</voice></speak>`;
   for (let i = 0; i < 12; i++) {
     const r = await fetch(`https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`, { method: 'POST', body,
       headers: { 'Ocp-Apim-Subscription-Key': key, 'Content-Type': 'application/ssml+xml', 'X-Microsoft-OutputFormat': 'riff-24khz-16bit-mono-pcm', 'User-Agent': 'learn-thai' } });
@@ -56,15 +54,10 @@ async function record(region, key, { th, sex }, voices = VOICES) {
   throw new Error('Azure kept refusing. Try again later.');
 }
 
-// Azure pads its clips with silence. Without it the app answers at once. The takes also differ in loudness: all are brought to the same.
-const LOUD = .12;
+// Azure gets the plain Thai and its recording is not altered (see "Voices" in PLAN.md). Only the silence before and after it is cut, so that the app answers at once.
 function trim(wav) {
-  const pcm = new Int16Array(wav.buffer.slice(wav.byteOffset + 44, wav.byteOffset + wav.length - wav.length % 2)), frames = [];
-  let top = 1;
-  for (let i = 0; i + 480 <= pcm.length; i += 480) { let e = 0; for (let k = i; k < i + 480; k++) { e += pcm[k] ** 2; top = Math.max(top, Math.abs(pcm[k])); } frames.push(e / 480 / 32768 ** 2); }
-  const spoken = frames.filter(e => e > 1e-4), level = Math.sqrt(spoken.reduce((a, b) => a + b, 0) / Math.max(1, spoken.length)), gain = level ? Math.min(LOUD / level, .95 * 32768 / top) : 1;
   const edge = keep => `silenceremove=start_periods=1:start_threshold=-58dB:start_silence=${keep},areverse`;
-  return execFileSync('ffmpeg', ['-loglevel', 'error', '-i', 'pipe:0', '-af', `${edge(0.08)},${edge(0.2)},silenceremove=stop_periods=-1:stop_duration=0.4:stop_threshold=-45dB,volume=${gain.toFixed(3)}`, '-b:a', '96k', '-f', 'mp3', 'pipe:1'], { input: wav, maxBuffer: 1 << 26 });
+  return execFileSync('ffmpeg', ['-loglevel', 'error', '-i', 'pipe:0', '-af', `${edge(0.08)},${edge(0.2)}`, '-b:a', '96k', '-f', 'mp3', 'pipe:1'], { input: wav, maxBuffer: 1 << 26 });
 }
 
 // Speech recognition listens to each new clip, so that cut-off or wrong recordings are noticed.
