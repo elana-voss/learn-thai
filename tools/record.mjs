@@ -7,6 +7,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 
 // Chosen by the owner on 28 December 2026. They speak slowly by nature: never slow them down, that leaves fragments in the sound.
 const VOICES = { m: 'th-TH-Pattara:DragonLatestNeural', f: 'th-TH-Premwadee:DragonHDOmniLatestNeural' };
+const REFERENCE = { m: 'th-TH-NiwatNeural', f: 'th-TH-PremwadeeNeural' }; // Azure's older voices: never in the app, only to compare the melody
 const TAKES = 3; // these voices say a line a little differently every time
 const PAUSE = '300ms'; // between two parts of a line. The voice adds more, so longer silences are cut (see trim). The space after ๆ is only spelling.
 const withPauses = th => th.replace(/(?<!ๆ) /g, `<break time="${PAUSE}"/>`);
@@ -43,8 +44,8 @@ async function findRegion(key) {
   }
   throw new Error('The key was not accepted in any known region.');
 }
-async function record(region, key, { th, sex }) {
-  const body = `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="th-TH"><voice name="${VOICES[sex]}">${withPauses(th)}</voice></speak>`;
+async function record(region, key, { th, sex }, voices = VOICES) {
+  const body = `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="th-TH"><voice name="${voices[sex]}">${withPauses(th)}</voice></speak>`;
   for (let i = 0; i < 12; i++) {
     const r = await fetch(`https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`, { method: 'POST', body,
       headers: { 'Ocp-Apim-Subscription-Key': key, 'Content-Type': 'application/ssml+xml', 'X-Microsoft-OutputFormat': 'riff-24khz-16bit-mono-pcm', 'User-Agent': 'learn-thai' } });
@@ -96,12 +97,12 @@ if (process.argv[1]?.endsWith('record.mjs')) {
   const region = open.length ? await findRegion(key) : '';
   // The two voices have limits of their own, so they are recorded side by side.
   await Promise.all(['m', 'f'].map(async sex => {
-    for (const line of open.filter(x => x.sex === sex)) for (let n = 1; n <= TAKES; n++) {
-      const name = `${line.file}-${n}`;
+    for (const line of open.filter(x => x.sex === sex)) for (let n = 0; n <= TAKES; n++) {
+      const name = `${line.file}-${n || 'ref'}`;
       try {
-        const mp3 = trim(await record(region, key, line));
+        const mp3 = trim(await record(region, key, line, n ? VOICES : REFERENCE));
         writeFileSync(`takes/${name}.mp3`, mp3);
-        heard[name] = await hear(region, key, mp3);
+        if (n) heard[name] = await hear(region, key, mp3);
       } catch (e) { heard[name] ??= ''; console.log(name, line.th, e.message); } // one refusal must not cost the other takes
     }
   }));
