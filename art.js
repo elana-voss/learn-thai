@@ -18,11 +18,25 @@ const ARMS = { // left elbow, left hand, right elbow, right hand (as seen by the
   drink:   [-50, 62, -42, 112, 64, 52, 26, -10],
   wave:    [-50, 62, -42, 112, 68, 30, 58, -34],
   fan:     [-68, 30, -46, -22, 68, 30, 46, -22],
-  lift:    [-66, -12, -50, -88, 66, -12, 50, -88]
+  lift:    [-66, -12, -50, -88, 66, -12, 50, -88],
+  swing:   [-58, 46, -72, 84, 50, 60, 26, 100],
+  beckon:  [-50, 62, -42, 112, 68, 34, 70, -14],
+  down:    [-50, 62, -42, 112, 66, 34, 80, 62],
+  far:     [-50, 62, -42, 112, 62, 24, 98, -8],
+  farOut:  [-62, 24, -98, -8, 50, 62, 42, 112],
+  ear:     [-50, 62, -42, 112, 74, 20, 42, -34],
+  look:    [-68, 22, -32, -36, 68, 22, 32, -36]
 };
-function person(who, { x = 0, y = 0, s = 1, pose = 'rest', mouth = 'smile', flip = false, dark = false, red = false } = {}) {
+// Legs, for the few pictures that show a whole person. The body then ends at the hips.
+const CLOTH = '#56607f', CLOTH2 = '#424b68', SHOE = '#2a2f45';
+const LEGS = {
+  stand: `<path d="M-37 100h36l-3 96h-30z" fill="${CLOTH}"/><path d="M1 100h36l-3 96H4z" fill="${CLOTH2}"/><path d="M-44 206q0-14 14-14h26v14zM4 192h26q14 0 14 14H4z" fill="${SHOE}"/>`,
+  sit: `<path d="M-37 98h36v36h-38q-4-20 2-36z" fill="${CLOTH}"/><path d="M1 98h36q6 16 2 36H1z" fill="${CLOTH2}"/><path d="M-36 130h30l-2 66h-26z" fill="${CLOTH2}"/><path d="M6 130h30l-2 66H8z" fill="${SHOE}"/><path d="M-44 208q0-14 14-14h24v14zM6 194h24q14 0 14 14H6z" fill="${SHOE}"/>`,
+  walk: `<path d="M-10 106L-32 150L-66 184" fill="none" stroke="${CLOTH2}" stroke-width="30" stroke-linejoin="round"/><path d="M8 106L38 146L40 192" fill="none" stroke="${CLOTH}" stroke-width="30" stroke-linejoin="round"/><path d="M-84 176l22 24l-12 10l-24-24zM24 192h34q18 2 20 16H24z" fill="${SHOE}"/>`
+};
+function person(who, { x = 0, y = 0, s = 1, pose = 'rest', mouth = 'smile', flip = false, dark = false, red = false, legs = '' } = {}) {
   const p = dark ? { skin: C.ink, shade: C.ink, hair: C.ink, shirt: C.ink, fold: C.ink } : red ? { ...PEOPLE[who], skin: '#ee7a5e', shade: '#d4573d' } : PEOPLE[who];
-  const a = ARMS[pose];
+  const a = ARMS[pose], hip = legs ? 110 : 200;
   const arm = i => `<path d="M${i ? 30 : -30} 14Q${a[i * 4]} ${a[i * 4 + 1]} ${a[i * 4 + 2]} ${a[i * 4 + 3]}" fill="none" stroke="${i ? p.fold : p.shirt}" stroke-width="20" stroke-linecap="round"/>`;
   const hand = i => `<circle cx="${a[i * 4 + 2]}" cy="${a[i * 4 + 3]}" r="10.5" fill="${p.skin}"/>`;
   const longHair = who === 'nok';
@@ -50,11 +64,15 @@ function person(who, { x = 0, y = 0, s = 1, pose = 'rest', mouth = 'smile', flip
     : pose === 'thumb' ? `<path d="M55 0V-15" stroke="${p.skin}" stroke-width="9" stroke-linecap="round"/>`
     : pose === 'self' ? `<path d="M6 38H-8" stroke="${p.skin}" stroke-width="10" stroke-linecap="round"/>`
     : pose === 'give' ? `<path d="M92 14l17-9" stroke="${p.skin}" stroke-width="8" stroke-linecap="round"/>`
+    : pose === 'down' ? `<path d="M80 62l7 17" stroke="${p.skin}" stroke-width="8" stroke-linecap="round"/>`
+    : pose === 'far' ? `<path d="M98-8l17-7" stroke="${p.skin}" stroke-width="8" stroke-linecap="round"/>`
+    : pose === 'farOut' ? `<path d="M-98-8l-17-7" stroke="${p.skin}" stroke-width="8" stroke-linecap="round"/>`
+    : pose === 'look' ? `<path d="M-30-54h26v26h-26zM4-54h26v26H4zM-6-46H6v10H-6z" fill="${C.ink}"/><circle cx="-17" cy="-41" r="9" fill="#8fd3e8"/><circle cx="17" cy="-41" r="9" fill="#8fd3e8"/><path d="M-33-34v8M33-34v8" stroke="${p.skin}" stroke-width="12" stroke-linecap="round"/>`
     : pose === 'giveOut' ? `<path d="M-92 14l-17-9" stroke="${p.skin}" stroke-width="8" stroke-linecap="round"/>` : '';
   return `<g transform="translate(${x} ${y}) scale(${flip ? -s : s} ${s})">${back}
-    <path d="M-11-14h22v20h-22z" fill="${p.shade}"/>
-    <path d="M-40 26Q-38 0-14 0Q0 12 14 0Q38 0 40 26L38 200H-38Z" fill="${p.shirt}"/>
-    <path d="M14 0Q38 0 40 26L38 200H14Q26 90 14 0Z" fill="${p.fold}"/>
+    <path d="M-11-14h22v20h-22z" fill="${p.shade}"/>${legs && LEGS[legs]}
+    <path d="M-40 26Q-38 0-14 0Q0 12 14 0Q38 0 40 26L38 ${hip}H-38Z" fill="${p.shirt}"/>
+    <path d="M14 0Q38 0 40 26L38 ${hip}H14Q26 90 14 0Z" fill="${p.fold}"/>
     <ellipse cx="0" cy="-42" rx="32" ry="35" fill="${p.skin}"/>
     ${dark ? '' : eyes + glasses + lips}${fringe}
     ${arm(0)}${arm(1)}${hand(0)}${hand(1)}${dark ? '' : extra}</g>`;
@@ -72,9 +90,14 @@ const THINGS = {
   cup: `<path d="M-22-14h40v18a16 16 0 0 1-16 16h-8a16 16 0 0 1-16-16z" fill="#fff"/><path d="M18-8h6a9 9 0 0 1 0 18h-8" fill="none" stroke="#fff" stroke-width="6"/><ellipse cx="-2" cy="-14" rx="20" ry="5" fill="#6b3a1c"/><path d="M-10-26q-6-8 0-14t0-14M6-26q-6-8 0-14t0-14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`,
   bowl: `<ellipse cx="0" cy="-10" rx="32" ry="10" fill="#fff"/><path d="M-32-10h64q-3 32-32 32t-32-32z" fill="#2b4aa0"/><path d="M-26-11q26-22 52 0z" fill="#ffc629"/><circle cx="-8" cy="-16" r="4" fill="#d81e2c"/><circle cx="9" cy="-15" r="4" fill="#7dbb3c"/>`,
   hotbowl: `<ellipse cx="0" cy="-10" rx="32" ry="10" fill="#fff"/><path d="M-32-10h64q-3 32-32 32t-32-32z" fill="#2b4aa0"/><path d="M-26-11q26-22 52 0z" fill="#e4521b"/><path d="M-16-14q10-14 26-8M-6-20q14-2 20 8" fill="none" stroke="#d81e2c" stroke-width="7" stroke-linecap="round"/><path d="M-14-32q-10-12 0-22q2 8 8 4q6 12-8 18zM10-34q-8-10 2-20q2 8 7 5q4 11-9 15z" fill="#ff8a1c"/>`,
+  glass: `<path d="M-15-24h30l-4 44h-22z" fill="#fff"/><path d="M-13-10h26l-3 28h-20z" fill="#5cb8e6"/>`,
+  jug: `<path d="M-20-44h36l6 64h-48z" fill="#fff"/><path d="M-22-14h40l3 32h-46z" fill="#5cb8e6"/><path d="M17-34h10q10 0 9 12l-2 14q-1 8-12 8" fill="none" stroke="#fff" stroke-width="6"/>`,
   chilli: `<path d="M-26-12C-10 2 14 6 30 26C6 26-22 14-34-4z" fill="#d81e2c"/><path d="M-36-16q-2 12 10 12q4-8-2-12z" fill="#157a6e"/><path d="M-32-14q-6-6-4-14" fill="none" stroke="#157a6e" stroke-width="5" stroke-linecap="round"/>`
 };
 const thing = (id, x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">${THINGS[id]}</g>`;
+const chair = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-46-60h12V40h-12zM34-60h12V40H34z" fill="#a96f38"/><path d="M-46-66h92v22h-92zM-34-30h68v14h-68z" fill="#c98b4e"/><path d="M-50 88h12V40h-12zM38 40h12v48H38z" fill="#8a5628"/><path d="M-50 30h100l8 18H-58z" fill="#e0a566"/><path d="M-58 48H58v10H-58z" fill="#a96f38"/><path d="M-58 58h13v60h-13zM45 58h13v60H45z" fill="#a96f38"/></g>`;
+const pin = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="2" rx="22" ry="7" fill="#fff"/><path d="M0 0C-8-18-24-26-24-44a24 24 0 0 1 48 0C24-26 8-18 0 0z" fill="${C.red}"/><circle cx="0" cy="-44" r="9" fill="#fff"/></g>`;
+const arrow = (x, y, s, turn = 0) => `<path transform="translate(${x} ${y}) rotate(${turn}) scale(${s})" d="M-36-9H4V-26L38 0L4 26V9h-40z" fill="#fff"/>`;
 const heart = (x, y, s) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 26C-40-4-26-28-11-26Q-3-25 0-15Q3-25 11-26C26-28 40-4 0 26z" fill="#f0486a"/>`;
 const speech = flag => `<path d="M88 14h84a16 16 0 0 1 16 16v44a16 16 0 0 1-16 16h-58l-22 20l2-20h-6a16 16 0 0 1-16-16V30a16 16 0 0 1 16-16z" fill="#fff"/>${flag}`;
 // Flags are 92 by 56, at 84 24 in the speech bubble. Plain shapes, nothing is cut off.
@@ -111,6 +134,21 @@ const PICS = {
   'drink': ['#a6d8a8', () => person('nok', { x: 92, y: 124, s: 1.15, pose: 'drink' })],
   'spicy': ['#ffe07a', () => person('tom', { x: 80, y: 134, s: 1.15, mouth: 'hot', red: true }) + `<path d="M118 112q32-34 66-22q-12 8-4 18q-14 0-10 14q-26 10-52-4z" fill="#ff8a1c"/><path d="M120 114q22-20 42-14q-8 6-2 12q-20 8-40 6z" fill="#ffd94a"/>` + thing('chilli', 160, 44, .95)],
   'coffee': ['#d9b8ee', () => `<ellipse cx="100" cy="164" rx="76" ry="16" fill="#fff"/><ellipse cx="100" cy="161" rx="52" ry="9" fill="#dcd3e6"/>` + thing('cup', 104, 122, 2.1) + `<path d="M34 176q8-16 22-8q-2 14-22 8zM150 178q4-16 20-12q2 14-20 12z" fill="#6b3a1c"/>`],
+  'sit': ['#a6d8a8', () => `<path d="M0 172h200v28H0z" fill="#7fbf83"/>` + chair(100, 98, .82) + person('nok', { x: 100, y: 64, s: .62, legs: 'sit' })],
+  'stand': ['#8fd3e8', () => `<path d="M0 172h200v28H0z" fill="#5fb4cf"/>` + person('tom', { x: 84, y: 60, s: .62, legs: 'stand' }) + arrow(160, 100, .85, -90)],
+  'chair': ['#ffe07a', () => `<path d="M0 156h200v44H0z" fill="#f0c94a"/>` + chair(100, 74, .98)],
+  'come': ['#ffe07a', () => `<path d="M0 172h200v28H0z" fill="#f0c94a"/>` + person('tom', { x: 164, y: 92, s: .46, legs: 'walk', pose: 'swing', flip: true }) + arrow(114, 40, .8, 180) + person('nok', { x: 52, y: 128, s: .95, pose: 'beckon', mouth: 'talk' })],
+  'go': ['#ff9d5c', () => `<path d="M0 172h200v28H0z" fill="#e07c3a"/>` + person('nok', { x: 34, y: 112, s: .34, legs: 'stand' }) + person('tom', { x: 112, y: 70, s: .58, legs: 'walk', pose: 'swing' }) + arrow(168, 40, .8)],
+  'here': ['#d9b8ee', () => `<path d="M0 172h200v28H0z" fill="#b98fd6"/>` + person('mali', { x: 62, y: 98, s: .9, pose: 'down', mouth: 'talk' }) + pin(164, 188, .8)],
+  'there': ['#a6d8a8', () => `<path d="M0 120Q90 96 200 108V200H0z" fill="#7fbf83"/>` + pin(182, 104, .46) + person('mali', { x: 48, y: 126, s: .84, pose: 'far', mouth: 'talk' })],
+  'look': ['#8fd3e8', () => person('lek', { x: 84, y: 132, s: 1.15, pose: 'look' }) + `<path d="M150 40q12-14 22 0q10-14 22 0" fill="none" stroke="${C.ink}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`],
+  'listen': ['#f7a8bd', () => person('tom', { x: 82, y: 130, s: 1.12, pose: 'ear' }) + `<path d="M150 72q14 18 0 36M168 58q26 32 0 64" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M188 90h-1" stroke="#fff" stroke-width="9" stroke-linecap="round"/>`],
+  'walk': ['#a6d8a8', () => `<path d="M0 170h200v30H0z" fill="#c9cfd8"/>` + person('mali', { x: 108, y: 58, s: .62, legs: 'walk', pose: 'swing' }) + `<path d="M14 70h32M6 96h32M14 122h26" stroke="#fff" stroke-width="7" stroke-linecap="round"/>`],
+  'stop': ['#ffe07a', () => `<path d="M62 12h76l50 50v76l-50 50H62l-50-50V62z" fill="#fff"/><path d="M66 22h68l44 44v68l-44 44H66l-44-44V66z" fill="${C.red}"/><path d="M76 100V62M94 96V48M112 96V52M130 104V68" stroke="#fff" stroke-width="15" stroke-linecap="round"/><path d="M68.500 92h69v28q0 38-34 38q-22 0-32-18l-18-32q-2-10 8-10q5 0 9 8z" fill="#fff"/>`],
+  'table': ['#f7a8bd', () => `<path d="M0 160h200v40H0z" fill="#e58aa3"/><path d="M34 92h16v84H34zM150 92h16v84h-16z" fill="#a96f38"/><path d="M56 92h12v60H56zM132 92h12v60h-12z" fill="#8a5628"/><path d="M36 66h128l22 24H14z" fill="#e0a566"/><path d="M14 90h172v14H14z" fill="#c98b4e"/>`],
+  'toilet': ['#8fd3e8', () => `<path d="M0 164h200v36H0z" fill="#5fb4cf"/><path d="M58 24h84v62H58z" fill="#fff"/><path d="M52 16h96v14H52z" fill="#e4e9f2"/><circle cx="100" cy="48" r="7" fill="#9aa3b5"/><path d="M50 104h100q-2 44-32 54v24H82v-24q-30-10-32-54z" fill="#fff"/><path d="M118 158v24h-16v-20q32-14 34-58h14q-2 44-32 54z" fill="#dfe5ef"/><ellipse cx="100" cy="102" rx="54" ry="18" fill="#e4e9f2"/><ellipse cx="100" cy="102" rx="38" ry="10" fill="#5cb8e6"/><path d="M168 60h20v26h-20z" fill="#fff"/><circle cx="178" cy="60" r="10" fill="#e4e9f2"/><circle cx="178" cy="60" r="3.500" fill="#9aa3b5"/>`],
+  'water': ['#ffe07a', () => `<path d="M58 30h84l-10 146H68z" fill="#fff"/><path d="M62 66h76l-7.500 104h-61z" fill="#5cb8e6"/><path d="M62 66h76l-1.500 18h-73z" fill="#8fd3f0"/><path d="M170 34q16 22 0 32q-16-10 0-32zM32 96q13 18 0 26q-13-8 0-26z" fill="#5cb8e6"/>`],
+  'bye': ['#d9b8ee', () => `<path d="M0 110h200v90H0z" fill="#b98fd6"/>` + person('nok', { x: 174, y: 58, s: .34, legs: 'stand', pose: 'wave' }) + person('tom', { x: 58, y: 126, s: 1.05, pose: 'wave', mouth: 'happy' }) + `<path d="M138 74q9 14 0 30" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`],
   mali: ['#ffe07a', () => person('mali', { x: 100, y: 128, s: 1.15 })],
   tom: ['#ffe07a', () => person('tom', { x: 100, y: 128, s: 1.15 })],
   nok: ['#ffe07a', () => person('nok', { x: 100, y: 128, s: 1.15 })],
@@ -129,7 +167,7 @@ const tile = text => {
 const pic = id => `<svg viewBox="0 0 200 200" aria-hidden="true">${WORDS[id]?.tile ? tile(WORDS[id].tile) : `<path fill="${PICS[id][0]}" d="M0 0h200v200H0z"/>${PICS[id][1]()}`}</svg>`;
 
 // Morning street: mountain with its golden chedi, a shophouse row, a fruit stall in front.
-const PLACES = { street, eatery };
+const PLACES = { street, eatery, home };
 function street(front) {
   // Fruit along the whole stall, also on wide screens. Each one is a plain shape: no repeating pattern (see DESIGN.md).
   const fruit = Array.from({ length: 82 }, (_, k) => {
@@ -157,6 +195,16 @@ function eatery(front, things = []) {
   <path d="M40 144h320v9H40z" fill="#a96f38"/>${shelf}${[-300, -100, 90, 310, 500, 700].map(lamp).join('')}
   ${front}
   <rect x="-2400" y="392" width="5200" height="60" fill="#a96f38"/><rect x="-2400" y="372" width="5200" height="28" fill="#c98b4e"/>${things.map(t => thing(...t)).join('')}</svg>`;
+}
+// A living room: a window with a garden, a picture, a plant, a table in front.
+function home(front, things = []) {
+  return `<svg class="street" viewBox="0 0 400 440" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <rect x="-2400" y="-300" width="5200" height="740" fill="#cfe3d2"/><rect x="-2400" y="300" width="5200" height="150" fill="#b7d0bc"/>
+  <path d="M122 30h156v132H122z" fill="#fff"/><path d="M130 38h140v116H130z" fill="#8fd3e8"/><path d="M130 126q34-34 70-10q34-22 70 6v32H130z" fill="#7dbb3c"/><path d="M196 38h8v116h-8z" fill="#fff"/><path d="M100 22h40q2 80-26 146h-14zM300 22h-40q-2 80 26 146h14z" fill="${C.red}"/><path d="M92 14h216v10H92z" fill="#a96f38"/>
+  <path d="M328 56h54v66h-54z" fill="#a96f38"/><path d="M335 63h40v52h-40z" fill="#fff3c4"/><path d="M355 102q-26-20-12-30q8-4 12 6q4-10 12-6q14 10-12 30z" fill="#f0486a"/>
+  <path d="M28 150q-26-30-20-62q22 16 24 52q0-50 22-72q14 36-12 84z" fill="${C.teal}"/><path d="M10 148h48l-7 44H17z" fill="#e0a566"/><path d="M-400 192H76v12H-400z" fill="#a96f38"/>
+  ${front}
+  <rect x="-2400" y="392" width="5200" height="60" fill="#8a5628"/><rect x="-2400" y="372" width="5200" height="28" fill="#e0a566"/>${things.map(t => thing(...t)).join('')}</svg>`;
 }
 const sounds = (x, y, flip) => `<div class="waves" aria-hidden="true">${['M0-9q8 9 0 18', 'M13-18q15 18 0 36'].map(d => `<svg viewBox="0 0 400 440" preserveAspectRatio="xMidYMax meet"><path transform="translate(${x} ${y}) scale(${flip ? -1 : 1} 1)" d="${d}" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>`).join('')}</div>`;
 // Melody shapes of the Thai tones that have been needed so far.

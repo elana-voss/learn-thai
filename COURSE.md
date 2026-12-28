@@ -125,13 +125,13 @@ With: nok, a woman
 > hello come sit here | Hello. Come and sit here.
 < thanks | Thank you.
 > drink water question | Would you like some water?
-< drink thanks toilet be-at where | Yes, thank you. And where is the toilet?
+< drink toilet be-at where | Yes, I would. Where is the toilet?
 > be-at there | It is over there.
 < there yes question thanks | Over there, right? Thank you.
 ? tom drink what | What does Tom drink? > drink water
 ? tom go where:2 | Where does Tom go? > go toilet
 ! you come from where:2 | Where do you come from?
-Note: Own country: the learner chooses it once from a list; recorded with both voices, used here and in 17. In the picture the shoes come off at the door.
+Note: Own country: the learner should choose it once from a list; recorded with both voices, used here and in 17. Not built yet: the example answer is England.
 
 ## 4. Things at home
 Topic: Actions and objects

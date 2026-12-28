@@ -26,7 +26,7 @@ const toTap = page => nextTo(page, '.pick'), toSay = page => nextTo(page, '#guid
 const toBuild = async page => { while (!await page.locator('.slots').count()) await skip(page); };
 const PARTS = ['part1', 'part2', 'part3', 'part4', 'part5', 'part6', 'dialog', 'talk'];
 
-for (const lesson of [1, 2]) test(`lesson ${lesson} runs by itself from start to end`, async ({ app }) => {
+for (const lesson of [1, 2, 3]) test(`lesson ${lesson} runs by itself from start to end`, async ({ app }) => {
   const { page } = app;
   await app.open({ all: true, lesson, speed: 40 });
   await page.click('#begin');

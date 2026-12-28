@@ -37,7 +37,27 @@ const WORDS = {
   'drink':     { th: 'ดื่ม', en: 'drink', look: 'A woman with a glass at her lips' },
   'spicy':     { th: 'เผ็ด', en: 'spicy', look: 'A man with a red face, his tongue out, and a flame' },
   'coffee':    { th: 'กาแฟ', en: 'coffee', look: 'A steaming cup on a saucer' },
-  'and-you':   { th: 'แล้วคุณล่ะ', en: 'and you?', look: 'The words and you, with a question mark', tile: 'and you?' }
+  'and-you':   { th: 'แล้วคุณล่ะ', en: 'and you?', look: 'The words and you, with a question mark', tile: 'and you?' },
+
+  // Lesson 3
+  'sit':       { th: 'นั่ง', en: 'sit', look: 'A woman on a chair' },
+  'stand':     { th: 'ยืน', en: 'stand', look: 'A man on his feet, an arrow pointing up' },
+  'chair':     { th: 'เก้าอี้', en: 'chair', look: 'A wooden seat with a back' },
+  'come':      { th: 'มา', en: 'come', look: 'A woman beckoning, a man walking towards her' },
+  'here':      { th: 'ตรงนี้', en: 'here', look: 'A woman pointing at a marked spot right beside her' },
+  'look':      { th: 'ดู', en: 'look', look: 'A man with binoculars, a bird' },
+  'walk':      { th: 'เดิน', en: 'walk', look: 'A woman taking a big step on a pavement' },
+  'stop':      { th: 'หยุด', en: 'stop', look: 'A red sign with a raised hand' },
+  'listen':    { th: 'ฟัง', en: 'listen', look: 'A man with his hand behind his ear' },
+  'table':     { th: 'โต๊ะ', en: 'table', look: 'A wooden top on four legs' },
+  'there':     { th: 'ตรงนั้น', en: 'there, over there', look: 'A woman pointing at a marked spot far away' },
+  'be-at':     { th: 'อยู่', en: 'be somewhere', look: 'The words is at', tile: 'is at' },
+  'where':     { th: 'ที่ไหน', en: 'where', look: 'The word where, with a question mark', tile: 'where?', forms: ['ไหน'] },
+  'toilet':    { th: 'ห้องน้ำ', en: 'toilet, bathroom', look: 'A white bowl with a tank' },
+  'go':        { th: 'ไป', en: 'go', look: 'A man walking away from a woman' },
+  'water':     { th: 'น้ำ', en: 'water', look: 'A glass filled with something clear and blue' },
+  'from':      { th: 'จาก', en: 'from', look: 'The word from', tile: 'from' },
+  'bye':       { th: 'บ๊ายบาย', en: 'bye', look: 'Two people waving to each other from far apart' }
 };
 // People's names: used in sentences, not counted as vocabulary.
 const NAMES = {
