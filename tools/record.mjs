@@ -24,12 +24,11 @@ export function lines({ WORDS, NAMES, LESSONS }) {
     const sex = who => l.cast[who || l.partner].voice;
     const add = (th, s) => out.set(`${s}|${th}`, { th, sex: s });
     for (const id of l.groups.flat()) add(WORDS[id].th, sex(WORDS[id].who));
-    for (const t of l.tones) add(WORDS[t.id].th, sex());
-    for (const x of [...(l.dialogue || []), ...(l.sentences || []), ...(l.build || []), ...l.scene, ...(l.story || []).flatMap(s => s.lines), ...Object.values(l.intros || {}).flat()]) add(x.th, sex(x.who));
-    for (const s of (l.flow || []).flat()) if (!s.m) add(s.th, sex(s.who));
-    for (const s of [...(l.flow || []).flat().filter(s => s.m), ...l.scene]) for (const k of ['m', 'f']) add(s[k].th, sex(l.learner[k].who));
-    for (const q of Object.values(l.questions || {}).flat()) for (const k of ['m', 'f']) { add(q[k].th, sex(q[k].who)); add(q[k].answer.th, sex(l.learner[k].who)); }
-    for (const x of Object.values(l.learner)) add(x.hello, sex(x.who));
+    for (const t of l.tones || []) add(WORDS[t.id].th, sex());
+    for (const x of [...l.scene, ...Object.values(l.intros || {}).flat()]) add(x.th, sex(x.who));
+    for (const s of l.flow.flat()) if (!s.m) add(s.th, sex(s.who));
+    for (const s of [...l.flow.flat().filter(s => s.m), ...l.scene]) for (const k of ['m', 'f']) add(s[k].th, sex(l.learner[k].who));
+    for (const q of Object.values(l.questions).flat()) for (const k of ['m', 'f']) { add(q[k].th, sex(q[k].who)); add(q[k].answer.th, sex(l.learner[k].who)); }
   }
   return out;
 }

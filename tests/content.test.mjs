@@ -11,33 +11,26 @@ const { PICS, PLACES, MELODY, ARMS, THINGS, PEOPLE } = new Function(art + '\nret
 const thai = z.string().regex(/^[\u0E00-\u0E7F ]+$/);
 const line = { th: thai, en: z.string().min(1), parts: z.array(z.string()).min(1) };
 const Spoken = z.object({ ...line, who: z.string() }).passthrough();
-const Thing = z.tuple([z.string(), z.number(), z.number()]);
-const Scene = z.object({
-  place: z.string(), things: z.array(Thing).optional(),
-  people: z.array(z.object({ who: z.string(), x: z.number(), flip: z.boolean().optional(), mouth: z.string().optional(), pose: z.string().optional(), red: z.boolean().optional() }).strict()).min(1),
-  lines: z.array(z.object({ ...line, who: z.string(), pose: z.string().optional(), off: z.boolean().optional(), add: z.array(Thing).optional(), faces: z.record(z.string(), z.string()).optional(), poses: z.record(z.string(), z.string()).optional() }).strict()).min(1)
-}).strict();
+const Thing = z.tuple([z.string(), z.number(), z.number()]), Who = z.object({ who: z.string() }).strict();
 const Asked = z.object({ ...line, who: z.string(), pose: z.string().optional(), answer: z.object(line).strict() }).strict(), Ask = z.object({ show: z.string().optional(), m: Asked, f: Asked }).strict();
 const Lesson = z.object({
   id: z.string().regex(/^lesson\d+$/), topic: z.enum(COURSE), title: z.string().min(1).max(60), place: z.string(), left: z.string(), right: z.string(), guest: z.string(), partner: z.string(),
   cast: z.record(z.string(), z.object({ voice: z.enum(['m', 'f']) })),
-  learner: z.object({ m: z.object({ who: z.string(), hello: thai }), f: z.object({ who: z.string(), hello: thai }) }),
+  learner: z.object({ m: Who, f: Who }).strict(),
   groups: z.array(z.array(z.string()).min(2).max(5)).min(1), // the rule for the size is in METHOD.md
   intros: z.record(z.string(), z.array(Spoken)).optional(),
-  dialogue: z.array(Spoken).min(1).optional(), sentences: z.array(Spoken).min(1).optional(),
-  flow: z.array(z.array(z.union([Spoken, z.object({ m: z.object(line), f: z.object(line) }).strict()])).min(1)).optional(),
-  build: z.array(z.object({ ...line, who: z.string(), parts: z.array(z.string()).min(2).max(4) })).min(1).optional(),
-  tones: z.array(z.object({ id: z.string(), melody: z.string() })).min(2), notAsExtra: z.array(z.string()),
-  things: z.array(Thing).optional(), story: z.array(Scene).optional(),
+  flow: z.array(z.array(z.union([Spoken, z.object({ m: z.object(line), f: z.object(line) }).strict()])).min(1)),
+  tones: z.array(z.object({ id: z.string(), melody: z.string() })).min(2).optional(), notAsExtra: z.array(z.string()),
+  things: z.array(Thing).optional(),
   scene: z.array(z.object({ ...line, m: z.object(line), f: z.object(line) }).passthrough()).min(1),
-  questions: z.object({ about: z.array(Ask).min(1).max(2), own: z.array(Ask).length(1) }).strict().optional()
+  questions: z.object({ about: z.array(Ask).min(1).max(2), own: z.array(Ask).length(1) }).strict()
 }).strict();
 
-test('every word is complete and has a picture', () => {
+test('every word is complete and has a picture or a word tile', () => {
   for (const [id, w] of Object.entries(ALL)) {
     assert.match(id, /^[a-z0-9-]+$/);
     assert.ok(thai.safeParse(w.th).success && w.en && w.look, id);
-    if (id !== 'mali') assert.ok(PICS[id], `${id} has no picture`);
+    if (id !== 'mali') assert.ok(!!PICS[id] !== !!w.tile, `${id} needs either a picture or a word tile`);
     if (WORDS[id]) assert.notEqual(w.look.toLowerCase(), w.en.toLowerCase(), `${id}: the description gives the meaning away`);
   }
 });
@@ -46,21 +39,15 @@ const known = new Set(Object.keys(NAMES)), taught = new Map(), seen = new Set();
 for (const l of LESSONS) {
   const taughtBefore = [...known], own = l.groups.flat(); own.forEach(id => known.add(id));
   const knownNow = new Set(known);
-  const story = (l.story || []).flatMap(s => s.lines), flow = (l.flow || []).map(p => p.flatMap(s => s.m ? [s.m, s.f] : [s])), spoken = [...story, ...flow.flat(), ...(l.dialogue || []), ...(l.sentences || []), ...(l.build || []), ...l.scene, ...l.scene.flatMap(s => [s.m, s.f]), ...Object.values(l.questions || {}).flat().flatMap(q => [q.m, q.f, q.m.answer, q.f.answer]), ...Object.values(l.intros || {}).flat()];
+  const flow = l.flow.map(p => p.flatMap(s => s.m ? [s.m, s.f] : [s])), spoken = [...flow.flat(), ...l.scene, ...l.scene.flatMap(s => [s.m, s.f]), ...Object.values(l.questions).flat().flatMap(q => [q.m, q.f, q.m.answer, q.f.answer]), ...Object.values(l.intros || {}).flat()];
   test(`${l.id}: file is valid`, () => {
     Lesson.parse(l);
     assert.ok(!seen.has(l.id)); seen.add(l.id);
     assert.ok(PLACES[l.place]);
     for (const w of Object.keys(l.cast)) assert.ok(PEOPLE[w], w);
-    const things = [...(l.things || []), ...(l.story || []).flatMap(s => [...(s.things || []), ...s.lines.flatMap(x => x.add || [])])];
-    for (const [t] of things) assert.ok(THINGS[t], t);
-    for (const s of l.story || []) {
-      const here = s.people.map(p => p.who);
-      assert.ok(PLACES[s.place], s.place);
-      for (const x of s.lines) for (const w of [...(x.off ? [] : [x.who]), ...Object.keys(x.faces || {}), ...Object.keys(x.poses || {})]) assert.ok(here.includes(w), `${x.th}: ${w} is not in the picture`);
-    }
+    for (const [t] of l.things || []) assert.ok(THINGS[t], t);
     for (const x of spoken) assert.ok(!x.pose || ARMS[x.pose], x.pose);
-    for (const t of l.tones) assert.ok(MELODY[t.melody] && knownNow.has(t.id));
+    for (const t of l.tones || []) assert.ok(MELODY[t.melody] && knownNow.has(t.id));
     for (const w of [l.left, l.right, l.guest, l.partner, l.learner.m.who, l.learner.f.who]) assert.ok(l.cast[w], w);
   });
   test(`${l.id}: 15 to 18 new words, none taught before`, () => {
@@ -74,23 +61,23 @@ for (const l of LESSONS) {
       assert.match(s.th.replaceAll(' ', ''), say, s.parts.join(' '));
     }
   });
-  if (l.flow) test(`${l.id}: each part has 2 or 3 new words and a sentence made only of words known by then`, () => {
+  test(`${l.id}: each part has 2 to 5 new words and a sentence made only of words known by then`, () => {
     assert.equal(l.flow.length, l.groups.length);
     const sofar = new Set([...Object.keys(NAMES), ...taughtBefore]);
     l.groups.forEach((g, i) => {
       g.forEach(id => sofar.add(id));
       for (const s of flow[i]) {
         for (const p of s.parts) assert.ok(sofar.has(p), `part ${i + 1}: ${p} is not known yet`);
-        assert.ok(s.parts.length >= 2 && s.parts.length <= 4 && new Set(s.parts).size === s.parts.length, s.th);
+        assert.ok(s.parts.length >= 2 && s.parts.length <= 5 && new Set(s.parts).size === s.parts.length, s.th);
         assert.ok(s.parts.some(p => g.includes(p)), `part ${i + 1}: ${s.th} uses no new word`);
       }
     });
-    assert.ok(l.scene.length >= 2 && l.scene.length <= 3, 'the dialog has 4 to 6 lines');
+    assert.equal(l.scene.length, 3, 'the dialog has six lines');
   });
   test(`${l.id}: every new word is used, and no sentence comes twice`, () => {
     const used = new Set(spoken.flatMap(s => s.parts));
     assert.deepEqual(own.filter(id => !used.has(id)), []);
-    const say = [...(l.sentences || []), ...(l.build || [])].map(s => s.th);
+    const say = flow.flat().map(s => s.th);
     assert.equal(new Set(say).size, say.length);
   });
 }

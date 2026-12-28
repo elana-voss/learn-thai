@@ -33,9 +33,8 @@ for (const lesson of [1, 2]) test(`lesson ${lesson} runs by itself from start to
   await play(app);
   await expect(page.locator('h2')).toContainText('Lesson done');
   const saved = await app.saved(), p = saved.lessons['lesson' + lesson];
-  const { story, words } = await page.evaluate(n => ({ story: (LESSONS[n - 1].story || []).flatMap(s => s.lines.map(l => l.th)), words: LESSONS[n - 1].groups.flat() }), lesson);
-  expect(p.done).toEqual(lesson === 1 ? PARTS : ['review', 'words', 'tones', 'say', 'build', 'dialog', 'talk', 'story']);
-  if (story.length) expect((await page.evaluate(() => said)).slice(-story.length)).toEqual(story);
+  const words = await page.evaluate(n => LESSONS[n - 1].groups.flat(), lesson);
+  expect(p.done).toEqual(lesson === 1 ? PARTS : ['review', ...PARTS.filter(x => x !== 'part6')]);
   expect(p.missed).toEqual([]);
   expect(Object.keys(saved.words).sort()).toEqual(words.sort());
 });
@@ -250,12 +249,12 @@ test('the list: what is done, what is next, and each lesson keeps its own progre
   await expect(row(1)).toHaveClass('now');
   await expect(page.locator('#go')).toHaveText('Start');
   await row(2).click(); // nothing is locked
-  await page.click('#begin'); await app.jump('Say it');
+  await page.click('#begin'); await app.jump('Part 3');
   await page.click('.home');
   await expect(row(2)).toHaveClass('now');
   await expect(row(1)).toHaveClass('open');
   await page.click('#go');
-  expect(await app.step()).toBe('Say it');
+  expect(await app.step()).toBe('Part 3');
 });
 
 test('steps that were jumped over are offered again, and only then is the lesson done', async ({ app }) => {
@@ -332,7 +331,7 @@ test('the second lesson begins with the words of the first, on the same day too,
   expect(await app.step()).toBe('Review'); // a step of the lesson, with its own dot
   await reply(app);
   for (let i = 0; i < 15; i++) { await app.question(); await skip(page); }
-  expect(await app.step()).toBe('New words');
+  await expect.poll(app.step).toBe('Part 1');
   expect((await app.saved()).lessons.lesson2.done).toEqual(['review']);
 });
 
@@ -453,35 +452,46 @@ test('a longer sentence gets a longer pause', async ({ app }) => {
   expect(short).toBeGreaterThan(3000);
 });
 
-test('new words: hear it, time to repeat, hear it again; the bar shows which', async ({ app }) => {
-  const { page } = app, now = () => page.locator('#guide .now').textContent();
-  await app.open({ all: true, lesson: 2, speed: 1, lag: 5, length: 300 });
-  await page.click('#begin');
-  await expect(page.locator('#guide .now')).toHaveText('Listen');
-  await expect(page.locator('#guide .now')).toHaveText('Repeat');
-  const pause = await page.evaluate(() => parseInt(document.querySelector('#guide .now').style.getPropertyValue('--t')));
-  expect(pause).toBeGreaterThanOrEqual(2000);
-  expect(await app.said()).toBe(1);
-  await page.waitForTimeout(1500);
-  expect(await app.said()).toBe(1); // still the learner's time
-  await expect(page.locator('#guide .now')).toHaveText('Listen again');
-  expect(await app.said()).toBe(2);
-  await page.click('#pause');
-  await expect(page.locator('#guide .now')).toHaveCount(0);
+test('up to five words in a part: four pictures to choose from, and an older word from the lesson before', async ({ app }) => {
+  const { page } = app;
+  await app.open({ all: true, lesson: 2, speed: 1, lag: 60000 });
+  await page.click('#begin'); await app.jump('Part 1');
+  const { set, taps, last } = await page.evaluate(() => { const l = LESSONS[1].groups[0], list = S.lessons.lesson2.at.list; return { set: l, taps: list.filter(x => x[0] === 'tap').map(x => x[1]), last: LESSONS[0].groups.flat() }; });
+  expect(taps).toHaveLength(6);
+  expect(taps.filter(id => set.includes(id)).sort()).toEqual([...set].sort());
+  expect(last).toContain(taps.find(id => !set.includes(id)));
+  await toTap(page);
+  await expect(page.locator('.pick .tile')).toHaveCount(4);
+});
+
+test('a word without a clear picture is its short English word, on a tile of the same size', async ({ app }) => {
+  const { page } = app;
+  await app.open({ all: true, lesson: 2, speed: 1, lag: 60000 });
+  await page.click('#begin'); await app.jump('Part 2');
+  await toBuild(page);
+  const can = page.locator('.grid .tile[data-id="can"]'), speak = page.locator('.grid .tile[data-id="speak"]');
+  await expect(can).toHaveText('can');
+  expect((await can.boundingBox()).width).toBeCloseTo((await speak.boundingBox()).width, 0);
 });
 
 test('every step says what to do', async ({ app }) => {
-  const { page } = app;
+  const { page } = app, guide = page.locator('#guide');
   await app.open({ all: true, lesson: 2, speed: 1, lag: 5000 });
-  await page.click('#begin');
-  const want = { 'New words': 'ListenRepeatListen again', Tones: 'Listen to the melodies', 'Say it': 'ListenRepeatListen again', Sentences: 'Tap the pictures in the order you hear', Dialog: 'Listen', 'Your turn': 'ListenAnswerCompare', Story: 'Just listen to the story' };
-  for (const [step, text] of Object.entries(want)) { await app.jump(step); await expect(page.locator('#guide')).toHaveText(text); }
+  await page.click('#begin'); await app.jump('Part 2');
+  await expect(guide).toHaveText('Listen');
+  await toTap(page); await expect(guide).toHaveText('Listen, then tap the picture');
+  await toSay(page); await expect(guide).toHaveText('ListenRepeatListen again');
+  await toBuild(page); await expect(guide).toHaveText('Tap the pictures in the order you hear');
+  await app.jump('Dialog'); await expect(guide).toHaveText('Listen');
+  await app.jump('Your turn'); await expect(guide).toHaveText('ListenAnswerCompare');
 });
 
-test('progress of the version before is kept in the new order', async ({ app }) => {
-  const words = {};
-  await app.open({ all: true, list: true, saved: { 'learn-thai': { v: 3, speaker: 'm', meaning: false, words, last: 'lesson2', lessons: { lesson1: { step: 6, at: null, done: [0, 1, 2, 3, 4, 5], missed: [] }, lesson2: { step: 3, at: 2, done: [0, 1, 2], missed: [] } } } } });
-  await expect(app.page.locator('#go')).toHaveText('Start'); // lesson 1 was rebuilt since, so it comes first
+test('a lesson that was rebuilt starts again; the learned words stay', async ({ app }) => {
+  await app.open({ all: true, list: true, saved: { 'learn-thai': { v: 7, speaker: 'm', meaning: false, words: learned(), last: 'lesson2', lessons: { lesson1: DONE, lesson2: { step: 'say', at: 2, done: ['review', 'words', 'tones'], missed: [] } } } } });
+  await expect(app.page.locator('.list small').first()).toHaveText('0 of 8 steps done');
   await app.page.click('#go');
-  expect((await app.saved()).lessons.lesson2).toMatchObject({ at: 2, done: ['review', 'dialog', 'words', 'tones'] });
+  const s = await app.saved();
+  expect(s.lessons.lesson2.done).toEqual([]);
+  expect(s.lessons.lesson1).toMatchObject({ step: 'end', done: DONE.done });
+  expect(Object.keys(s.words)).toHaveLength(16);
 });

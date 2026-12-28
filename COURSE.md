@@ -67,11 +67,12 @@ Tiles: can=can; again=again; never-mind=never mind; and-you=and you?
 Confusable: he-she understand; (a-little: softly 4, less 12)
 - speak thai can question | Can you speak Thai?
 - speak thai can a-little | I can speak a little Thai.
-- sorry not understand | Sorry, I don't understand.
+- sorry | Sorry.
+- i-m not understand | I don't understand.
 - not can | No, I can't.
 - speak slowly can question | Can you speak slowly?
 - speak again can question | Can you say it again?
-- never-mind | Never mind.
+- never-mind | Never mind, that's all right.
 - he-she name what | What is his name?
 - he-she speak english can | She can speak English.
 - eat spicy can question | Can you eat spicy food?
@@ -90,7 +91,7 @@ With: lek, a man
 < can i-m like eat spicy | Yes, I like spicy food.
 ? tom speak thai can question | Can Tom speak Thai? > can a-little
 ? tom like eat spicy question | Does Tom like spicy food? > like
-! you like coffee question | Do you like coffee?
+! like coffee question | Do you like coffee?
 Note: The other words of this lesson are drawn already.
 
 ## 3. Come in, sit down

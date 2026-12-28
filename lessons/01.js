@@ -9,10 +9,7 @@ LESSONS.push({
   place: 'street',
   left: 'tom', right: 'nok', guest: 'lek', // where people stand in the opening scene
   partner: 'nok', // talks to the learner, and is the default voice
-  learner: { // the two choices on the start screen
-    m: { who: 'tom', hello: 'สวัสดีครับ' },
-    f: { who: 'mali', hello: 'สวัสดีค่ะ' }
-  },
+  learner: { m: { who: 'tom' }, f: { who: 'mali' } }, // whose part can be played in the dialog
   // One line per part of the lesson: its new words. flow holds the sentences built and said at the end of each part.
   groups: [
     ['hello', 'polite-m', 'polite-f'],
@@ -47,6 +44,7 @@ LESSONS.push({
       { who: 'tom', th: 'สบายดี', en: 'I am well.', parts: ['fine'], pose: 'thumb', react: 'happy' }
     ]
   },
+  // Words that differ only in their melody: asked against each other.
   tones: [{ id: 'not', melody: 'falling' }, { id: 'question', melody: 'rising' }],
   // Too close to the right answer to be offered as a wrong picture in sentences.
   notAsExtra: ['polite-m', 'polite-f', 'i-m', 'i-f'],
@@ -63,7 +61,7 @@ LESSONS.push({
       m: { th: 'ชื่อเล็กครับ', en: 'His name is Lek.', parts: ['name', 'lek', 'polite-m'], pose: 'give' },
       f: { th: 'ชื่อเล็กค่ะ', en: 'His name is Lek.', parts: ['name', 'lek', 'polite-f'], pose: 'give' } }
   ],
-  // Tried in this lesson first, see METHOD.md. m and f: whose part the learner plays; somebody else asks.
+  // See METHOD.md. m and f: whose part the learner plays; somebody else asks.
   // about: asked once the dialog was heard. own: at the very end, about the learner's own life; the answer is only an example.
   questions: {
     about: [{ show: 'lek',

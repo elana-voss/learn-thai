@@ -35,19 +35,19 @@ const SCREENS = {
   'ask-dialog': async app => { await go(app, 'Dialog', 6); await quiet(app); },
   'ask-you': async app => { await go(app, 'Your turn', 3); await app.page.click('.eye'); await quiet(app); }
 };
-// Lesson 2: what lesson 1 doesn't have.
+// Lesson 2: what lesson 1 doesn't have, a table, words shown as English words and a part with five words.
 const SECOND = {
   '2-start': async () => {},
+  '2-word': async app => { await part(app, 'Part 4'); await next(app, 2); await quiet(app); },
+  '2-question': async app => { await part(app, 'Part 2'); await toTap(app); await quiet(app); },
+  '2-build': async app => { await part(app, 'Part 5'); await toBuild(app); await quiet(app); },
   '2-listen': async app => { await go(app, 'Dialog', 1); await quiet(app); },
-  '2-tones': async app => { await go(app, 'Tones'); await quiet(app); },
-  '2-say': async app => { await go(app, 'Say it', 1); await quiet(app); },
-  '2-build': async app => { await go(app, 'Sentences', 1); await quiet(app); },
-  '2-your-turn': async app => { await go(app, 'Your turn', 1); await quiet(app); },
-  '2-story': async app => { await go(app, 'Story', 8); await app.page.click('.eye'); await quiet(app); },
-  '2-story-spicy': async app => { await go(app, 'Story', 15); await quiet(app); }
+  '2-your-turn': async app => { await go(app, 'Your turn', 1); await app.page.click('.eye'); await quiet(app); },
+  '2-ask-dialog': async app => { await go(app, 'Dialog', 6); await quiet(app); },
+  '2-ask-you': async app => { await go(app, 'Your turn', 3); await quiet(app); }
 };
 const SAVED = {
-  lessons: { 'learn-thai': { v: 5, speaker: 'm', meaning: false, words: {}, lessons: { lesson1: { step: 'end', at: null, done: ['part1', 'part2', 'part3', 'part4', 'part5', 'part6', 'dialog', 'talk'], missed: [] }, lesson2: { step: 'say', at: 2, done: ['review', 'words', 'tones'], missed: [] } } } },
+  lessons: { 'learn-thai': { v: 8, speaker: 'm', meaning: false, words: {}, lessons: { lesson1: { step: 'end', at: null, done: ['part1', 'part2', 'part3', 'part4', 'part5', 'part6', 'dialog', 'talk'], missed: [] }, lesson2: { step: 'part3', at: null, done: ['review', 'part1', 'part2'], missed: [] } } } },
   'lessons-done': { 'learn-thai': { v: 5, speaker: 'm', meaning: false, words: {}, lessons: { lesson1: { step: 'end', at: null, done: ['part1', 'part2', 'part3', 'part4', 'part5', 'part6', 'dialog', 'talk'], missed: [] } } } }
 };
 // A learner with words due: 20 days after the first lesson, with a missed word.
@@ -102,7 +102,7 @@ test('a very long name never moves anything', async ({ app }) => {
 });
 
 // White spots appeared on a phone in pictures that were drawn again and again while something moved (see DESIGN.md).
-for (const [lesson, step, moves] of [[1, 'Part 1', '.cue[data-is=listen]'], [1, 'Dialog', '.waves'], [1, 'Your turn', '.waves'], [1, 'Your turn', '#guide .run'], [2, 'Dialog', '.waves'], [2, 'Story', '.waves']]) test(`nothing is drawn again while something moves: lesson ${lesson}, ${step}, ${moves}`, async ({ app, browser }) => {
+for (const [lesson, step, moves] of [[1, 'Part 1', '.cue[data-is=listen]'], [1, 'Dialog', '.waves'], [1, 'Your turn', '.waves'], [1, 'Your turn', '#guide .run'], [2, 'Dialog', '.waves'], [2, 'Your turn', '.waves']]) test(`nothing is drawn again while something moves: lesson ${lesson}, ${step}, ${moves}`, async ({ app, browser }) => {
   const { page } = app;
   await app.open({ speed: 1, lag: 1, length: 60000, all: true, lesson });
   await page.click('#begin'); await app.jump(step);

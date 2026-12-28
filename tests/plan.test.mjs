@@ -46,6 +46,8 @@ test('the lessons built so far teach exactly the planned words', () => {
     const p = lessons[i], own = l.groups.flat();
     assert.deepEqual([...own].sort(), p.words.map(w => w.id).sort(), l.id);
     assert.equal(l.title, p.title); assert.equal(l.topic, p.topic);
+    const tiles = Object.fromEntries((p.tiles || '').split('; ').filter(Boolean).map(x => x.split('=')));
+    for (const id of own) assert.equal(WORDS[id].tile, tiles[id], `${id}: word tile`);
     for (const w of p.words) assert.deepEqual([WORDS[w.id].th, ...(WORDS[w.id].forms || [])], w.th, w.id);
   });
 });
