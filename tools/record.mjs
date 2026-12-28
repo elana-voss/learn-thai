@@ -74,9 +74,14 @@ async function hear(region, key, mp3) {
 }
 async function hearOnce(region, key, mp3, pause) {
   const wav = execFileSync('ffmpeg', ['-loglevel', 'error', '-i', 'pipe:0', '-af', `adelay=${pause},apad=pad_dur=0.6`, '-ar', '16000', '-ac', '1', '-f', 'wav', 'pipe:1'], { input: mp3, maxBuffer: 1 << 26 });
-  const r = await fetch(`https://${region}.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=th-TH`, { method: 'POST', body: wav,
-    headers: { 'Ocp-Apim-Subscription-Key': key, 'Content-Type': 'audio/wav; codecs=audio/pcm; samplerate=16000', Accept: 'application/json' } });
-  if (!r.ok) throw new Error(`Recognition said ${r.status} ${r.statusText}`);
+  let r;
+  for (let i = 0; i < 6; i++) { // it sometimes refuses a request for no reason, even with 401
+    if (i) await new Promise(x => setTimeout(x, 3000 * i));
+    r = await fetch(`https://${region}.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=th-TH`, { method: 'POST', body: wav,
+    headers: { 'Ocp-Apim-Subscription-Key': key, 'Content-Type': 'audio/wav; codecs=audio/pcm; samplerate=16000', Accept: 'application/json' } }).catch(() => null);
+    if (r?.ok) break;
+  }
+  if (!r?.ok) throw new Error(`Recognition said ${r?.status} ${r?.statusText}`);
   return (await r.json()).DisplayText || '';
 }
 
@@ -92,9 +97,12 @@ if (process.argv[1]?.endsWith('record.mjs')) {
   // The two voices have limits of their own, so they are recorded side by side.
   await Promise.all(['m', 'f'].map(async sex => {
     for (const line of open.filter(x => x.sex === sex)) for (let n = 1; n <= TAKES; n++) {
-      const mp3 = trim(await record(region, key, line)), name = `${line.file}-${n}`;
-      writeFileSync(`takes/${name}.mp3`, mp3);
-      heard[name] = await hear(region, key, mp3);
+      const name = `${line.file}-${n}`;
+      try {
+        const mp3 = trim(await record(region, key, line));
+        writeFileSync(`takes/${name}.mp3`, mp3);
+        heard[name] = await hear(region, key, mp3);
+      } catch (e) { heard[name] ??= ''; console.log(name, line.th, e.message); } // one refusal must not cost the other takes
     }
   }));
   writeFileSync('takes/heard.json', JSON.stringify(heard, null, 1) + '\n');
