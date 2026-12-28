@@ -99,7 +99,6 @@ test('every line is recorded', () => {
 });
 
 test('a line has a gap only between two sentences', () => {
-  // The voice stretches the word before a gap, as before the end of a sentence.
   for (const { th } of lines(data).values()) for (const part of th.replaceAll('ๆ ', 'ๆ').split(' ').slice(0, -1)) assert.match(part, /(ครับ|ค่ะ|คะ|กาแฟ)$/, th);
 });
 

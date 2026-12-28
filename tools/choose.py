@@ -90,10 +90,12 @@ for l in lines:
     if best['like'] < .75: look.append(f"{best['like']:.2f} {sex}|{th}: {course(best['x'], sex)}   reference: {course(ref, sex) if ref is not None else '-'}")
 print(f'{chosen} new recordings chosen, {len(lines) - chosen - len(bad)} were there already.')
 if look: print('\nMelody differs from the reference, look at these:\n' + '\n'.join(look))
-if bad: print('\nNo good take, nothing was changed in the app:\n' + '\n'.join(bad)); sys.exit(1)
-names = {l['id']: l['file'] + '.mp3' for l in lines}; keep = set(names.values())
 for f in glob.glob('chosen/*.mp3'): os.replace(f, 'audio/' + os.path.basename(f))
 if os.path.isdir('chosen'): os.rmdir('chosen')
+if bad:  # what is good is kept, so that only the rest is recorded again; the app goes on with the recordings it had
+    json.dump({**kept, **heard}, open('audio/heard.json', 'w'), ensure_ascii=False, indent=1)
+    print('\nNo good take, so the app keeps its old recordings for now:\n' + '\n'.join(bad)); sys.exit(1)
+names = {l['id']: l['file'] + '.mp3' for l in lines}; keep = set(names.values())
 for f in glob.glob('audio/*.mp3'):
     if os.path.basename(f) not in keep: os.remove(f)
 json.dump(heard, open('audio/heard.json', 'w'), ensure_ascii=False, indent=1)
