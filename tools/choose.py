@@ -74,9 +74,11 @@ def alike(x, y, sex):
 def course(x, sex, n=6):
     h = pitch(x, sex)[2]; h = h[h > 0]
     return ' '.join(f'{np.median(w):.0f}' for w in np.array_split(h[1:-1], n)) if len(h) > n + 2 else '-'
-def ending(x):  # the last syllable of a woman's line: how far it goes up or down, in semitones
+def ending(x, falls):  # the last syllable of a woman's line: how far it goes up or down, in semitones
     h = pitch(x, 'f')[2]; h = h[h > 0][-20:-2]
-    return 12 * np.log2(np.median(h[-5:]) / np.median(h[:5])) if len(h) > 12 else 0.
+    if len(h) <= 12: return 0.
+    top = h[:5] if not falls else sorted(h, reverse=True)[:5]  # a fall counts from its highest point: before it there can be a low word
+    return 12 * np.log2(np.median(h[-5:]) / np.median(top))
 
 lines = json.loads(subprocess.run(['node', 'tools/record.mjs', 'list'], capture_output=True, text=True, check=True).stdout)
 azure = json.load(open('takes/heard.json')); kept = json.load(open('audio/heard.json')) if os.path.exists('audio/heard.json') else {}
@@ -89,7 +91,7 @@ for l in lines:
     for path in sorted(glob.glob(f"takes/{l['file']}-[0-9]*.mp3")):
         x, first = samples(path), azure.get(os.path.basename(path)[:-4], ''); second = hear(x); want = plain(th)
         right = plain(first) == want and any(once(want) in once(plain(s)) for s in second)
-        end = ending(x) if sex == 'f' and re.search('ค(ะ|่ะ)$', th) else None
+        end = ending(x, th.endswith('ค่ะ')) if sex == 'f' and re.search('ค(ะ|่ะ)$', th) else None
         if end is not None and (end > -1 if th.endswith('ค่ะ') else end < -1.5): right = False; why.append(f'ending goes {end:+.1f}')
         if not right: why.append(f'{first} / {second[0]}'); continue
         takes.append(dict(path=path, x=x, first=first, second=next(t for t in second if once(want) in once(plain(t))), like=alike(x, ref, sex) if ref is not None else 0))
