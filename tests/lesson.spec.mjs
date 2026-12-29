@@ -383,7 +383,7 @@ test('in the dialog the right answer is said after the learner\'s turn', async (
   expect((await page.evaluate(() => said)).slice(-want.length)).toEqual(want);
 });
 
-const rowShows = (page, parts) => page.evaluate(parts => document.querySelector('#row').innerHTML === (e => { e.innerHTML = parts.map(pic).join(''); return e.innerHTML; })(document.createElement('div')), parts);
+const rowShows = (page, parts) => page.evaluate(parts => [...document.querySelectorAll('#row svg')].map(e => e.outerHTML).join() === (e => { e.innerHTML = parts.map(pic).join(''); return [...e.children].map(e => e.outerHTML).join(); })(document.createElement('div')), parts);
 
 test('the dialog is heard line by line: nothing is said without a tap', async ({ app }) => {
   const { page } = app, guide = page.locator('#guide'), next = page.locator('#next');
@@ -438,6 +438,57 @@ test('a long row of pictures slides along with the voice, stops when moved by ha
   await expect.poll(async () => (await at())[0]).toBeLessThan(far / 2);
   await page.locator('#row').dispatchEvent('pointerdown');
   const held = (await at())[0]; await page.waitForTimeout(400); expect((await at())[0]).toBe(held);
+});
+
+test('a tapped picture of the sentence is said and explained, and the dialog goes on from where it was', async ({ app }) => {
+  const { page } = app, guide = page.locator('#guide'), next = page.locator('#next'), bubble = page.locator('.bubble'), box = page.locator('#row button'), last = () => page.evaluate(() => said.at(-1));
+  await app.open({ all: true, lesson: 6, speed: 1, lag: 5, length: 700 });
+  await page.click('#begin'); await app.jump('Dialog'); await next.click(); await expect(guide).toHaveText('Listen'); await expect(box.first()).toBeVisible();
+  const words = await page.evaluate(() => { const s = LESSONS[5].scene[0]; let rest = s.th; return s.parts.map(id => { const w = { ...WORDS, ...NAMES }[id], f = { [w.th]: w.say, ...w.forms }; rest = rest.trim(); const th = Object.keys(f).find(t => rest.startsWith(t)); rest = rest.slice(th.length); return { th, say: f[th], en: w.en }; }); });
+  for (const [i, w] of words.entries()) { // the first tap comes while the sentence is being said
+    await box.nth(i).click(); await expect.poll(last).toBe(w.th);
+    await expect(bubble.locator('b')).toHaveText(w.say); await expect(bubble.locator('span')).toHaveText(w.en); await expect(bubble).toHaveCount(1);
+    await expect(guide).toHaveText('Tap Next'); await expect(next).toHaveClass(/ready/);
+  }
+  const n = await app.said(); await page.waitForTimeout(900); expect(await app.said()).toBe(n); await expect(page.locator('#cue')).toHaveAttribute('data-is', 'idle');
+  await expect(bubble).toBeVisible(); await page.click('#pic'); await expect(bubble).toHaveCount(0); expect(await app.said()).toBe(n);
+  await box.first().click(); await expect(bubble).toBeVisible(); await page.keyboard.press('Escape'); await expect(bubble).toHaveCount(0);
+  await box.first().click(); await next.click(); await expect(bubble).toHaveCount(0); await expect.poll(last).toBe(await page.evaluate(() => LESSONS[5].scene[0].m.th));
+
+  await app.jump('Your turn'); await next.click(); await box.first().click(); await expect(guide).toHaveText('Tap Next'); // the question is cut short: Next goes on to the answer
+  await next.click(); await expect(guide).toHaveText('Answer aloud, then tap Next');
+  await box.first().click(); await expect(bubble).toBeVisible(); await expect(guide).toHaveText('Answer aloud, then tap Next'); await expect(page.locator('#cue')).toHaveAttribute('data-is', 'say');
+  await next.click(); await expect(guide).toHaveText('Compare'); await expect(bubble).toHaveCount(0);
+  await box.first().click(); await expect(guide).toHaveText('Tap Next'); await next.click(); await expect.poll(last).toBe(await page.evaluate(() => LESSONS[5].scene[1].th));
+});
+
+test.describe('with a finger', () => {
+test.use({ hasTouch: true });
+test('the bubble is always fully on the screen and points at its picture; swiping the row says nothing', async ({ app }) => {
+  const { page } = app, box = page.locator('#row button'), left = () => page.locator('#row').evaluate(e => Math.round(e.scrollLeft));
+  await app.open({ speed: 1, lag: 5, length: 20 });
+  await page.evaluate(() => { const s = LESSONS[0].scene[0]; s.parts = Array(3).fill(s.parts).flat(); s.th = s.th.repeat(3); for (const w of Object.values(WORDS)) w.en = 'a rather long explanation of this word'; });
+  await page.click('#begin'); await app.jump('Dialog'); await page.click('#next'); await expect(page.locator('#guide')).toHaveText('Tap Next');
+  const count = await box.count(); expect(count).toBeGreaterThan(6);
+  for (const [width, height] of [[320, 640], [390, 844], [844, 390], [1280, 800]]) {
+    await page.setViewportSize({ width, height }); await page.waitForTimeout(200); // a new size closes the bubble
+    if (height < 600) await page.locator('#row').evaluate(e => scrollTo(0, scrollY + e.getBoundingClientRect().top)); // no room above: the bubble goes below
+    for (let i = 0; i < count; i++) {
+      await box.nth(i).evaluate(e => e.click()); await expect(page.locator('.bubble[data-side]')).toBeVisible();
+      const at = await page.evaluate(i => { const r = s => (e => ({ l: e.left, r: e.right, t: e.top, b: e.bottom }))((typeof s === 'string' ? document.querySelector(s) : s).getBoundingClientRect()); return { box: r(document.querySelectorAll('#row button')[i]), bubble: r('.bubble'), tip: r('.bubble i'), w: document.documentElement.clientWidth, h: innerHeight }; }, i);
+      const where = `${width} ${i} ${JSON.stringify(at)}`, tip = (at.tip.l + at.tip.r) / 2;
+      expect(at.bubble.l >= 7 && at.bubble.r <= at.w - 7 && at.bubble.t >= 0 && at.bubble.b <= at.h, where).toBe(true);
+      expect(at.bubble.b <= at.box.t || at.bubble.t >= at.box.b, where).toBe(true);
+      expect(Math.abs(tip - (at.box.l + at.box.r) / 2) < 3, where).toBe(true);
+    }
+  }
+  await page.setViewportSize({ width: 390, height: 844 }); await page.locator('#row').evaluate(e => { e.scrollLeft = 0; });
+  await box.nth(1).click(); await expect(page.locator('.bubble')).toBeVisible(); await page.waitForTimeout(200); // the word is said
+  // A finger that starts on a picture and moves sideways.
+  const n = await app.said(), b = await box.nth(3).boundingBox(), touch = await page.context().newCDPSession(page), y = b.y + 20, finger = (type, x) => touch.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
+  await finger('touchStart', b.x + 40); for (let d = 10; d <= 150; d += 10) { await finger('touchMove', b.x + 40 - d); await page.waitForTimeout(16); } await finger('touchEnd');
+  await expect.poll(left).toBeGreaterThan(60); expect(await app.said()).toBe(n); await expect(page.locator('.bubble')).toHaveCount(0);
+});
 });
 
 test('questions: the pictures of the answer come only with the answer; a question about oneself has nothing to compare with', async ({ app }) => {

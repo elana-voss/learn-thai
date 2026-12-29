@@ -24,6 +24,7 @@ Tests run in Chrome where the app is built, never on GitHub: failed runs there s
 - `audio/`: recorded clips. GitHub records new lines when `lessons/` or `words.js` change and puts the takes on the branch `takes`; that is all that runs there (`tools/record.mjs`, needs the `AZURE_SPEECH_KEY` secret). Then `tools/choose.py` checks them here and puts the best ones into the app
 - `audio.js`: plays the recordings with `lib/howler.js` (Howler, MIT)
 - `memory.js`: word memory, decides when a word comes back. Scheduling by `lib/ts-fsrs.js` (`npm run lib` makes it again)
+- `lib/floating-ui.js`: keeps the bubble of a tapped word on the screen (Floating UI, MIT; `npm run lib` too)
 - `app.js`: lesson steps, the same for every lesson
 - `PLAN.md`: what is left until version 1.0
 - `DESIGN.md`, `style.css`: design rules and look

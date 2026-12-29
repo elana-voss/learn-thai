@@ -130,19 +130,19 @@ const CHIME = 350; // the sound for right or wrong ends before any Thai starts
    was said last. Where there is nothing to show, or it would give the answer away, the buttons are not there. */
 let shown = null;
 function mean(x) { shown = x && { meaning: x.en, letters: lettersOf(x) }; showMeaning(); }
-/* A sentence is put together from its words. Between two sentences there is a comma. */
-function lettersOf(x) {
-  if (!x.parts) return x.say;
-  let rest = x.th, out = '';
-  for (const id of x.parts) {
+/* The words of a sentence, each in the form it has there. */
+function wordsOf(x) {
+  let rest = x.th;
+  return x.parts.map(id => {
     const gap = rest[0] === ' '; rest = rest.trimStart();
     const [th, say] = Object.entries({ [W[id].th]: W[id].say, ...W[id].forms }).find(([th]) => rest.startsWith(th));
-    out += (!out ? '' : gap ? ', ' : ' ') + say;
     rest = rest.slice(th.length);
     if (th.endsWith('ๆ')) rest = rest.trimStart(); // this sign is always followed by a space
-  }
-  return out;
+    return { id, th, say, gap };
+  });
 }
+/* A sentence is put together from its words. Between two sentences there is a comma. */
+const lettersOf = x => x.parts ? wordsOf(x).map((w, i) => (!i ? '' : w.gap ? ', ' : ' ') + w.say).join('') : x.say;
 /* In the dialogs the text keeps as much place as the longest line needs, so that the picture above never changes its size. */
 let lines = null;
 function texts(all) { lines = all; mean(null); } // a new dialog screen: the place is kept, nothing is shown before it is said
@@ -158,9 +158,13 @@ function room() {
 }
 /* The pictures of the sentence being said, below the scene of a dialog. The place for them is always kept, so nothing jumps.
    Five fit. If there are more, the row slides along while the sentence is said, until the learner moves it by hand. */
-const row = '<div class="row" id="row" tabindex="0" role="group" aria-label="Pictures of the sentence"><i></i></div>';
-let slid = 0;
-function showRow(parts) { const r = $('#row'); slid++; if (r) { r.innerHTML = parts.map(pic).join(''); r.scrollLeft = 0; } }
+const row = '<div class="row" id="row" role="group" aria-label="Pictures of the sentence"><i></i></div>';
+let slid = 0, inRow = [];
+function showRow(x) {
+  const r = $('#row'); slid++; closeBubble();
+  inRow = wordsOf(x);
+  r.innerHTML = inRow.map(w => `<button aria-label="${W[w.id].en}">${pic(w.id)}</button>`).join(''); r.scrollLeft = 0;
+}
 function slide(ms, delay = 0) {
   const r = $('#row'), me = ++slid, from = performance.now() + delay, far = r ? r.scrollWidth - r.clientWidth : 0;
   if (far < 1) return;
@@ -172,6 +176,35 @@ function slide(ms, delay = 0) {
     if (done < 1) requestAnimationFrame(step);
   });
 }
+/* A tap on a picture of the row says that word. A bubble above it shows the word in our letters and in English, whatever the
+   switches say, until the learner does something else. settle ends what was being said and tells what the voice button is then. */
+let bubble = null, bubbleAt = 0;
+function closeBubble() { bubble?.remove(); bubble = null; }
+function openBubble(b, w) {
+  closeBubble();
+  b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); // the last one may be half hidden
+  bubbleAt = b.parentNode.scrollLeft;
+  const me = bubble = document.createElement('div');
+  me.className = 'bubble'; me.id = 'bubble'; me.setAttribute('role', 'tooltip');
+  me.innerHTML = `<b>${w.say}</b><span>${W[w.id].en}</span><i></i>`;
+  document.body.append(me); b.setAttribute('aria-describedby', 'bubble');
+  const tip = me.lastChild, { offset, flip, shift, arrow } = Float;
+  Float.computePosition(b, me, { placement: 'top', middleware: [offset(6), flip({ padding: 8 }), shift({ padding: 8 }), arrow({ element: tip, padding: 6 })] }).then(({ x, y, placement, middlewareData }) => {
+    Object.assign(me.style, { left: x + 'px', top: y + 'px' });
+    tip.style.left = middlewareData.arrow.x + 'px'; me.dataset.side = placement;
+  });
+}
+function taps(settle) {
+  $('#row').onclick = e => {
+    const b = e.target.closest('button'), w = b && inRow[[...b.parentNode.children].indexOf(b)]; if (!w) return;
+    hush(); openBubble(b, w);
+    voice(w.th, whoSays(w.id), { then: settle() });
+  };
+}
+for (const by of ['pointerdown', 'click']) document.addEventListener(by, e => { if (!e.target.closest('#row button')) closeBubble(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeBubble(); });
+stage.addEventListener('scroll', e => { if (e.target.id === 'row' && Math.abs(e.target.scrollLeft - bubbleAt) > 2) closeBubble(); }, true);
+addEventListener('resize', closeBubble);
 for (const by of ['pointerdown', 'wheel', 'keydown']) stage.addEventListener(by, e => { if (e.target.closest('#row')) slid++; }, { passive: true });
 function showMeaning() {
   if (!$('#meaning')) return;
@@ -265,7 +298,9 @@ function stepLines(i) {
   const asks = Object.values(LESSON.questions).flat().flatMap(q => ['m', 'f'].flatMap(k => [line(q[k]), [sexOf(LESSON.learner[k].who), q[k].answer.th]]));
   const part = n => [...LESSON.groups[n].map(word), ...older(n).map(word), ...LESSON.groups[n].flatMap(id => LESSON.intros?.[id] || []).map(line),
     ...LESSON.flow[n].flatMap(both), ...(LESSON.tones || []).map(t => [sexOf(LESSON.partner), W[t.id].th])];
-  const lines = k => k === 'review' ? dueHere().map(word) : partOf(k) >= 0 ? part(partOf(k)) : [...LESSON.scene.flatMap(s => [line(s), ...both(s)]), ...asks];
+  const spoken = [...LESSON.scene.flatMap(s => [s, s.m, s.f]), ...Object.values(LESSON.questions).flat().flatMap(q => [q.m, q.m.answer, q.f, q.f.answer])];
+  const single = spoken.flatMap(wordsOf).map(w => [sexOf(whoSays(w.id)), w.th]); // the words that can be tapped
+  const lines = k => k === 'review' ? dueHere().map(word) : partOf(k) >= 0 ? part(partOf(k)) : [...LESSON.scene.flatMap(s => [line(s), ...both(s)]), ...asks, ...single];
   return i ? lines(i) : stepsOf(LESSON).flatMap(lines);
 }
 
@@ -412,11 +447,12 @@ function tell(all, draw, at, end) {
   async function play(i) {
     const l = all[n = i], me = ++run;
     bar(n / all.length); keep(n); guide('Listen'); ready(false);
-    await voice(l.th, l.who, { rate: slow ? .68 : .8, started: () => { picture.innerHTML = draw(l, true); mean(l); showRow(l.parts); slide(Sound.length(l.th, sexOf(l.who)) * (slow ? .8 / .68 : 1)); } });
+    await voice(l.th, l.who, { rate: slow ? .68 : .8, started: () => { picture.innerHTML = draw(l, true); mean(l); showRow(l); slide(Sound.length(l.th, sexOf(l.who)) * (slow ? .8 / .68 : 1)); } });
     if (me !== run || !picture.isConnected) return; // something newer took over
     picture.innerHTML = draw(l); cue('idle'); guide(GO_ON); ready(true);
   }
   nav({ next: () => n + 1 < all.length ? play(n + 1) : end(), again: () => play(Math.max(n, 0)) });
+  taps(() => { run++; picture.innerHTML = draw(all[n]); guide(GO_ON); ready(true); return 'idle'; });
   on('slow', e => { slow = !slow; e.currentTarget.setAttribute('aria-pressed', slow); if (n >= 0) { hush(); play(n); } });
   cue(); guide(BEGIN); ready(true);
 }
@@ -656,7 +692,7 @@ function exchange(kind, s, mine, first, next) {
   const draw = talking => place((s.show ? person(s.show, { x: 318, y: 280, s: .95 }) : '') +
     person(host, { x: s.show ? 146 : 200, y: 262, s: 1.3, pose: talking || s.show ? s.pose : 'rest', mouth: talking ? 'talk' : 'smile' })) + (talking ? sounds(s.show ? 200 : 254, 206) : '');
   stage.innerHTML = `<div class="scene" id="pic">${draw()}</div>${row}${caption}${dock(own ? key('answer', 'talk', 'Example') : '', { steps: true })}`;
-  const picture = $('#pic'), show = l => { mean(l); showRow(l.parts); };
+  const picture = $('#pic'), show = l => { mean(l); showRow(l); };
   let now = 'begin', run = 0;
   // Says one line. Reports false if something newer took over.
   async function say(l, who, text) {
@@ -676,6 +712,11 @@ function exchange(kind, s, mine, first, next) {
   async function compare() { now = 'compare'; if (await say(mine, self, 'Compare')) { now = 'done'; cue('idle'); guide(GO_ON); ready(true); } }
   const onward = { begin: ask, ask: answer, answer: own ? next : compare, compare: next, done: next };
   nav({ next: () => onward[now](), again: () => now === 'compare' || now === 'done' ? compare() : ask() });
+  taps(() => {
+    if (now === 'answer') return 'say';
+    if (now === 'compare') now = 'done';
+    run++; picture.innerHTML = draw(); guide(GO_ON); ready(true); return 'idle';
+  });
   on('answer', async () => { hush(); now = 'ask'; if (await say(mine, self, 'Listen')) answer(); });
   texts([...LESSON.scene.flatMap(x => [x, x[S.speaker]]), ...Object.values(LESSON.questions).flat().flatMap(q => [q[S.speaker], q[S.speaker].answer])]);
   if (first) { cue(); guide(ASKS[kind] || BEGIN); ready(true); } else ask();
