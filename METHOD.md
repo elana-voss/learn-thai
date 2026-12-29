@@ -90,7 +90,8 @@ All lessons use one template: parts, then the dialog and the role play, each wit
 - Lesson 1 has parts of 2-3 words. The owner likes it (28 December 2026).
 - Lesson 2 has 3, 2, 3, 3, 3, 3. he-she and understand sound alike and are kept apart. The owner tried it on 28 December 2026.
 - Lesson 3 has six parts of three. It is the first with many new pictures; an AI that didn't know the words guessed 14 of 15 ("bye" was drawn again). Not built: choosing one's own country. 
-- Lessons 4 to 7 were built together on 29 December 2026: 65 words, 56 pictures. The blind check of the Thai found nothing wrong and seven lines to improve; 53 of 56 pictures were guessed right, the unclear ones were drawn again. The owner has not tried them yet. The next group of about four waits for that.
+- Lessons 4 to 7 were built together on 29 December 2026: 65 words, 56 pictures. The blind check of the Thai found nothing wrong and seven lines to improve; 53 of 56 pictures were guessed right, the unclear ones were drawn again. The owner tried lesson 4 on 29 December 2026.
+- Lessons 8 to 11 were built together on 29 December 2026: 70 words, 54 pictures, three new people (seller, clerk, lady) and a market stall. The blind check of the Thai found nothing wrong and four lines to improve; 51 of 55 pictures were guessed right, the unclear ones were drawn again or became a word tile (we). The next group of about four waits for the owner's go.
 - `tools/make_lesson.py` writes the lesson files from a short description.
 
 ## Sources

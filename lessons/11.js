@@ -29,8 +29,8 @@ LESSONS.push({
       { who: 'mali', th: 'ฉันไม่กินหมูค่ะ', en: "I don't eat pork.", parts: ['i-f', 'not', 'eat', 'pork', 'polite-f'] }],
     [{ who: 'tom', th: 'เอาข้าวผัดกุ้งครับ', en: "I'd like shrimp fried rice.", parts: ['take', 'rice', 'stir-fried', 'shrimp', 'polite-m'] },
       { who: 'mali', th: 'เขาชอบกินปลาค่ะ', en: 'He likes to eat fish.', parts: ['he-she', 'like', 'eat', 'fish', 'polite-f'] }],
-    [{ who: 'tom', th: 'เนื้อย่างอร่อยครับ', en: 'The grilled beef is delicious.', parts: ['beef', 'grilled', 'delicious', 'polite-m'] },
-      { who: 'mali', th: 'ชอบอาหารไทยไหมคะ', en: 'Do you like Thai food?', parts: ['like', 'food', 'thai', 'question', 'polite-f'] }],
+    [{ who: 'mali', th: 'เนื้อย่างอร่อยค่ะ', en: 'The grilled beef is delicious.', parts: ['beef', 'grilled', 'delicious', 'polite-f'] },
+      { who: 'tom', th: 'ชอบอาหารไทยไหมครับ', en: 'Do you like Thai food?', parts: ['like', 'food', 'thai', 'question', 'polite-m'] }],
     [{ who: 'tom', th: 'เราหิวแล้วครับ', en: "We're hungry now.", parts: ['we', 'hungry', 'already', 'polite-m'] },
       { who: 'mali', th: 'ไปกินข้าวกันค่ะ', en: "Let's go and eat.", parts: ['go', 'eat', 'rice', 'each-other', 'polite-f'] }]
   ],

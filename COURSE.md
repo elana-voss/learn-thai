@@ -398,7 +398,7 @@ Can do: say what you like to eat, answer "have you eaten yet?"
 Main: hungry หิว hungry, rice ข้าว rice, noodles ก๋วยเตี๋ยว noodles, chicken ไก่ chicken, pork หมู pork, fish ปลา fish, shrimp กุ้ง shrimp, beef เนื้อ beef, stir-fried ผัด stir-fried, deep-fried ทอด deep-fried, grilled ย่าง grilled, delicious อร่อย delicious
 Borrowed: we เรา we, now ตอนนี้ now, yet หรือยัง/ยัง yet? / not yet, food อาหาร food, each-other กัน each other; let's, after an action
 Patterns: X yet; food + way of cooking; go X each-other
-Tiles: now=now; yet=yet?; each-other=let's
+Tiles: we=we; now=now; yet=yet?; each-other=let's
 Confusable: stir-fried deep-fried grilled; (rice: white 8); (chicken: far 7, near 10)
 - hungry question | Are you hungry?
 - hungry already | I'm hungry now.

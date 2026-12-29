@@ -5,7 +5,7 @@ LESSONS.push({
   title: 'Left, right, straight on',
   cast: { tom: { voice: 'm' }, lek: { voice: 'm' }, mali: { voice: 'f' }, lady: { voice: 'f' } },
   place: 'road',
-  things: [['light', 197, 196, 1.25]],
+  things: [['light', 354, 196, 1.25]],
   left: 'tom', right: 'lady', guest: 'lek',
   partner: 'lady',
   learner: { m: { who: 'tom' }, f: { who: 'mali' } },
@@ -32,8 +32,8 @@ LESSONS.push({
     [{ who: 'tom', th: 'โรงแรมอยู่ในซอยครับ', en: 'The hotel is in the side street.', parts: ['hotel', 'be-at', 'in', 'soi', 'polite-m'] },
       { who: 'mali', th: 'วัดอยู่ข้างๆ โรงแรมค่ะ', en: 'The temple is next to the hotel.', parts: ['temple', 'be-at', 'next-to', 'hotel', 'polite-f'] },
       { who: 'tom', th: 'ช่วยหน่อยครับ', en: 'Please help me.', parts: ['help', 'softly', 'polite-m'] }],
-    [{ who: 'mali', th: 'กลับโรงแรมค่ะ', en: "I'm going back to the hotel.", parts: ['go-back', 'hotel', 'polite-f'] },
-      { who: 'tom', th: 'กลับบ้านยังไงครับ', en: 'How do I get home?', parts: ['go-back', 'home', 'how', 'polite-m'] }]
+    [{ who: 'tom', th: 'กลับโรงแรมครับ', en: "I'm going back to the hotel.", parts: ['go-back', 'hotel', 'polite-m'] },
+      { who: 'mali', th: 'กลับบ้านยังไงคะ', en: 'How do I get home?', parts: ['go-back', 'home', 'how', 'polite-f'] }]
   ],
   notAsExtra: ['polite-m', 'polite-f', 'i-m', 'i-f', 'never-mind', 'and-you'],
   // You are lost and ask a passer-by the way to the temple.
