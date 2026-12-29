@@ -146,7 +146,7 @@ mali: smile softly na = Smile, please.
 tom: ever see monkey question = Have you ever seen a monkey?
 mali: just arrive airport = I've just arrived at the airport.
 part
-mali: dog sleep under table = The dog is sleeping under the table.
+mali: child love dog very = My child loves the dog very much.
 tom: ready go yet = Are you ready to go?
 mali: cat like eat fish = Cats like eating fish.
 part

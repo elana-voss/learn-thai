@@ -24,7 +24,7 @@ LESSONS.push({
     [{ who: 'mali', th: 'ยิ้มหน่อยนะคะ', en: 'Smile, please.', parts: ['smile', 'softly', 'na', 'polite-f'] },
       { who: 'tom', th: 'เคยเห็นลิงไหมครับ', en: 'Have you ever seen a monkey?', parts: ['ever', 'see', 'monkey', 'question', 'polite-m'] },
       { who: 'mali', th: 'เพิ่งถึงสนามบินค่ะ', en: "I've just arrived at the airport.", parts: ['just', 'arrive', 'airport', 'polite-f'] }],
-    [{ who: 'mali', th: 'หมานอนใต้โต๊ะค่ะ', en: 'The dog is sleeping under the table.', parts: ['dog', 'sleep', 'under', 'table', 'polite-f'] },
+    [{ who: 'mali', th: 'ลูกรักหมามากค่ะ', en: 'My child loves the dog very much.', parts: ['child', 'love', 'dog', 'very', 'polite-f'] },
       { who: 'tom', th: 'พร้อมไปหรือยังครับ', en: 'Are you ready to go?', parts: ['ready', 'go', 'yet', 'polite-m'] },
       { who: 'mali', th: 'แมวชอบกินปลาค่ะ', en: 'Cats like eating fish.', parts: ['cat', 'like', 'eat', 'fish', 'polite-f'] }],
     [{ who: 'mali', th: 'คิดถึงคุณมากค่ะ', en: 'I miss you very much.', parts: ['miss-someone', 'you', 'very', 'polite-f'] },

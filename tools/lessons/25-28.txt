@@ -102,10 +102,10 @@ part
 mali: send message come softly = Send me a message, please.
 tom: will phone-call later = I'll call later.
 part
-mali: you have line question = Do you have Line?
-tom: send address give softly = Send me the address, please.
-mali: forget take key come = I forgot to bring the key.
-tom: dont forget umbrella na = Don't forget the umbrella, okay?
+tom: you have line question = Do you have Line?
+mali: send address give softly = Send me the address, please.
+tom: forget take key come = I forgot to bring the key.
+mali: dont forget umbrella na = Don't forget the umbrella, okay?
 part
 mali: battery run-out already = The battery is empty.
 tom: ask doctor before = Ask the doctor first.
