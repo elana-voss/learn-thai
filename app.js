@@ -43,7 +43,9 @@ const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { cons
 const home = id => LESSONS.find(l => l.groups.flat().includes(id));
 const whoSays = id => W[id].who || (home(id) || LESSON).partner;
 const sexOf = who => (LESSON.cast[who] || LESSONS.find(l => l.cast[who]).cast[who]).voice;
-const place = front => PLACES[LESSON.place](front, LESSON.things);
+// A phone call shows two places side by side. That only fits the dialog; everywhere else its people are at home.
+const place = (front, both) => PLACES[LESSON.place === 'call' && !both ? 'home' : LESSON.place](front, LESSON.things);
+const idle = who => LESSON.place === 'call' && [LESSON.left, LESSON.right].includes(who) ? 'phone' : 'rest';
 const btn = (id, icon, label, cls = '') => `<button class="btn ${cls}" id="${id}">${icon ? ICON[icon] : ''}${label}</button>`;
 const on = (id, f) => { const e = $('#' + id); if (e) e.onclick = f; };
 const announce = t => { $('#live').textContent = t; };
@@ -483,9 +485,9 @@ function listen(at) {
   if (at >= lines.length) { asked(at - lines.length); return; }
   tell(lines, (l, talking) => {
     const three = l?.guest, says = who => talking && l.who === who;
-    const one = (who, at) => person(who, { y: 268, s: 1.15, pose: says(who) ? l.pose : 'rest', mouth: says(who) ? 'talk' : 'smile', ...at });
+    const one = (who, at) => person(who, { y: 268, s: 1.15, pose: says(who) ? l.pose : idle(who), mouth: says(who) ? 'talk' : 'smile', ...at });
     return place((three ? person(guest, { x: 344, y: 282, s: .92 }) : '') +
-      one(right, { x: three ? 236 : 276, flip: true }) + one(left, { x: three ? 88 : 116 })) +
+      one(right, { x: three ? 236 : 276, flip: true }) + one(left, { x: three ? 88 : 116 }), true) +
       (talking ? sounds(l.who === left ? (three ? 134 : 162) : (three ? 190 : 230), 218, l.who === right) : '');
   }, at, () => asked());
 }
@@ -700,7 +702,7 @@ function questions(kind, i, before, first = true) {
 function exchange(kind, s, mine, first, next) {
   const host = s.who || LESSON.partner, self = LESSON.learner[S.speaker].who, own = kind === 'own';
   const draw = talking => place((s.show ? person(s.show, { x: 318, y: 280, s: .95 }) : '') +
-    person(host, { x: s.show ? 146 : 200, y: 262, s: 1.3, pose: talking || s.show ? s.pose : 'rest', mouth: talking ? 'talk' : 'smile' })) + (talking ? sounds(s.show ? 200 : 254, 206) : '');
+    person(host, { x: s.show ? 146 : 200, y: 262, s: 1.3, pose: talking || s.show ? s.pose : idle(host), mouth: talking ? 'talk' : 'smile' })) + (talking ? sounds(s.show ? 200 : 254, 206) : '');
   stage.innerHTML = `<div class="scene" id="pic">${draw()}</div>${row}${caption}${dock(own ? key('answer', 'talk', 'Example') : '', { steps: true })}`;
   const picture = $('#pic'), show = l => { mean(l); showRow(l); };
   let now = 'begin', run = 0;
