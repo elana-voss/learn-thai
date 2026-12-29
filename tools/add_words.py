@@ -11,6 +11,8 @@ for row in open('tools/lessons/words-17-32.txt').read().split('\n'):
     elif '|' in row and first <= n <= last:
         i, th, say, en, look, *tile = row.split('|')
         assert not re.search(r"^  '" + i + "':", js, re.M), i + ' is there already'
-        out += f"  {q(i) + ':':<14} {{ th: {q(th)}, say: {q(say)}, en: {q(en)}, look: {q(look)}" + (f', tile: {q(tile[0])}' if tile else '') + ' },\n'
+        (th, *ths), (say, *says) = th.split(', '), say.split(', ')  # after a comma: other forms of the word
+        forms = ', forms: { ' + ', '.join(f'{q(a)}: {q(b)}' for a, b in zip(ths, says)) + ' }' if ths else ''
+        out += f"  {q(i) + ':':<14} {{ th: {q(th)}, say: {q(say)}, en: {q(en)}, look: {q(look)}" + (f', tile: {q(tile[0])}' if tile else '') + forms + ' },\n'
 end = re.search(r"\n\};\n// Names", js).start()
 open(path, 'w').write(js[:end].rstrip().rstrip(',') + ',' + out.rstrip().rstrip(',') + js[end:])

@@ -8,29 +8,29 @@ partner agent
 guest nok
 asker nok
 note First, last and next are kept apart.
-groups coach first trip | miss-ride seat luggage | last return-ticket visa | drive petrol danger | next one-way country | westerner driver
+groups coach first trip | miss-ride seat luggage | last return-ticket visa | drive petrol danger | next one-way country | westerner driver ever
 part
-tom: coach leave how-many oclock = What time does the bus leave?
+tom: coach fast more-than train = The bus is faster than the train.
 mali: trip first six oclock = The first one is at six.
 part
-tom: miss-ride already = I've missed the bus.
+tom: miss-ride because wake-up late = I missed the bus because I got up late.
 mali: have seat question = Are there any seats?
-tom: luggage gone = My suitcase is gone.
+tom: luggage be-at on car = The suitcase is on the bus.
 part
 mali: trip last leave already = The last one has left.
 tom: take ticket return-ticket = A return ticket, please.
 mali: need have visa question = Do I need a visa?
 part
-tom: drive can question = Can you drive?
+tom: drive fast danger very = Driving fast is very dangerous.
 mali: petrol run-out already = We're out of petrol.
-tom: danger very = It's very dangerous.
 part
-mali: trip next how-many oclock = What time is the next one?
-tom: take ticket one-way = A one-way ticket, please.
-mali: come from country what = Which country do you come from?
+tom: trip next how-many oclock = What time is the next one?
+mali: ticket one-way how-much = How much is a one-way ticket?
+tom: come from country what = Which country do you come from?
 part
-tom: be westerner yes question = He is a westerner, right?
-mali: driver kind very = The driver is very kind.
+mali: driver be westerner = The driver is a westerner.
+tom: ever go english question = Have you ever been to England?
+mali: ever drive question = Have you ever driven?
 dialog You have missed the last bus and ask when the first one leaves tomorrow.
 > have what give help question = How can I help? | give
 < i-m miss-ride / trip last leave already yes question = I've missed the bus. The last one has left, right? | fan
@@ -52,29 +52,27 @@ partner nok
 guest lek
 asker lek
 note Long and short, same and different, correct and wrong are kept apart.
-groups long more-than wear | heavy most think | short-length same only | light-weight repair correct | different find | wrong enter
+groups long wear heavy | most think short-length | same only light-weight | repair correct different | find wrong enter
 part
 tom: trousers long too = The trousers are too long.
-mali: this-one expensive more-than = This one is more expensive.
-tom: wear which-one = Which one will you wear?
+mali: wear shirt colour blue = I'm wearing a blue shirt.
+tom: luggage heavy very = The suitcase is very heavy.
 part
-mali: bag heavy very = The bag is very heavy.
-tom: this-one beautiful most = This one is the most beautiful.
-mali: think expensive = I think it's expensive.
+mali: this-one beautiful most = This one is the most beautiful.
+tom: think expensive too = I think it's too expensive.
+mali: this-one short-length more-than = This one is shorter.
 part
-tom: this-one short-length more-than = This one is shorter.
-mali: same question = Are they the same?
-tom: only two hundred baht = Only two hundred baht.
+tom: shirt same question = Are the shirts the same?
+mali: only two hundred baht = Only two hundred baht.
+tom: bag new light-weight more-than = The new bag is lighter.
 part
-mali: this-one light-weight more-than = This one is lighter.
-tom: repair can question = Can you repair it?
-mali: correct = That's correct.
+mali: repair phone can question = Can you repair the phone?
+tom: address correct question = Is the address correct?
+mali: colour different a-little = The colours are a little different.
 part
-tom: different how = How are they different?
-mali: find already = I've found it.
-part
-tom: wrong already = That's wrong.
-mali: enter go can question = Can I go in?
+tom: find already = I've found it.
+mali: password wrong = The password is wrong.
+tom: enter go can question = Can I go in?
 dialog You choose between two bags with Nok.
 > like which-one = Which one do you like? | give
 < this-one beautiful more-than / but heavy = This one is more beautiful. But it's heavy. | give
@@ -84,7 +82,7 @@ dialog You choose between two bags with Nok.
 < take that-one / good most = I'll take that one. It's the best. | thumb
 ? which-one light-weight more-than = Which one is lighter? > that-one = That one.
 ? that-one how-much = How much is that one? > three hundred baht = Three hundred baht.
-! you think language thai difficult question = Do you think Thai is difficult? > difficult very = Yes, very. > not difficult = No, I don't.
+! you like go where:2 very most = Where do you like going most? > like go sea = To the sea. > like go mountain = To the mountains.
 ---
 id lesson31
 topic Travel and saying goodbye
@@ -98,34 +96,33 @@ asker nok
 note June and July, March and May, January and November are kept apart.
 groups date january february | birthday march april | may june august | july september october | november december | born gift
 part
-tom: date five january = The fifth of January.
+tom: today date five january = Today is the fifth of January.
 mali: date ten february = The tenth of February.
 part
-tom: birthday when = When is your birthday?
-mali: go month march = I'm going in March.
-tom: april hot very = April is very hot.
+tom: birthday you when = When is your birthday?
+mali: april hot more-than march = April is hotter than March.
 part
-mali: come month june = I came in June.
-tom: august vacant question = Are you free in August?
-mali: may rain = It rains in May.
+tom: come month june = I came in June.
+mali: august vacant question = Are you free in August?
+tom: may rain a-lot = It rains a lot in May.
 part
-tom: date two july = The second of July.
-mali: september rain a-lot = It rains a lot in September.
-tom: october go sea = In October I'm going to the sea.
+mali: date two july = The second of July.
+tom: september rain every day = It rains every day in September.
+mali: october will go sea = In October I'll go to the sea.
 part
-mali: november cold-weather a-little = November is a little cold.
-tom: december go-back home = I'm going home in December.
+tom: november cold-weather a-little = November is a little cold.
+mali: december go-back home = I'm going home in December.
 part
-mali: born month what = Which month were you born in?
-tom: want-to buy gift = I'd like to buy a present.
+tom: born month what = Which month were you born in?
+mali: buy gift give mother = I'm buying a present for my mother.
 dialog Lek has a birthday next month. You ask the date and plan a present with Nok.
 > month coming birthday lek = Lek's birthday is next month. | give
 < date how-much = What date? | give
-> date ten december = The tenth of December. | self
+> date twenty eight december = The twenty-eighth of December. | self
 < buy gift what good = What present shall we buy? | give
 > lek like read book = Lek likes reading books. | thumb
-< good / go buy book each-other = Good. Let's go and buy a book. | thumb
-? birthday lek date how-much = What date is Lek's birthday? > date ten december = The tenth of December.
+< good / go buy book together na = Good. Let's go and buy a book together. | thumb
+? birthday lek date how-much = What date is Lek's birthday? > date twenty eight december = The twenty-eighth of December.
 ? tom will buy what = What will you buy, Tom? > buy book = A book.
 ! birthday you date how-much = What date is your birthday? > date five may = The fifth of May. > date two october = The second of October.
 ---
@@ -139,36 +136,34 @@ partner nok
 guest lek
 asker lek
 note Just and soon are kept apart. Nok also means bird.
-groups photo elephant everyone | ever smile monkey | just dog ready | cat miss-someone plan | soon good-luck | bird visit
+groups photo elephant everyone | smile monkey just | dog ready cat | miss-someone plan soon | good-luck bird visit
 part
 tom: ask-for look photo softly = May I see the photos, please?
-mali: elephant big very = The elephant is very big.
-tom: everyone be-at where = Where is everyone?
+mali: elephant eat banana = The elephant is eating a banana.
+tom: everyone come yet = Is everyone here yet?
 part
-mali: ever go bangkok question = Have you ever been to Bangkok?
-tom: smile softly = Smile, please.
-mali: afraid monkey = I'm afraid of monkeys.
+mali: smile softly na = Smile, please.
+tom: ever see monkey question = Have you ever seen a monkey?
+mali: just arrive airport = I've just arrived at the airport.
 part
-tom: just come = I've just arrived.
-mali: dog be-at under table = The dog is under the table.
-tom: ready yet = Are you ready?
+tom: dog sleep under table = The dog is sleeping under the table.
+mali: ready go yet = Are you ready to go?
+tom: cat like eat fish = Cats like eating fish.
 part
-mali: cat sleep on chair = The cat is sleeping on the chair.
-tom: miss-someone you very = I miss you very much.
-mali: have plan question = Do you have a plan?
+mali: miss-someone you very = I miss you very much.
+tom: tomorrow have plan question = Do you have plans for tomorrow?
+mali: will come more soon = I'll come again soon.
 part
-tom: will come more soon = I'll come again soon.
-mali: good-luck = Good luck.
-part
-tom: bird be-at on tree = The bird is in the tree.
-mali: visit mother = I'm visiting my mother.
+tom: good-luck na = Good luck!
+mali: bird be-at on tree = The bird is in the tree.
+tom: visit mother every week = I visit my mother every week.
 dialog Your last day. You look at your photos with Nok and say goodbye.
-> look photo each-other = Let's look at the photos. | give
+> look photo each-other na = Let's look at the photos. | give
 < elephant big very / everyone smile = The elephant is very big. Everyone is smiling. | give
 > will go-back home when = When are you going home? | give
 < tomorrow / i-m will miss-someone everyone = Tomorrow. I'll miss everyone. | heart
-> meet each-other soon / good-luck = See you soon. Good luck! | wai
-< thanks very / bye = Thank you very much. Bye-bye! | wave
+> i-m also will miss-someone you / meet each-other soon na = I'll miss you too. See you soon! | wai
+< thanks very / good-luck na = Thank you very much. Good luck! | wave
 ? tom will go-back home when = When are you going home, Tom? > tomorrow = Tomorrow.
 ? in photo have what = What is in the photo? > have elephant = An elephant.
 ! you ever go chiang-mai question = Have you ever been to Chiang Mai? > ever go = Yes, I have. > not-yet not ever go = No, not yet.

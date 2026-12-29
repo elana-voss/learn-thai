@@ -45,12 +45,13 @@ def read_out(m):
         if c: out += ('เอ็ด' if place == 0 and c == 1 and len(t) > 1 else {1: '', 2: 'ยี่'}.get(c, DIGIT[c]) if place == 1 else DIGIT[c]) + ['', 'สิบ', 'ร้อย', 'พัน'][place]
     return out
 def plain(s):
+    s = s.replace('00:00', 'เที่ยงคืน')
     s = re.sub(r'[0-9๐-๙]+', read_out, re.sub(r'[\s.,?!]', '', s)); s = re.sub('หนึ่ง(ร้อย|พัน)', r'\1', s); s = re.sub(r'([\u0E40-\u0E44]?[\u0E01-\u0E2E][\u0E30-\u0E4E]*)ๆ', r'\1', s)
     for a, b in SAME: s = s.replace(a, b)
     return re.sub(r'([\u0E01-\u0E2E][\u0E31-\u0E4E]+)\1', r'\1', s)
 
 # The second system hears tuk-tuk only once, and writes ticket (ตั๋ว) as body (ตัว), also when the proven voices say it. The first one has to hear both exactly.
-once = lambda s: s.replace('ตุ๊กตุ๊ก', 'ตุ๊ก').replace('ตั๋ว', 'ตัว')
+once = lambda s: s.replace('ตุ๊กตุ๊ก', 'ตุ๊ก').replace('ตั๋ว', 'ตัว').replace('ซ่อม', 'ส้อม')  # fork and repair sound the same
 def pitch(x, sex):
     lo, hi = (65, 320) if sex == 'm' else (110, 480)
     s = parselmouth.Sound(np.concatenate([np.zeros(1600), x, np.zeros(1600)]).astype(float), 16000)

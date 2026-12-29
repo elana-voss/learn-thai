@@ -6,40 +6,40 @@ things []
 right nok
 partner nok
 guest lek
-asker lek
+asker nok
 note Tall and short, angry and sad are kept apart.
-groups man tall kind | woman funny thin | kid short tired | love happy a-lot | angry afraid fat | sad old-person
+groups man tall kind | woman funny thin | kid short tired | love happy a-lot | angry afraid fat | sad old-person more-than
 part
-tom: man tall very = The man is very tall.
-mali: he-she kind very = He is very kind.
+tom: man there tall very = The man over there is very tall.
+mali: doctor kind very = The doctor is very kind.
 part
-tom: woman be-at where = Where is the woman?
-mali: he-she funny very = He is very funny.
-tom: he-she thin very = He is very thin.
+tom: woman there name what = What is the name of the woman over there?
+mali: film funny very = The film is very funny.
+tom: he-she thin too = He is too thin.
 part
 mali: have kid how-many person = How many children are there?
-tom: tired question = Are you tired?
+tom: tired want-to rest = I'm tired, I'd like to rest.
 mali: he-she not short = He isn't short.
 part
-tom: i-m love you = I love you.
-mali: happy very = I'm very glad.
+tom: i-m love family = I love my family.
+mali: happy because meet friend = I'm glad because I met a friend.
 tom: have friend a-lot = I have a lot of friends.
 part
-mali: he-she angry very = He is very angry.
-tom: afraid what = What are you afraid of?
+mali: angry because wait long-time = I'm angry because I waited so long.
+tom: afraid get-on plane = I'm afraid of flying.
 mali: fat because eat a-lot = He is fat because he eats a lot.
 part
-tom: why sad = Why are you sad?
-mali: old-person already = I'm old now.
+tom: sad because partner angry = I'm sad because my girlfriend is angry.
+mali: he-she old-person more-than i-m = He is older than me.
 dialog You look for a friend in a crowd and describe him to Nok.
 > look-for who = Who are you looking for? | give
-< look-for friend / he-she be man = I'm looking for a friend. He is a man. | self
+< look-for friend / see he-she question = I'm looking for a friend. Do you see him? | give
 > he-she tall question = Is he tall? | give
-< tall then thin / hair colour black = Tall and thin. He has black hair. | lift
-> man there yes question = Is he the man over there? | far
-< yes / meet already / thanks = Yes! I've found him. Thank you. | wai
+< tall then thin / shirt colour green = Tall and thin. His shirt is green. | lift
+> man there yes question = The man over there, right? | far
+< yes / he-she angry because wait long-time = Yes! He is angry because he has waited so long. | fan
 ? tom look-for who = Who are you looking for, Tom? > look-for friend = A friend.
-? friend tom tall question = Is your friend tall, Tom? > tall = Yes, he is.
+? shirt friend tom colour what = What colour is your friend's shirt, Tom? > colour green = Green.
 ! friend you be person how = What is your friend like? > kind very = Very kind. > funny very = Very funny.
 ---
 id lesson26
@@ -52,36 +52,36 @@ partner neighbour
 guest nok
 asker nok
 note Difficult and easy, pupil and university student are kept apart.
-groups job at company | school teacher difficult | start busy office | student easy computer | uni-student customer internet
+groups job company start | school teacher difficult | busy office student | easy computer customer | uni-student internet
 part
-tom: have job already = I have a job.
-mali: work at company = I work at a company.
+tom: look-for job new = I'm looking for a new job.
+mali: company be-at near station = The company is near the station.
+tom: start work eight oclock = I start work at eight.
 part
-tom: be teacher = I'm a teacher.
-mali: school be-at where = Where is the school?
-tom: language thai difficult question = Is Thai difficult?
+mali: child go school already = The child has gone to school.
+tom: want-to be teacher = I'd like to be a teacher.
+mali: language thai difficult question = Is Thai difficult?
 part
-mali: start how-many oclock = What time does it start?
 tom: today busy very = I'm very busy today.
-mali: work at office = I work at the office.
+mali: go office every day = I go to the office every day.
+tom: have student twenty person = There are twenty pupils.
 part
-tom: have student how-many person = How many pupils are there?
-mali: not easy = It isn't easy.
+mali: language english easy more-than = English is easier.
 tom: computer broken already = The computer is broken.
+mali: busy because customer a-lot = I'm busy because there are a lot of customers.
 part
-mali: younger-sibling be uni-student = My younger sister is a university student.
-tom: customer come already = The customer is here.
-mali: use internet can question = Can I use the internet?
+tom: younger-sibling be uni-student = My younger sister is a university student.
+mali: home not have internet = There's no internet at home.
 dialog You meet a new neighbour. You ask each other about your work.
 > hello / you work what = Hello. What do you do? | wai
 < be teacher / and-you = I'm a teacher. And you? | self
 > i-m work at company computer = I work at a computer company. | self
-< job difficult question = Is the job difficult? | give
-> not difficult / but busy very = It isn't difficult. But I'm very busy. | fan
-< i-m also busy / tomorrow start job seven oclock = I'm busy too. I start at seven tomorrow. | self
+< job difficult question / start job how-many oclock = Is the job difficult? What time do you start? | give
+> not difficult / but start seven oclock every day = It isn't difficult. But I start at seven every day. | fan
+< i-m start eight oclock / but student a-lot = I start at eight. But there are a lot of pupils. | self
 ? tom work what = What do you do, Tom? > be teacher = I'm a teacher.
-? tomorrow tom start job how-many oclock = What time do you start tomorrow, Tom? > seven oclock = At seven.
-! you work what = What do you do? > work at office = I work at an office. > be uni-student = I'm a student.
+? tom start job how-many oclock = What time do you start, Tom? > eight oclock = At eight.
+! you work where = Where do you work? > work at hospital = At a hospital. > work at home = At home.
 ---
 id lesson27
 topic People and town
@@ -96,32 +96,33 @@ note Ask and answer, remember and forget are kept apart.
 groups phone-hello hear moment | send message later | line address forget | battery ask charge | answer remember
 part
 tom: phone-hello = Hello?
-mali: hear question = Can you hear me?
-tom: moment = One moment, please.
+mali: hear i-m question = Can you hear me?
+tom: wait moment na = Wait a moment, okay?
 part
 mali: send message come softly = Send me a message, please.
 tom: will phone-call later = I'll call later.
 part
 mali: have line question = Do you have Line?
 tom: send address give softly = Send me the address, please.
-mali: forget bag = I forgot my bag.
+mali: forget take key come = I forgot to bring the key.
+tom: dont forget umbrella na = Don't forget the umbrella, okay?
 part
-tom: battery run-out already = The battery is empty.
-mali: ask can question = Can I ask you something?
-tom: charge phone can question = Can I charge my phone?
+mali: battery run-out already = The battery is empty.
+tom: ask doctor before = Ask the doctor first.
+mali: charge phone can question = Can I charge my phone?
 part
-mali: he-she not answer = She doesn't answer.
-tom: remember question = Do you remember?
+tom: he-she not answer message = He doesn't answer messages.
+mali: remember question = Do you remember?
 dialog You call Nok, but she can hardly hear you. You agree to write instead.
 > phone-hello / that who = Hello? Who is that? | ear
 < i-m tom / hear question = It's Tom. Can you hear me? | ear
 > not hear / speak again can question = I can't hear you. Can you say that again? | ear
-< will send message give = I'll send you a message. | ear
-> can / send line come = All right. Send it on Line. | ear
+< will send message give / answer softly na = I'll send you a message. Please answer, okay? | ear
+> can / send line come na = All right. Send it on Line, okay? | ear
 < can / will phone-call later = All right. I'll call later. | ear
 ? nok hear question = Can Nok hear you? > not hear = No, she can't.
 ? tom will send what = What will you send, Tom? > send message = A message.
-! you have line question = Do you have Line? > have = Yes, I do. > not have = No, I don't.
+! you forget what often = What do you often forget? > forget key often = I often forget the key. > forget phone often = I often forget my phone.
 ---
 id lesson28
 topic People and town
@@ -135,33 +136,33 @@ asker nok
 note Supermarket, convenience store and mall are kept apart.
 groups bank withdraw opposite | corner-shop sell post-office | mall price map | hairdresser building city | laundry park-garden | supermarket bridge
 part
-tom: want-to withdraw = I'd like to take out some money.
+tom: withdraw two thousand baht = I'm taking out two thousand baht.
 mali: bank close already = The bank is closed.
 tom: be-at opposite hotel = It's opposite the hotel.
 part
-mali: around-here have corner-shop question = Is there a convenience store near here?
-tom: sell what = What do they sell?
-mali: post-office be-at where = Where is the post office?
+mali: buy water at corner-shop = I'm buying water at the convenience store.
+tom: he-she sell what = What does he sell?
+mali: post-office close sunday = The post office is closed on Sunday.
 part
-tom: price how-much = What is the price?
-mali: look map = Look at the map.
-tom: mall open how-many oclock = What time does the mall open?
+tom: reduce price already = The price is already reduced.
+mali: look map because lost = I'm looking at the map because I'm lost.
+tom: if rain go mall = If it rains, we'll go to the mall.
 part
 mali: hairdresser be-at in building = The hairdresser is in the building.
-tom: city big very = The city is very big.
+tom: bangkok be city big = Bangkok is a big city.
 part
-mali: around-here have laundry question = Is there a laundry near here?
+mali: take shirt go laundry = I'm taking the shirts to the laundry.
 tom: walk play in park-garden = I'm taking a walk in the park.
 part
-mali: supermarket be-at near question = Is the supermarket near?
-tom: bridge be-at in-front = The bridge is up ahead.
+mali: supermarket cheap more-than mall = The supermarket is cheaper than the mall.
+tom: arrive bridge turn right = Turn right at the bridge.
 dialog You need cash and a haircut. Lek tells you where to go.
 > go where:2 = Where are you going? | give
 < go withdraw / bank be-at where = To take out some money. Where is the bank? | give
-> be-at opposite post-office = It's opposite the post office. | far
+> be-at opposite post-office / walk five minute = It's opposite the post office. Five minutes on foot. | far
 < around-here have hairdresser question = Is there a hairdresser near here? | give
 > have / be-at in mall = Yes. It's in the mall. | far
-< thanks very = Thank you very much. | wai
+< go bank before na / thanks = I'll go to the bank first. Thank you. | wai
 ? bank be-at where = Where is the bank? > opposite post-office = Opposite the post office.
 ? hairdresser be-at where = Where is the hairdresser? > be-at in mall = In the mall.
-! home you be-at opposite what = What is your home opposite to? > be-at opposite park-garden = It's opposite a park. > be-at opposite school = It's opposite a school.
+! you buy food where = Where do you buy food? > buy at supermarket = At the supermarket. > buy at market = At the market.

@@ -623,9 +623,9 @@ With: a policeman, a man
 ## 17. My family and me
 Topic: Everyday life
 Can do: say who is who, how old you are and what you do
-Words: family ครอบครัว family, father พ่อ father, mother แม่ mother, older-sibling พี่ older brother or sister, younger-sibling น้อง younger brother or sister, child ลูก son or daughter, husband สามี husband, wife ภรรยา wife, partner แฟน boyfriend or girlfriend, also husband or wife, marry แต่งงาน marry, be เป็น be, of ของ of, belonging to, age อายุ age, year ปี year, work ทำงาน work, do ทำ do, make
+Words: family ครอบครัว family, father พ่อ father, mother แม่ mother, older-sibling พี่ older brother or sister, younger-sibling น้อง younger brother or sister, child ลูก son or daughter, husband สามี husband, wife ภรรยา wife, partner แฟน boyfriend or girlfriend, also husband or wife, marry แต่งงาน marry, be เป็น be, of ของ of, belonging to, age อายุ age, year ปี year, work ทำงาน work, at ที่ at, do ทำ do, make
 Patterns: X be Y; X age how-much; X age number year; have X how-many person; mother of i-m; work what
-Tiles: be=is; of=of; do=do
+Tiles: be=is; of=of; at=at; do=do
 Confusable: older-sibling younger-sibling; older-sibling year; husband wife; work do
 Dialog: You show Nok a family photo. She asks who is who.
 Note: Own country and own job are the learner's own answers. Ages only of adults: for small children Thai uses another word than ปี.
@@ -641,7 +641,7 @@ Dialog: At a food stall you order papaya salad and sticky rice to take away. The
 ## 19. Days and plans
 Topic: Everyday life
 Can do: agree a day and a time
-Words: monday วันจันทร์ Monday, tuesday วันอังคาร Tuesday, wednesday วันพุธ Wednesday, thursday วันพฤหัส Thursday, friday วันศุกร์ Friday, saturday วันเสาร์ Saturday, sunday วันอาทิตย์ Sunday, yesterday เมื่อวาน yesterday, week อาทิตย์ week, month เดือน month, coming หน้า next, after week or month, ago ที่แล้ว last, after week or month, half ครึ่ง half past, meet เจอ meet, will จะ will, dont อย่า don't, before an action
+Words: monday วันจันทร์ Monday, tuesday วันอังคาร Tuesday, wednesday วันพุธ Wednesday, thursday วันพฤหัส Thursday, friday วันศุกร์ Friday, saturday วันเสาร์ Saturday, sunday วันอาทิตย์ Sunday, yesterday เมื่อวาน yesterday, week อาทิตย์ week, month เดือน month, coming หน้า next, after week or month, ago ที่แล้ว last, after week or month, half ครึ่ง half past, meet เจอ meet, will จะ will, dont อย่า don't, before an action, na นะ makes it friendly
 Patterns: X will Y; meet each-other monday; two evening-hour half; week coming; week ago; monday vacant question; dont late
 Tiles: will=will; dont=don't
 Confusable: tuesday thursday; sunday week; coming ago
@@ -651,16 +651,16 @@ Note: Weekdays are one week strip in the Thai day colours, with the English name
 ## 20. An ordinary day
 Topic: Everyday life
 Can do: tell someone about your day
-Words: wake-up ตื่น wake up, shower อาบน้ำ take a shower, sleep นอน sleep, cook ทำอาหาร cook, wash ซักผ้า wash clothes, read อ่าน read, rest พัก rest, finished เสร็จ finished, before ก่อน before, after หลังจาก after, then แล้วก็ and then, every ทุก every, sometimes บางครั้ง sometimes, noon เที่ยง noon, evening ตอนเย็น late afternoon and early evening, late สาย late, not on time, early-hour ตี hour from 1 to 5 in the night, before the number, midnight เที่ยงคืน midnight
+Words: wake-up ตื่น wake up, shower อาบน้ำ take a shower, sleep นอน sleep, cook ทำอาหาร cook, wash ซักผ้า wash clothes, read อ่าน read, rest พัก rest, finished เสร็จ finished, before ก่อน before, then แล้วก็ and then, every ทุก every, sometimes บางครั้ง sometimes, noon เที่ยง noon, evening ตอนเย็น late afternoon and early evening, late สาย late, not on time, early-hour ตี hour from 1 to 5 in the night, before the number, midnight เที่ยงคืน midnight
 Patterns: X then Y; X finished already; every day X; sometimes X; early-hour two; midnight
-Tiles: finished=finished; before=before; after=after; then=then; every=every; sometimes=sometimes
+Tiles: finished=finished; before=before; then=then; every=every; sometimes=sometimes
 Confusable: before after; (noon: on-holiday 15); midnight noon
 Dialog: Nok asks about your day: when you get up, what you do, when you sleep.
 
 ## 21. Finding a room
 Topic: Living here
 Can do: look at a room and rent it
-Words: bed เตียง bed, kitchen ครัว kitchen, bedroom ห้องนอน bedroom, light ไฟ light, fan พัดลม fan, fridge ตู้เย็น fridge, television ทีวี television, lift ลิฟต์ lift, rent เช่า rent, rent-price ค่าเช่า the rent, deposit มัดจำ deposit, clean สะอาด clean, dirty สกปรก dirty, noisy เสียงดัง noisy, quiet เงียบ quiet, per ละ per, ten-thousand หมื่น 10000
+Words: bed เตียง bed, kitchen ครัว kitchen, bedroom ห้องนอน bedroom, light ไฟ light, fan พัดลม fan, fridge ตู้เย็น fridge, television ทีวี television, lift ลิฟต์ lift, rent เช่า rent, rent-price ค่าเช่า the rent, deposit มัดจำ deposit, clean สะอาด clean, dirty สกปรก dirty, noisy เสียงดัง noisy, quiet เงียบ/เงียบๆ quiet, per ละ per, ten-thousand หมื่น 10000
 Patterns: rent-price month per how-much; have X question; X too
 Tiles: deposit=deposit; per=per; rent-price=the rent
 Confusable: noisy quiet; clean dirty
@@ -687,9 +687,9 @@ Dialog: Lek asks what you like doing. You agree on something for the weekend.
 ## 24. My body
 Topic: Living here
 Can do: tell a doctor what hurts
-Words: head หัว head, hair ผม hair, face หน้า face, eye ตา eye, ear หู ear, mouth ปาก mouth, tooth ฟัน tooth, arm แขน arm, hand มือ hand, leg ขา leg, foot เท้า foot, back หลัง back, cough ไอ cough, better ดีขึ้น better, times ครั้ง times, how often, pill เม็ด pill, unit for tablets
+Words: head หัว head, hair ผม hair, face หน้า face, eye ตา eye, ear หู ear, mouth ปาก mouth, tooth ฟัน tooth, arm แขน arm, hand มือ hand, leg ขา leg, foot เท้า foot, back หลัง back, cough ไอ cough, better ดีขึ้น better, times ครั้ง times, how often, pill เม็ด pill, unit for tablets, after หลังจาก after
 Patterns: ache X; X better already; day how-many times; times number pill; hurt X
-Tiles: better=better; times=times
+Tiles: better=better; times=times; after=after
 Confusable: arm leg; (face: coming 19); (back: behind 10); (hair: i-m 1); (times: again 2)
 Dialog: At the doctor: you say what hurts and for how many days, and hear how often to take the pills.
 Note: Words that sound like another one are only asked inside a phrase. The learner only sees people touch their own head.
@@ -697,9 +697,9 @@ Note: Words that sound like another one are only asked inside a phrase. The lear
 ## 25. People and feelings
 Topic: People and town
 Can do: describe someone, say how you feel and why
-Words: man ผู้ชาย man, woman ผู้หญิง woman, kid เด็ก child, old-person แก่ old (of people), tall สูง tall, short เตี้ย short, fat อ้วน fat, thin ผอม thin, kind ใจดี kind, funny ตลก funny, love รัก love, happy ดีใจ glad, sad เสียใจ sad or upset (not for saying sorry), angry โกรธ angry, afraid กลัว afraid, tired เหนื่อย tired, a-lot เยอะ a lot
+Words: man ผู้ชาย man, woman ผู้หญิง woman, kid เด็ก child, old-person แก่ old (of people), tall สูง tall, short เตี้ย short, fat อ้วน fat, thin ผอม thin, kind ใจดี kind, funny ตลก funny, love รัก love, happy ดีใจ glad, sad เสียใจ sad or upset (not for saying sorry), angry โกรธ angry, afraid กลัว afraid, tired เหนื่อย tired, a-lot เยอะ a lot, more-than กว่า more than
 Patterns: X because Y; X very but Y
-Tiles: kind=kind
+Tiles: kind=kind; more-than=more than
 Confusable: sad angry; short tall; (happy: kind); (old-person: old 9); (a-lot: very 6); (kid: child 17)
 Dialog: You look for a friend in a crowd and describe him to Nok.
 Note: แก่, อ้วน and เตี้ย are blunt when said to someone's face.
@@ -707,9 +707,9 @@ Note: แก่, อ้วน and เตี้ย are blunt when said to someone
 ## 26. Work and study
 Topic: People and town
 Can do: say what you do
-Words: job งาน job, company บริษัท company, office ออฟฟิศ office, school โรงเรียน school, teacher ครู teacher, student นักเรียน school pupil, uni-student นักศึกษา university student, computer คอมพิวเตอร์ computer, internet อินเทอร์เน็ต internet, customer ลูกค้า customer, busy ยุ่ง busy, start เริ่ม start, at ที่ at, difficult ยาก difficult, easy ง่าย easy
+Words: job งาน job, company บริษัท company, office ออฟฟิศ office, school โรงเรียน school, teacher ครู teacher, student นักเรียน school pupil, uni-student นักศึกษา university student, computer คอมพิวเตอร์ computer, internet อินเทอร์เน็ต internet, customer ลูกค้า customer, busy ยุ่ง busy, start เริ่ม start, difficult ยาก difficult, easy ง่าย easy
 Patterns: X be teacher; work at X; X difficult question
-Tiles: job=job; at=at; start=start; difficult=difficult; easy=easy
+Tiles: job=job; start=start; difficult=difficult; easy=easy
 Confusable: student uni-student; difficult easy; (job: work 17); (difficult: want-to 8)
 Dialog: You meet a new neighbour. You ask each other about your work.
 Note: Own job: the learner chooses it from a list, as in 17.
@@ -734,9 +734,9 @@ Dialog: You need cash and a haircut. Lek tells you where to go.
 ## 29. A long trip
 Topic: Travel and saying goodbye
 Can do: travel through the country
-Words: coach รถทัวร์ long-distance bus, trip เที่ยว one run of a bus, train or boat, first แรก first, last สุดท้าย last, next ต่อไป next, luggage กระเป๋าเดินทาง suitcase, seat ที่นั่ง seat, return-ticket ไปกลับ return, one-way เที่ยวเดียว one way, miss-ride ตกรถ miss a bus or train, visa วีซ่า visa, country ประเทศ country, westerner ฝรั่ง western foreigner, drive ขับรถ drive a car, driver คนขับ driver, petrol น้ำมัน petrol, danger อันตราย dangerous
+Words: coach รถทัวร์ long-distance bus, trip เที่ยว one run of a bus, train or boat, first แรก first, last สุดท้าย last, next ต่อไป next, luggage กระเป๋าเดินทาง suitcase, seat ที่นั่ง seat, return-ticket ไปกลับ return, one-way เที่ยวเดียว one way, miss-ride ตกรถ miss a bus or train, visa วีซ่า visa, country ประเทศ country, westerner ฝรั่ง western foreigner, drive ขับรถ drive a car, driver คนขับ driver, petrol น้ำมัน petrol, danger อันตราย dangerous, ever เคย have ever
 Patterns: train trip last leave how-many oclock; drive go X; need have X
-Tiles: trip=trip
+Tiles: trip=trip; ever=ever
 Confusable: first last next; coach (bus 15); (trip: on-holiday 15)
 Dialog: You have missed the last bus and ask when the first one leaves tomorrow.
 Note: First, last and next are drawn as a row of buses with the place lit.
@@ -744,9 +744,9 @@ Note: First, last and next are drawn as a row of buses with the place lit.
 ## 30. Comparing things
 Topic: Travel and saying goodbye
 Can do: compare and say what you like better
-Words: more-than กว่า more than, most ที่สุด most, same เหมือนกัน the same, different ต่างกัน different, long ยาว long, short-length สั้น short (of things), heavy หนัก heavy, light-weight เบา light, correct ถูกต้อง correct, wrong ผิด wrong, only แค่ only, think คิดว่า think that, wear ใส่ wear, repair ซ่อม repair, find หาเจอ find; not find is หาไม่เจอ, enter เข้า go in
+Words: most ที่สุด most, same เหมือนกัน the same, different ต่างกัน different, long ยาว long, short-length สั้น short (of things), heavy หนัก heavy, light-weight เบา light, correct ถูกต้อง correct, wrong ผิด wrong, only แค่ only, think คิดว่า think that, wear ใส่ wear, repair ซ่อม repair, find หาเจอ find; not find is หาไม่เจอ, enter เข้า go in
 Patterns: X expensive more-than Y; X most; think X
-Tiles: more-than=more than; most=most; only=only; think=I think
+Tiles: most=most; only=only; think=I think
 Confusable: same different; correct wrong; long short-length; (wear: put-in 12); (correct: cheap 6); (repair: fork 18); (enter: rice 11)
 Dialog: You choose between two bags with Nok.
 
@@ -763,9 +763,9 @@ Note: Months are calendar pages with the English name, three to a part. Date is 
 ## 32. Looking back, saying goodbye
 Topic: Travel and saying goodbye
 Can do: talk about photos of your trip, say what you have done, say goodbye
-Words: ever เคย have ever, just เพิ่ง just now, soon เร็วๆนี้ soon, plan แผน plan, ready พร้อม ready, visit ไปเยี่ยม visit a person, dog หมา dog, cat แมว cat, elephant ช้าง elephant, bird นก bird, monkey ลิง monkey, smile ยิ้ม smile, everyone ทุกคน everyone, good-luck โชคดี good luck, miss-someone คิดถึง miss someone, photo รูป photo
+Words: just เพิ่ง just now, soon เร็วๆนี้ soon, plan แผน plan, ready พร้อม ready, visit ไปเยี่ยม visit a person, dog หมา dog, cat แมว cat, elephant ช้าง elephant, bird นก bird, monkey ลิง monkey, smile ยิ้ม smile, everyone ทุกคน everyone, good-luck โชคดี good luck, miss-someone คิดถึง miss someone, photo รูป photo
 Patterns: ever X question; just X; not-yet not X; miss-someone you; see photo
-Tiles: ever=ever; just=just; soon=soon; plan=plan; ready=ready; good-luck=good luck
+Tiles: just=just; soon=soon; plan=plan; ready=ready; good-luck=good luck
 Confusable: just soon; (dog: come 3)
 Dialog: Your last day. You look at your photos with Nok and Lek and say goodbye.
 Note: Nok also means bird. Here it is used on purpose, as a joke.

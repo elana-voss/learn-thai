@@ -16,22 +16,23 @@ LESSONS.push({
     ['saturday', 'sunday', 'will'],
     ['week', 'coming', 'month'],
     ['yesterday', 'ago'],
-    ['half', 'dont']
+    ['half', 'dont', 'na']
   ],
   flow: [
     [{ who: 'tom', th: 'วันนี้วันจันทร์ครับ', en: 'Today is Monday.', parts: ['today', 'monday', 'polite-m'] },
       { who: 'mali', th: 'วันอังคารว่างไหมคะ', en: 'Are you free on Tuesday?', parts: ['tuesday', 'vacant', 'question', 'polite-f'] },
-      { who: 'tom', th: 'วันพุธไม่ว่างครับ', en: "I'm not free on Wednesday.", parts: ['wednesday', 'not', 'vacant', 'polite-m'] }],
+      { who: 'tom', th: 'วันพุธร้านปิดครับ', en: 'The shop is closed on Wednesday.', parts: ['wednesday', 'shop', 'close', 'polite-m'] }],
     [{ who: 'mali', th: 'เจอกันวันศุกร์ค่ะ', en: 'See you on Friday.', parts: ['meet', 'each-other', 'friday', 'polite-f'] },
-      { who: 'tom', th: 'ไปวันพฤหัสครับ', en: "I'm going on Thursday.", parts: ['go', 'thursday', 'polite-m'] }],
-    [{ who: 'mali', th: 'จะไปวันเสาร์ค่ะ', en: "I'll go on Saturday.", parts: ['will', 'go', 'saturday', 'polite-f'] },
+      { who: 'tom', th: 'จองโต๊ะวันพฤหัสครับ', en: "I'm booking a table for Thursday.", parts: ['reserve', 'table', 'thursday', 'polite-m'] }],
+    [{ who: 'mali', th: 'วันเสาร์จะไปวัดค่ะ', en: "I'll go to the temple on Saturday.", parts: ['saturday', 'will', 'go', 'temple', 'polite-f'] },
       { who: 'tom', th: 'วันอาทิตย์จะทำอะไรครับ', en: 'What will you do on Sunday?', parts: ['sunday', 'will', 'do', 'what', 'polite-m'] }],
     [{ who: 'mali', th: 'อาทิตย์หน้าไปเชียงใหม่ค่ะ', en: "I'm going to Chiang Mai next week.", parts: ['week', 'coming', 'go', 'chiang-mai', 'polite-f'] },
       { who: 'tom', th: 'เดือนหน้าว่างไหมครับ', en: 'Are you free next month?', parts: ['month', 'coming', 'vacant', 'question', 'polite-m'] }],
-    [{ who: 'mali', th: 'เมื่อวานไปไหนคะ', en: 'Where did you go yesterday?', parts: ['yesterday', 'go', 'where', 'polite-f'] },
-      { who: 'tom', th: 'มาอาทิตย์ที่แล้วครับ', en: 'I came last week.', parts: ['come', 'week', 'ago', 'polite-m'] }],
+    [{ who: 'mali', th: 'เมื่อวานรถติดมากค่ะ', en: 'There was a lot of traffic yesterday.', parts: ['yesterday', 'traffic-jam', 'very', 'polite-f'] },
+      { who: 'tom', th: 'เดือนที่แล้วไปกรุงเทพครับ', en: 'I went to Bangkok last month.', parts: ['month', 'ago', 'go', 'bangkok', 'polite-m'] }],
     [{ who: 'mali', th: 'สองทุ่มครึ่งค่ะ', en: 'Half past eight in the evening.', parts: ['two', 'evening-hour', 'half', 'polite-f'] },
-      { who: 'tom', th: 'อย่าไปวันนี้ครับ', en: "Don't go today.", parts: ['dont', 'go', 'today', 'polite-m'] }]
+      { who: 'tom', th: 'อย่าไปไกลนะครับ', en: "Don't go far, okay?", parts: ['dont', 'go', 'far', 'na', 'polite-m'] },
+      { who: 'mali', th: 'รอตรงนี้นะคะ', en: 'Wait here, okay?', parts: ['wait', 'here', 'na', 'polite-f'] }]
   ],
   notAsExtra: ['polite-m', 'polite-f', 'i-m', 'i-f', 'never-mind', 'and-you'],
   // You and Lek agree when to meet next week. The first day does not suit him.
@@ -43,13 +44,13 @@ LESSONS.push({
       m: { th: 'ได้ครับ กี่โมงครับ', en: 'Yes. What time?', parts: ['can', 'polite-m', 'how-many', 'oclock', 'polite-m'], pose: 'give' },
       f: { th: 'ได้ค่ะ กี่โมงคะ', en: 'Yes. What time?', parts: ['can', 'polite-f', 'how-many', 'oclock', 'polite-f'], pose: 'give' } },
     { th: 'สองทุ่มครึ่งได้ไหมครับ', en: 'Half past eight in the evening?', parts: ['two', 'evening-hour', 'half', 'can', 'question', 'polite-m'], pose: 'give',
-      m: { th: 'ได้ครับ เจอกันวันศุกร์ครับ', en: 'All right. See you on Friday.', parts: ['can', 'polite-m', 'meet', 'each-other', 'friday', 'polite-m'], pose: 'thumb' },
-      f: { th: 'ได้ค่ะ เจอกันวันศุกร์ค่ะ', en: 'All right. See you on Friday.', parts: ['can', 'polite-f', 'meet', 'each-other', 'friday', 'polite-f'], pose: 'thumb' } }
+      m: { th: 'ได้ครับ เจอกันวันศุกร์นะครับ', en: 'All right. See you on Friday, then.', parts: ['can', 'polite-m', 'meet', 'each-other', 'friday', 'na', 'polite-m'], pose: 'thumb' },
+      f: { th: 'ได้ค่ะ เจอกันวันศุกร์นะคะ', en: 'All right. See you on Friday, then.', parts: ['can', 'polite-f', 'meet', 'each-other', 'friday', 'na', 'polite-f'], pose: 'thumb' } }
   ],
   questions: {
     about: [
-      { m: { who: 'nok', th: 'วันอังคารเล็กว่างไหมคะ', en: 'Is Lek free on Tuesday?', parts: ['tuesday', 'lek', 'vacant', 'question', 'polite-f'], pose: 'give', answer: { th: 'ไม่ว่างครับ', en: "No, he isn't.", parts: ['not', 'vacant', 'polite-m'] } },
-        f: { who: 'nok', th: 'วันอังคารเล็กว่างไหมคะ', en: 'Is Lek free on Tuesday?', parts: ['tuesday', 'lek', 'vacant', 'question', 'polite-f'], pose: 'give', answer: { th: 'ไม่ว่างค่ะ', en: "No, he isn't.", parts: ['not', 'vacant', 'polite-f'] } } },
+      { m: { who: 'nok', th: 'เจอกันวันอะไรคะ', en: 'What day are you meeting?', parts: ['meet', 'each-other', 'day', 'what', 'polite-f'], pose: 'give', answer: { th: 'วันศุกร์ครับ', en: 'On Friday.', parts: ['friday', 'polite-m'] } },
+        f: { who: 'nok', th: 'เจอกันวันอะไรคะ', en: 'What day are you meeting?', parts: ['meet', 'each-other', 'day', 'what', 'polite-f'], pose: 'give', answer: { th: 'วันศุกร์ค่ะ', en: 'On Friday.', parts: ['friday', 'polite-f'] } } },
       { m: { who: 'nok', th: 'เจอกันกี่โมงคะ', en: 'What time are you meeting?', parts: ['meet', 'each-other', 'how-many', 'oclock', 'polite-f'], pose: 'give', answer: { th: 'สองทุ่มครึ่งครับ', en: 'At half past eight in the evening.', parts: ['two', 'evening-hour', 'half', 'polite-m'] } },
         f: { who: 'nok', th: 'เจอกันกี่โมงคะ', en: 'What time are you meeting?', parts: ['meet', 'each-other', 'how-many', 'oclock', 'polite-f'], pose: 'give', answer: { th: 'สองทุ่มครึ่งค่ะ', en: 'At half past eight in the evening.', parts: ['two', 'evening-hour', 'half', 'polite-f'] } } }
     ],

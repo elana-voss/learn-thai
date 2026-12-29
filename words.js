@@ -331,6 +331,7 @@ const WORDS = {
   'marry':       { th: 'แต่งงาน', say: 'tàeng-ngaan', en: 'marry', look: 'Two golden rings linked together, one with a diamond' },
   'wife':        { th: 'ภรรยา', say: 'phan-rá-yaa', en: 'wife', look: 'A wedding couple, the bride with veil and flowers in colour, the man pale' },
   'do':          { th: 'ทำ', say: 'tham', en: 'do, make', look: 'The word do', tile: 'do' },
+  'at':          { th: 'ที่', say: 'thîi', en: 'at', look: 'The word at', tile: 'at' },
 
 
   // Lesson 18
@@ -369,6 +370,7 @@ const WORDS = {
   'ago':         { th: 'ที่แล้ว', say: 'thîi-láew', en: 'last, after week or month', look: 'A calendar page, a big arrow from the grey row at the bottom up to the blue row at the top' },
   'half':        { th: 'ครึ่ง', say: 'khrûeng', en: 'half past', look: 'A clock with its right half orange and one hand pointing straight down' },
   'dont':        { th: 'อย่า', say: 'yàa', en: "don't", look: "The word don't", tile: "don't" },
+  'na':          { th: 'นะ', say: 'ná', en: 'makes it friendly, like okay?', look: 'A speech bubble with a grey line that ends in a smile' },
 
 
   // Lesson 20
@@ -387,7 +389,6 @@ const WORDS = {
   'evening':     { th: 'ตอนเย็น', say: 'tawn-yen', en: 'late afternoon and early evening', look: 'The sun going down behind houses, a red sky' },
   'wash':        { th: 'ซักผ้า', say: 'sák-phâa', en: 'wash clothes', look: 'A washing machine with clothes behind the round window' },
   'sleep':       { th: 'นอน', say: 'nawn', en: 'sleep', look: 'A woman in bed at night with closed eyes, the letter z three times, a moon above' },
-  'after':       { th: 'หลังจาก', say: 'lǎng-jàak', en: 'after', look: 'The word after', tile: 'after' },
   'midnight':    { th: 'เที่ยงคืน', say: 'thîang-khuen', en: 'midnight', look: 'A clock at twelve on a dark sky, the moon right above it' },
   'early-hour':  { th: 'ตี', say: 'tii', en: 'hour from 1 to 5 in the night', look: 'A clock on a dark sky, the hours from one to five marked' }
 };

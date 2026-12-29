@@ -19,21 +19,21 @@ LESSONS.push({
     ['juice', 'fork']
   ],
   flow: [
-    [{ who: 'tom', th: 'ส้มตำเผ็ดมากครับ', en: 'The papaya salad is very spicy.', parts: ['papaya-salad', 'spicy', 'very', 'polite-m'] },
+    [{ who: 'tom', th: 'ส้มตำใส่ถั่วลิสงไหมครับ', en: 'Are there peanuts in the papaya salad?', parts: ['papaya-salad', 'put-in', 'peanut', 'question', 'polite-m'] },
       { who: 'mali', th: 'เอาข้าวเหนียวสองถุงค่ะ', en: 'Two bags of sticky rice, please.', parts: ['take', 'sticky-rice', 'two', 'bag-unit', 'polite-f'] }],
     [{ who: 'tom', th: 'ชิมได้ไหมครับ', en: 'Can I taste it?', parts: ['taste', 'can', 'question', 'polite-m'] },
-      { who: 'mali', th: 'แกงเผ็ดไหมคะ', en: 'Is the curry spicy?', parts: ['curry', 'spicy', 'question', 'polite-f'] },
+      { who: 'mali', th: 'แกงไก่เผ็ดไหมคะ', en: 'Is the chicken curry spicy?', parts: ['curry', 'chicken', 'spicy', 'question', 'polite-f'] },
       { who: 'tom', th: 'ข้าวเหนียวมะม่วงหวานมากครับ', en: 'The mango sticky rice is very sweet.', parts: ['sticky-rice', 'mango', 'sweet', 'very', 'polite-m'] }],
     [{ who: 'mali', th: 'ใส่มะนาวนิดหน่อยค่ะ', en: 'A little lime, please.', parts: ['put-in', 'lime', 'a-little', 'polite-f'] },
-      { who: 'tom', th: 'ไม่ใส่น้ำปลาครับ', en: 'No fish sauce, please.', parts: ['not', 'put-in', 'fish-sauce', 'polite-m'] },
+      { who: 'tom', th: 'น้ำปลาเค็มมากครับ', en: 'Fish sauce is very salty.', parts: ['fish-sauce', 'salty', 'very', 'polite-m'] },
       { who: 'mali', th: 'เอาไข่ต้มค่ะ', en: 'A boiled egg, please.', parts: ['take', 'egg', 'boil', 'polite-f'] }],
     [{ who: 'tom', th: 'หมูย่างห้าไม้ครับ', en: 'Five sticks of grilled pork.', parts: ['pork', 'grilled', 'five', 'skewer', 'polite-m'] },
       { who: 'mali', th: 'กาแฟใส่นมไหมคะ', en: 'Would you like milk in your coffee?', parts: ['coffee', 'put-in', 'milk', 'question', 'polite-f'] },
-      { who: 'tom', th: 'มีขนมปังไหมครับ', en: 'Do you have bread?', parts: ['have', 'bread', 'question', 'polite-m'] }],
+      { who: 'tom', th: 'ตอนเช้ากินขนมปังครับ', en: 'In the morning I eat bread.', parts: ['morning', 'eat', 'bread', 'polite-m'] }],
     [{ who: 'mali', th: 'น้ำมะพร้าวอร่อยมากค่ะ', en: 'The coconut water is delicious.', parts: ['water', 'coconut', 'delicious', 'very', 'polite-f'] },
       { who: 'tom', th: 'ขอช้อนหน่อยครับ', en: 'May I have a spoon, please?', parts: ['ask-for', 'spoon', 'softly', 'polite-m'] }],
-    [{ who: 'mali', th: 'น้ำผลไม้เท่าไหร่คะ', en: 'How much is the juice?', parts: ['juice', 'how-much', 'polite-f'] },
-      { who: 'tom', th: 'ไม่มีส้อมครับ', en: "I don't have a fork.", parts: ['not', 'have', 'fork', 'polite-m'] }]
+    [{ who: 'mali', th: 'น้ำผลไม้ใส่น้ำแข็งไหมคะ', en: 'Would you like ice in the juice?', parts: ['juice', 'put-in', 'ice', 'question', 'polite-f'] },
+      { who: 'tom', th: 'ไม่ใช้ส้อมครับ', en: "I don't use a fork.", parts: ['not', 'use', 'fork', 'polite-m'] }]
   ],
   notAsExtra: ['polite-m', 'polite-f', 'i-m', 'i-f', 'never-mind', 'and-you'],
   // At a food stall you order papaya salad and sticky rice to take away.

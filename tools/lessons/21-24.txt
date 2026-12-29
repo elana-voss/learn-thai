@@ -10,36 +10,36 @@ asker nok
 note Clean and dirty, quiet and noisy are kept apart.
 groups rent bedroom bed | clean kitchen fridge | rent-price per ten-thousand | quiet fan light | deposit lift dirty | noisy television
 part
-tom: want-to rent room = I'd like to rent a room.
+tom: rent room three month = I'm renting a room for three months.
 mali: have bedroom two room = There are two bedrooms.
-tom: bed big very = The bed is very big.
+tom: child sleep on bed = The child is sleeping on the bed.
 part
 mali: room clean very = The room is very clean.
-tom: kitchen be-at where = Where is the kitchen?
-mali: have fridge question = Is there a fridge?
+tom: kitchen small too = The kitchen is too small.
+mali: fridge broken already = The fridge is broken.
 part
 tom: rent-price how-much = How much is the rent?
 mali: month per ten-thousand baht = Ten thousand baht a month.
 part
-tom: room quiet very = The room is very quiet.
-mali: open fan softly = Turn on the fan, please.
-tom: close light softly = Turn off the light, please.
+tom: want-to rent room quiet:2 = I'd like to rent a quiet room.
+mali: help open fan softly = Turn on the fan for me, please.
+tom: close light before sleep = I turn off the light before I sleep.
 part
 mali: deposit how-many month = How many months' deposit?
-tom: have lift question = Is there a lift?
-mali: toilet dirty very = The bathroom is very dirty.
+tom: lift broken need walk = The lift is broken, you have to walk.
+mali: shirt dirty already = The shirt is dirty.
 part
-tom: television noisy = The television is loud.
-mali: noisy too = It's too noisy.
-dialog You look at a room. You ask the rent and the deposit, and whether it is quiet.
+tom: noisy sleep not can = It's noisy, I can't sleep.
+mali: look television every day = I watch television every day.
+dialog You look for a room. It must be quiet, and it is a bit expensive at first.
 > want-to rent room yes question = You'd like to rent a room, right? | give
 < yes / room quiet question = Yes. Is the room quiet? | give
-> quiet very / clean very = Very quiet. And very clean. | thumb
-< rent-price how-much / deposit how-many month = How much is the rent? And how many months' deposit? | give
-> month per eight thousand baht / deposit two month = Eight thousand baht a month. Two months' deposit. | self
+> quiet very / month per ten-thousand baht = Very quiet. Ten thousand baht a month. | thumb
+< expensive too / eight thousand can question = Too expensive. Is eight thousand all right? | fan
+> can / deposit two month = All right. Two months' deposit. | self
 < can / i-m rent = All right. I'll rent it. | wai
 ? rent-price month per how-much = How much is the rent a month? > eight thousand baht = Eight thousand baht.
-? room quiet question = Is the room quiet? > quiet very = Very quiet.
+? deposit how-many month = How many months' deposit? > two month = Two months.
 ! home you have how-many room = How many rooms does your home have? > have three room = Three. > have two room = Two.
 ---
 id lesson22
@@ -54,25 +54,25 @@ asker nok
 note Why and because are kept apart, and so are rain and rainy season.
 groups weather sea sunshine | rain umbrella if | island maybe mountain | why river cold-weather | because rainy-season tree
 part
-tom: weather good very = The weather is very good.
+tom: today weather good very = The weather is very good today.
 mali: want-to go sea = I'd like to go to the sea.
 tom: sunshine hot very = The sun is very hot.
 part
-mali: today rain = It's raining today.
+mali: rain traffic-jam very = It's raining, there's a lot of traffic.
 tom: have umbrella question = Do you have an umbrella?
 mali: if rain not go = If it rains, I won't go.
 part
-tom: go island when = When are you going to the island?
+tom: sit boat go island = We take a boat to the island.
 mali: maybe go tomorrow = Maybe I'll go tomorrow.
-tom: mountain beautiful very = The mountain is very beautiful.
+tom: walk on mountain = We're walking in the mountains.
 part
-mali: why not go = Why aren't you going?
-tom: river be-at where = Where is the river?
-mali: chiang-mai cold-weather question = Is it cold in Chiang Mai?
+mali: why come late = Why are you late?
+tom: river be-at behind hotel = The river is behind the hotel.
+mali: cold-weather close aircon softly = I'm cold, turn off the air conditioning, please.
 part
 tom: not go because rain = I'm not going because it's raining.
 mali: now rainy-season = It's the rainy season now.
-tom: be-at under tree = It's under the tree.
+tom: park car under tree = I'm parking the car under the tree.
 dialog You and Lek want to go to an island. It may rain.
 > tomorrow go island each-other question = Shall we go to an island tomorrow? | give
 < want-to go / but weather will good question = I'd like to. But will the weather be good? | give
@@ -96,36 +96,37 @@ asker nok
 note Song and sing, film and book, fun and boring, play and dance are kept apart.
 groups film fun play | swim football often | song run also | book learn boring | take-photo together dance | sing see
 part
-tom: film fun very = The film is a lot of fun.
-mali: go look film each-other = Let's go and see a film.
-tom: play what = What are you playing?
+tom: go look film each-other = Let's go and see a film.
+mali: film fun very = The film is a lot of fun.
+tom: play and child = I'm playing with my child.
 part
-mali: like swim = I like swimming.
-tom: play football question = Would you like to play football?
 mali: go swim often question = Do you go swimming often?
+tom: play football every week = I play football every week.
 part
-tom: like listen song thai = I like listening to Thai songs.
-mali: i-m also like run = I like running too.
+mali: like listen song thai = I like listening to Thai songs.
+tom: morning go run = In the morning I go running.
+mali: i-m also like swim = I like swimming too.
 part
 tom: learn language thai = I'm learning Thai.
-mali: book boring very = The book is very boring.
+mali: read book before sleep = I read a book before I sleep.
+tom: film boring very = The film is very boring.
 part
-tom: take-photo can question = Can I take a photo?
-mali: take-photo together = Let's take a photo together.
-tom: dance not can = I can't dance.
+mali: help take-photo give softly = Take a photo of us, please.
+tom: eat rice together question = Shall we eat together?
+mali: i-m dance not can = I can't dance.
 part
-mali: like sing question = Do you like singing?
-tom: not see = I can't see it.
+tom: sing together na = Let's sing together, okay?
+mali: see traffic-light question = Do you see the traffic light?
 dialog Lek asks what you like doing. You agree on something for the weekend.
 > you like do what = What do you like doing? | give
 < like swim / and-you = I like swimming. And you? | give
-> i-m like play football / play often = I like playing football. I play often. | self
-< i-m also like football / fun very = I like football too. It's great fun. | thumb
-> saturday play together question = Shall we play together on Saturday? | give
-< can / meet each-other saturday = All right. See you on Saturday. | thumb
+> i-m like play football / play every week = I like playing football. I play every week. | self
+< i-m also like football / but run not fast = I like football too. But I don't run fast. | fan
+> never-mind / saturday play together question = Never mind. Shall we play together on Saturday? | give
+< can / then go eat rice each-other = All right. And then we'll go and eat. | thumb
 ? lek like do what = What does Lek like doing? > like play football = He likes playing football.
-? tom like football question = Do you like football, Tom? > like = Yes, I do.
-! you like listen song what = What songs do you like listening to? > like song thai = Thai songs. > like song english = English songs.
+? tom run fast question = Do you run fast, Tom? > not fast = No, I don't.
+! saturday sunday you like do what = What do you like doing on Saturday and Sunday? > like look film = I like watching films. > like go swim = I like going swimming.
 ---
 id lesson24
 topic Living here
@@ -137,36 +138,37 @@ partner doctor
 guest nok
 asker nok
 note Arm and leg are kept apart. Hair sounds like I, face like next.
-groups head eye hand | leg tooth better | arm mouth cough | back foot ear | pill times | hair face
+groups head eye hand | leg tooth better | arm mouth cough | back foot ear | pill times after | hair face
 part
 tom: ache head very = I have a bad headache.
-mali: hurt eye = My eye hurts.
-tom: hurt hand = My hand hurts.
+mali: eye red very = Your eyes are very red.
+tom: put hand on head = Put your hand on your head.
 part
-mali: ache tooth very = I have a bad toothache.
-tom: better already = I'm better now.
-mali: hurt leg = My leg hurts.
+mali: eat sweet ache tooth = Sweet things give me a toothache.
+tom: eat medicine already better = I took medicine and I'm better.
+mali: hurt leg right = My right leg hurts.
 part
-tom: cough very = I cough a lot.
+tom: cough three day already = I've been coughing for three days.
 mali: hurt in mouth = It hurts in my mouth.
-tom: hurt arm = My arm hurts.
+tom: hurt arm left = My left arm hurts.
 part
-mali: ache back = My back aches.
-tom: ache ear = I have an earache.
-mali: hurt foot very = My foot hurts a lot.
+mali: sit long-time ache back = Sitting for a long time gives me a backache.
+tom: walk long-time ache foot = Walking for a long time makes my feet ache.
+mali: ache ear because noisy = My ears ache because it's so noisy.
 part
 tom: eat two pill = Take two tablets.
 mali: day per three times = Three times a day.
+tom: rest after eat medicine = Rest after taking the medicine.
 part
-tom: hair colour black = Black hair.
-mali: face red very = Your face is very red.
+mali: hair colour black = Black hair.
+tom: face red because sunshine = Your face is red from the sun.
 dialog At the doctor: you say what hurts and since when, and hear how often to take the pills.
 > be what = What's wrong? | give
 < ache head / then cough very = I have a headache. And I cough a lot. | fan
 > be come how-many day already = How many days have you had it? | give
-< three day already / have fever = Three days. I have a fever. | self
-> eat medicine times per two pill / day per three times = Take two tablets at a time. Three times a day. | give
-< understand already / thanks = I understand. Thank you. | wai
+< three day already / go work can question = Three days. Can I go to work? | give
+> not can / eat medicine times per two pill / day per three times = No. Take two tablets at a time. Three times a day. | give
+< day per three times yes question / thanks = Three times a day, right? Thank you. | wai
 ? tom be what = What's wrong, Tom? > ache head = I have a headache.
-? eat medicine day per how-many times = How many times a day do you take the medicine? > three times = Three times.
+? tom go work can question = Can you go to work, Tom? > not can = No, I can't.
 ! you ache head often question = Do you often have headaches? > not often = Not often. > often = Yes, often.
