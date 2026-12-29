@@ -130,7 +130,7 @@ const WORDS = {
   'call':       { th: 'เรียก', say: 'rîak', en: 'call', look: 'A man with his arm up, calling a taxi' },
   'far':        { th: 'ไกล', say: 'klai', en: 'far', look: 'A long winding road to a marked spot' },
   'fast':       { th: 'เร็ว', say: 'rew', en: 'fast', look: 'A running hare' },
-  'in-front':   { th: 'ข้างหน้า', say: 'khâng-nâa', en: 'in front, ahead', look: 'An arrow from a car to a marked spot before it' },
+  'in-front':   { th: 'ข้างหน้า', say: 'khâng-nâa', en: 'in front, ahead', look: 'The view from behind a steering wheel, a marked spot straight up the road' },
   'long-time':  { th: 'นาน', say: 'naan', en: 'a long time', look: 'The words a long time', tile: 'a long time' },
   'minute':     { th: 'นาที', say: 'naa-thii', en: 'minute', look: 'A clock with a small slice marked' },
   'too':        { th: 'เกินไป', say: 'koen-pai', en: 'too much', look: 'The word too', tile: 'too', forms: { 'ไป': 'pai' } }

@@ -34,12 +34,22 @@ def hear(x):  # it sometimes adds a polite ending or misses a short word, so it 
     return out
 
 # Spellings of the same sound. The ending ค่ะ or คะ is told apart by its melody, not by its spelling.
-SAME = [('\u0E4D\u0E32', '\u0E33'), ('9', 'เก้า'), ('คะ', 'ค่ะ'), ('มั้ย', 'ไหม'), ('ชั้น', 'ฉัน'), ('ธอม', 'ทอม'), ('มลิ', 'มะลิ'), ('มะมะลิ', 'มะลิ'), ('หนี้', 'นี่')]
+SAME = [('\u0E4D\u0E32', '\u0E33'), ('คะ', 'ค่ะ'), ('มั้ย', 'ไหม'), ('ชั้น', 'ฉัน'), ('ธอม', 'ทอม'), ('มลิ', 'มะลิ'), ('มะมะลิ', 'มะลิ'), ('หนี้', 'นี่'), ('น็อค', 'น็อก')]
+# Recognition writes numbers as digits, Thai or ours. They are read out: 11 as สิบเอ็ด, 089 digit by digit.
+DIGIT = ['ศูนย์', 'หนึ่ง', 'สอง', 'สาม', 'สี่', 'ห้า', 'หก', 'เจ็ด', 'แปด', 'เก้า']
+def read_out(m):
+    t = ''.join(str('๐๑๒๓๔๕๖๗๘๙'.index(c)) if c in '๐๑๒๓๔๕๖๗๘๙' else c for c in m[0]); out = ''
+    if t[0] == '0' or len(t) > 4: return ''.join(DIGIT[int(c)] for c in t)
+    for i, c in enumerate(map(int, t)):
+        place = len(t) - 1 - i
+        if c: out += ('เอ็ด' if place == 0 and c == 1 and len(t) > 1 else {1: '', 2: 'ยี่'}.get(c, DIGIT[c]) if place == 1 else DIGIT[c]) + ['', 'สิบ', 'ร้อย', 'พัน'][place]
+    return out
 def plain(s):
-    s = re.sub(r'[\s.,?!]', '', s); s = re.sub(r'([\u0E40-\u0E44]?[\u0E01-\u0E2E][\u0E30-\u0E4E]*)ๆ', r'\1', s)
+    s = re.sub(r'[0-9๐-๙]+', read_out, re.sub(r'[\s.,?!]', '', s)); s = re.sub('หนึ่ง(ร้อย|พัน)', r'\1', s); s = re.sub(r'([\u0E40-\u0E44]?[\u0E01-\u0E2E][\u0E30-\u0E4E]*)ๆ', r'\1', s)
     for a, b in SAME: s = s.replace(a, b)
     return re.sub(r'([\u0E01-\u0E2E][\u0E31-\u0E4E]+)\1', r'\1', s)
 
+once = lambda s: s.replace('ตุ๊กตุ๊ก', 'ตุ๊ก') # the second system hears this word only once
 def pitch(x, sex):
     lo, hi = (65, 320) if sex == 'm' else (110, 480)
     s = parselmouth.Sound(np.concatenate([np.zeros(1600), x, np.zeros(1600)]).astype(float), 16000)
@@ -77,7 +87,7 @@ for l in lines:
     takes, why = [], []
     for path in sorted(glob.glob(f"takes/{l['file']}-[0-9]*.mp3")):
         x, first = samples(path), azure.get(os.path.basename(path)[:-4], ''); second = hear(x); want = plain(th)
-        right = plain(first) == want and any(want in plain(s) for s in second)
+        right = plain(first) == want and any(once(want) in once(plain(s)) for s in second)
         end = ending(x) if sex == 'f' and re.search('ค(ะ|่ะ)$', th) else None
         if end is not None and (end > -1 if th.endswith('ค่ะ') else end < -1.5): right = False; why.append(f'ending goes {end:+.1f}')
         if not right: why.append(f'{first} / {second[0]}'); continue

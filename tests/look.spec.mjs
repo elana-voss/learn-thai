@@ -59,6 +59,15 @@ const THIRD = {
   '3-line': async app => { await go(app, 'Dialog', 4); await quiet(app); await both(app); },
   '3-ask-dialog': async app => { await go(app, 'Dialog', 8); await quiet(app); }
 };
+// The later lessons: new places, numbers, long lines, everything switched on.
+const LATER_ONES = Object.fromEntries([4, 5, 6, 7].flatMap(n => [
+  [`${n}-start`, async () => {}],
+  [`${n}-question`, async app => { await part(app, 'Part 3'); await toTap(app); await quiet(app); }],
+  [`${n}-build`, async app => { await part(app, 'Part 4'); await toBuild(app); await quiet(app); await both(app); }],
+  [`${n}-line`, async app => { await go(app, 'Dialog', 4); await quiet(app); await both(app); }],
+  [`${n}-your-turn`, async app => { await go(app, 'Your turn', 4); await quiet(app); await both(app); }]
+]));
+const lessonOf = name => +/^\d/.exec(name)?.[0] || 1;
 const SAVED = {
   lessons: { 'learn-thai': { v: 9, speaker: 'm', meaning: false, words: {}, lessons: { lesson1: { step: 'end', at: null, done: ['part1', 'part2', 'part3', 'part4', 'part5', 'part6', 'dialog', 'talk'], missed: [] }, lesson2: { step: 'part3', at: null, done: ['review', 'part1', 'part2'], missed: [] } } } },
   'lessons-done': { 'learn-thai': { v: 5, speaker: 'm', meaning: false, words: {}, lessons: { lesson1: { step: 'end', at: null, done: ['part1', 'part2', 'part3', 'part4', 'part5', 'part6', 'dialog', 'talk'], missed: [] } } } }
@@ -75,11 +84,11 @@ const DUE = {
 const wrong2 = async app => app.page.evaluate(() => [...document.querySelectorAll('.pick .tile')].find(x => x.dataset.id !== 'you').click());
 const SIZES = [[320, 568], [360, 640], [390, 700], [1280, 800]];
 
-for (const [name, show] of [...Object.entries(SCREENS), ...Object.entries(SECOND), ...Object.entries(THIRD), ['lessons', null], ['lessons-done', null], ...Object.keys(DUE).map(k => [k, DUE[k].show || null])]) for (const [width, height] of SIZES)
+for (const [name, show] of [...Object.entries(SCREENS), ...Object.entries(SECOND), ...Object.entries(THIRD), ...Object.entries(LATER_ONES), ['lessons', null], ['lessons-done', null], ...Object.keys(DUE).map(k => [k, DUE[k].show || null])]) for (const [width, height] of SIZES)
   test(`${name} at ${width}`, async ({ app }) => {
     const { page } = app;
     await page.setViewportSize({ width, height });
-    await app.open({ speed: 1, lag: 60000, all: !!(SECOND[name] || THIRD[name]), lesson: SECOND[name] ? 2 : THIRD[name] ? 3 : 1, second: name === 'lessons' || DUE[name]?.second, list: !show || !!DUE[name], saved: DUE[name] ? LATER : SAVED[name] });
+    await app.open({ speed: 1, lag: 60000, all: lessonOf(name) > 1, lesson: lessonOf(name), second: name === 'lessons' || DUE[name]?.second, list: !show || !!DUE[name], saved: DUE[name] ? LATER : SAVED[name] });
     await show?.(app);
     if (!show) await expect(page.locator('#go:disabled')).toHaveCount(0);
     await page.evaluate(() => document.fonts.ready);
@@ -115,7 +124,7 @@ test('a very long name never moves anything', async ({ app }) => {
 });
 
 // White spots appeared on a phone in pictures that were drawn again and again while something moved (see DESIGN.md).
-for (const [lesson, step, moves] of [[1, 'Part 1', '.cue[data-is=listen]'], [1, 'Dialog', '.waves'], [1, 'Your turn', '.waves'], [1, 'Part 1', '#guide .run'], [2, 'Dialog', '.waves'], [2, 'Your turn', '.waves'], [3, 'Dialog', '.waves']]) test(`nothing is drawn again while something moves: lesson ${lesson}, ${step}, ${moves}`, async ({ app, browser }) => {
+for (const [lesson, step, moves] of [[1, 'Part 1', '.cue[data-is=listen]'], [1, 'Dialog', '.waves'], [1, 'Your turn', '.waves'], [1, 'Part 1', '#guide .run'], [2, 'Dialog', '.waves'], [2, 'Your turn', '.waves'], [3, 'Dialog', '.waves'], [5, 'Dialog', '.waves'], [6, 'Dialog', '.waves']]) test(`nothing is drawn again while something moves: lesson ${lesson}, ${step}, ${moves}`, async ({ app, browser }) => {
   const { page } = app;
   await app.open({ speed: 1, lag: 1, length: 60000, all: true, lesson });
   await page.click('#begin'); await app.jump(step);

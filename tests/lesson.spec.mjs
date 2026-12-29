@@ -27,17 +27,16 @@ const toTap = page => nextTo(page, '.pick'), toSay = page => nextTo(page, '#guid
 const toBuild = async page => { while (!await page.locator('.slots').count()) await skip(page); };
 // Taps Next whenever it is highlighted.
 const through = async page => { while (!await page.locator('#all').count()) { await page.evaluate(() => document.querySelector('#next.ready')?.click()); await page.waitForTimeout(8); } };
-const PARTS = ['part1', 'part2', 'part3', 'part4', 'part5', 'part6', 'dialog', 'talk'];
 
-for (const lesson of [1, 2, 3]) test(`lesson ${lesson} can be played from start to end`, async ({ app }) => {
+for (const lesson of [1, 2, 3, 4, 5, 6, 7]) test(`lesson ${lesson} can be played from start to end`, async ({ app }) => {
   const { page } = app;
   await app.open({ all: true, lesson, speed: 40 });
   await page.click('#begin');
   await play(app);
   await expect(page.locator('h2')).toContainText('Lesson done');
   const saved = await app.saved(), p = saved.lessons['lesson' + lesson];
-  const words = await page.evaluate(n => LESSONS[n - 1].groups.flat(), lesson);
-  expect(p.done).toEqual(lesson === 1 ? PARTS : ['review', ...PARTS]);
+  const { words, parts } = await page.evaluate(n => ({ words: LESSONS[n - 1].groups.flat(), parts: LESSONS[n - 1].flow.map((x, i) => 'part' + (i + 1)) }), lesson);
+  expect(p.done).toEqual([...(lesson === 1 ? [] : ['review']), ...parts, 'dialog', 'talk']);
   expect(p.missed).toEqual([]);
   expect(Object.keys(saved.words).sort()).toEqual(words.sort());
 });
