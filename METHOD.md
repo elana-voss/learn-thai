@@ -35,7 +35,7 @@ The learner can't carry out or copy actions here, and there is no teacher to wat
 ## What follows for a lesson
 - One continuous flow in small parts of 2-3 new words (see "How many words in a part"): see and hear all of them, point to them in mixed order with one older word (never in the order they were heard), say each, then sentences with them. Then the next part.
 - Not all three actions for one word before the next comes: a word heard a moment ago is recognized without knowing it. Only when several come mixed does the learner have to know them. (Decided with the owner, 27 December 2026. The sources name three new words at a time, but not whether to go word by word.)
-- It ends with a dialog of six lines in turns, made only of known words: heard once, then the learner plays one part and hears the right answer. Classic TPR brings dialogs later; the owner wants this from the first lesson.
+- It ends with a dialog of six lines in turns, made only of known words: heard once, line by line at the learner's own pace, then the learner plays one part and hears the right answer. Classic TPR brings dialogs later; the owner wants this from the first lesson.
 - Everybody repeats everything, whoever says it in real life. The learner is not asked for their sex; they only choose whose part to play in the role play.
 - Never open with something that can't be understood yet, such as a dialog full of new words.
 - At every moment it is clear what to do: listen, point, or speak.
@@ -75,6 +75,15 @@ Agreed with the owner on 27 December 2026. The owner tried them in lesson 1 on 2
 - [ ] Does it wait for the learner, and slow down after mistakes?
 - [ ] Is there nothing in it that uses words not taught yet?
 - [ ] Is it always clear what to do now?
+
+## Thai in our letters
+Decided by the owner on 29 December 2026: a switch beside English, off at first. It shows what is said in our letters, and nothing else uses it. The Thai script is still never shown.
+- `say` in `words.js`, one for each word and each other form. The app puts the sentences together from it, with a comma between two sentences.
+- A long vowel is written twice: a aa, i ii, u uu, e ee, o oo. ae = แ. aw = the long vowel of ชอบ, o = short. oe = เดิน. ue = ยืน, uea = เพื่อน.
+- Consonants: k and kh, t and th, p and ph differ as ก and ข, ต and ท, ป and พ. j = จ.
+- The tone is marked on the first vowel letter: none = mid, à low, â falling, á high, ǎ rising.
+- It is written as people say it, not as it is spelled: dâai, hông-náam.
+- A second AI checks every new word syllable by syllable: consonant, vowel, length, tone. On 29 December 2026: 56 of 57 right, one changed.
 
 ## Where the lessons stand
 All lessons use one template: parts, then the dialog and the role play, each with its questions. From lesson 2 on a review comes first. A lesson file holds only content.

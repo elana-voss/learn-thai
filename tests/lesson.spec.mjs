@@ -1,10 +1,11 @@
 import { expect, skip, test } from './help.mjs';
 
-// Plays by itself: taps every picture asked for and builds every sentence, until the lesson ends.
+// A learner: taps every picture asked for, builds every sentence and goes through the dialogs with Next, until the lesson ends.
 const play = async (app, end = () => app.page.locator('#all').count()) => {
   for (let i = 0; i < 6000 && !await end(); i++) {
     await app.page.evaluate(() => {
       document.querySelector('.who button')?.click();
+      document.querySelector('#next.ready')?.click();
       const last = said.at(-1), grid = document.querySelector('.grid:not(.held)');
       if (!grid || document.querySelector('.pick .tile.right')) return;
       let id;
@@ -24,9 +25,11 @@ const learned = (date = new Date(), missed) => { const d = new Date(date), day =
 const nextTo = async (page, what) => { while (!await page.locator(what).count()) await skip(page); };
 const toTap = page => nextTo(page, '.pick'), toSay = page => nextTo(page, '#guide li');
 const toBuild = async page => { while (!await page.locator('.slots').count()) await skip(page); };
+// Taps Next whenever it is highlighted.
+const through = async page => { while (!await page.locator('#all').count()) { await page.evaluate(() => document.querySelector('#next.ready')?.click()); await page.waitForTimeout(8); } };
 const PARTS = ['part1', 'part2', 'part3', 'part4', 'part5', 'part6', 'dialog', 'talk'];
 
-for (const lesson of [1, 2, 3]) test(`lesson ${lesson} runs by itself from start to end`, async ({ app }) => {
+for (const lesson of [1, 2, 3]) test(`lesson ${lesson} can be played from start to end`, async ({ app }) => {
   const { page } = app;
   await app.open({ all: true, lesson, speed: 40 });
   await page.click('#begin');
@@ -51,7 +54,7 @@ test('the words of a part are all heard, then tapped in mixed order, then all sa
   const { page } = app;
   await app.open({ speed: 10, length: 60 }); await follow(page);
   await page.click('#begin'); await play(app, () => page.locator('h2').count());
-  await expect(page.locator('h2')).toHaveText('Part 1 done');
+  await expect(page.locator('h2')).toHaveText('Next: Part 2');
   const seen = (await page.evaluate(() => window.seen)).map(([x]) => x), th = await page.evaluate(() => LESSONS[0].groups[0].map(id => WORDS[id].th)), [hello, m, f] = th, bars = 'ListenRepeatListen again', again = x => [bars, x, x, 'Done'];
   const tap = seen.indexOf('Tap the picture you hear'), first = seen.indexOf(bars);
   expect(seen.slice(0, tap)).toEqual(['Listen', '!' + hello, '!สวัสดี', '!สวัสดีครับ', '!' + m, '!สวัสดี', '!สวัสดีค่ะ', '!' + f]);
@@ -101,7 +104,7 @@ test('Stop is there only while something runs that it can stop', async ({ app })
 });
 
 test('English: a button below the picture, gone while it would give the answer away', async ({ app }) => {
-  const { page } = app, eye = page.locator('.eye'), text = page.locator('#meaning');
+  const { page } = app, eye = page.locator('[data-for=meaning]'), text = page.locator('#meaning');
   await app.open({ speed: 1, lag: 5, length: 100 });
   await page.click('#begin');
   await expect(text).toHaveText('');
@@ -126,12 +129,11 @@ test('a place kept from before the parts were rebuilt does no harm: the part sta
   await expect(page.locator('#guide')).toHaveText('Listen');
 });
 
-test('a part ends with a screen of its own, then goes on by itself; leaving there continues with the next part', async ({ app }) => {
+test('between two parts a screen says what comes next, then it goes on by itself; leaving there continues with the next part', async ({ app }) => {
   const { page } = app;
   await app.open({ speed: 4 });
   await page.click('#begin'); await toBuild(page); await skip(page); await skip(page);
-  await expect(page.locator('h2')).toHaveText('Part 1 done');
-  await expect(page.locator('.lead')).toContainText('Next: Part 2');
+  await expect(page.locator('.lead')).toHaveText('Next: Part 2');
   expect(await app.step()).toBe('Part 1');
   await expect.poll(app.step).toBe('Part 2');
   await page.click('.stops [aria-label="Part 1"]'); await toBuild(page); await skip(page); await skip(page);
@@ -147,7 +149,8 @@ test('nobody is asked who they are at the start; the part to play is chosen befo
   await page.click('.stops [aria-label="Dialog"]');
   await expect(page.locator('#guide')).toHaveText('Who do you want to play?');
   await page.click('[data-s=f]');
-  await expect(page.locator('h2')).toContainText('Lesson done', { timeout: 20000 });
+  await through(page);
+  await expect(page.locator('h2')).toContainText('Lesson done');
   // Heard once, one question about it, then played, and one question about the learner, which has no right answer to hear.
   const want = await page.evaluate(() => { const l = LESSONS[0], lines = l.scene.flatMap(s => [s.th, s.f.th]), q = l.questions; return [...lines, q.about[0].f.th, q.about[0].f.answer.th, ...lines, q.own[0].f.th]; });
   expect((await page.evaluate(() => said)).slice(-want.length)).toEqual(want);
@@ -212,17 +215,19 @@ test('the lesson waits while the app is hidden', async ({ app }) => {
   await expect(page.locator('#pause')).toHaveText('Play');
 });
 
-for (const [step, forward] of [['Part 1', 5], ['Part 3', 6], ['Dialog', 4], ['Dialog', 6], ['Your turn', 2], ['Your turn', 3]]) test(`leaving "${step}" after ${forward} and coming back continues at the same item`, async ({ app }) => {
+for (const [step, forward] of [['Part 1', 5], ['Part 3', 6], ['Dialog', 3], ['Your turn', 3]]) test(`leaving "${step}" after ${forward} and coming back continues at the same item`, async ({ app }) => {
   const { page } = app;
   await app.open({ speed: 1, lag: 5000 });
   await page.click('#begin'); await app.jump(step);
   for (let i = 0; i < forward; i++) await skip(page);
-  const at = (await app.saved()).lessons.lesson1.at, screen = () => page.locator('#stage .work, #stage .scene').first().innerHTML();
-  const before = await screen();
+  const at = (await app.saved()).lessons.lesson1.at;
   await page.reload();
   await page.click('#go');
   expect((await app.saved()).lessons.lesson1.at).toEqual(at);
-  if (!step.startsWith('Part')) expect(await screen()).toBe(before);
+  if (step.startsWith('Part')) return;
+  // It waits before the line that was last heard, and Next says that one again.
+  await expect(page.locator('#guide')).toHaveText('Tap Next to begin'); expect(await app.said()).toBe(0);
+  await page.click('#next'); await expect.poll(app.said, { timeout: 8000 }).toBe(1);
 });
 
 test('from the first version, the settings and the learned words are kept; the rebuilt lesson starts again', async ({ app }) => {
@@ -373,83 +378,97 @@ test('a sound for every right and wrong answer, never over the Thai', async ({ a
 test('in the dialog the right answer is said after the learner\'s turn', async ({ app }) => {
   const { page } = app;
   await app.open(); await page.click('#begin'); await app.jump('Your turn');
-  await expect(page.locator('h2')).toContainText('Lesson done', { timeout: 20000 });
+  await through(page);
+  await expect(page.locator('h2')).toContainText('Lesson done');
   const want = await page.evaluate(() => [...LESSONS[0].scene.flatMap(s => [s.th, s.m.th]), LESSONS[0].questions.own[0].m.th]);
   expect((await page.evaluate(() => said)).slice(-want.length)).toEqual(want);
 });
 
-test('in the dialog a row shows the pictures of the sentence being said, then those of the answer', async ({ app }) => {
-  const { page } = app, row = page.locator('#row svg'), scene = await (async () => { await app.open({ speed: 1, lag: 5, length: 900 }); return page.evaluate(() => LESSONS[0].scene[0]); })();
-  const shows = parts => page.evaluate(parts => document.querySelector('#row').innerHTML === (e => { e.innerHTML = parts.map(pic).join(''); return e.innerHTML; })(document.createElement('div')), parts);
+const rowShows = (page, parts) => page.evaluate(parts => document.querySelector('#row').innerHTML === (e => { e.innerHTML = parts.map(pic).join(''); return e.innerHTML; })(document.createElement('div')), parts);
+
+test('the dialog is heard line by line: nothing is said without a tap', async ({ app }) => {
+  const { page } = app, guide = page.locator('#guide'), next = page.locator('#next');
+  await app.open({ speed: 1, lag: 5, length: 300 });
+  const { lines, parts } = await page.evaluate(() => ({ lines: LESSONS[0].scene.flatMap(s => [s.th, s.m.th]), parts: LESSONS[0].scene[0].parts })), last = () => page.evaluate(() => said.at(-1));
   await page.click('#begin'); await app.jump('Dialog');
-  await expect(row).toHaveCount(scene.parts.length); expect(await shows(scene.parts)).toBe(true);
-  await app.jump('Your turn');
-  expect(await shows(scene.parts)).toBe(true);
-  const top = () => page.locator('#row').evaluate(e => e.getBoundingClientRect().top), before = await top();
-  await expect(page.locator('#guide .now')).toHaveText('Answer', { timeout: 8000 });
-  expect(await shows(scene.m.parts)).toBe(true); expect(await top()).toBe(before);
+  await expect(guide).toHaveText('Tap Next to begin'); await expect(next).toHaveClass(/ready/); await expect(page.locator('#pause')).toHaveCount(0);
+  await page.waitForTimeout(700); expect(await app.said()).toBe(0);
+  await next.click(); await expect.poll(app.said).toBe(1); expect(await last()).toBe(lines[0]); await expect(guide).toHaveText('Listen'); expect(await rowShows(page, parts)).toBe(true);
+  await expect(guide).toHaveText('Tap Next'); await page.waitForTimeout(700); expect(await app.said()).toBe(1);
+  await page.click('#cue'); await expect.poll(app.said).toBe(2); expect(await last()).toBe(lines[0]); // the same one again
+  await next.click(); await expect.poll(app.said).toBe(3); expect(await last()).toBe(lines[1]); // also while something is being said
+  for (let i = 2; i < 6; i++) { await next.click(); await expect.poll(last).toBe(lines[i]); }
+  await expect(guide).toHaveText('Tap Next');
+  await next.click(); await expect(guide).toHaveText('A question about the dialog');
+  const n = await app.said(); await page.waitForTimeout(700); expect(await app.said()).toBe(n);
 });
 
-test('the dialog runs with a break after each sentence; after Stop it goes sentence by sentence until Play', async ({ app }) => {
-  const { page } = app, guide = page.locator('#guide'), next = page.locator('#next'), pause = page.locator('#pause');
-  await app.open({ speed: 4, lag: 5, length: 120 });
-  const lines = await page.evaluate(() => LESSONS[0].scene.flatMap(s => [s.th, s.m.th])), last = n => page.waitForFunction(x => said.at(-1) === x, lines[n], { timeout: 8000 });
-  await page.click('#begin'); await app.jump('Dialog');
-  await last(0); await expect(guide).toHaveText('Listen'); await expect(next).toBeHidden(); await expect(pause).toHaveText('Stop');
-  await pause.click();
-  await expect(pause).toHaveText('Play'); await expect(next).toBeVisible(); await expect(guide).toHaveText('Tap Next for the next sentence');
-  await next.click(); await last(1); await expect(guide).toHaveText('Tap Next for the next sentence'); // one, then it waits
-  const n = await app.said();
-  await page.waitForTimeout(900); expect(await app.said()).toBe(n);
-  await page.click('#cue'); await expect.poll(app.said).toBe(n + 1); await last(1); await expect(next).toBeVisible(); // the same one again
-  await pause.click(); await last(2); await expect(next).toBeHidden(); await expect(guide).toHaveText('Listen'); // Play goes on with the next one
-  await last(4); await pause.click(); await next.click(); await last(5);
-  await expect(guide).toHaveText('Tap Next to go on');
-  await next.click(); await expect(guide).toHaveText('A question about the dialog');
+test('your turn: Next asks, Next lets you hear the right answer, Next goes on; there is no clock', async ({ app }) => {
+  const { page } = app, guide = page.locator('#guide'), next = page.locator('#next'), last = () => page.evaluate(() => said.at(-1));
+  await app.open({ speed: 1, lag: 5, length: 200 });
+  const all = await page.evaluate(() => LESSONS[0].scene.map(s => ({ th: s.th, parts: s.parts, mine: s.m })));
+  await page.click('#begin'); await app.jump('Your turn');
+  await expect(guide).toHaveText('Tap Next to begin');
+  const top = () => page.locator('#row').evaluate(e => e.getBoundingClientRect().top), before = await top();
+  await next.click(); await expect.poll(last).toBe(all[0].th); expect(await rowShows(page, all[0].parts)).toBe(true);
+  await expect(guide).toHaveText('Answer aloud, then tap Next'); expect(await rowShows(page, all[0].mine.parts)).toBe(true); expect(await top()).toBe(before);
+  const n = await app.said(); await page.waitForTimeout(1500); expect(await app.said()).toBe(n);
+  await page.click('#cue'); await expect.poll(app.said).toBe(n + 1); expect(await last()).toBe(all[0].th);
+  await expect(guide).toHaveText('Answer aloud, then tap Next');
+  await next.click(); await expect.poll(last).toBe(all[0].mine.th); await expect(guide).toHaveText('Tap Next');
+  await next.click(); await expect.poll(last).toBe(all[1].th);
+});
+
+test('a dialog that is left while something is said stays silent and changes nothing on the next screen', async ({ app }) => {
+  const { page } = app;
+  await app.open({ speed: 1, lag: 5, length: 500 });
+  await page.click('#begin'); await app.jump('Your turn');
+  await page.click('#next'); await expect.poll(app.said).toBe(1);
+  await app.jump('Dialog'); await page.waitForTimeout(800);
+  await expect(page.locator('#guide')).toHaveText('Tap Next to begin'); expect(await app.said()).toBe(1);
 });
 
 test('a long row of pictures slides along with the voice, stops when moved by hand, and starts again with each sentence', async ({ app }) => {
   const { page } = app, at = () => page.locator('#row').evaluate(e => [Math.round(e.scrollLeft), e.scrollWidth - e.clientWidth]);
   await app.open({ speed: 1, lag: 5, length: 4000 });
-  await page.evaluate(() => { LESSONS[0].scene[0].parts = [...LESSONS[0].scene[0].parts, ...LESSONS[0].scene[0].parts]; }); // twelve pictures
-  await page.click('#begin'); await app.jump('Dialog');
-  const [start, far] = await at(); expect(start).toBe(0); expect(far).toBeGreaterThan(300);
+  await page.evaluate(() => { LESSONS[0].scene[0].parts = [...LESSONS[0].scene[0].parts, ...LESSONS[0].scene[0].parts]; LESSONS[0].scene[0].th += LESSONS[0].scene[0].th; }); // twelve pictures
+  await page.click('#begin'); await app.jump('Dialog'); await page.click('#next');
+  await expect.poll(async () => (await at())[1]).toBeGreaterThan(300); const far = (await at())[1];
   await expect.poll(async () => (await at())[0], { timeout: 9000 }).toBe(far); // all of them were to be seen
-  await page.click('#pause'); await page.click('#cue');
+  await page.click('#cue');
   await expect.poll(async () => (await at())[0]).toBeLessThan(far / 2);
   await page.locator('#row').dispatchEvent('pointerdown');
   const held = (await at())[0]; await page.waitForTimeout(400); expect((await at())[0]).toBe(held);
-  await page.evaluate(() => { LESSONS[0].scene[0].parts = LESSONS[0].scene[0].parts.slice(0, 3); });
-  await app.jump('Your turn'); expect(await at()).toEqual([0, 0]); // a short one stays where it is
 });
 
 test('questions: the pictures of the answer come only with the answer; a question about oneself has nothing to compare with', async ({ app }) => {
-  const { page } = app, guide = page.locator('#guide'), parts = page.locator('#guide li');
+  const { page } = app, guide = page.locator('#guide'), next = page.locator('#next'), last = () => page.evaluate(() => said.at(-1)), answer = () => expect(guide).toHaveText('Answer aloud, then tap Next');
   await app.open({ speed: 4, lag: 5, length: 300 });
   const q = await page.evaluate(() => ({ about: LESSONS[0].questions.about[0].m, own: LESSONS[0].questions.own[0].m }));
-  const shows = parts => page.evaluate(parts => document.querySelector('#row').innerHTML === (e => { e.innerHTML = parts.map(pic).join(''); return e.innerHTML; })(document.createElement('div')), parts);
-  await page.click('#begin'); await app.jump('Dialog'); for (let i = 0; i < 6; i++) await skip(page);
-  await expect(guide).toHaveText('A question about the dialog'); expect(await shows(q.about.parts)).toBe(true);
-  await expect(page.locator('#guide .now')).toHaveText('Answer'); expect(await shows(q.about.parts)).toBe(true); await expect(parts).toHaveCount(3);
-  await page.waitForFunction(() => document.querySelector('#guide .now')?.textContent === 'Compare'); expect(await shows(q.about.answer.parts)).toBe(true);
-  await page.waitForFunction(() => document.querySelector('#guide').textContent === 'Done'); await expect(page.locator('h2')).toHaveText('Dialog done');
-  await app.jump('Your turn'); for (let i = 0; i < 3; i++) await skip(page);
-  await expect(guide).toHaveText('A question about you');
-  await expect(page.locator('#guide .now')).toHaveText('Answer'); await expect(parts).toHaveCount(2);
-  await page.click('#answer'); await page.waitForFunction(x => said.at(-1) === x, q.own.answer.th); // somebody else's answer as an example
-  await page.waitForFunction(x => said.at(-1) === x, q.own.th); // then the question again
-  await expect(guide).toHaveText('Done'); await expect(page.locator('h2')).toContainText('Lesson done');
-  expect(await page.evaluate(() => said.at(-1))).toBe(q.own.th);
+  await page.click('#begin'); await app.jump('Dialog'); for (let i = 0; i < 7; i++) await skip(page);
+  await expect(guide).toHaveText('A question about the dialog');
+  await next.click(); await answer(); expect(await last()).toBe(q.about.th); expect(await rowShows(page, q.about.parts)).toBe(true); await expect(page.locator('#answer')).toHaveCount(0);
+  await next.click(); await expect.poll(last).toBe(q.about.answer.th); expect(await rowShows(page, q.about.answer.parts)).toBe(true);
+  await expect(guide).toHaveText('Tap Next'); await next.click(); await expect(page.locator('h2')).toHaveText('Next: Your turn');
+  await app.jump('Your turn'); while (await guide.textContent() !== 'A question about you') await skip(page);
+  await next.click(); await answer();
+  await page.click('#answer'); await expect.poll(last).toBe(q.own.answer.th); // somebody else's answer as an example
+  await answer(); expect(await rowShows(page, q.own.parts)).toBe(true);
+  await next.click(); await expect(page.locator('h2')).toContainText('Lesson done');
 });
 
-test('a longer sentence gets a longer pause', async ({ app }) => {
-  const { page } = app;
-  await app.open();
-  const ring = async n => { await app.jump('Your turn'); for (let i = 1; i < n; i++) await skip(page); await page.waitForFunction(() => document.querySelector('#guide li:nth-child(2).run')); return page.evaluate(() => parseInt(document.querySelector('#guide li:nth-child(2)').style.getPropertyValue('--t'))); };
-  await page.click('#begin'); await page.evaluate(() => { window.speed = 1; });
-  const long = await ring(1), short = await ring(3);
-  expect(long).toBeGreaterThan(short + 500);
-  expect(short).toBeGreaterThan(3000);
+test('the Thai in our letters: a switch of its own beside English, put together from the words, and the picture keeps its size', async ({ app }) => {
+  const { page } = app, abc = page.locator('[data-for=letters]'), en = page.locator('[data-for=meaning]'), text = page.locator('#letters');
+  await app.open({ speed: 1, lag: 5, length: 60 });
+  await page.click('#begin');
+  await expect(text).toBeHidden(); await abc.click(); await expect(text).toHaveText('sà-wàt-dii'); await expect(page.locator('#meaning')).toBeHidden();
+  await toTap(page); await app.question(); await expect(abc).toBeHidden(); await expect(text).toHaveText(''); // as with English
+  const id = await app.asked(); await app.tap(id); await expect(text).toHaveText(await page.evaluate(id => WORDS[id].say, id));
+  await app.jump('Dialog'); await page.click('#next'); await en.click();
+  await expect(text).toHaveText('sà-wàt-dii khâ, khun sà-baai-dii mǎi khá');
+  const high = () => page.locator('#pic').evaluate(e => e.getBoundingClientRect().height), h = await high();
+  for (let i = 0; i < 5; i++) { await page.click('#next'); await expect(page.locator('#guide')).toHaveText('Tap Next'); expect(await high()).toBe(h); }
+  expect(await app.saved()).toMatchObject({ letters: true, meaning: true });
 });
 
 test('the first part also asks a word from the lesson before', async ({ app }) => {
@@ -483,8 +502,8 @@ test('every step says what to do', async ({ app }) => {
   await toTap(page); await expect(guide).toHaveText('Tap the picture you hear');
   await toSay(page); await expect(guide).toHaveText('ListenRepeatListen again');
   await toBuild(page); await expect(guide).toHaveText('Tap the pictures in the order you hear');
-  await app.jump('Dialog'); await expect(guide).toHaveText('Listen');
-  await app.jump('Your turn'); await expect(guide).toHaveText('ListenAnswerCompare');
+  await app.jump('Dialog'); await expect(guide).toHaveText('Tap Next to begin');
+  await app.jump('Your turn'); await expect(guide).toHaveText('Tap Next to begin');
 });
 
 test('a lesson that was rebuilt starts again; the learned words stay', async ({ app }) => {

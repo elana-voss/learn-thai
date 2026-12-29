@@ -29,7 +29,7 @@ One line: house (goes to the lesson list), step name, dots.
 - Bold text only. No lines, no icons, nothing else inside.
 - Two backgrounds, and they always mean the same: grey says what to do now, the light colour is progress.
 One line of fixed height under the top bar, on every step. It says what to do now, in a few words.
-- Only while the learner speaks has it three sections: Listen, Repeat, Listen again (Listen, Answer, Compare in the role play). The section fills with the light colour while it lasts and stays filled; the text of what is still to come is a little lighter. "Done": the whole strip is filled.
+- Only while the learner repeats has it three sections: Listen, Repeat, Listen again. The section fills with the light colour while it lasts and stays filled; the text of what is still to come is a little lighter. "Done": the whole strip is filled.
 - Hearing is always called "Listen".
 - A question is announced in grey first ("A question about the dialog", "A question about you"), then come the sections. A question about oneself has only two, Listen and Answer: there is nothing to compare with.
 - What isn't in use at a moment isn't on the screen. When a step changes, everything made for the old step is checked again.
@@ -44,7 +44,8 @@ One line of fixed height under the top bar, on every step. It says what to do no
 
 ## Pictures
 - Edge to edge, square, 3px apart, starting directly under the instruction line.
-- English: the EN button in the control bar, the text below the picture. Outlined is off, filled is on. It is not there while there is nothing to translate, or while the translation would give the answer away.
+- Text below the picture: the Thai in our letters (18px), below it English (20px). Each has a switch in the control bar, EN and abc: outlined is off, filled is on. A line that is off takes no place. Neither is there while there is nothing to show, or while it would give the answer away.
+- In the dialogs both lines keep the place the longest sentence needs, so the scene never changes its size. The scene takes what is left; it needs no drawing of its own for that.
 - In a dialog a row below the scene shows the pictures of the sentence being said, in word order. Always the same size, for any length: five fit, and half of a sixth shows that there is more. A longer row slides along while the sentence is said; the learner can also swipe it. The place is always kept, so nothing jumps. In "Your turn" it shows the answer while the learner answers.
 - Dimmed while Thai plays, full strength when it is time to tap.
 - Word tiles (see `METHOD.md`): the English word in black, 600, on plain light blue `#d3e2f8`, the same for all of them. Not grey: grey is the instruction bar. `tile` in `words.js` holds the word.
@@ -60,7 +61,7 @@ On the owner's phone (Android) small white blocks blinked at the lower edge of t
 6. If dots still appear on a phone, the fallback is to turn the scenes into image files (WebP).
 
 ## Control bar
-Five fixed places: EN, a side action, the voice button, Stop, Next. Each is there only while it can be used. Icon with a label; only EN has a circle.
+Five fixed places: English, Phonetic (the Thai in our letters), the voice button, a side action, and Stop or Next, which are never needed at the same time. Each is there only while it can be used. Icon with a label; only the two switches have a circle.
 
 The voice button is the only round, filled control. It never changes size.
 | State | Icon | Colour |
@@ -73,12 +74,13 @@ The voice button is the only round, filled control. It never changes size.
 One dot each: Review (from lesson 2 on), Part 1, Part 2 and so on, Dialog, Your turn. The same for every lesson. The dialog comes only after its words are known.
 
 ## Behaviour
-- Steps run by themselves. Going back is done with the dots. Stop is there only on screens that move on by themselves. It ends the current sentence; it then says Play, which says it again from the start. In the dialog that is listened to, Stop leads to sentence by sentence: Next says one and waits, the voice button repeats it, Play lets it run on. While a recording runs only its own Stop is there. When a word or sentence is finished, the instruction line says "Done"; a part ends with a screen of its own. Times are in `UX.md`.
-- A right answer moves on. Next is there only when the lesson waits for it: after a mistake and after recording oneself.
+- The parts run by themselves. Going back is done with the dots. Stop is there only on screens that move on by themselves. It ends the current sentence; it then says Play, which says it again from the start. While a recording runs only its own Stop is there. When a word or sentence is finished, the instruction line says "Done"; between two parts a screen says what comes next. Times are in `UX.md`.
+- The dialog, "Your turn" and their questions never run by themselves. There is no Stop; Next is always there and highlighted when it is time for it. The line above the picture says one thing at a time: Tap Next to begin, Listen, Answer aloud then tap Next, Compare, Tap Next. There is no clock for the answer.
+- A right answer moves on. In the parts Next is there only when the lesson waits for it: after a mistake and after recording oneself.
 - A word may come back, but each time in a new task or a new sentence. The same question returns only after a mistake.
 - Every right and every wrong answer has its own short sound. It ends before any Thai starts. Speaking is not judged, so it has none.
 - After the learner's turn to speak, the right sentence is always said.
-- Time to speak is worked out from the recording: twice its length plus 1 second to repeat, plus 3 seconds to answer.
+- Time to speak is worked out from the recording: twice its length plus 1 second. For an answer there is no clock.
 - Recording is optional and never blocks.
 - "Next" is the only word for going on.
 

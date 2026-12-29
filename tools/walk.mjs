@@ -27,6 +27,9 @@ await page.evaluate(() => {
     const what = document.querySelector('.slots') ? 'sentence tiles' : document.querySelector('.pick') ? `${document.querySelectorAll('.pick .tile').length} pictures` : document.querySelector('.big') ? 'one big picture' : document.querySelector('.scene') ? 'scene' : document.querySelector('.who') ? 'choice of person' : '';
     const text = `${g.hidden ? '' : now ? `[${now}]` : g.innerText.replace(/\s+/g, ' ')} / ${what}`;
     if (text !== last) { last = text; log('SEE', text); }
+    // The stand-in learner taps Next 1.5 seconds after it is highlighted.
+    const next = document.querySelector('#next.ready');
+    if (next && !next.dataset.soon) { next.dataset.soon = 1; setTimeout(() => { delete next.dataset.soon; if (next.matches('.ready')) { log('TAP', 'Next'); next.click(); } }, 1500); }
     // The stand-in learner answers 1.5 seconds after a question can be answered.
     const grid = document.querySelector('.grid:not(.held)');
     if (grid && !document.querySelector('.pick .tile.right') && !grid.dataset.soon) {

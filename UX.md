@@ -7,7 +7,7 @@ Read before changing any screen. Nothing goes to the owner before the check at t
 2. **Only what is in use is on the screen.** Everything else competes with it. (Nielsen 8, coherence)
 3. **A change is announced before it happens.** New task, new word, new part: first the picture changes and the instruction can be read in silence, then the sound starts. Never a new screen and a sound at the same moment. (signaling)
 4. **Small pieces with a real break between them.** One word is one piece. Its end and the start of the next must be noticeable. (segmenting)
-5. **The learner sets the pace.** It runs by itself, but waits for answers, and pausing, hearing again and going back with the dots work wherever they make sense. Next is there only when the lesson waits for it (the owner's decision). Nothing advances faster than it can be read and understood. (WCAG 2.2.1, 2.2.2, Nielsen 3)
+5. **The learner sets the pace.** The parts run by themselves, but wait for answers, and Stop, hearing again and the dots work wherever they make sense. The dialog and "Your turn" never run by themselves: each tap on Next says one line (the owner, 29 December 2026: running by themselves was irritating). Nothing advances faster than it can be read and understood. (WCAG 2.2.1, 2.2.2, Nielsen 3)
 6. **Word and picture belong together:** the picture for a word is there while the word is heard. (temporal contiguity)
 7. **Every action gets an immediate answer:** seen and heard. (Nielsen 1)
 8. **The same thing looks, sounds and is called the same everywhere.** (Nielsen 4)
@@ -23,7 +23,7 @@ Starting values. Only trying it out shows whether they are right.
 | Word heard until the task changes | 2 s |
 | End of a word ("Done") until the next word appears | 1.5 s |
 | Right answer until the next screen | 1 s |
-| End of a part | a screen of its own, 4 s |
+| Between two parts | a screen that says what comes next, 4 s |
 
 ## Check before the owner gets it
 0. New drawing or something new that moves? The rules against blinking white dots are in `DESIGN.md`, Pictures.
@@ -43,7 +43,7 @@ Fixed the same day (times: `QUIET`, `SINK`, `REST`, `STOP` in `app.js`), and the
 2. The task changed 0.7 s after a word. Now 2 s.
 3. Words ran into each other. Now the instruction line says "Done", then 1.5 s, then the next word. Scenes are shown still before they start.
 4. Mixed questions followed each other after 0.7 s. Now 1 s with the right answer, then 1.5 s to look at the next.
-5. Parts had no end. Now a screen "Part 1 done, Next: Part 2" for 4 s; it goes on by itself.
+5. Parts had no end. Now a screen "Next: Part 2" for 4 s; it goes on by itself. It doesn't say what has just ended (the owner, 29 December 2026: not needed).
 6. Pause was shown while nothing ran. Now only on screens that move on by themselves.
 7. After a sentence was built, the pictures to choose from stayed. Now they go.
 

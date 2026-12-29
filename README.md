@@ -27,4 +27,4 @@ Tests run in Chrome where the app is built, never on GitHub: failed runs there s
 - `app.js`: lesson steps, the same for every lesson
 - `PLAN.md`: what is left until version 1.0
 - `DESIGN.md`, `style.css`: design rules and look
-- `fonts/`: Sarabun, SIL Open Font License
+- `fonts/`: Sarabun, SIL Open Font License (latin, and latin-ext for the tone marks)

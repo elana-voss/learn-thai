@@ -26,6 +26,13 @@ const Lesson = z.object({
   questions: z.object({ about: z.array(Ask).min(1).max(2), own: z.array(Ask).length(1) }).strict()
 }).strict();
 
+test('every word is also written in our letters, every syllable with at most one tone mark', () => {
+  for (const [id, w] of Object.entries({ ...WORDS, ...NAMES })) for (const say of [w.say, ...Object.values(w.forms || {})]) {
+    assert.match(say, /^[a-zàáâǎèéêěìíîǐòóôǒùúûǔ]+(-[a-zàáâǎèéêěìíîǐòóôǒùúûǔ]+)*$/, id);
+    for (const part of say.split('-')) assert.ok((part.normalize('NFD').match(/[\u0300-\u036f]/g)?.length ?? 0) <= 1, `${id}: ${part}`);
+  }
+});
+
 test('every word is complete and has a picture or a word tile', () => {
   for (const [id, w] of Object.entries(ALL)) {
     assert.match(id, /^[a-z0-9-]+$/);
@@ -57,7 +64,7 @@ for (const l of LESSONS) {
   test(`${l.id}: every line says exactly its words, and only known ones`, () => {
     for (const s of spoken) {
       for (const p of s.parts) assert.ok(knownNow.has(p), `${s.th}: ${p} is not known yet`);
-      const say = new RegExp('^' + s.parts.map(p => `(${[ALL[p].th, ...(ALL[p].forms || [])].join('|')})`).join('') + '$');
+      const say = new RegExp('^' + s.parts.map(p => `(${[ALL[p].th, ...Object.keys(ALL[p].forms || {})].join('|')})`).join('') + '$');
       assert.match(s.th.replaceAll(' ', ''), say, s.parts.join(' '));
     }
   });
