@@ -26,7 +26,7 @@ LESSONS.push({
     [{ who: 'mali', th: 'มีไวไฟฟรีไหมคะ', en: 'Is there free wifi?', parts: ['have', 'wifi', 'free', 'question', 'polite-f'] },
       { who: 'tom', th: 'ขอผ้าเช็ดตัวครับ', en: 'A towel, please.', parts: ['ask-for', 'towel', 'polite-m'] }],
     [{ who: 'mali', th: 'อยากจองโต๊ะคืนนี้ค่ะ', en: "I'd like to book a table for tonight.", parts: ['want-to', 'reserve', 'table', 'tonight', 'polite-f'] },
-      { who: 'tom', th: 'รหัสไวไฟอะไรครับ', en: 'What is the wifi password?', parts: ['password', 'wifi', 'what', 'polite-m'] },
+      { who: 'tom', th: 'ขอรหัสไวไฟหน่อยครับ', en: 'May I have the wifi password?', parts: ['ask-for', 'password', 'wifi', 'softly', 'polite-m'] },
       { who: 'mali', th: 'ใช้ไวไฟได้ไหมคะ', en: 'Can I use the wifi?', parts: ['use', 'wifi', 'can', 'question', 'polite-f'] }],
     [{ who: 'tom', th: 'จ่ายบัตรได้ไหมครับ', en: 'Can I pay by card?', parts: ['pay', 'card', 'can', 'question', 'polite-m'] },
       { who: 'mali', th: 'จ่ายเงินสดค่ะ', en: "I'll pay cash.", parts: ['pay', 'cash', 'polite-f'] },

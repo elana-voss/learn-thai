@@ -551,7 +551,7 @@ test('the Thai in our letters: a switch of its own beside English, put together 
   await toTap(page); await expect(abc).toBeVisible(); await app.question(); // as with English
   const id = await app.asked(); await expect(text).toHaveText(await page.evaluate(id => WORDS[id].say, id));
   await app.jump('Dialog'); await page.click('#next'); await en.click();
-  await expect(text).toHaveText('sà-wàt-dii khâ, khun sà-baai-dii mǎi khá');
+  await expect(text).toHaveText('sà-wàt-dii khâ, khun sà-baai-dii mái khá');
   const high = () => page.locator('#pic').evaluate(e => e.getBoundingClientRect().height), h = await high();
   for (let i = 0; i < 5; i++) { await page.click('#next'); await expect(page.locator('#guide')).toHaveText('Tap Next'); expect(await high()).toBe(h); }
   expect(await app.saved()).toMatchObject({ letters: true, meaning: true });

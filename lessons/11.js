@@ -16,12 +16,11 @@ LESSONS.push({
     ['chicken', 'deep-fried', 'pork'],
     ['stir-fried', 'shrimp', 'fish'],
     ['beef', 'grilled', 'food'],
-    ['we', 'each-other']
+    ['we', 'each-other', 'not-yet']
   ],
   flow: [
     [{ who: 'tom', th: 'หิวไหมครับ', en: 'Are you hungry?', parts: ['hungry', 'question', 'polite-m'] },
-      { who: 'mali', th: 'กินข้าวหรือยังคะ', en: 'Have you eaten yet?', parts: ['eat', 'rice', 'yet', 'polite-f'] },
-      { who: 'tom', th: 'ยังครับ', en: 'Not yet.', parts: ['yet', 'polite-m'] }],
+      { who: 'mali', th: 'กินข้าวหรือยังคะ', en: 'Have you eaten yet?', parts: ['eat', 'rice', 'yet', 'polite-f'] }],
     [{ who: 'mali', th: 'ตอนนี้หิวมากค่ะ', en: "I'm very hungry now.", parts: ['now', 'hungry', 'very', 'polite-f'] },
       { who: 'tom', th: 'อยากกินก๋วยเตี๋ยวครับ', en: "I'd like to eat noodles.", parts: ['want-to', 'eat', 'noodles', 'polite-m'] },
       { who: 'mali', th: 'ก๋วยเตี๋ยวอร่อยไหมคะ', en: 'Are the noodles delicious?', parts: ['noodles', 'delicious', 'question', 'polite-f'] }],
@@ -33,14 +32,15 @@ LESSONS.push({
       { who: 'tom', th: 'ชอบอาหารไทยไหมครับ', en: 'Do you like Thai food?', parts: ['like', 'food', 'thai', 'question', 'polite-m'] },
       { who: 'mali', th: 'คุณกินเนื้อไหมคะ', en: 'Do you eat beef?', parts: ['you', 'eat', 'beef', 'question', 'polite-f'] }],
     [{ who: 'tom', th: 'เราหิวแล้วครับ', en: "We're hungry now.", parts: ['we', 'hungry', 'already', 'polite-m'] },
-      { who: 'mali', th: 'ไปกินข้าวกันค่ะ', en: "Let's go and eat.", parts: ['go', 'eat', 'rice', 'each-other', 'polite-f'] }]
+      { who: 'mali', th: 'ไปกินข้าวกันค่ะ', en: "Let's go and eat.", parts: ['go', 'eat', 'rice', 'each-other', 'polite-f'] },
+      { who: 'tom', th: 'ยังครับ', en: 'Not yet.', parts: ['not-yet', 'polite-m'] }]
   ],
   notAsExtra: ['polite-m', 'polite-f', 'i-m', 'i-f', 'never-mind', 'and-you'],
   // You and Nok are hungry. You agree on what to eat.
   scene: [
     { th: 'กินข้าวหรือยังคะ', en: 'Have you eaten yet?', parts: ['eat', 'rice', 'yet', 'polite-f'], pose: 'give',
-      m: { th: 'ยังครับ หิวมากครับ', en: "Not yet. I'm very hungry.", parts: ['yet', 'polite-m', 'hungry', 'very', 'polite-m'], pose: 'self' },
-      f: { th: 'ยังค่ะ หิวมากค่ะ', en: "Not yet. I'm very hungry.", parts: ['yet', 'polite-f', 'hungry', 'very', 'polite-f'], pose: 'self' } },
+      m: { th: 'ยังครับ หิวมากครับ', en: "Not yet. I'm very hungry.", parts: ['not-yet', 'polite-m', 'hungry', 'very', 'polite-m'], pose: 'self' },
+      f: { th: 'ยังค่ะ หิวมากค่ะ', en: "Not yet. I'm very hungry.", parts: ['not-yet', 'polite-f', 'hungry', 'very', 'polite-f'], pose: 'self' } },
     { th: 'อยากกินอะไรคะ', en: 'What would you like to eat?', parts: ['want-to', 'eat', 'what', 'polite-f'], pose: 'give',
       m: { th: 'อยากกินก๋วยเตี๋ยวครับ แล้วคุณล่ะครับ', en: "I'd like noodles. And you?", parts: ['want-to', 'eat', 'noodles', 'polite-m', 'and-you', 'polite-m'], pose: 'give' },
       f: { th: 'อยากกินก๋วยเตี๋ยวค่ะ แล้วคุณล่ะคะ', en: "I'd like noodles. And you?", parts: ['want-to', 'eat', 'noodles', 'polite-f', 'and-you', 'polite-f'], pose: 'give' } },
@@ -50,8 +50,8 @@ LESSONS.push({
   ],
   questions: {
     about: [
-      { m: { who: 'lek', th: 'ทอมกินข้าวหรือยังครับ', en: 'Have you eaten yet, Tom?', parts: ['tom', 'eat', 'rice', 'yet', 'polite-m'], pose: 'give', answer: { th: 'ยังครับ', en: 'Not yet.', parts: ['yet', 'polite-m'] } },
-        f: { who: 'lek', th: 'มะลิกินข้าวหรือยังครับ', en: 'Have you eaten yet, Mali?', parts: ['mali', 'eat', 'rice', 'yet', 'polite-m'], pose: 'give', answer: { th: 'ยังค่ะ', en: 'Not yet.', parts: ['yet', 'polite-f'] } } },
+      { m: { who: 'lek', th: 'ทอมกินข้าวหรือยังครับ', en: 'Have you eaten yet, Tom?', parts: ['tom', 'eat', 'rice', 'yet', 'polite-m'], pose: 'give', answer: { th: 'ยังครับ', en: 'Not yet.', parts: ['not-yet', 'polite-m'] } },
+        f: { who: 'lek', th: 'มะลิกินข้าวหรือยังครับ', en: 'Have you eaten yet, Mali?', parts: ['mali', 'eat', 'rice', 'yet', 'polite-m'], pose: 'give', answer: { th: 'ยังค่ะ', en: 'Not yet.', parts: ['not-yet', 'polite-f'] } } },
       { m: { who: 'lek', th: 'นกอยากกินอะไรครับ', en: 'What does Nok want to eat?', parts: ['nok', 'want-to', 'eat', 'what', 'polite-m'], pose: 'give', answer: { th: 'ข้าวผัดกุ้งครับ', en: 'Shrimp fried rice.', parts: ['rice', 'stir-fried', 'shrimp', 'polite-m'] } },
         f: { who: 'lek', th: 'นกอยากกินอะไรครับ', en: 'What does Nok want to eat?', parts: ['nok', 'want-to', 'eat', 'what', 'polite-m'], pose: 'give', answer: { th: 'ข้าวผัดกุ้งค่ะ', en: 'Shrimp fried rice.', parts: ['rice', 'stir-fried', 'shrimp', 'polite-f'] } } }
     ],

@@ -31,7 +31,8 @@ LESSONS.push({
       { who: 'mali', th: 'หลงทางแล้วค่ะ', en: "I'm lost.", parts: ['lost', 'already', 'polite-f'] }],
     [{ who: 'tom', th: 'โรงแรมอยู่ในซอยครับ', en: 'The hotel is in the side street.', parts: ['hotel', 'be-at', 'in', 'soi', 'polite-m'] },
       { who: 'mali', th: 'วัดอยู่ข้างๆ โรงแรมค่ะ', en: 'The temple is next to the hotel.', parts: ['temple', 'be-at', 'next-to', 'hotel', 'polite-f'] },
-      { who: 'tom', th: 'ช่วยหน่อยครับ', en: 'Please help me.', parts: ['help', 'softly', 'polite-m'] }],
+      { who: 'tom', th: 'ช่วยหน่อยครับ', en: 'Please help me.', parts: ['help', 'softly', 'polite-m'] },
+      { who: 'mali', th: 'ช่วยด้วยค่ะ', en: 'Help!', parts: ['help', 'polite-f'] }],
     [{ who: 'tom', th: 'กลับโรงแรมครับ', en: "I'm going back to the hotel.", parts: ['go-back', 'hotel', 'polite-m'] },
       { who: 'mali', th: 'กลับบ้านยังไงคะ', en: 'How do I get home?', parts: ['go-back', 'home', 'how', 'polite-f'] }]
   ],

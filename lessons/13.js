@@ -22,7 +22,7 @@ LESSONS.push({
     [{ who: 'tom', th: 'ร้านอาหารอยู่ที่ไหนครับ', en: 'Where is the restaurant?', parts: ['restaurant', 'be-at', 'where', 'polite-m'] },
       { who: 'mali', th: 'ขอเมนูค่ะ', en: 'May I have the menu?', parts: ['ask-for', 'menu', 'polite-f'] },
       { who: 'tom', th: 'สั่งแล้วครับ', en: "I've ordered.", parts: ['order', 'already', 'polite-m'] }],
-    [{ who: 'mali', th: 'ชาเย็นหวานมากค่ะ', en: 'The iced tea is very sweet.', parts: ['tea', 'cold', 'sweet', 'very', 'polite-f'] },
+    [{ who: 'mali', th: 'ชาเย็นหวานมากค่ะ', en: 'The Thai iced tea is very sweet.', parts: ['tea', 'cold', 'sweet', 'very', 'polite-f'] },
       { who: 'tom', th: 'ขอน้ำแข็งนิดหน่อยครับ', en: 'A little ice, please.', parts: ['ask-for', 'ice', 'a-little', 'polite-m'] }],
     [{ who: 'mali', th: 'เอาเบียร์สองขวดค่ะ', en: 'Two bottles of beer, please.', parts: ['take', 'beer', 'two', 'bottle', 'polite-f'] },
       { who: 'tom', th: 'ขออีกหนึ่งจานครับ', en: 'One more plate, please.', parts: ['ask-for', 'more', 'one', 'plate', 'polite-m'] }],

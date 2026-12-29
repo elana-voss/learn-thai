@@ -79,7 +79,7 @@ Agreed with the owner on 27 December 2026. The owner tried them in lesson 1 on 2
 ## Thai in our letters
 Decided by the owner on 29 December 2026: a switch beside English, off at first. It shows what is said in our letters, and nothing else uses it. The Thai script is still never shown.
 - `say` in `words.js`, one for each word and each other form. The app puts the sentences together from it, with a comma between two sentences.
-- A long vowel is written twice: a aa, i ii, u uu, e ee, o oo. ae = แ. aw = the long vowel of ชอบ, o = short. oe = เดิน. ue = ยืน, uea = เพื่อน.
+- A long vowel is written twice: a aa, i ii, u uu, e ee, o oo. ae = แ. aw = the long vowel of ชอบ, o = short. oe = เดิน. ue = ยืน, uea = เพื่อน. oi = อย, long or short.
 - Consonants: k and kh, t and th, p and ph differ as ก and ข, ต and ท, ป and พ. j = จ.
 - The tone is marked on the first vowel letter: none = mid, à low, â falling, á high, ǎ rising.
 - It is written as people say it, not as it is spelled: dâai, hông-náam.

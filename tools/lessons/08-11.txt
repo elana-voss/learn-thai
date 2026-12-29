@@ -28,10 +28,10 @@ mali: take that-one = I'll take that one.
 tom: hat beautiful very = The hat is very beautiful.
 mali: language thai call:2 what = What is it called in Thai?
 dialog At the market you look for a shirt. In the end you buy a hat.
-> want-to buy what = What would you like to buy? | give
-< want-to buy shirt / have colour white question = A shirt. Do you have it in white? | self
+> look-for what = What are you looking for? | give
+< want-to buy shirt / have colour white question = I'd like to buy a shirt. Do you have it in white? | self
 > have / this-one two hundred baht = Yes. This one is two hundred baht. | giveOut
-< small too / that how-much = It is too small. How much is that? | give
+< small too / hat how-much = It is too small. How much is the hat? | give
 > that-one hundred baht = That one is a hundred baht. | giveOut
 < beautiful very / take hat = It is very beautiful. I'll take the hat. | thumb
 ? shirt how-much = How much is the shirt? > two hundred baht = Two hundred baht.
@@ -110,6 +110,7 @@ part
 tom: hotel be-at in soi = The hotel is in the side street.
 mali: temple be-at next-to hotel = The temple is next to the hotel.
 tom: help softly = Please help me.
+mali: help:2 = Help!
 part
 tom: go-back hotel = I'm going back to the hotel.
 mali: go-back home how = How do I get home?
@@ -134,11 +135,10 @@ partner nok
 guest lek
 asker lek
 note The three ways of cooking are kept apart.
-groups hungry rice yet | now noodles delicious | chicken deep-fried pork | stir-fried shrimp fish | beef grilled food | we each-other
+groups hungry rice yet | now noodles delicious | chicken deep-fried pork | stir-fried shrimp fish | beef grilled food | we each-other not-yet
 part
 tom: hungry question = Are you hungry?
 mali: eat rice yet = Have you eaten yet?
-tom: yet:2 = Not yet.
 part
 mali: now hungry very = I'm very hungry now.
 tom: want-to eat noodles = I'd like to eat noodles.
@@ -156,13 +156,14 @@ mali: you eat beef question = Do you eat beef?
 part
 tom: we hungry already = We're hungry now.
 mali: go eat rice each-other = Let's go and eat.
+tom: not-yet = Not yet.
 dialog You and Nok are hungry. You agree on what to eat.
 > eat rice yet = Have you eaten yet? | give
-< yet:2 / hungry very = Not yet. I'm very hungry. | self
+< not-yet / hungry very = Not yet. I'm very hungry. | self
 > want-to eat what = What would you like to eat? | give
 < want-to eat noodles / and-you = I'd like noodles. And you? | give
 > want-to eat rice stir-fried shrimp = I'd like shrimp fried rice. | self
 < go eat each-other = Let's go and eat. | thumb
-? tom eat rice yet = Have you eaten yet, Tom? > yet:2 = Not yet.
+? tom eat rice yet = Have you eaten yet, Tom? > not-yet = Not yet.
 ? nok want-to eat what = What does Nok want to eat? > rice stir-fried shrimp = Shrimp fried rice.
 ! you like eat food thai what = What Thai food do you like? > like eat chicken grilled = I like grilled chicken. > like eat noodles = I like noodles.

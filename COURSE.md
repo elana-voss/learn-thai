@@ -306,10 +306,10 @@ Confusable: this-one that-one that; buy shirt; (this-one: this 1); (colour: four
 - this language thai call:2 what | What is this called in Thai?
 Dialog: At the market you look for a shirt. In the end you buy a hat.
 With: a seller, a woman
-> want-to buy what | What would you like to buy?
-< want-to buy shirt have colour white question | A shirt. Do you have it in white?
+> look-for what | What are you looking for?
+< want-to buy shirt have colour white question | I'd like to buy a shirt. Do you have it in white?
 > have this-one two hundred baht | Yes. This one is two hundred baht.
-< small too that how-much | It is too small. How much is that?
+< small too hat how-much | It is too small. How much is the hat?
 > that-one hundred baht | That one is a hundred baht.
 < beautiful very take hat | It is beautiful. I'll take the hat.
 ? shirt how-much | How much is the shirt? > two hundred baht
@@ -396,14 +396,14 @@ Note: Directions belong together here.
 Topic: Food
 Can do: say what you like to eat, answer "have you eaten yet?"
 Main: hungry หิว hungry, rice ข้าว rice, noodles ก๋วยเตี๋ยว noodles, chicken ไก่ chicken, pork หมู pork, fish ปลา fish, shrimp กุ้ง shrimp, beef เนื้อ beef, stir-fried ผัด stir-fried, deep-fried ทอด deep-fried, grilled ย่าง grilled, delicious อร่อย delicious
-Borrowed: we เรา we, now ตอนนี้ now, yet หรือยัง/ยัง yet? / not yet, food อาหาร food, each-other กัน each other; let's, after an action
+Borrowed: we เรา we, now ตอนนี้ now, yet หรือยัง yet?, not-yet ยัง not yet, food อาหาร food, each-other กัน each other; let's, after an action
 Patterns: X yet; food + way of cooking; go X each-other
-Tiles: we=we; now=now; yet=yet?; each-other=let's
+Tiles: we=we; now=now; yet=yet?; not-yet=not yet; each-other=let's
 Confusable: stir-fried deep-fried grilled; (rice: white 8); (chicken: far 7, near 10)
 - hungry question | Are you hungry?
 - hungry already | I'm hungry now.
 - eat rice yet | Have you eaten yet?
-- yet:2 | Not yet.
+- not-yet | Not yet.
 - eat already | I've already eaten.
 - now hungry very | I'm very hungry now.
 - want-to eat noodles | I'd like to eat noodles.
@@ -422,19 +422,19 @@ Confusable: stir-fried deep-fried grilled; (rice: white 8); (chicken: far 7, nea
 Dialog: You and Nok are hungry. You agree on what to eat.
 With: nok, a woman
 > eat rice yet | Have you eaten yet?
-< yet:2 hungry very | Not yet. I'm very hungry.
+< not-yet hungry very | Not yet. I'm very hungry.
 > want-to eat what | What would you like to eat?
 < want-to eat noodles and-you | I'd like noodles. And you?
 > want-to eat rice stir-fried shrimp | I'd like shrimp fried rice.
 < go eat each-other | Let's go and eat.
-? tom eat rice yet | Has Tom eaten yet? > yet:2
+? tom eat rice yet | Has Tom eaten yet? > not-yet
 ? nok want-to eat what | What does Nok want to eat? > rice stir-fried shrimp
 ! you like eat food thai what | What Thai food do you like?
 
 ## 12. Not too spicy
 Topic: Food
 Can do: say how you want your food, warn about an allergy
-Main: sweet หวาน sweet, salty เค็ม salty, sour เปรี้ยว sour, chilli พริก chilli, sugar น้ำตาล sugar, egg ไข่ egg, vegetable ผัก vegetable, fruit ผลไม้ fruit, banana กล้วย banana, full อิ่ม full, allergic แพ้ allergic, peanut ถั่วลิสง peanut, put-in ใส่ put in, less น้อย little, not much, kilo กิโล kilo
+Main: sweet หวาน sweet, salty เค็ม salty, sour เปรี้ยว sour, chilli พริก chilli, sugar น้ำตาล sugar, egg ไข่ egg, vegetable ผัก vegetable, fruit ผลไม้ fruit, banana กล้วย banana, full อิ่ม full, allergic แพ้ allergic, peanut ถั่วลิสง peanut, put-in ใส่ put in, less น้อย little, not much, kilo กิโล/กิโลละ kilo
 Borrowed: morning ตอนเช้า in the morning
 Patterns: not put-in X; X less; allergic X
 Tiles: less=not much
@@ -457,13 +457,13 @@ Confusable: sweet sour salty; (egg: chicken 11); (less: a-little 2, softly 4); (
 - banana sweet very | The banana is very sweet.
 - morning eat what | What do you eat in the morning?
 - morning drink coffee | In the morning I drink coffee.
-- this-one kilo how-much | How much is a kilo of this?
+- this-one kilo:2 how-much | How much is a kilo of this?
 Dialog: You order noodles, not too spicy and without peanuts.
 With: a cook, a woman
 > take what | What would you like?
 < take noodles chicken spicy less | Chicken noodles, not too spicy.
 > put-in egg question | Would you like egg in it?
-< put-in but i-m allergic peanut | Yes. But I'm allergic to peanuts.
+< put-in but not put-in peanut i-m allergic | Yes. But no peanuts, please. I'm allergic.
 > delicious question | Is it good?
 < delicious very full already | Very good. I'm full.
 ? tom allergic what | What is Tom allergic to? > allergic peanut
@@ -473,7 +473,7 @@ With: a cook, a woman
 ## 13. At the restaurant
 Topic: Ordering
 Can do: order a whole meal, get it to take away, and pay
-Main: restaurant ร้านอาหาร restaurant, menu เมนู menu, order สั่ง order, recommend แนะนำ recommend, tea ชา tea, beer เบียร์ beer, hot ร้อน hot, cold เย็น cold, ice น้ำแข็ง ice, plate จาน plate, bill เช็คบิล the bill, please, vegetarian มังสวิรัติ/เจ vegetarian (the second form at food stalls, stricter: no egg either), takeaway ห่อกลับบ้าน wrap it to take home, run-out หมด sold out
+Main: restaurant ร้านอาหาร restaurant, menu เมนู menu, order สั่ง order, recommend แนะนำ recommend, tea ชา tea, beer เบียร์ beer, hot ร้อน hot, cold เย็น cold, ice น้ำแข็ง ice, plate จาน plate, bill เช็คบิล the bill, please, vegetarian มังสวิรัติ vegetarian, takeaway ห่อกลับบ้าน wrap it to take home, run-out หมด sold out
 Borrowed: wait รอ wait, enough พอ enough, more อีก another, more
 Patterns: ask-for X number unit; have what X question; X run-out already
 Tiles: recommend=recommend; enough=enough; more=one more
@@ -482,7 +482,7 @@ Confusable: hot cold; (tea: slowly 2); (enough: fit 9)
 - have what recommend question | What do you recommend?
 - order already | I've ordered.
 - coffee hot one glass | One hot coffee.
-- tea cold sweet very | The iced tea is very sweet.
+- tea cold sweet very | The Thai iced tea is very sweet.
 - ask-for ice a-little | A little ice, please.
 - take beer two bottle | Two bottles of beer, please.
 - take beer more one bottle | One more bottle of beer, please.
@@ -496,7 +496,6 @@ Confusable: hot cold; (tea: slowly 2); (enough: fit 9)
 - take rice stir-fried chicken two plate | Two plates of chicken fried rice.
 - takeaway can question | Can you wrap it to take home?
 - fish run-out already | The fish has run out.
-- food vegetarian:2 have question | Do you have strict vegetarian food?
 Dialog: You have been waiting a long time for your food. The fish has run out.
 With: a waiter, a man
 > order yet | Have you ordered yet?
@@ -532,7 +531,7 @@ Confusable: night tonight; free vacant; (change: exchange 9)
 - pay card can question | Can I pay by card?
 - not have cash | I don't have any cash.
 - use card can question | Can I use a card?
-- password wifi what | What is the wifi password?
+- ask-for password wifi softly | May I have the wifi password?
 - cash-machine be-at where | Where is the cash machine?
 Dialog: You booked a room, but the hotel can't find your name. There is still one free.
 With: a receptionist, a woman
@@ -578,7 +577,7 @@ With: a ticket seller, a woman
 < go chiang-mai ticket two sheet how-much | To Chiang Mai. How much are two tickets?
 > sorry train leave already | Sorry, the train has already left.
 < have train more question leave how-many oclock | Is there another train? What time does it leave?
-> have leave two evening-hour eight hundred baht | Yes. It leaves at eight in the evening. Eight hundred baht.
+> have leave two evening-hour two sheet eight hundred baht | Yes. It leaves at eight in the evening. Two tickets are eight hundred baht.
 < take two sheet thanks | Two, please. Thank you.
 ? tom go where:2 | Where is Tom going? > go chiang-mai
 ? tom take ticket how-many sheet | How many tickets does Tom take? > two sheet
@@ -602,7 +601,7 @@ Confusable: hurt ache; need stomach; (fever: egg 12); (phone-call: call 7, phone
 - want-to buy medicine | I'd like to buy medicine.
 - passport gone | My passport is gone.
 - need phone-call call police | I have to call the police.
-- i-m not know | I don't know.
+- not know | I don't know.
 - ache stomach very | I have a bad stomach ache.
 - have fever question | Do you have a fever?
 - stomach broken | I have diarrhoea.
@@ -748,7 +747,7 @@ Note: Months are calendar pages with the English name, three to a part. Date is 
 ## 32. Looking back, saying goodbye
 Can do: talk about photos of your trip, say what you have done, say goodbye
 Words: ever เคย have ever, just เพิ่ง just now, soon เร็วๆนี้ soon, plan แผน plan, ready พร้อม ready, visit ไปเยี่ยม visit a person, dog หมา dog, cat แมว cat, elephant ช้าง elephant, bird นก bird, monkey ลิง monkey, smile ยิ้ม smile, everyone ทุกคน everyone, good-luck โชคดี good luck, miss-someone คิดถึง miss someone, photo รูป photo
-Patterns: ever X question; just X; yet:2 not X; miss-someone you; see photo
+Patterns: ever X question; just X; not-yet not X; miss-someone you; see photo
 Tiles: ever=ever; just=just; soon=soon; plan=plan; ready=ready; good-luck=good luck
 Confusable: just soon; (dog: come 3)
 Dialog: Your last day. You look at your photos with Nok and Lek and say goodbye.

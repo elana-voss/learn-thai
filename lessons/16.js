@@ -27,7 +27,7 @@ LESSONS.push({
     [{ who: 'tom', th: 'ต้องไปโรงพยาบาลครับ', en: 'I have to go to hospital.', parts: ['need', 'go', 'hospital', 'polite-m'] },
       { who: 'mali', th: 'เจ็บตรงนี้ค่ะ', en: 'It hurts here.', parts: ['hurt', 'here', 'polite-f'] }],
     [{ who: 'tom', th: 'แถวนี้มีร้านขายยาไหมครับ', en: 'Is there a pharmacy near here?', parts: ['around-here', 'have', 'pharmacy', 'question', 'polite-m'] },
-      { who: 'mali', th: 'ฉันไม่รู้ค่ะ', en: "I don't know.", parts: ['i-f', 'not', 'know', 'polite-f'] }],
+      { who: 'mali', th: 'ไม่รู้ค่ะ', en: "I don't know.", parts: ['not', 'know', 'polite-f'] }],
     [{ who: 'tom', th: 'พาสปอร์ตหายครับ', en: 'My passport is gone.', parts: ['passport', 'gone', 'polite-m'] }],
     [{ who: 'mali', th: 'ต้องโทรเรียกตำรวจค่ะ', en: 'I have to call the police.', parts: ['need', 'phone-call', 'call', 'police', 'polite-f'] },
       { who: 'tom', th: 'สถานีตำรวจอยู่ที่ไหนครับ', en: 'Where is the police station?', parts: ['station', 'police', 'be-at', 'where', 'polite-m'] }]

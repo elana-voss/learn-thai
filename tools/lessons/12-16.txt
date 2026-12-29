@@ -14,7 +14,7 @@ tom: not put-in chilli = No chilli, please.
 mali: put-in egg question = Would you like egg in it?
 part
 tom: banana sweet very = The banana is very sweet.
-mali: this-one kilo how-much = How much is a kilo of this?
+mali: this-one kilo:2 how-much = How much is a kilo of this?
 part
 tom: spicy less = Not too spicy, please.
 mali: stir-fried vegetable not spicy = Stir-fried vegetables, not spicy.
@@ -32,7 +32,7 @@ dialog You order noodles, not too spicy. You are allergic to peanuts.
 > take what = What would you like? | give
 < take noodles chicken / spicy less = Chicken noodles, please. Not too spicy. | self
 > put-in egg question = Would you like egg in it? | give
-< put-in / but i-m allergic peanut = Yes. But I'm allergic to peanuts. | fan
+< put-in / but not put-in peanut / i-m allergic = Yes. But no peanuts, please. I'm allergic. | fan
 > delicious question = Is it good? | thumb
 < delicious very / full already = Very good. I'm full. | heart
 ? tom allergic what = What are you allergic to, Tom? > allergic peanut = Peanuts.
@@ -55,7 +55,7 @@ tom: restaurant be-at where = Where is the restaurant?
 mali: ask-for menu = May I have the menu?
 tom: order already = I've ordered.
 part
-mali: tea cold sweet very = The iced tea is very sweet.
+mali: tea cold sweet very = The Thai iced tea is very sweet.
 tom: ask-for ice a-little = A little ice, please.
 part
 mali: take beer two bottle = Two bottles of beer, please.
@@ -104,7 +104,7 @@ mali: have wifi free question = Is there free wifi?
 tom: ask-for towel = A towel, please.
 part
 mali: want-to reserve table tonight = I'd like to book a table for tonight.
-tom: password wifi what = What is the wifi password?
+tom: ask-for password wifi softly = May I have the wifi password?
 mali: use wifi can question = Can I use the wifi?
 part
 tom: pay card can question = Can I pay by card?
@@ -161,7 +161,7 @@ dialog You want two train tickets to Chiang Mai. The train has already left, but
 < go chiang-mai / ticket two sheet how-much = To Chiang Mai. How much are two tickets? | give
 > sorry / train leave already = Sorry. The train has already left. | wai
 < have train more question / leave how-many oclock = Is there another train? What time does it leave? | fan
-> have / leave two evening-hour / eight hundred baht = Yes. It leaves at eight in the evening. Eight hundred baht. | give
+> have / leave two evening-hour / two sheet eight hundred baht = Yes. It leaves at eight in the evening. Two tickets are eight hundred baht. | give
 < take two sheet / thanks = Two, please. Thank you. | wai
 ? tom go where:2 = Where are you going, Tom? > go chiang-mai = To Chiang Mai.
 ? tom take ticket how-many sheet = How many tickets are you buying, Tom? > two sheet = Two.
@@ -190,7 +190,7 @@ tom: need go hospital = I have to go to hospital.
 mali: hurt here = It hurts here.
 part
 tom: around-here have pharmacy question = Is there a pharmacy near here?
-mali: i-m not know = I don't know.
+mali: not know = I don't know.
 part
 tom: passport gone = My passport is gone.
 part

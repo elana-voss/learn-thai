@@ -515,7 +515,9 @@ function part(n, at) {
       if (tries > 50 || own.join() !== set.join() && all[0][1] !== set.at(-1)) return all;
     }
   }
-  const list = at?.list || fresh();
+  // A place kept from before this part was changed doesn't fit any more: then it starts again.
+  const fits = at?.list?.every(([kind, x]) => kind === 'build' ? sentences[x] : kind === 'tap' || set.includes(x)) && set.every(id => at.list.some(([, x]) => x === id));
+  const list = fits ? at.list : fresh();
   // Up to four pictures to choose from, those of this part first.
   const pool = [...new Set([...known, ...list.filter(x => x[0] === 'tap').map(x => x[1])])];
   const few = id => shuffle([id, ...shuffle(pool.filter(x => x !== id)).sort((a, b) => set.includes(b) - set.includes(a)).slice(0, 3)]);
@@ -571,7 +573,7 @@ function part(n, at) {
       if (await turns(s, done)) next();
     } });
   }
-  show(Math.min(at?.i || 0, list.length - 1));
+  show(fits ? Math.min(at.i || 0, list.length - 1) : 0);
 }
 
 /* Hear one, tap its picture. Reports true, false, or null when skipped.
