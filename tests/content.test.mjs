@@ -11,7 +11,7 @@ const { PICS, PLACES, MELODY, ARMS, THINGS, PEOPLE } = new Function(art + '\nret
 const thai = z.string().regex(/^[\u0E00-\u0E7F ]+$/);
 const line = { th: thai, en: z.string().min(1), parts: z.array(z.string()).min(1) };
 const Spoken = z.object({ ...line, who: z.string() }).passthrough();
-const Thing = z.tuple([z.string(), z.number(), z.number()]), Who = z.object({ who: z.string() }).strict();
+const Thing = z.tuple([z.string(), z.number(), z.number()]).rest(z.number()), Who = z.object({ who: z.string() }).strict();
 const Asked = z.object({ ...line, who: z.string(), pose: z.string().optional(), answer: z.object(line).strict() }).strict(), Ask = z.object({ show: z.string().optional(), m: Asked, f: Asked }).strict();
 const Lesson = z.object({
   id: z.string().regex(/^lesson\d+$/), topic: z.enum(COURSE), title: z.string().min(1).max(60), place: z.string(), left: z.string(), right: z.string(), guest: z.string(), partner: z.string(),

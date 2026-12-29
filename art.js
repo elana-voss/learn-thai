@@ -4,7 +4,8 @@ const PEOPLE = {
   tom: { skin: '#f3c39a', shade: '#dfa577', hair: '#8a4b25', shirt: '#2b4aa0', fold: '#1f3780' },
   nok: { skin: '#dc9c68', shade: '#c17f4c', hair: '#1c1a2b', shirt: '#d81e2c', fold: '#ae1420' },
   lek: { skin: '#c98652', shade: '#ab6b3c', hair: '#1c1a2b', shirt: '#157a6e', fold: '#0e5c53' },
-  mali: { skin: '#e8b083', shade: '#cf9264', hair: '#5a2f1c', shirt: '#8557b0', fold: '#694190' }
+  mali: { skin: '#e8b083', shade: '#cf9264', hair: '#5a2f1c', shirt: '#8557b0', fold: '#694190' },
+  driver: { skin: '#b9744a', shade: '#9c5e39', hair: '#1c1a2b', shirt: '#ff8a1c', fold: '#d96f0c' }
 };
 const ARMS = { // left elbow, left hand, right elbow, right hand (as seen by the viewer)
   rest:    [-50, 62, -42, 112, 50, 62, 42, 112],
@@ -46,6 +47,7 @@ function person(who, { x = 0, y = 0, s = 1, pose = 'rest', mouth = 'smile', flip
     : longHair || who === 'mali'
       ? `<path d="M-33-42C-38-90 38-90 33-42C30-62 18-70 4-72C-6-62-24-60-33-42Z" fill="${p.hair}"/>`
       : `<path d="M-33-50C-36-94 36-94 33-50L27-62L16-58L6-66L-6-58L-18-65L-27-58Z" fill="${p.hair}"/>`;
+  const cap = who === 'driver' ? `<path d="M-35-54C-34-94 34-94 35-54Z" fill="#2b4aa0"/><path d="M-37-58h62q20 0 24 9h-86z" fill="#1f3780"/>` : '';
   const eyes = mouth === 'happy'
     ? `<path d="M-17-40q5-7 10 0M7-40q5-7 10 0" fill="none" stroke="${C.ink}" stroke-width="3" stroke-linecap="round"/>`
     : `<circle cx="-12" cy="-41" r="3.4" fill="${C.ink}"/><circle cx="12" cy="-41" r="3.4" fill="${C.ink}"/>`;
@@ -74,7 +76,7 @@ function person(who, { x = 0, y = 0, s = 1, pose = 'rest', mouth = 'smile', flip
     <path d="M-40 26Q-38 0-14 0Q0 12 14 0Q38 0 40 26L38 ${hip}H-38Z" fill="${p.shirt}"/>
     <path d="M14 0Q38 0 40 26L38 ${hip}H14Q26 90 14 0Z" fill="${p.fold}"/>
     <ellipse cx="0" cy="-42" rx="32" ry="35" fill="${p.skin}"/>
-    ${dark ? '' : eyes + glasses + lips}${fringe}
+    ${dark ? '' : eyes + glasses + lips}${fringe}${cap}
     ${arm(0)}${arm(1)}${hand(0)}${hand(1)}${dark ? '' : extra}</g>`;
 }
 const spot = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${C.white}"/>`;
@@ -85,19 +87,38 @@ const bubble = (inner, x = 0) => `<path d="M${x + 88} 20h86a14 14 0 0 1 14 14v36
 const ending = c => bubble(`<path d="M90 52h44" stroke="#b9c0d6" stroke-width="9" stroke-linecap="round"/><circle cx="160" cy="52" r="13" fill="${c}"/>`);
 const nod = d => `<path d="${d}" fill="none" stroke="${C.ink}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
 
-// Things that stand on a table or are held up in a scene. Drawn around 0,0, about 60 wide.
+const wheel = (x, y, r = 14) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${C.ink}"/><circle cx="${x}" cy="${y}" r="${r * .45}" fill="#c9cfd8"/>`;
+const words = (t, x, y, size, c = C.ink) => `<text x="${x}" y="${y}" font-size="${size}" font-weight="600" text-anchor="middle" fill="${c}">${t}</text>`;
+// Things that stand on a table, are held up in a scene, or stand in the street. Drawn around 0,0, about 60 wide.
 const THINGS = {
   cup: `<path d="M-22-14h40v18a16 16 0 0 1-16 16h-8a16 16 0 0 1-16-16z" fill="#fff"/><path d="M18-8h6a9 9 0 0 1 0 18h-8" fill="none" stroke="#fff" stroke-width="6"/><ellipse cx="-2" cy="-14" rx="20" ry="5" fill="#6b3a1c"/><path d="M-10-26q-6-8 0-14t0-14M6-26q-6-8 0-14t0-14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`,
   bowl: `<ellipse cx="0" cy="-10" rx="32" ry="10" fill="#fff"/><path d="M-32-10h64q-3 32-32 32t-32-32z" fill="#2b4aa0"/><path d="M-26-11q26-22 52 0z" fill="#ffc629"/><circle cx="-8" cy="-16" r="4" fill="#d81e2c"/><circle cx="9" cy="-15" r="4" fill="#7dbb3c"/>`,
   hotbowl: `<ellipse cx="0" cy="-10" rx="32" ry="10" fill="#fff"/><path d="M-32-10h64q-3 32-32 32t-32-32z" fill="#2b4aa0"/><path d="M-26-11q26-22 52 0z" fill="#e4521b"/><path d="M-16-14q10-14 26-8M-6-20q14-2 20 8" fill="none" stroke="#d81e2c" stroke-width="7" stroke-linecap="round"/><path d="M-14-32q-10-12 0-22q2 8 8 4q6 12-8 18zM10-34q-8-10 2-20q2 8 7 5q4 11-9 15z" fill="#ff8a1c"/>`,
   glass: `<path d="M-15-24h30l-4 44h-22z" fill="#fff"/><path d="M-13-10h26l-3 28h-20z" fill="#5cb8e6"/>`,
   jug: `<path d="M-20-44h36l6 64h-48z" fill="#fff"/><path d="M-22-14h40l3 32h-46z" fill="#5cb8e6"/><path d="M17-34h10q10 0 9 12l-2 14q-1 8-12 8" fill="none" stroke="#fff" stroke-width="6"/>`,
+  bottle: `<path d="M-7-44H7v10q10 6 10 18v40q0 6-6 6h-22q-6 0-6-6v-40q0-12 10-18z" fill="#8fd3f0"/><path d="M-8-53H8v11H-8z" fill="#2b4aa0"/><path d="M-17-8h34v18h-34z" fill="#fff"/>`,
+  taxi: `<path d="M-32-42h46q7 0 11 6l15 24h-90l9-24q3-6 9-6z" fill="#157a6e"/><path d="M-68-12h112q22 2 24 18v18H-68z" fill="#ffc629"/><path d="M-34-35h20v21h-29l6-17q1-4 3-4zM-8-35h19q4 0 6 4l11 17H-8z" fill="#c4e7f1"/><path d="M-22-57h38v15h-38z" fill="#d81e2c"/>${words('TAXI', -3, -45.500, 12, '#fff')}<path d="M61 0h7v9h-7z" fill="#fff3c4"/>${wheel(-38, 22)}${wheel(42, 22)}`,
+  tuktuk: `<path d="M-50-34v40M0-34v30M40-36l14 44" fill="none" stroke="#9aa3b5" stroke-width="5"/><path d="M5-34h33l12 36H5z" fill="#c4e7f1"/><path d="M-46-20h13V4h-13z" fill="#d81e2c"/><path d="M-54-50h90q11 0 15 14H-60q0-10 6-14z" fill="#ffc629"/><path d="M-60 0H4l4 8h44q16 2 16 18v4H-60z" fill="#2b4aa0"/><path d="M-60 14H68v6H-60z" fill="#ffc629"/><circle cx="62" cy="8" r="6" fill="#fff3c4"/>${wheel(-34, 30, 13)}${wheel(48, 30, 13)}`,
+  songthaew: `<path d="M-68-36v34M16-36v34" stroke="#9aa3b5" stroke-width="5"/>${[[-50, '#2b4aa0'], [-28, '#157a6e'], [-6, '#8557b0']].map(([x, c]) => `<path d="M${x - 9} 0v-6q0-8 9-8t9 8v6z" fill="${c}"/><circle cx="${x}" cy="-20" r="8" fill="#dc9c68"/>`).join('')}<path d="M-74-46h96v11h-96z" fill="#ae1420"/><path d="M-72-6h92v26h-92zM20-34h24q5 0 7 4l12 24h7q5 0 5 5v21H20z" fill="#d81e2c"/><path d="M28-27h13q2 0 3 2l9 18H28z" fill="#c4e7f1"/><path d="M-86 14h16v6h-16z" fill="#9aa3b5"/>${wheel(-44, 22)}${wheel(48, 22)}`,
+  motorbike: `<path d="M-40 22L-16-4h38l20 26" fill="none" stroke="#ae1420" stroke-width="10" stroke-linejoin="round"/><path d="M-12 2h30l-6 22H-8z" fill="#9aa3b5"/>${wheel(-40, 22, 21)}${wheel(44, 22, 21)}<path d="M44 22L28-30H12" fill="none" stroke="#9aa3b5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M-52-20h46q7 0 7 10h-46q-9 0-7-10z" fill="#1b2a5c"/><path d="M-4-16h28l8 16H0z" fill="#d81e2c"/><circle cx="36" cy="-18" r="8" fill="#ffc629"/>`,
+  plane: `<path d="M-58-2l-12-30h17l18 22z" fill="#d81e2c"/><path d="M-62 0q4-13 22-13h62q28 2 36 15q-9 9-36 9h-66q-16 0-18-11z" fill="#fff"/><path d="M-12 3h30l-34 36h-17z" fill="#9aa3b5"/><path d="M-28-4h.1M-12-4h.1M4-4h.1M20-4h.1" stroke="#2b4aa0" stroke-width="7" stroke-linecap="round"/>`,
+  bag: `<path d="M-24-22q0-30 24-30t24 30" fill="none" stroke="#ae1420" stroke-width="9"/><path d="M-42-24h84l8 66q0 6-6 6h-88q-6 0-6-6z" fill="#d81e2c"/><path d="M-42-24h84l3 26q-45 16-90 0z" fill="#ae1420"/><path d="M-9-2H9v16H-9z" fill="#ffc629"/>`,
+  shirt: `<path d="M-30-36l18-8q12 11 24 0l18 8l16 24l-17 11l-5-8v49h-48v-49l-5 8l-17-11z" fill="#157a6e"/><path d="M-12-44q12 11 24 0" fill="none" stroke="#0e5c53" stroke-width="5"/>`,
+  coin: `<circle cx="0" cy="0" r="20" fill="#e09a10"/><circle cx="0" cy="0" r="16" fill="#ffc629"/><path d="M0-12v24" stroke="#a96f38" stroke-width="2.500"/>${words('B', 0, 7, 20, '#a96f38')}`,
   chilli: `<path d="M-26-12C-10 2 14 6 30 26C6 26-22 14-34-4z" fill="#d81e2c"/><path d="M-36-16q-2 12 10 12q4-8-2-12z" fill="#157a6e"/><path d="M-32-14q-6-6-4-14" fill="none" stroke="#157a6e" stroke-width="5" stroke-linecap="round"/>`
 };
 const thing = (id, x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">${THINGS[id]}</g>`;
 const chair = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-46-60h12V40h-12zM34-60h12V40H34z" fill="#a96f38"/><path d="M-46-66h92v22h-92zM-34-30h68v14h-68z" fill="#c98b4e"/><path d="M-50 88h12V40h-12zM38 40h12v48H38z" fill="#8a5628"/><path d="M-50 30h100l8 18H-58z" fill="#e0a566"/><path d="M-58 48H58v10H-58z" fill="#a96f38"/><path d="M-58 58h13v60h-13zM45 58h13v60H45z" fill="#a96f38"/></g>`;
 const pin = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="2" rx="22" ry="7" fill="#fff"/><path d="M0 0C-8-18-24-26-24-44a24 24 0 0 1 48 0C24-26 8-18 0 0z" fill="${C.red}"/><circle cx="0" cy="-44" r="9" fill="#fff"/></g>`;
 const arrow = (x, y, s, turn = 0) => `<path transform="translate(${x} ${y}) rotate(${turn}) scale(${s})" d="M-36-9H4V-26L38 0L4 26V9h-40z" fill="#fff"/>`;
+const digits = (n, bg) => [bg, () => words(n, 100, +n <= 10 && n !== '0' ? 100 : 128, { 1: 104, 2: 88, 3: 74, 4: 62 }[n.length]) + (+n <= 10 ? Array.from({ length: +n }, (_, i) => `<circle cx="${100 + ((i % 5) - (Math.min(5, i < 5 ? +n : +n - 5) - 1) / 2) * 28}" cy="${+n > 5 ? (i < 5 ? 134 : 162) : 148}" r="10" fill="${C.red}"/>`).join('') : '')];
+const tag = (x, y, s, inner = '') => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-44-27h62l26 27l-26 27h-62z" fill="#fff"/><circle cx="28" cy="0" r="5" fill="#9aa3b5"/>${inner}</g>`;
+const note = (x, y, s, c, n, turn = 0) => `<g transform="translate(${x} ${y}) rotate(${turn}) scale(${s})"><path d="M-46-25h92v50h-92z" fill="${c}"/><circle cx="0" cy="0" r="17" fill="#fff"/>${words(n, 0, 6, 17)}</g>`;
+const ball = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${C.red}"/><path d="M${x - r * .5} ${y - r * .3}q${r * .1}-${r * .3} ${r * .4}-${r * .4}" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`;
+// An arm that comes in from the upper right, its hand at x, y.
+const reach = (x, y, c) => `<path d="M212 ${y - 78}L${x + 40} ${y - 24}" stroke="${c}" stroke-width="32" stroke-linecap="round"/><path d="M${x + 38} ${y - 23}L${x} ${y}" stroke="#dc9c68" stroke-width="18" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="13" fill="#dc9c68"/>`;
+const doorway = `<path d="M64 16h112v168H64z" fill="#8a5628"/><path d="M74 26h92v158H74z" fill="#8fd3e8"/><path d="M74 128q46-22 92 0v56H74z" fill="#7dbb3c"/>`;
+const back = `<g transform="translate(56 128) scale(-1 1)">${THINGS.songthaew}</g>`; // the pickup seen with its back to the right
 const heart = (x, y, s) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 26C-40-4-26-28-11-26Q-3-25 0-15Q3-25 11-26C26-28 40-4 0 26z" fill="#f0486a"/>`;
 const speech = flag => `<path d="M88 14h84a16 16 0 0 1 16 16v44a16 16 0 0 1-16 16h-58l-22 20l2-20h-6a16 16 0 0 1-16-16V30a16 16 0 0 1 16-16z" fill="#fff"/>${flag}`;
 // Flags are 92 by 56, at 84 24 in the speech bubble. Plain shapes, nothing is cut off.
@@ -149,6 +170,51 @@ const PICS = {
   'toilet': ['#8fd3e8', () => `<path d="M0 164h200v36H0z" fill="#5fb4cf"/><path d="M58 24h84v62H58z" fill="#fff"/><path d="M52 16h96v14H52z" fill="#e4e9f2"/><circle cx="100" cy="48" r="7" fill="#9aa3b5"/><path d="M50 104h100q-2 44-32 54v24H82v-24q-30-10-32-54z" fill="#fff"/><path d="M118 158v24h-16v-20q32-14 34-58h14q-2 44-32 54z" fill="#dfe5ef"/><ellipse cx="100" cy="102" rx="54" ry="18" fill="#e4e9f2"/><ellipse cx="100" cy="102" rx="38" ry="10" fill="#5cb8e6"/><path d="M168 60h20v26h-20z" fill="#fff"/><circle cx="178" cy="60" r="10" fill="#e4e9f2"/><circle cx="178" cy="60" r="3.500" fill="#9aa3b5"/>`],
   'water': ['#ffe07a', () => `<path d="M58 30h84l-10 146H68z" fill="#fff"/><path d="M62 66h76l-7.500 104h-61z" fill="#5cb8e6"/><path d="M62 66h76l-1.500 18h-73z" fill="#8fd3f0"/><path d="M170 34q16 22 0 32q-16-10 0-32zM32 96q13 18 0 26q-13-8 0-26z" fill="#5cb8e6"/>`],
   'bye': ['#d9b8ee', () => `<path d="M0 110h200v90H0z" fill="#b98fd6"/>` + person('nok', { x: 162, y: 60, s: .4, legs: 'walk', pose: 'swing' }) + `<ellipse cx="162" cy="43" rx="14.500" ry="16" fill="#1c1a2b"/><path d="M149 42h26v24h-26z" fill="#1c1a2b"/><path d="M152 66h20v26h-20z" fill="${C.gold}"/>` + person('tom', { x: 58, y: 126, s: 1.05, pose: 'wave', mouth: 'happy' }) + `<path d="M134 72q8 13 0 27" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`],
+  'door': ['#d9b8ee', () => `<path d="M50 14h100v172H50z" fill="#8a5628"/><path d="M60 24h80v162H60z" fill="#c98b4e"/><path d="M70 36h60v54H70zM70 104h60v68H70z" fill="#a96f38"/><circle cx="129" cy="98" r="7" fill="${C.gold}"/>`],
+  'open': ['#ffe07a', () => doorway + `<path d="M74 26L24 8v190l50-14z" fill="#c98b4e"/><path d="M66 42L34 30v54l32 2zM66 102l-32 2v64l32-8z" fill="#a96f38"/><circle cx="33" cy="98" r="6" fill="${C.gold}"/>` + arrow(118, 92, .95, 180)],
+  'softly': ['#a6d8a8', () => person('tom', { x: 56, y: 146, s: .92, mouth: 'talk' }) + bubble(`<path d="M90 52h40" stroke="#b9c0d6" stroke-width="9" stroke-linecap="round"/>${[0, 1, 2, 3, 4].map(i => `<circle cx="${(160 + 10 * Math.sin(i * 1.257)).toFixed(1)}" cy="${(52 - 10 * Math.cos(i * 1.257)).toFixed(1)}" r="7" fill="${C.pink}"/>`).join('')}<circle cx="160" cy="52" r="6" fill="${C.gold}"/>`)],
+  'window': ['#cfe3d2', () => `<path d="M38 30h124v132H38z" fill="#fff"/><path d="M47 39h106v114H47z" fill="#8fd3e8"/><path d="M47 122q26-30 53-8q27-20 53 4v35H47z" fill="#7dbb3c"/><path d="M96 39h8v114h-8zM47 92h106v8H47z" fill="#fff"/><path d="M22 20h36q2 84-20 150H22zM178 20h-36q-2 84 20 150h16z" fill="${C.red}"/><path d="M14 12h172v11H14z" fill="#a96f38"/>`],
+  'close': ['#8fd3e8', () => doorway + `<path d="M74 26L152 20v170l-78-6z" fill="#c98b4e"/><path d="M84 40l56-4v56H84zM84 106h56v66l-56-4z" fill="#a96f38"/>` + person('mali', { x: 40, y: 136, s: .8, pose: 'give' }) + arrow(112, 62, .8)],
+  'glass': ['#d9b8ee', () => `<path d="M58 28h84l-10 146H68z" fill="#fff"/><path d="M68 38h64l-8 126H76z" fill="#d6ecf5"/><path d="M84 52l5 84" stroke="#fff" stroke-width="9" stroke-linecap="round"/>`],
+  'put': ['#8fd3e8', () => `<path d="M0 156h200v18H0z" fill="#e0a566"/><path d="M0 174h200v26H0z" fill="#c98b4e"/>` + thing('glass', 98, 124, 1.6) + reach(108, 88, C.red) + arrow(38, 96, .95, 90)],
+  'on': ['#a6d8a8', () => `<path d="M46 104h108v72H46z" fill="#c98b4e"/><path d="M46 104h108v14H46z" fill="#e0a566"/>` + ball(100, 74, 30)],
+  'phone': ['#ffe07a', () => `<path d="M66 12h68a12 12 0 0 1 12 12v152a12 12 0 0 1-12 12H66a12 12 0 0 1-12-12V24a12 12 0 0 1 12-12z" fill="${C.ink}"/><path d="M62 28h76v136H62z" fill="#fff"/>${[0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => `<rect x="${69 + (i % 3) * 22}" y="${40 + (i / 3 | 0) * 28}" width="18" height="18" rx="4" fill="${[C.red, C.teal, C.gold, '#2b4aa0', C.pink, '#7dbb3c', '#8557b0', '#ff8a1c', C.sky][i]}"/>`).join('')}<path d="M88 176h24" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`],
+  'bag': ['#8fd3e8', () => thing('bag', 100, 104, 1.6)],
+  'in': ['#ff9d5c', () => `<path d="M40 84h120v92H40z" fill="#8a5628"/><path d="M40 84L16 62h32l24 22zM160 84l24-22h-32l-24 22z" fill="#e0a566"/>` + ball(100, 116, 30) + `<path d="M40 130h120v46H40z" fill="#c98b4e"/>`],
+  'look-for': ['#a6d8a8', () => person('lek', { x: 66, y: 132, s: 1, pose: 'give' }) + `<path d="M156 112l4 34" stroke="#8a5628" stroke-width="10" stroke-linecap="round"/><circle cx="150" cy="78" r="33" fill="#fff"/><circle cx="150" cy="78" r="33" fill="none" stroke="${C.ink}" stroke-width="8"/>` + q(149, 74, .72)],
+  'under': ['#ffe07a', () => ball(100, 144, 26) + `<path d="M34 92h16v84H34zM150 92h16v84h-16z" fill="#a96f38"/><path d="M36 62h128l22 26H14z" fill="#e0a566"/><path d="M14 88h172v14H14z" fill="#c98b4e"/>`],
+  'pick-up': ['#d9b8ee', () => `<path d="M0 172h200v28H0z" fill="#b98fd6"/><ellipse cx="100" cy="186" rx="40" ry="6" fill="#9a70ba"/>` + thing('bag', 100, 118, .95) + reach(100, 72, '#2b4aa0') + arrow(32, 104, .95, -90)],
+  'give': ['#ffe07a', () => person('nok', { x: 160, y: 128, s: .82, mouth: 'happy', flip: true }) + person('tom', { x: 40, y: 128, s: .82, pose: 'give' }) + `<path d="M100 92h42v38h-42z" fill="${C.gold}"/><path d="M117 92h8v38h-8z" fill="${C.red}"/><path d="M121 92q-18-18-17-4q4 5 17 4q18-18 17-4q-4 5-17 4z" fill="${C.red}"/>` + arrow(100, 34, .85)],
+  'bottle': ['#ffe07a', () => thing('bottle', 100, 116, 1.75)],
+  'two': digits('2', '#8fd3e8'), 'three': digits('3', '#a6d8a8'), 'four': digits('4', '#ffe07a'), 'one': digits('1', '#f7a8bd'), 'five': digits('5', '#d9b8ee'), 'six': digits('6', '#8fd3e8'),
+  'seven': digits('7', '#ffe07a'), 'ten': digits('10', '#a6d8a8'), 'eight': digits('8', '#f7a8bd'), 'nine': digits('9', '#8fd3e8'), 'zero': digits('0', '#ffe07a'),
+  'person': ['#a6d8a8', () => `<circle cx="100" cy="42" r="24" fill="${C.ink}"/><path d="M64 92q0-18 18-18h36q18 0 18 18v46h-14V98h-4v88h-15v-46h-6v46H82V98h-4v40H64z" fill="${C.ink}"/>`],
+  'phone-number': ['#d9b8ee', () => `<path d="M66 12h68a12 12 0 0 1 12 12v152a12 12 0 0 1-12 12H66a12 12 0 0 1-12-12V24a12 12 0 0 1 12-12z" fill="${C.ink}"/><path d="M62 28h76v136H62z" fill="#fff"/>` + words('089', 100, 62, 28) + words('123', 100, 92, 28) + words('4567', 100, 122, 28) + `<circle cx="100" cy="145" r="13" fill="#7dbb3c"/>`],
+  'how-much': ['#8fd3e8', () => tag(104, 104, 2, q(-12, -5, .95))],
+  'baht': ['#a6d8a8', () => thing('coin', 100, 100, 3.6)],
+  'twenty': digits('20', '#ffe07a'), 'hundred': digits('100', '#f7a8bd'), 'thousand': digits('1000', '#d9b8ee'),
+  'expensive': ['#f7a8bd', () => thing('shirt', 66, 116, 1.15) + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => `<ellipse cx="152" cy="${172 - i * 14}" rx="28" ry="10" fill="#e09a10"/><ellipse cx="152" cy="${168 - i * 14}" rx="28" ry="10" fill="${C.gold}"/>`).join('')],
+  'cheap': ['#a6d8a8', () => thing('shirt', 66, 116, 1.15) + `<ellipse cx="152" cy="160" rx="28" ry="10" fill="#e09a10"/><ellipse cx="152" cy="156" rx="28" ry="10" fill="${C.gold}"/>`],
+  'reduce': ['#ffe07a', () => tag(86, 58, 1.45, words('100', -12, 9, 26) + `<path d="M-38 12L14-12" stroke="${C.red}" stroke-width="6" stroke-linecap="round"/>`) + tag(86, 144, 1.45, words('80', -12, 9, 26)) + arrow(172, 104, .8, 90)],
+  'hotel': ['#8fd3e8', () => `<path d="M0 176h200v24H0z" fill="#7dbb3c"/><path d="M50 40h100v138H50z" fill="#fff"/>${[0, 1, 2, 3, 4, 5].map(i => `<path d="M${62 + (i % 3) * 28} ${62 + (i / 3 | 0) * 34}h20v22h-20z" fill="#5cb8e6"/>`).join('')}<path d="M84 134h32v44H84z" fill="#a96f38"/><path d="M34 14h132v36H34z" fill="${C.red}"/><path d="M66 24v18M66 36h68v6M134 36q0-8-10-8H86v8z" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="76" cy="29" r="4.500" fill="#fff"/>`],
+  'tuk-tuk': ['#a6d8a8', () => `<path d="M0 156h200v44H0z" fill="#c9cfd8"/>` + thing('tuktuk', 98, 116, 1.35)],
+  'money': ['#ffe07a', () => note(92, 52, 1.35, '#7dbb3c', '20', -8) + note(108, 112, 1.35, '#e0586a', '100', 5) + thing('coin', 66, 170, 1) + thing('coin', 112, 174, 1)],
+  'pay': ['#8fd3e8', () => person('tom', { x: 56, y: 116, s: .95, pose: 'give' }) + `<path d="M0 158h200v14H0z" fill="#e0a566"/><path d="M0 172h200v28H0z" fill="#c98b4e"/><path d="M210 118L184 124" stroke="${C.teal}" stroke-width="26" stroke-linecap="round"/><circle cx="172" cy="126" r="11" fill="#c98652"/>` + note(152, 108, .62, '#e0586a', '100', -8)],
+  'total': ['#a6d8a8', () => thing('shirt', 40, 74, .68) + thing('bottle', 100, 84, .95) + thing('cup', 158, 86, .95) + `<path d="M18 118q0 18 20 18h44q18 0 18 16q0-16 18-16h44q20 0 20-18" fill="none" stroke="${C.ink}" stroke-width="7" stroke-linecap="round"/>` + thing('coin', 100, 176, .95)],
+  'taxi': ['#8fd3e8', () => `<path d="M0 150h200v50H0z" fill="#c9cfd8"/>` + thing('taxi', 100, 120, 1.35)],
+  'airport': ['#8fd3e8', () => `<path d="M0 166h200v34H0z" fill="#9aa3b5"/><path d="M18 183h34M76 183h34M134 183h34" stroke="#fff" stroke-width="5"/><path d="M26 96h22v70H26z" fill="#fff"/><path d="M10 62h54l-8 34H18z" fill="${C.ink}"/><path d="M18 70h38l-3 14H21z" fill="#fff3c4"/><path d="M35 62V44" stroke="${C.ink}" stroke-width="4"/><g transform="translate(130 88) rotate(-18) scale(1.02)">${THINGS.plane}</g>`],
+  'far': ['#a6d8a8', () => `<path d="M0 74q50-22 100-8t100-6v140H0z" fill="#7fbf83"/><path d="M4 200h84Q100 168 142 152Q188 132 150 112Q128 100 148 76h-8Q108 98 122 116Q140 130 98 140Q28 158 4 200z" fill="#e4e9f2"/>` + pin(144, 76, .52) + person('tom', { x: 36, y: 116, s: .4, legs: 'stand' })],
+  'minute': ['#ffe07a', () => `<circle cx="100" cy="100" r="78" fill="${C.ink}"/><circle cx="100" cy="100" r="68" fill="#fff"/><path d="M100 100V40A60 60 0 0 1 130 48z" fill="${C.red}"/><path d="M100 40v10M160 100h-10M100 160v-10M40 100h10" stroke="${C.ink}" stroke-width="6" stroke-linecap="round"/><path d="M100 100V48" stroke="${C.ink}" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="100" r="7" fill="${C.ink}"/>`],
+  'meter': ['#a6d8a8', () => `<path d="M26 50h148a10 10 0 0 1 10 10v84a10 10 0 0 1-10 10H26a10 10 0 0 1-10-10V60a10 10 0 0 1 10-10z" fill="#3b415c"/><path d="M30 64h104v64H30z" fill="${C.ink}"/>` + words('35', 82, 116, 56, '#ff6a55') + `<circle cx="158" cy="82" r="11" fill="${C.gold}"/><circle cx="158" cy="114" r="11" fill="${C.red}"/><path d="M80 24h40v26H80z" fill="${C.red}"/>` + words('TAXI', 100, 43, 15, '#fff')],
+  'park': ['#8fd3e8', () => `<path d="M0 158h200v42H0z" fill="#c9cfd8"/><path d="M162 60v100" stroke="#9aa3b5" stroke-width="8"/><path d="M134 10h56v56h-56z" fill="#2b4aa0"/>` + words('P', 162, 55, 48, '#fff') + thing('taxi', 80, 134, 1.02)],
+  'motorbike': ['#a6d8a8', () => `<path d="M0 158h200v42H0z" fill="#c9cfd8"/>` + thing('motorbike', 98, 114, 1.45)],
+  'helmet': ['#8fd3e8', () => `<path d="M30 126C22 58 60 26 104 26C150 26 176 62 174 118v28q0 14-14 14h-46l-8-34z" fill="${C.red}"/><path d="M150 56q18 26 16 62v28q0 14-10 14h4q14 0 14-14v-28q0-40-24-62z" fill="#ae1420"/><path d="M22 86h88q12 0 12 12v24q0 12-12 12H36q-14 0-14-14z" fill="${C.ink}"/><path d="M36 100h42" stroke="#8fd3e8" stroke-width="8" stroke-linecap="round"/>`],
+  'fast': ['#ffe07a', () => `<path d="M0 156h200v44H0z" fill="#f0c94a"/><path d="M12 72h36M4 96h34M16 120h22" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M74 122L40 146M88 126L62 152M136 116L176 134M126 122L160 146" stroke="#8a5f3c" stroke-width="11" stroke-linecap="round"/><ellipse cx="104" cy="106" rx="46" ry="23" transform="rotate(-8 104 106)" fill="#b98a62"/><circle cx="60" cy="104" r="10" fill="#fff"/><path d="M148 72L112 44M156 68L128 32" stroke="#b98a62" stroke-width="13" stroke-linecap="round"/><circle cx="156" cy="84" r="19" fill="#b98a62"/><circle cx="162" cy="80" r="3.600" fill="${C.ink}"/><circle cx="174" cy="88" r="4" fill="${C.pink}"/>`],
+  'call': ['#f7a8bd', () => thing('taxi', 150, 164, .62) + person('lek', { x: 60, y: 126, s: 1, pose: 'wave', mouth: 'open' }) + `<path d="M140 62q12 16 0 32M156 50q22 28 0 56" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>`],
+  'in-front': ['#a6d8a8', () => `<path d="M0 146h200v54H0z" fill="#c9cfd8"/>` + thing('taxi', 54, 132, .74) + arrow(134, 104, .62) + pin(174, 156, .82)],
+  'songthaew': ['#ffe07a', () => `<path d="M0 150h200v50H0z" fill="#c9cfd8"/>` + thing('songthaew', 104, 120, 1.22)],
+  'get-on': ['#8fd3e8', () => `<path d="M0 160h200v40H0z" fill="#c9cfd8"/>` + back + person('tom', { x: 162, y: 100, s: .36, legs: 'walk', pose: 'swing', flip: true }) + arrow(166, 34, .72, -90)],
+  'get-off': ['#f7a8bd', () => `<path d="M0 160h200v40H0z" fill="#c9cfd8"/>` + back + person('tom', { x: 164, y: 114, s: .36, legs: 'walk', pose: 'swing' }) + arrow(166, 38, .72, 90)],
   mali: ['#ffe07a', () => person('mali', { x: 100, y: 128, s: 1.15 })],
   tom: ['#ffe07a', () => person('tom', { x: 100, y: 128, s: 1.15 })],
   nok: ['#ffe07a', () => person('nok', { x: 100, y: 128, s: 1.15 })],
@@ -167,7 +233,7 @@ const tile = text => {
 const pic = id => `<svg viewBox="0 0 200 200" aria-hidden="true">${WORDS[id]?.tile ? tile(WORDS[id].tile) : `<path fill="${PICS[id][0]}" d="M0 0h200v200H0z"/>${PICS[id][1]()}`}</svg>`;
 
 // Morning street: mountain with its golden chedi, a shophouse row, a fruit stall in front.
-const PLACES = { street, eatery, home };
+const PLACES = { street, eatery, home, shop, road };
 function street(front) {
   // Fruit along the whole stall, also on wide screens. Each one is a plain shape: no repeating pattern (see DESIGN.md).
   const fruit = Array.from({ length: 82 }, (_, k) => {
@@ -205,6 +271,26 @@ function home(front, things = []) {
   <path d="M28 150q-26-30-20-62q22 16 24 52q0-50 22-72q14 36-12 84z" fill="${C.teal}"/><path d="M10 148h48l-7 44H17z" fill="#e0a566"/><path d="M-400 192H76v12H-400z" fill="#a96f38"/>
   ${front}
   <rect x="-2400" y="392" width="5200" height="60" fill="#8a5628"/><rect x="-2400" y="372" width="5200" height="28" fill="#e0a566"/>${things.map(t => thing(...t)).join('')}</svg>`;
+}
+// A small shop: shelves full of things, a counter in front.
+function shop(front, things = []) {
+  const colours = [C.red, C.teal, C.gold, '#2b4aa0', '#7dbb3c', C.pink, '#ff8a1c'];
+  const shelf = y => `<path d="M-2400 ${y}h5200v10h-5200z" fill="#a96f38"/>${Array.from({ length: 40 }, (_, i) => { const x = -560 + i * 38, h = 26 + (i * 7 + y) % 3 * 9; return `<rect x="${x}" y="${y - h}" width="${24 + (i + y) % 2 * 6}" height="${h}" fill="${colours[(i * 3 + y) % 7]}"/>`; }).join('')}`;
+  return `<svg class="street" viewBox="0 0 400 440" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <rect x="-2400" y="-300" width="5200" height="740" fill="#f6e4bd"/>${[72, 142, 212, 282].map(shelf).join('')}
+  ${front}
+  <rect x="-2400" y="392" width="5200" height="60" fill="#157a6e"/><rect x="-2400" y="372" width="5200" height="28" fill="#4fa79a"/>${things.map(t => thing(...t)).join('')}</svg>`;
+}
+// Beside a road: houses, trees, a vehicle behind the people, a low wall in front.
+function road(front, things = []) {
+  const house = (x, w, h, c) => `<path d="M${x} ${250 - h}h${w}v${h}h-${w}z" fill="${c}"/>${Array.from({ length: (w / 34 | 0) * (h / 40 | 0) }, (_, i) => `<path d="M${x + 10 + (i % (w / 34 | 0)) * 34} ${262 - h + (i / (w / 34 | 0) | 0) * 40}h16v20h-16z" fill="#c4e7f1"/>`).join('')}`;
+  const tree = x => `<path d="M${x - 5} 200h10v56h-10z" fill="#8a5628"/><circle cx="${x}" cy="186" r="34" fill="#4fa79a"/>`;
+  return `<svg class="street" viewBox="0 0 400 440" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <rect x="-2400" y="-300" width="5200" height="740" fill="#8fd3e8"/><circle cx="60" cy="56" r="28" fill="#fff3c4"/>
+  ${house(-420, 140, 160, '#fff')}${house(-250, 110, 110, '#f7a8bd')}${house(-110, 110, 170, '#ffe07a')}${house(18, 104, 120, '#fff')}${house(150, 110, 190, '#f7a8bd')}${house(286, 104, 140, '#ffe07a')}${house(420, 140, 180, '#fff')}${house(590, 110, 120, '#f7a8bd')}${[-270, -130, 4, 138, 274, 406, 576].map(tree).join('')}
+  <rect x="-2400" y="248" width="5200" height="200" fill="#9aa3b5"/><rect x="-2400" y="248" width="5200" height="12" fill="#e4e9f2"/>
+  ${things.map(t => thing(...t)).join('')}${front}
+  <rect x="-2400" y="392" width="5200" height="60" fill="#d9b48a"/><rect x="-2400" y="378" width="5200" height="16" fill="#f3dcbc"/></svg>`;
 }
 const sounds = (x, y, flip) => `<div class="waves" aria-hidden="true">${['M0-9q8 9 0 18', 'M13-18q15 18 0 36'].map(d => `<svg viewBox="0 0 400 440" preserveAspectRatio="xMidYMax meet"><path transform="translate(${x} ${y}) scale(${flip ? -1 : 1} 1)" d="${d}" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>`).join('')}</div>`;
 // Melody shapes of the Thai tones that have been needed so far.

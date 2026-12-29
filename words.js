@@ -57,7 +57,83 @@ const WORDS = {
   'go':        { th: 'ไป', say: 'pai', en: 'go', look: 'A man walking away from a woman' },
   'water':     { th: 'น้ำ', say: 'náam', en: 'water', look: 'A glass filled with something clear and blue' },
   'from':      { th: 'จาก', say: 'jàak', en: 'from', look: 'The word from', tile: 'from' },
-  'bye':       { th: 'บ๊ายบาย', say: 'báai-baai', en: 'bye', look: 'A man waving after a woman who walks away' }
+  'bye':       { th: 'บ๊ายบาย', say: 'báai-baai', en: 'bye', look: 'A man waving after a woman who walks away' },
+
+  // Lesson 4
+  'pick-up':    { th: 'หยิบ', say: 'yìp', en: 'pick up', look: 'A hand lifting a bag off the floor' },
+  'put':        { th: 'วาง', say: 'waang', en: 'put, put down', look: 'A hand setting a glass down' },
+  'give':       { th: 'ให้', say: 'hâi', en: 'give', look: 'A man handing a box to a woman' },
+  'open':       { th: 'เปิด', say: 'pòet', en: 'open', look: 'A door swinging wide, daylight behind it' },
+  'close':      { th: 'ปิด', say: 'pìt', en: 'close', look: 'A woman pushing a door shut' },
+  'door':       { th: 'ประตู', say: 'prà-tuu', en: 'door', look: 'A brown door in its frame' },
+  'window':     { th: 'หน้าต่าง', say: 'nâa-tàang', en: 'window', look: 'A frame with curtains and the sky' },
+  'phone':      { th: 'โทรศัพท์', say: 'thoo-rá-sàp', en: 'phone', look: 'A mobile with coloured squares on its screen' },
+  'bag':        { th: 'กระเป๋า', say: 'krà-pǎo', en: 'bag', look: 'A red handbag' },
+  'glass':      { th: 'แก้ว', say: 'kâew', en: 'glass', look: 'An empty tumbler' },
+  'on':         { th: 'บน', say: 'bon', en: 'on', look: 'A red ball lying on top of a box' },
+  'under':      { th: 'ใต้', say: 'tâai', en: 'under', look: 'A red ball below a table' },
+  'in':         { th: 'ใน', say: 'nai', en: 'in', look: 'A red ball inside a box' },
+  'ask-for':    { th: 'ขอ', say: 'khǎw', en: 'may I have', look: 'The words may I have', tile: 'may I have' },
+  'have':       { th: 'มี', say: 'mii', en: 'have', look: 'The word have', tile: 'have' },
+  'and':        { th: 'กับ', say: 'kàp', en: 'and, with', look: 'The word and', tile: 'and' },
+  'softly':     { th: 'หน่อย', say: 'nòi', en: 'makes a request friendly', look: 'A man speaking, the end of his words marked with a flower' },
+  'look-for':   { th: 'หา', say: 'hǎa', en: 'look for', look: 'A man with a magnifying glass' },
+
+
+  // Lesson 5
+  'zero':       { th: 'ศูนย์', say: 'sǔun', en: 'zero', look: 'The number 0' },
+  'one':        { th: 'หนึ่ง', say: 'nùeng', en: 'one', look: 'The number 1 with one dot', forms: { 'เอ็ด': 'èt' } },
+  'two':        { th: 'สอง', say: 'sǎwng', en: 'two', look: 'The number 2 with two dots' },
+  'three':      { th: 'สาม', say: 'sǎam', en: 'three', look: 'The number 3 with three dots' },
+  'four':       { th: 'สี่', say: 'sìi', en: 'four', look: 'The number 4 with four dots' },
+  'five':       { th: 'ห้า', say: 'hâa', en: 'five', look: 'The number 5 with five dots' },
+  'six':        { th: 'หก', say: 'hòk', en: 'six', look: 'The number 6 with six dots' },
+  'seven':      { th: 'เจ็ด', say: 'jèt', en: 'seven', look: 'The number 7 with seven dots' },
+  'eight':      { th: 'แปด', say: 'pàet', en: 'eight', look: 'The number 8 with eight dots' },
+  'nine':       { th: 'เก้า', say: 'kâao', en: 'nine', look: 'The number 9 with nine dots' },
+  'ten':        { th: 'สิบ', say: 'sìp', en: 'ten', look: 'The number 10 with ten dots' },
+  'how-many':   { th: 'กี่', say: 'kìi', en: 'how many', look: 'The words how many, with a question mark', tile: 'how many?' },
+  'person':     { th: 'คน', say: 'khon', en: 'person', look: 'A plain dark figure' },
+  'bottle':     { th: 'ขวด', say: 'khùat', en: 'bottle', look: 'A blue container with a cap' },
+  'take':       { th: 'เอา', say: 'ao', en: 'take, would like', look: "The words I'd like", tile: "I'd like" },
+  'phone-number':{ th: 'เบอร์โทร', say: 'boe-thoo', en: 'phone number', look: 'A mobile showing digits' },
+
+
+  // Lesson 6
+  'twenty':     { th: 'ยี่สิบ', say: 'yîi-sìp', en: 'twenty', look: 'The number 20' },
+  'hundred':    { th: 'ร้อย', say: 'rói', en: 'a hundred', look: 'The number 100' },
+  'thousand':   { th: 'พัน', say: 'phan', en: 'a thousand', look: 'The number 1000' },
+  'baht':       { th: 'บาท', say: 'bàat', en: 'baht', look: 'A golden coin' },
+  'money':      { th: 'เงิน', say: 'ngoen', en: 'money', look: 'Notes and coins' },
+  'how-much':   { th: 'เท่าไหร่', say: 'thâo-rài', en: 'how much', look: 'A price tag with a question mark' },
+  'expensive':  { th: 'แพง', say: 'phaeng', en: 'expensive', look: 'A shirt beside a tall pile of coins' },
+  'cheap':      { th: 'ถูก', say: 'thùuk', en: 'cheap', look: 'A shirt beside a single coin' },
+  'reduce':     { th: 'ลด', say: 'lót', en: 'lower the price', look: 'A price tag, the old number crossed out, a smaller one below' },
+  'pay':        { th: 'จ่าย', say: 'jàai', en: 'pay', look: 'A man handing a note over a counter' },
+  'total':      { th: 'ทั้งหมด', say: 'tháng-mòt', en: 'altogether', look: 'Several things held together by one bracket' },
+  'very':       { th: 'มาก', say: 'mâak', en: 'very, a lot', look: 'The word very', tile: 'very' },
+  'but':        { th: 'แต่', say: 'tàe', en: 'but', look: 'The word but', tile: 'but' },
+  'tuk-tuk':    { th: 'ตุ๊กตุ๊ก', say: 'túk-túk', en: 'tuk-tuk', look: 'A small open vehicle with three wheels' },
+  'hotel':      { th: 'โรงแรม', say: 'roong-raem', en: 'hotel', look: 'A tall building with a bed on its sign' },
+
+
+  // Lesson 7
+  'taxi':       { th: 'แท็กซี่', say: 'tháek-sîi', en: 'taxi', look: 'A yellow and green car with a sign on its roof' },
+  'songthaew':  { th: 'สองแถว', say: 'sǎwng-thǎew', en: 'songthaew, shared pickup', look: 'A red pickup with people sitting in the back' },
+  'motorbike':  { th: 'มอเตอร์ไซค์', say: 'maw-toe-sai', en: 'motorbike', look: 'A vehicle with two wheels' },
+  'airport':    { th: 'สนามบิน', say: 'sà-nǎam-bin', en: 'airport', look: 'A plane taking off beside a tower' },
+  'helmet':     { th: 'หมวกกันน็อก', say: 'mùak-kan-nók', en: 'helmet', look: 'A red hard hat with a visor' },
+  'get-on':     { th: 'ขึ้น', say: 'khûen', en: 'get on', look: 'A man stepping up into a pickup' },
+  'get-off':    { th: 'ลง', say: 'long', en: 'get off', look: 'A man stepping down from a pickup' },
+  'meter':      { th: 'มิเตอร์', say: 'mí-tôe', en: 'taxi meter', look: 'A small box with red glowing digits' },
+  'park':       { th: 'จอด', say: 'jàwt', en: 'stop, park', look: 'A car standing at a blue sign with a P' },
+  'call':       { th: 'เรียก', say: 'rîak', en: 'call', look: 'A man with his arm up, calling a taxi' },
+  'far':        { th: 'ไกล', say: 'klai', en: 'far', look: 'A long winding road to a marked spot' },
+  'fast':       { th: 'เร็ว', say: 'rew', en: 'fast', look: 'A running hare' },
+  'in-front':   { th: 'ข้างหน้า', say: 'khâng-nâa', en: 'in front, ahead', look: 'An arrow from a car to a marked spot before it' },
+  'long-time':  { th: 'นาน', say: 'naan', en: 'a long time', look: 'The words a long time', tile: 'a long time' },
+  'minute':     { th: 'นาที', say: 'naa-thii', en: 'minute', look: 'A clock with a small slice marked' },
+  'too':        { th: 'เกินไป', say: 'koen-pai', en: 'too much', look: 'The word too', tile: 'too', forms: { 'ไป': 'pai' } }
 };
 // People's names: used in sentences, not counted as vocabulary.
 const NAMES = {

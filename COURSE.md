@@ -145,17 +145,18 @@ Confusable: open close; in on under; (softly: a-little 2)
 - ask-for water and coffee | May I have water and coffee?
 - have water question | Do you have water?
 - not have | No, I don't.
-- phone be-at where | Where is the phone?
+- phone you be-at where | Where is your phone?
 - phone be-at in bag | The phone is in the bag.
 - bag be-at under chair | The bag is under the chair.
 - in bag have what | What is in the bag?
 - open door | Open the door.
 - open window softly | Open the window, please.
 - close window | Close the window.
-- put glass on table | Put the glass on the table.
+- put on table softly | Put it on the table, please.
 - glass be-at on table | The glass is on the table.
-- pick-up bag give i-m softly | Pass me the bag, please.
-- look-for bag | I'm looking for a bag.
+- pick-up bag give softly | Pass me the bag, please.
+- look-for what | What are you looking for?
+- look-for bag | I'm looking for the bag.
 - phone i-m be-at where | Where is my phone?
 Dialog: Lek can't find his phone. You help him look and find it in his bag under the chair.
 With: lek, a man
@@ -200,7 +201,7 @@ With: nok, a woman
 < not take thanks | No, thank you.
 ? who come | Who is coming? > friend
 ? tom take what | What does Tom take? > take water
-! you have friend thai how-many person | How many Thai friends do you have?
+! you have friend person thai how-many person | How many Thai friends do you have?
 Note: First part: bottle, how-many and two, so that numbers can be used at once; then person, take and more numbers, three to a part. Zero and phone-number come last. The second form of one is only used from lesson 6.
 
 ## 6. How much?
@@ -256,15 +257,15 @@ Confusable: get-on get-off; (park: stop 3); (too: go 3); (far: near 10)
 - park here can question | Can you stop here?
 - get-off here | I'll get off here.
 - park in-front can question | Can you stop up ahead?
-- get-on songthaew here yes question | I get on the songthaew here, right?
+- get-on songthaew here | Get on the songthaew here.
 - far question | Is it far?
 - not far ten minute | Not far, ten minutes.
 - go airport long-time question | Does it take long to the airport?
 - ask-for helmet | A helmet, please.
 - fast too | Too fast!
 - tuk-tuk expensive too | The tuk-tuk is too expensive.
-- sit motorbike fast very | Going by motorbike is very fast.
-- call taxi give i-m softly can question | Can you call me a taxi, please?
+- motorbike fast very | Motorbikes are very fast.
+- call taxi give softly | Call me a taxi, please.
 - go airport how-many minute | How many minutes to the airport?
 - taxi be-at where | Where is the taxi?
 - slowly softly | A bit slower, please.
@@ -272,7 +273,7 @@ Dialog: You show a taxi driver your hotel on the phone. He drives a bit too fast
 With: a driver, a man
 > go where:2 | Where to?
 < go hotel open meter can question | To the hotel. Can you turn on the meter?
-> can hotel not far ten minute | Yes. The hotel is not far, ten minutes.
+> can hotel not far | Yes. The hotel is not far.
 < fast too slowly softly | Too fast. A bit slower, please.
 > hotel be-at in-front | The hotel is up ahead.
 < park here can question thanks | Can you stop here? Thank you.
