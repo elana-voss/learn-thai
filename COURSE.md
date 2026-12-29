@@ -310,7 +310,7 @@ With: a seller, a woman
 < want-to buy shirt have colour white question | A shirt. Do you have it in white?
 > have this-one two hundred baht | Yes. This one is two hundred baht.
 < small too that how-much | It is too small. How much is that?
-> hat hundred baht | The hat? A hundred baht.
+> that-one hundred baht | That one is a hundred baht.
 < beautiful very take hat | It is beautiful. I'll take the hat.
 ? shirt how-much | How much is the shirt? > two hundred baht
 ? tom buy what | What does Tom buy? > buy hat
@@ -413,7 +413,8 @@ Confusable: stir-fried deep-fried grilled; (rice: white 8); (chicken: far 7, nea
 - i-m not eat pork | I don't eat pork.
 - he-she like eat fish | He likes to eat fish.
 - rice and chicken grilled | Rice with grilled chicken.
-- beef grilled delicious | The grilled beef is delicious.
+- chicken grilled delicious | The grilled chicken is delicious.
+- you eat beef question | Do you eat beef?
 - like food thai question | Do you like Thai food?
 - hungry water question | Are you thirsty?
 - today eat what good | What shall we eat today?

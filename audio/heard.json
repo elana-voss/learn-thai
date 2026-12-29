@@ -3143,5 +3143,23 @@
   "second": "สดใส",
   "melody": 0.78,
   "note": "chosen by hand: the second system mishears this short word in the reference too"
+ },
+ "m-2676ecf1cc.mp3": {
+  "said": "กลับโรงแรมครับ",
+  "heard": "กลับโรงแรมครับ",
+  "second": "กลับโรงแรมครับ",
+  "melody": 0.72
+ },
+ "f-111d520748.mp3": {
+  "said": "กลับบ้านยังไงคะ",
+  "heard": "กลับบ้านยังไงคะ",
+  "second": "กลับบ้านยังไงคะ",
+  "melody": 0.92
+ },
+ "m-ef5d5a63d2.mp3": {
+  "said": "ชอบอาหารไทยไหมครับ",
+  "heard": "ชอบอาหารไทยไหมครับ",
+  "second": "ชอบอาหารไทยไหมครับ",
+  "melody": 0.83
  }
 }

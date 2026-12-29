@@ -41,7 +41,7 @@ LESSONS.push({
     { th: 'มีค่ะ อันนี้สองร้อยบาทค่ะ', en: 'Yes. This one is two hundred baht.', parts: ['have', 'polite-f', 'this-one', 'two', 'hundred', 'baht', 'polite-f'], pose: 'giveOut',
       m: { th: 'เล็กเกินไปครับ นั่นเท่าไหร่ครับ', en: 'It is too small. How much is that?', parts: ['small', 'too', 'polite-m', 'that', 'how-much', 'polite-m'], pose: 'give' },
       f: { th: 'เล็กเกินไปค่ะ นั่นเท่าไหร่คะ', en: 'It is too small. How much is that?', parts: ['small', 'too', 'polite-f', 'that', 'how-much', 'polite-f'], pose: 'give' } },
-    { th: 'หมวกร้อยบาทค่ะ', en: 'The hat? A hundred baht.', parts: ['hat', 'hundred', 'baht', 'polite-f'], pose: 'giveOut',
+    { th: 'อันนั้นร้อยบาทค่ะ', en: 'That one is a hundred baht.', parts: ['that-one', 'hundred', 'baht', 'polite-f'], pose: 'giveOut',
       m: { th: 'สวยมากครับ เอาหมวกครับ', en: "It is very beautiful. I'll take the hat.", parts: ['beautiful', 'very', 'polite-m', 'take', 'hat', 'polite-m'], pose: 'thumb' },
       f: { th: 'สวยมากค่ะ เอาหมวกค่ะ', en: "It is very beautiful. I'll take the hat.", parts: ['beautiful', 'very', 'polite-f', 'take', 'hat', 'polite-f'], pose: 'thumb' } }
   ],
