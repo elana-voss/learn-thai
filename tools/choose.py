@@ -34,7 +34,7 @@ def hear(x):  # it sometimes adds a polite ending or misses a short word, so it 
     return out
 
 # Spellings of the same sound. The ending ค่ะ or คะ is told apart by its melody, not by its spelling.
-SAME = [('\u0E4D\u0E32', '\u0E33'), ('คะ', 'ค่ะ'), ('มั้ย', 'ไหม'), ('ชั้น', 'ฉัน'), ('ธอม', 'ทอม'), ('มลิ', 'มะลิ'), ('มะมะลิ', 'มะลิ'), ('หนี้', 'นี่'), ('น็อค', 'น็อก'), ('เช็ก', 'เช็ค'), ('เช็คบิน', 'เช็คบิล'), ('รถเมย์', 'รถเมล์')]
+SAME = [('เค้า', 'เขา'), ('ปรายศนีย์', 'ไปรษณีย์'), ('ซุปเปอร์', 'ซูเปอร์'), ('ฯ', ''), ('ลิป', 'ลิฟต์'), ('ซ่อม', 'ส้อม'), ('เงียบเงียบ', 'เงียบ'), ('เร็วเร็ว', 'เร็ว'), ('เจ็ดร้อยสิบเอ็ด', 'เซเว่น'), ('\u0E4D\u0E32', '\u0E33'), ('คะ', 'ค่ะ'), ('มั้ย', 'ไหม'), ('ชั้น', 'ฉัน'), ('ธอม', 'ทอม'), ('มลิ', 'มะลิ'), ('มะมะลิ', 'มะลิ'), ('หนี้', 'นี่'), ('น็อค', 'น็อก'), ('เช็ก', 'เช็ค'), ('เช็คบิน', 'เช็คบิล'), ('รถเมย์', 'รถเมล์')]
 # Recognition writes numbers as digits, Thai or ours. They are read out: 11 as สิบเอ็ด, 089 digit by digit.
 DIGIT = ['ศูนย์', 'หนึ่ง', 'สอง', 'สาม', 'สี่', 'ห้า', 'หก', 'เจ็ด', 'แปด', 'เก้า']
 def read_out(m):
@@ -44,8 +44,9 @@ def read_out(m):
         place = len(t) - 1 - i
         if c: out += ('เอ็ด' if place == 0 and c == 1 and len(t) > 1 else {1: '', 2: 'ยี่'}.get(c, DIGIT[c]) if place == 1 else DIGIT[c]) + ['', 'สิบ', 'ร้อย', 'พัน'][place]
     return out
+MONTH = 'มกราคม กุมภาพันธ์ มีนาคม เมษายน พฤษภาคม มิถุนายน กรกฎาคม สิงหาคม กันยายน ตุลาคม พฤศจิกายน ธันวาคม'.split()
 def plain(s):
-    s = s.replace('00:00', 'เที่ยงคืน')
+    s = re.sub(r'(\d\d)/(\d\d)', lambda m: str(int(m[1])) + MONTH[int(m[2]) - 1], s.replace('00:00', 'เที่ยงคืน'))  # 28/12 is said as the 28th of December
     s = re.sub(r'[0-9๐-๙]+', read_out, re.sub(r'[\s.,?!]', '', s)); s = re.sub('หนึ่ง(ร้อย|พัน)', r'\1', s); s = re.sub(r'([\u0E40-\u0E44]?[\u0E01-\u0E2E][\u0E30-\u0E4E]*)ๆ', r'\1', s)
     for a, b in SAME: s = s.replace(a, b)
     return re.sub(r'([\u0E01-\u0E2E][\u0E31-\u0E4E]+)\1', r'\1', s)

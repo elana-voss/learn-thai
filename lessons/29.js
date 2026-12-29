@@ -3,10 +3,10 @@ LESSONS.push({
   id: 'lesson29',
   topic: 'Travel and saying goodbye',
   title: 'A long trip',
-  cast: { tom: { voice: 'm' }, nok: { voice: 'f' }, mali: { voice: 'f' }, agent: { voice: 'f' } },
+  cast: { tom: { voice: 'm' }, lek: { voice: 'm' }, mali: { voice: 'f' }, agent: { voice: 'f' } },
   place: 'station',
   things: [],
-  left: 'tom', right: 'agent', guest: 'nok',
+  left: 'tom', right: 'agent', guest: 'lek',
   partner: 'agent',
   learner: { m: { who: 'tom' }, f: { who: 'mali' } },
   // First, last and next are kept apart.
@@ -51,14 +51,14 @@ LESSONS.push({
   ],
   questions: {
     about: [
-      { m: { who: 'nok', th: 'เที่ยวแรกกี่โมงคะ', en: 'What time is the first one?', parts: ['trip', 'first', 'how-many', 'oclock', 'polite-f'], pose: 'give', answer: { th: 'หกโมงครับ', en: 'At six.', parts: ['six', 'oclock', 'polite-m'] } },
-        f: { who: 'nok', th: 'เที่ยวแรกกี่โมงคะ', en: 'What time is the first one?', parts: ['trip', 'first', 'how-many', 'oclock', 'polite-f'], pose: 'give', answer: { th: 'หกโมงค่ะ', en: 'At six.', parts: ['six', 'oclock', 'polite-f'] } } },
-      { m: { who: 'nok', th: 'ทอมเอาเที่ยวเดียวหรือไปกลับคะ', en: 'Are you taking a one-way or a return ticket, Tom?', parts: ['tom', 'take', 'one-way', 'or', 'return-ticket', 'polite-f'], pose: 'give', answer: { th: 'เอาเที่ยวเดียวครับ', en: 'One way.', parts: ['take', 'one-way', 'polite-m'] } },
-        f: { who: 'nok', th: 'มะลิเอาเที่ยวเดียวหรือไปกลับคะ', en: 'Are you taking a one-way or a return ticket, Mali?', parts: ['mali', 'take', 'one-way', 'or', 'return-ticket', 'polite-f'], pose: 'give', answer: { th: 'เอาเที่ยวเดียวค่ะ', en: 'One way.', parts: ['take', 'one-way', 'polite-f'] } } }
+      { m: { who: 'lek', th: 'เที่ยวแรกกี่โมงครับ', en: 'What time is the first one?', parts: ['trip', 'first', 'how-many', 'oclock', 'polite-m'], pose: 'give', answer: { th: 'หกโมงครับ', en: 'At six.', parts: ['six', 'oclock', 'polite-m'] } },
+        f: { who: 'lek', th: 'เที่ยวแรกกี่โมงครับ', en: 'What time is the first one?', parts: ['trip', 'first', 'how-many', 'oclock', 'polite-m'], pose: 'give', answer: { th: 'หกโมงค่ะ', en: 'At six.', parts: ['six', 'oclock', 'polite-f'] } } },
+      { m: { who: 'lek', th: 'ทอมเอาเที่ยวเดียวหรือไปกลับครับ', en: 'Are you taking a one-way or a return ticket, Tom?', parts: ['tom', 'take', 'one-way', 'or', 'return-ticket', 'polite-m'], pose: 'give', answer: { th: 'เอาเที่ยวเดียวครับ', en: 'One way.', parts: ['take', 'one-way', 'polite-m'] } },
+        f: { who: 'lek', th: 'มะลิเอาเที่ยวเดียวหรือไปกลับครับ', en: 'Are you taking a one-way or a return ticket, Mali?', parts: ['mali', 'take', 'one-way', 'or', 'return-ticket', 'polite-m'], pose: 'give', answer: { th: 'เอาเที่ยวเดียวค่ะ', en: 'One way.', parts: ['take', 'one-way', 'polite-f'] } } }
     ],
     own: [
-      { m: { who: 'nok', th: 'คุณขับรถได้ไหมคะ', en: 'Can you drive?', parts: ['you', 'drive', 'can', 'question', 'polite-f'], pose: 'give', answer: { th: 'ได้ครับ', en: 'Yes, I can.', parts: ['can', 'polite-m'] } },
-        f: { who: 'nok', th: 'คุณขับรถได้ไหมคะ', en: 'Can you drive?', parts: ['you', 'drive', 'can', 'question', 'polite-f'], pose: 'give', answer: { th: 'ไม่ได้ค่ะ', en: "No, I can't.", parts: ['not', 'can', 'polite-f'] } } }
+      { m: { who: 'lek', th: 'คุณขับรถได้ไหมครับ', en: 'Can you drive?', parts: ['you', 'drive', 'can', 'question', 'polite-m'], pose: 'give', answer: { th: 'ได้ครับ', en: 'Yes, I can.', parts: ['can', 'polite-m'] } },
+        f: { who: 'lek', th: 'คุณขับรถได้ไหมครับ', en: 'Can you drive?', parts: ['you', 'drive', 'can', 'question', 'polite-m'], pose: 'give', answer: { th: 'ไม่ได้ค่ะ', en: "No, I can't.", parts: ['not', 'can', 'polite-f'] } } }
     ]
   }
 });

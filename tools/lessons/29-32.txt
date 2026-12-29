@@ -5,8 +5,8 @@ place station
 things []
 right agent
 partner agent
-guest nok
-asker nok
+guest lek
+asker lek
 note First, last and next are kept apart.
 groups coach first trip | miss-ride seat luggage | last return-ticket visa | drive petrol danger | next one-way country | westerner driver ever
 part
@@ -146,9 +146,9 @@ mali: smile softly na = Smile, please.
 tom: ever see monkey question = Have you ever seen a monkey?
 mali: just arrive airport = I've just arrived at the airport.
 part
-tom: dog sleep under table = The dog is sleeping under the table.
-mali: ready go yet = Are you ready to go?
-tom: cat like eat fish = Cats like eating fish.
+mali: dog sleep under table = The dog is sleeping under the table.
+tom: ready go yet = Are you ready to go?
+mali: cat like eat fish = Cats like eating fish.
 part
 mali: miss-someone you very = I miss you very much.
 tom: tomorrow have plan question = Do you have plans for tomorrow?

@@ -4,8 +4,8 @@ LESSONS.push({
   topic: 'People and town',
   title: 'On the phone',
   cast: { tom: { voice: 'm' }, lek: { voice: 'm' }, nok: { voice: 'f' }, mali: { voice: 'f' } },
-  place: 'home',
-  things: [['cup', 200, 356]],
+  place: 'call',
+  things: [],
   left: 'tom', right: 'nok', guest: 'lek',
   partner: 'nok',
   learner: { m: { who: 'tom' }, f: { who: 'mali' } },
@@ -23,7 +23,7 @@ LESSONS.push({
       { who: 'tom', th: 'รอแป๊บนึงนะครับ', en: 'Wait a moment, okay?', parts: ['wait', 'moment', 'na', 'polite-m'] }],
     [{ who: 'mali', th: 'ส่งข้อความมาหน่อยค่ะ', en: 'Send me a message, please.', parts: ['send', 'message', 'come', 'softly', 'polite-f'] },
       { who: 'tom', th: 'จะโทรทีหลังครับ', en: "I'll call later.", parts: ['will', 'phone-call', 'later', 'polite-m'] }],
-    [{ who: 'mali', th: 'มีไลน์ไหมคะ', en: 'Do you have Line?', parts: ['have', 'line', 'question', 'polite-f'] },
+    [{ who: 'mali', th: 'คุณมีไลน์ไหมคะ', en: 'Do you have Line?', parts: ['you', 'have', 'line', 'question', 'polite-f'] },
       { who: 'tom', th: 'ส่งที่อยู่ให้หน่อยครับ', en: 'Send me the address, please.', parts: ['send', 'address', 'give', 'softly', 'polite-m'] },
       { who: 'mali', th: 'ลืมเอากุญแจมาค่ะ', en: 'I forgot to bring the key.', parts: ['forget', 'take', 'key', 'come', 'polite-f'] },
       { who: 'tom', th: 'อย่าลืมร่มนะครับ', en: "Don't forget the umbrella, okay?", parts: ['dont', 'forget', 'umbrella', 'na', 'polite-m'] }],
@@ -36,15 +36,15 @@ LESSONS.push({
   notAsExtra: ['polite-m', 'polite-f', 'i-m', 'i-f', 'never-mind', 'and-you'],
   // You call Nok, but she can hardly hear you. You agree to write instead.
   scene: [
-    { th: 'ฮัลโหลค่ะ นั่นใครคะ', en: 'Hello? Who is that?', parts: ['phone-hello', 'polite-f', 'that', 'who', 'polite-f'], pose: 'ear',
-      m: { th: 'ผมทอมครับ ได้ยินไหมครับ', en: "It's Tom. Can you hear me?", parts: ['i-m', 'tom', 'polite-m', 'hear', 'question', 'polite-m'], pose: 'ear' },
-      f: { th: 'ฉันมะลิค่ะ ได้ยินไหมคะ', en: "It's Mali. Can you hear me?", parts: ['i-f', 'mali', 'polite-f', 'hear', 'question', 'polite-f'], pose: 'ear' } },
-    { th: 'ไม่ได้ยินค่ะ พูดอีกครั้งได้ไหมคะ', en: "I can't hear you. Can you say that again?", parts: ['not', 'hear', 'polite-f', 'speak', 'again', 'can', 'question', 'polite-f'], pose: 'ear',
-      m: { th: 'จะส่งข้อความให้ครับ ตอบหน่อยนะครับ', en: "I'll send you a message. Please answer, okay?", parts: ['will', 'send', 'message', 'give', 'polite-m', 'answer', 'softly', 'na', 'polite-m'], pose: 'ear' },
-      f: { th: 'จะส่งข้อความให้ค่ะ ตอบหน่อยนะคะ', en: "I'll send you a message. Please answer, okay?", parts: ['will', 'send', 'message', 'give', 'polite-f', 'answer', 'softly', 'na', 'polite-f'], pose: 'ear' } },
-    { th: 'ได้ค่ะ ส่งไลน์มานะคะ', en: 'All right. Send it on Line, okay?', parts: ['can', 'polite-f', 'send', 'line', 'come', 'na', 'polite-f'], pose: 'ear',
-      m: { th: 'ได้ครับ จะโทรทีหลังครับ', en: "All right. I'll call later.", parts: ['can', 'polite-m', 'will', 'phone-call', 'later', 'polite-m'], pose: 'ear' },
-      f: { th: 'ได้ค่ะ จะโทรทีหลังค่ะ', en: "All right. I'll call later.", parts: ['can', 'polite-f', 'will', 'phone-call', 'later', 'polite-f'], pose: 'ear' } }
+    { th: 'ฮัลโหลค่ะ นั่นใครคะ', en: 'Hello? Who is that?', parts: ['phone-hello', 'polite-f', 'that', 'who', 'polite-f'], pose: 'phone',
+      m: { th: 'ผมทอมครับ ได้ยินไหมครับ', en: "It's Tom. Can you hear me?", parts: ['i-m', 'tom', 'polite-m', 'hear', 'question', 'polite-m'], pose: 'phone' },
+      f: { th: 'ฉันมะลิค่ะ ได้ยินไหมคะ', en: "It's Mali. Can you hear me?", parts: ['i-f', 'mali', 'polite-f', 'hear', 'question', 'polite-f'], pose: 'phone' } },
+    { th: 'ไม่ได้ยินค่ะ พูดอีกครั้งได้ไหมคะ', en: "I can't hear you. Can you say that again?", parts: ['not', 'hear', 'polite-f', 'speak', 'again', 'can', 'question', 'polite-f'], pose: 'phone',
+      m: { th: 'จะส่งข้อความให้ครับ ตอบหน่อยนะครับ', en: "I'll send you a message. Please answer, okay?", parts: ['will', 'send', 'message', 'give', 'polite-m', 'answer', 'softly', 'na', 'polite-m'], pose: 'phone' },
+      f: { th: 'จะส่งข้อความให้ค่ะ ตอบหน่อยนะคะ', en: "I'll send you a message. Please answer, okay?", parts: ['will', 'send', 'message', 'give', 'polite-f', 'answer', 'softly', 'na', 'polite-f'], pose: 'phone' } },
+    { th: 'ได้ค่ะ ส่งไลน์มานะคะ', en: 'All right. Send it on Line, okay?', parts: ['can', 'polite-f', 'send', 'line', 'come', 'na', 'polite-f'], pose: 'phone',
+      m: { th: 'ได้ครับ จะโทรทีหลังครับ', en: "All right. I'll call later.", parts: ['can', 'polite-m', 'will', 'phone-call', 'later', 'polite-m'], pose: 'phone' },
+      f: { th: 'ได้ค่ะ จะโทรทีหลังค่ะ', en: "All right. I'll call later.", parts: ['can', 'polite-f', 'will', 'phone-call', 'later', 'polite-f'], pose: 'phone' } }
   ],
   questions: {
     about: [

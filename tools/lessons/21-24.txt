@@ -164,7 +164,7 @@ mali: hair colour black = Black hair.
 tom: face red because sunshine = Your face is red from the sun.
 dialog At the doctor: you say what hurts and since when, and hear how often to take the pills.
 > be what = What's wrong? | give
-< ache head / then cough very = I have a headache. And I cough a lot. | fan
+< ache head / then cough very = I have a headache. And I cough a lot. | head
 > be come how-many day already = How many days have you had it? | give
 < three day already / go work can question = Three days. Can I go to work? | give
 > not can / eat medicine times per two pill / day per three times = No. Take two tablets at a time. Three times a day. | give

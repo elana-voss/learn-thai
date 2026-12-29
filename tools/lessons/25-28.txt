@@ -86,8 +86,8 @@ dialog You meet a new neighbour. You ask each other about your work.
 id lesson27
 topic People and town
 title On the phone
-place home
-things [['cup', 200, 356]]
+place call
+things []
 right nok
 partner nok
 guest lek
@@ -102,7 +102,7 @@ part
 mali: send message come softly = Send me a message, please.
 tom: will phone-call later = I'll call later.
 part
-mali: have line question = Do you have Line?
+mali: you have line question = Do you have Line?
 tom: send address give softly = Send me the address, please.
 mali: forget take key come = I forgot to bring the key.
 tom: dont forget umbrella na = Don't forget the umbrella, okay?
@@ -114,12 +114,12 @@ part
 tom: he-she not answer message = He doesn't answer messages.
 mali: remember question = Do you remember?
 dialog You call Nok, but she can hardly hear you. You agree to write instead.
-> phone-hello / that who = Hello? Who is that? | ear
-< i-m tom / hear question = It's Tom. Can you hear me? | ear
-> not hear / speak again can question = I can't hear you. Can you say that again? | ear
-< will send message give / answer softly na = I'll send you a message. Please answer, okay? | ear
-> can / send line come na = All right. Send it on Line, okay? | ear
-< can / will phone-call later = All right. I'll call later. | ear
+> phone-hello / that who = Hello? Who is that? | phone
+< i-m tom / hear question = It's Tom. Can you hear me? | phone
+> not hear / speak again can question = I can't hear you. Can you say that again? | phone
+< will send message give / answer softly na = I'll send you a message. Please answer, okay? | phone
+> can / send line come na = All right. Send it on Line, okay? | phone
+< can / will phone-call later = All right. I'll call later. | phone
 ? nok hear question = Can Nok hear you? > not hear = No, she can't.
 ? tom will send what = What will you send, Tom? > send message = A message.
 ! you forget what often = What do you often forget? > forget key often = I often forget the key. > forget phone often = I often forget my phone.

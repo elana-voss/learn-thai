@@ -116,7 +116,7 @@ run|วิ่ง|wîng|run|A man running on a track
 also|ก็|kô|also|The word also|also
 book|หนังสือ|nǎng-sǔe|book|A thick closed one, red
 learn|เรียน|rian|learn, study|A woman at a school desk before a blackboard with 1 + 1
-boring|น่าเบื่อ|nâa-bùea|boring|A man yawning, his head on his hand
+boring|น่าเบื่อ|nâa-bùea|boring|The word boring|boring
 take-photo|ถ่ายรูป|thàai-rûup|take a photo|A woman holding a camera to her eye, a flash
 together|ด้วยกัน|dûai-kan|together|The word together|together
 dance|เต้น|tên|dance|A man and a woman dancing, a glitter ball above
@@ -219,9 +219,9 @@ visa|วีซ่า|wii-sâa|visa|A page of a passport with a big stamp
 drive|ขับรถ|khàp-rót|drive|A man behind a steering wheel, seen from the front
 petrol|น้ำมัน|nám-man|petrol, oil|A red pump with a hose
 danger|อันตราย|an-tà-raai|dangerous|A yellow triangle with an exclamation mark
-next|ต่อไป|tàw-pai|next|Three buses in a row, the middle one lit, an arrow to it
+next|ต่อไป|tàw-pai|next|The word next|next
 one-way|เที่ยวเดียว|thîao-diao|one way|Two towns, one arrow there
-country|ประเทศ|prà-thêet|country|A map of Asia, one land lit
+country|ประเทศ|prà-thêet|country|The word country|country
 westerner|ฝรั่ง|fà-ràng|western foreigner|A blond man with sunglasses, shorts and a backpack
 driver|คนขับ|khon-khàp|driver|A man with a cap beside a bus, one hand on it
 ever|เคย|khoei|ever, have done before|The word ever|ever

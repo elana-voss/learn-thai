@@ -680,7 +680,7 @@ Topic: Living here
 Can do: say what you do for fun, suggest doing something together
 Words: play เล่น play, song เพลง song, film หนัง film, football ฟุตบอล football, swim ว่ายน้ำ swim, run วิ่ง run, dance เต้น dance, sing ร้องเพลง sing, take-photo ถ่ายรูป take a photo, see เห็น see, learn เรียน learn, book หนังสือ book, fun สนุก fun, boring น่าเบื่อ boring, often บ่อย often, together ด้วยกัน together, also ก็ also, before the action
 Patterns: like X; go X together question; X often; i-m also like
-Tiles: see=see; often=often; together=together; also=also
+Tiles: see=see; often=often; together=together; also=also; boring=boring
 Confusable: song sing; film book; play dance; fun boring; (together: each-other 11); (see: look 3)
 Dialog: Lek asks what you like doing. You agree on something for the weekend.
 
@@ -736,7 +736,7 @@ Topic: Travel and saying goodbye
 Can do: travel through the country
 Words: coach รถทัวร์ long-distance bus, trip เที่ยว one run of a bus, train or boat, first แรก first, last สุดท้าย last, next ต่อไป next, luggage กระเป๋าเดินทาง suitcase, seat ที่นั่ง seat, return-ticket ไปกลับ return, one-way เที่ยวเดียว one way, miss-ride ตกรถ miss a bus or train, visa วีซ่า visa, country ประเทศ country, westerner ฝรั่ง western foreigner, drive ขับรถ drive a car, driver คนขับ driver, petrol น้ำมัน petrol, danger อันตราย dangerous, ever เคย have ever
 Patterns: train trip last leave how-many oclock; drive go X; need have X
-Tiles: trip=trip; ever=ever
+Tiles: trip=trip; ever=ever; next=next; country=country
 Confusable: first last next; coach (bus 15); (trip: on-holiday 15)
 Dialog: You have missed the last bus and ask when the first one leaves tomorrow.
 Note: First, last and next are drawn as a row of buses with the place lit.

@@ -41,8 +41,8 @@ LESSONS.push({
   // At the doctor: you say what hurts and since when, and hear how often to take the pills.
   scene: [
     { th: 'เป็นอะไรคะ', en: "What's wrong?", parts: ['be', 'what', 'polite-f'], pose: 'give',
-      m: { th: 'ปวดหัวครับ แล้วก็ไอมากครับ', en: 'I have a headache. And I cough a lot.', parts: ['ache', 'head', 'polite-m', 'then', 'cough', 'very', 'polite-m'], pose: 'fan' },
-      f: { th: 'ปวดหัวค่ะ แล้วก็ไอมากค่ะ', en: 'I have a headache. And I cough a lot.', parts: ['ache', 'head', 'polite-f', 'then', 'cough', 'very', 'polite-f'], pose: 'fan' } },
+      m: { th: 'ปวดหัวครับ แล้วก็ไอมากครับ', en: 'I have a headache. And I cough a lot.', parts: ['ache', 'head', 'polite-m', 'then', 'cough', 'very', 'polite-m'], pose: 'head' },
+      f: { th: 'ปวดหัวค่ะ แล้วก็ไอมากค่ะ', en: 'I have a headache. And I cough a lot.', parts: ['ache', 'head', 'polite-f', 'then', 'cough', 'very', 'polite-f'], pose: 'head' } },
     { th: 'เป็นมากี่วันแล้วคะ', en: 'How many days have you had it?', parts: ['be', 'come', 'how-many', 'day', 'already', 'polite-f'], pose: 'give',
       m: { th: 'สามวันแล้วครับ ไปทำงานได้ไหมครับ', en: 'Three days. Can I go to work?', parts: ['three', 'day', 'already', 'polite-m', 'go', 'work', 'can', 'question', 'polite-m'], pose: 'give' },
       f: { th: 'สามวันแล้วค่ะ ไปทำงานได้ไหมคะ', en: 'Three days. Can I go to work?', parts: ['three', 'day', 'already', 'polite-f', 'go', 'work', 'can', 'question', 'polite-f'], pose: 'give' } },
