@@ -9,7 +9,7 @@ A dialog or question has one line for both: `me:` is the learner, i-m becomes i-
 """
 import json, re, subprocess, sys
 W = json.loads(subprocess.run(['node', '-e', "const fs=require('fs');console.log(JSON.stringify(new Function(fs.readFileSync('words.js','utf8')+';return {...WORDS,...NAMES}')()))"], capture_output=True, text=True, check=True).stdout)
-ASKS = {'question', 'what', 'who', 'where', 'how-many', 'how-much', 'or', 'which-one', 'how', 'yet', 'and-you'}  # not yet:2, which is an answer
+ASKS = {'question', 'what', 'who', 'where', 'how-many', 'how-much', 'or', 'which-one', 'how', 'yet', 'and-you', 'when'}  # not yet:2, which is an answer
 q = lambda s: ('"' + s + '"') if "'" in s else "'" + s + "'"
 def line(text, sex, me=None):
     words, en = [x.strip() for x in text.split(' = ')]; th, parts = [], []
@@ -35,7 +35,7 @@ def build(block):
         elif k == '?': about.append(v.split(' > '))
         elif k == '!': own.append(v.split(' > '))
         else: raise SystemExit('? ' + raw)
-    voice = {'tom': 'm', 'lek': 'm', 'driver': 'm', 'clerk': 'm', 'nok': 'f', 'mali': 'f', 'seller': 'f', 'lady': 'f'}; cast = sorted({'tom', 'mali', f['partner'], f['guest'], f['asker']}, key=list(voice).index)
+    voice = {'tom': 'm', 'lek': 'm', 'driver': 'm', 'clerk': 'm', 'waiter': 'm', 'police': 'm', 'nok': 'f', 'mali': 'f', 'seller': 'f', 'lady': 'f', 'cook': 'f', 'host': 'f', 'agent': 'f'}; cast = sorted({'tom', 'mali', f['partner'], f['guest'], f['asker']}, key=list(voice).index)
     host, asker = voice[f['partner']], voice[f['asker']]
     said = '\n'.join(f"    [{(',' + chr(10) + '      ').join('{ who: ' + q(w) + ', ' + line(s, voice[w]) + ' }' for w, s in part)}]{',' if i < len(flow) - 1 else ''}" for i, part in enumerate(flow))
     ex = [f"    {{ {line(a[1], host)}, pose: '{a[2]}',\n      m: {{ {line(b[1], 'm', 'm')}, pose: '{b[2]}' }},\n      f: {{ {line(b[1], 'f', 'f')}, pose: '{b[2]}' }} }}" for a, b in zip(scene[::2], scene[1::2])]

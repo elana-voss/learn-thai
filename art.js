@@ -8,7 +8,12 @@ const PEOPLE = {
   driver: { skin: '#b9744a', shade: '#9c5e39', hair: '#1c1a2b', shirt: '#ff8a1c', fold: '#d96f0c' },
   seller: { skin: '#c98652', shade: '#ab6b3c', hair: '#1c1a2b', shirt: '#e0568a', fold: '#bd3f70' },
   clerk: { skin: '#e0a878', shade: '#c48a5a', hair: '#3a2416', shirt: '#f4f6fb', fold: '#d3d9e6' },
-  lady: { skin: '#dfa877', shade: '#c28a58', hair: '#8d93a3', shirt: '#a4683a', fold: '#87522b' }
+  lady: { skin: '#dfa877', shade: '#c28a58', hair: '#8d93a3', shirt: '#a4683a', fold: '#87522b' },
+  cook: { skin: '#d99a66', shade: '#bd7d4a', hair: '#1c1a2b', shirt: '#f4f6fb', fold: '#d3d9e6' },
+  waiter: { skin: '#dc9c68', shade: '#c17f4c', hair: '#1c1a2b', shirt: '#2f3650', fold: '#20263b' },
+  host: { skin: '#e8b083', shade: '#cf9264', hair: '#3a2416', shirt: '#d9822b', fold: '#b96918' },
+  agent: { skin: '#c98652', shade: '#ab6b3c', hair: '#1c1a2b', shirt: '#2b7fb8', fold: '#1f6594' },
+  police: { skin: '#c98652', shade: '#ab6b3c', hair: '#1c1a2b', shirt: '#a58a58', fold: '#87703f' }
 };
 const ARMS = { // left elbow, left hand, right elbow, right hand (as seen by the viewer)
   rest:    [-50, 62, -42, 112, 50, 62, 42, 112],
@@ -46,14 +51,21 @@ function person(who, { x = 0, y = 0, s = 1, pose = 'rest', mouth = 'smile', flip
   const arm = i => `<path d="M${i ? 30 : -30} 14Q${a[i * 4]} ${a[i * 4 + 1]} ${a[i * 4 + 2]} ${a[i * 4 + 3]}" fill="none" stroke="${i ? p.fold : p.shirt}" stroke-width="20" stroke-linecap="round"/>`;
   const hand = i => `<circle cx="${a[i * 4 + 2]}" cy="${a[i * 4 + 3]}" r="10.5" fill="${p.skin}"/>`;
   const longHair = who === 'nok';
-  const back = who === 'seller' ? `<circle cx="0" cy="-88" r="16" fill="${p.hair}"/><path d="M-36-40C-42-92 42-92 36-40z" fill="${p.hair}"/>` : who === 'mali' || who === 'lady' ? `<path d="M-37-46C-42-94 42-94 37-46L38-22Q30-12 22-14H-22Q-30-12-38-22Z" fill="${p.hair}"/>` : longHair ? `<path d="M-37-48C-42-96 42-96 37-48L41 10Q0 26-41 10Z" fill="${p.hair}"/>` : '';
+  const back = who === 'seller' || who === 'host' ? `<circle cx="0" cy="-88" r="16" fill="${p.hair}"/><path d="M-36-40C-42-92 42-92 36-40z" fill="${p.hair}"/>` : ['mali', 'lady', 'agent', 'cook'].includes(who) ? `<path d="M-37-46C-42-94 42-94 37-46L38-22Q30-12 22-14H-22Q-30-12-38-22Z" fill="${p.hair}"/>` : longHair ? `<path d="M-37-48C-42-96 42-96 37-48L41 10Q0 26-41 10Z" fill="${p.hair}"/>` : '';
   const fringe = who === 'tom'
     ? `<path d="M-32-46C-40-90 6-98 22-82C38-80 36-56 32-46C28-62 14-64 2-66C-12-66-26-62-32-46Z" fill="${p.hair}"/>`
-    : longHair || ['mali', 'seller', 'lady'].includes(who)
+    : longHair || ['mali', 'seller', 'lady', 'cook', 'host', 'agent'].includes(who)
       ? `<path d="M-33-42C-38-90 38-90 33-42C30-62 18-70 4-72C-6-62-24-60-33-42Z" fill="${p.hair}"/>`
       : `<path d="M-33-50C-36-94 36-94 33-50L27-62L16-58L6-66L-6-58L-18-65L-27-58Z" fill="${p.hair}"/>`;
-  const cap = who === 'driver' ? `<path d="M-35-54C-34-94 34-94 35-54Z" fill="#2b4aa0"/><path d="M-37-58h62q20 0 24 9h-86z" fill="#1f3780"/>` : '';
-  const tie = who === 'clerk' ? `<path d="M-7 5H7L4 15L9 52L0 62L-9 52L-4 15z" fill="${C.red}"/>` : '';
+  const cap = who === 'driver' ? `<path d="M-35-54C-34-94 34-94 35-54Z" fill="#2b4aa0"/><path d="M-37-58h62q20 0 24 9h-86z" fill="#1f3780"/>`
+    : who === 'police' ? `<path d="M-44-78Q0-104 44-78L36-56H-36z" fill="#87703f"/><path d="M-36-60h72v10h-72z" fill="${C.ink}"/><path d="M-34-51h68q-6 9-34 9t-34-9z" fill="#2f3650"/><circle cx="0" cy="-70" r="8" fill="${C.gold}"/>`
+    : who === 'cook' ? `<path d="M-32-56V-76Q-52-80-44-96Q-36-108-20-102Q-8-116 8-108Q26-114 36-100Q50-92 32-76V-56Q0-66-32-56z" fill="#fff"/><path d="M-32-56V-66Q0-76 32-66V-56Q0-66-32-56z" fill="#d3d9e6"/>` : '';
+  const tie = who === 'clerk' ? `<path d="M-7 5H7L4 15L9 52L0 62L-9 52L-4 15z" fill="${C.red}"/>`
+    : who === 'waiter' ? `<path d="M-14 0Q0 12 14 0L0 46z" fill="#fff"/><path d="M0 12l-15-8v16zM0 12l15-8v16z" fill="${C.red}"/>`
+    : who === 'cook' ? `<path d="M-15 1Q0 14 15 1L12 14Q0 22-12 14z" fill="${C.red}"/><path d="M-7 34h.1M-7 54h.1M9 34h.1M9 54h.1" stroke="#9aa3b5" stroke-width="6" stroke-linecap="round"/>`
+    : who === 'host' ? `<path d="M-14 0Q0 12 14 0L0 34z" fill="#fff"/><path d="M12 38h20v9H12z" fill="${C.gold}"/>`
+    : who === 'agent' ? `<path d="M-15 1Q0 14 15 1L10 16L0 14L-10 16z" fill="${C.gold}"/><path d="M12 38h20v9H12z" fill="#fff"/>`
+    : who === 'police' ? `<path d="M-14 0Q0 12 14 0L0 20z" fill="#6f5b32"/><path d="M22 28l4 7l8 1l-6 6l2 8l-8-4l-8 4l2-8l-6-6l8-1z" fill="${C.gold}"/><path d="M-40 14l16-8l4 8l-19 9z" fill="#6f5b32"/>` : '';
   const eyes = mouth === 'happy' || mouth === 'yum'
     ? `<path d="M-17-40q5-7 10 0M7-40q5-7 10 0" fill="none" stroke="${C.ink}" stroke-width="3" stroke-linecap="round"/>`
     : `<circle cx="-12" cy="-41" r="3.4" fill="${C.ink}"/><circle cx="12" cy="-41" r="3.4" fill="${C.ink}"/>`;
@@ -106,6 +118,7 @@ const THINGS = {
   jug: `<path d="M-20-44h36l6 64h-48z" fill="#fff"/><path d="M-22-14h40l3 32h-46z" fill="#5cb8e6"/><path d="M17-34h10q10 0 9 12l-2 14q-1 8-12 8" fill="none" stroke="#fff" stroke-width="6"/>`,
   bottle: `<path d="M-7-44H7v10q10 6 10 18v40q0 6-6 6h-22q-6 0-6-6v-40q0-12 10-18z" fill="#8fd3f0"/><path d="M-8-53H8v11H-8z" fill="#2b4aa0"/><path d="M-17-8h34v18h-34z" fill="#fff"/>`,
   taxi: `<path d="M-32-42h46q7 0 11 6l15 24h-90l9-24q3-6 9-6z" fill="#157a6e"/><path d="M-68-12h112q22 2 24 18v18H-68z" fill="#ffc629"/><path d="M-34-35h20v21h-29l6-17q1-4 3-4zM-8-35h19q4 0 6 4l11 17H-8z" fill="#c4e7f1"/><path d="M-22-57h38v15h-38z" fill="#d81e2c"/>${words('TAXI', -3, -45.500, 12, '#fff')}<path d="M61 0h7v9h-7z" fill="#fff3c4"/>${wheel(-38, 22)}${wheel(42, 22)}`,
+  policecar: `<path d="M-26-42h38q9 0 14 6l14 24h-84l8-24q2-6 10-6z" fill="#fff"/><path d="M-66-12h110q22 2 24 18v18H-66z" fill="#ae1420"/><path d="M-66 2H68v8H-66z" fill="#fff"/><path d="M-26-35h16v21h-26l6-17q1-4 4-4zM-2-35h14q4 0 6 4l10 17H-2z" fill="#c4e7f1"/><path d="M-22-52H0v10h-22z" fill="#d81e2c"/><path d="M0-52h20v10H0z" fill="#2450b8"/><path d="M61-4h7v9h-7z" fill="#fff3c4"/>${wheel(-38, 22)}${wheel(42, 22)}`,
   tuktuk: `<path d="M-50-34v40M0-34v30M40-36l14 44" fill="none" stroke="#9aa3b5" stroke-width="5"/><path d="M5-34h33l12 36H5z" fill="#c4e7f1"/><path d="M-46-20h13V4h-13z" fill="#d81e2c"/><path d="M-54-50h90q11 0 15 14H-60q0-10 6-14z" fill="#ffc629"/><path d="M-60 0H4l4 8h44q16 2 16 18v4H-60z" fill="#2b4aa0"/><path d="M-60 14H68v6H-60z" fill="#ffc629"/><circle cx="62" cy="8" r="6" fill="#fff3c4"/>${wheel(-34, 30, 13)}${wheel(48, 30, 13)}`,
   songthaew: `<path d="M-68-36v34M16-36v34" stroke="#9aa3b5" stroke-width="5"/>${[[-50, '#2b4aa0'], [-28, '#157a6e'], [-6, '#8557b0']].map(([x, c]) => `<path d="M${x - 9} 0v-6q0-8 9-8t9 8v6z" fill="${c}"/><circle cx="${x}" cy="-20" r="8" fill="#dc9c68"/>`).join('')}<path d="M-74-46h96v11h-96z" fill="#ae1420"/><path d="M-72-6h92v26h-92zM20-34h24q5 0 7 4l12 24h7q5 0 5 5v21H20z" fill="#d81e2c"/><path d="M28-27h13q2 0 3 2l9 18H28z" fill="#c4e7f1"/><path d="M-86 14h16v6h-16z" fill="#9aa3b5"/>${wheel(-44, 22)}${wheel(48, 22)}`,
   motorbike: `<path d="M-40 22L-16-4h38l20 26" fill="none" stroke="#ae1420" stroke-width="10" stroke-linejoin="round"/><path d="M-12 2h30l-6 22H-8z" fill="#9aa3b5"/>${wheel(-40, 22, 21)}${wheel(44, 22, 21)}<path d="M44 22L28-30H12" fill="none" stroke="#9aa3b5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M-52-20h46q7 0 7 10h-46q-9 0-7-10z" fill="#1b2a5c"/><path d="M-4-16h28l8 16H0z" fill="#d81e2c"/><circle cx="36" cy="-18" r="8" fill="#ffc629"/>`,
@@ -305,7 +318,7 @@ const tile = text => {
 const pic = id => `<svg viewBox="0 0 200 200" aria-hidden="true">${WORDS[id]?.tile ? tile(WORDS[id].tile) : `<path fill="${PICS[id][0]}" d="M0 0h200v200H0z"/>${PICS[id][1]()}`}</svg>`;
 
 // Morning street: mountain with its golden chedi, a shophouse row, a fruit stall in front.
-const PLACES = { street, eatery, home, shop, road, market };
+const PLACES = { street, eatery, home, shop, road, market, lobby, station };
 function street(front) {
   // Fruit along the whole stall, also on wide screens. Each one is a plain shape: no repeating pattern (see DESIGN.md).
   const fruit = Array.from({ length: 82 }, (_, k) => {
@@ -374,6 +387,28 @@ function market(front, things = []) {
   <path d="M-2400-300h5200V20h-5200z" fill="${C.red}"/>${awning(-1020, 14, 2440, C.red, 61)}
   ${front}
   <rect x="-2400" y="392" width="5200" height="60" fill="#694190"/><rect x="-2400" y="376" width="5200" height="24" fill="#8557b0"/>${row(16, -760, 120, (x, i) => i % 2 ? thing('shoe', x + 20, 364, .62) : thing('hat', x, 362, .6))}${things.map(t => thing(...t)).join('')}</svg>`;
+}
+// A hotel reception: a board with keys, a clock, plants, a counter with a bell.
+function lobby(front, things = []) {
+  const keys = Array.from({ length: 12 }, (_, i) => { const x = 128 + (i % 4) * 48, y = 62 + (i / 4 | 0) * 46; return `<path d="M${x - 18} ${y - 18}h36v38h-36z" fill="#8a5628"/>${i % 5 === 3 ? '' : `<circle cx="${x}" cy="${y - 7}" r="6" fill="none" stroke="${C.gold}" stroke-width="4"/><path d="M${x} ${y - 1}v15M${x} ${y + 12}h6M${x} ${y + 6}h5" stroke="${C.gold}" stroke-width="4"/>`}`; }).join('');
+  const plant = x => `<path d="M${x} 190q-34-26-30-66q22 14 28 46q-6-52 14-80q18 32 2 82q8-28 30-42q2 40-28 60z" fill="${C.teal}"/><path d="M${x - 24} 186h50l-8 60h-34z" fill="#e0a566"/>`;
+  return `<svg class="street" viewBox="0 0 400 440" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <rect x="-2400" y="-300" width="5200" height="740" fill="#f7dfc4"/><rect x="-2400" y="246" width="5200" height="200" fill="#e3bd92"/>
+  <path d="M100 32h200v148H100z" fill="#a96f38"/>${keys}<circle cx="44" cy="70" r="28" fill="${C.ink}"/><circle cx="44" cy="70" r="22" fill="#fff"/><path d="M44 70V54M44 70l11 7" stroke="${C.ink}" stroke-width="4" stroke-linecap="round"/>
+  ${[-330, -120, 356, 560, 760].map(plant).join('')}${[-240, 460, 660].map(x => `<path d="M${x} 50h84v70h-84z" fill="#a96f38"/><path d="M${x + 7} 57h70v56h-70z" fill="#8fd3e8"/><path d="M${x + 7} 95q30-24 70 0v18h-70z" fill="#7dbb3c"/>`).join('')}
+  ${front}
+  <rect x="-2400" y="392" width="5200" height="60" fill="#8a5628"/><rect x="-2400" y="372" width="5200" height="28" fill="#c98b4e"/><path d="M30 368a22 20 0 0 1 44 0z" fill="${C.gold}"/><path d="M26 366h52v7H26z" fill="#8a5628"/><circle cx="52" cy="345" r="4" fill="#8a5628"/>${things.map(t => thing(...t)).join('')}</svg>`;
+}
+// A railway station: a train at the platform, a roof on posts, a clock, the ticket counter in front.
+function station(front, things = []) {
+  return `<svg class="street" viewBox="0 0 400 440" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <rect x="-2400" y="-300" width="5200" height="740" fill="#8fd3e8"/><path d="M-2400 210Q-900 120 100 190T2800 170V300H-2400z" fill="#4fa79a"/>
+  <path d="M-2400 128h5200v116h-5200z" fill="#d81e2c"/><path d="M-2400 196h5200v14h-5200z" fill="#fff"/>${Array.from({ length: 24 }, (_, i) => `<path d="M${-780 + i * 72} 144h50v38h-50z" fill="#c4e7f1"/>`).join('')}${[-352, 98, 548].map(x => `<path d="M${x} 128h12v116h-12z" fill="#ae1420"/>`).join('')}
+  <rect x="-2400" y="244" width="5200" height="200" fill="#c9cfd8"/><rect x="-2400" y="244" width="5200" height="9" fill="${C.gold}"/>
+  ${[-420, -180, 28, 360, 600, 840].map(x => `<path d="M${x} 40h12v214h-12z" fill="#56607f"/>`).join('')}<path d="M-2400-300h5200V44h-5200z" fill="#157a6e"/><path d="M-2400 36h5200v14h-5200z" fill="#0e5c53"/>
+  <path d="M196 48h8v14h-8z" fill="${C.ink}"/><circle cx="200" cy="88" r="28" fill="${C.ink}"/><circle cx="200" cy="88" r="22" fill="#fff"/><path d="M200 88V73M200 88l-10 8" stroke="${C.ink}" stroke-width="4" stroke-linecap="round"/>
+  ${front}
+  <rect x="-2400" y="392" width="5200" height="60" fill="#1f3780"/><rect x="-2400" y="374" width="5200" height="26" fill="#2b4aa0"/>${things.map(t => thing(...t)).join('')}</svg>`;
 }
 const sounds = (x, y, flip) => `<div class="waves" aria-hidden="true">${['M0-9q8 9 0 18', 'M13-18q15 18 0 36'].map(d => `<svg viewBox="0 0 400 440" preserveAspectRatio="xMidYMax meet"><path transform="translate(${x} ${y}) scale(${flip ? -1 : 1} 1)" d="${d}" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>`).join('')}</div>`;
 // Melody shapes of the Thai tones that have been needed so far.

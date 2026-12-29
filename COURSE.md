@@ -463,7 +463,7 @@ With: a cook, a woman
 > take what | What would you like?
 < take noodles chicken spicy less | Chicken noodles, not too spicy.
 > put-in egg question | Would you like egg in it?
-< put-in but not put-in peanut i-m allergic peanut | Yes. But no peanuts, I'm allergic to peanuts.
+< put-in but i-m allergic peanut | Yes. But I'm allergic to peanuts.
 > delicious question | Is it good?
 < delicious very full already | Very good. I'm full.
 ? tom allergic what | What is Tom allergic to? > allergic peanut
@@ -482,7 +482,7 @@ Confusable: hot cold; (tea: slowly 2); (enough: fit 9)
 - have what recommend question | What do you recommend?
 - order already | I've ordered.
 - coffee hot one glass | One hot coffee.
-- tea cold not put-in sugar | Thai iced milk tea without sugar.
+- tea cold sweet very | The iced tea is very sweet.
 - ask-for ice a-little | A little ice, please.
 - take beer two bottle | Two bottles of beer, please.
 - take beer more one bottle | One more bottle of beer, please.
@@ -501,12 +501,12 @@ Dialog: You have been waiting a long time for your food. The fish has run out.
 With: a waiter, a man
 > order yet | Have you ordered yet?
 < order already wait long-time already | Yes. I've been waiting a long time.
-> sorry fish run-out already take chicken question | Sorry, the fish has run out. Would you like chicken?
-< take chicken and beer more one bottle | Chicken, and one more bottle of beer.
+> sorry fish run-out already | Sorry, the fish has run out.
+< take chicken ask-for beer more one bottle | Then chicken. And one more bottle of beer, please.
 > take what more question | Would you like anything else?
 < enough already thanks | That's enough, thank you.
 ? have fish question | Is there any fish? > run-out already
-? tom take chicken question | Does Tom take the chicken? > take
+? tom take what | What does Tom take? > take chicken and beer
 ! you like drink tea or coffee | Do you prefer tea or coffee?
 
 ## 14. Booking a room
@@ -537,13 +537,13 @@ Confusable: night tonight; free vacant; (change: exchange 9)
 Dialog: You booked a room, but the hotel can't find your name. There is still one free.
 With: a receptionist, a woman
 > reserve room yet | Have you booked a room?
-< reserve already name tom two night | Yes. The name is Tom, two nights.
+< reserve already name tom | Yes. The name is Tom.
 > sorry not have name you but have room vacant | Sorry, your name isn't here. But there is a free room.
-< have aircon question total how-much | Does it have air conditioning? How much is it altogether?
+< have aircon question two night how-much | Does it have air conditioning? How much are two nights?
 > have two night one thousand baht | Yes. Two nights, a thousand baht.
-< take room pay cash | I'll take the room. I'll pay cash.
+< take pay cash | I'll take it. I'll pay cash.
 ? room have aircon question | Does the room have air conditioning? > have
-? tom pay card or pay cash | Does Tom pay by card or in cash? > pay cash
+? tom pay card or cash | Does Tom pay by card or in cash? > pay cash
 ! tomorrow you go where:2 | Where are you going tomorrow?
 Note: The name is that of the part the learner plays.
 
@@ -553,7 +553,7 @@ Can do: buy a ticket, ask when it leaves and arrives
 Main: car รถ car, any vehicle, bus รถเมล์ city bus, train รถไฟ train, boat เรือ boat, plane เครื่องบิน plane, station สถานี station, ticket ตั๋ว ticket, sheet ใบ unit for tickets, leave ออก leave, oclock โมง o'clock, 6 in the morning to 6 in the evening, afternoon บ่าย afternoon, 1 to 4, evening-hour ทุ่ม evening hour, counted from 7 pm: one is 7 pm, two is 8 pm, traffic-jam รถติด traffic jam
 Borrowed: when เมื่อไหร่ when, hour ชั่วโมง hour, day วัน day, on-holiday เที่ยว travel for fun
 Patterns: X leave how-many oclock; X when; afternoon number oclock (one in the afternoon is afternoon oclock, without the number); number evening-hour
-Tiles: when=when?
+Tiles: sheet=piece; when=when?
 Confusable: car bus train; oclock afternoon evening-hour hour; leave arrive
 - train leave how-many oclock | What time does the train leave?
 - boat leave eight oclock | The boat leaves at eight in the morning.
@@ -577,7 +577,7 @@ With: a ticket seller, a woman
 > go where:2 | Where to?
 < go chiang-mai ticket two sheet how-much | To Chiang Mai. How much are two tickets?
 > sorry train leave already | Sorry, the train has already left.
-< have more question leave how-many oclock | Is there another one? What time does it leave?
+< have train more question leave how-many oclock | Is there another train? What time does it leave?
 > have leave two evening-hour eight hundred baht | Yes. It leaves at eight in the evening. Eight hundred baht.
 < take two sheet thanks | Two, please. Thank you.
 ? tom go where:2 | Where is Tom going? > go chiang-mai

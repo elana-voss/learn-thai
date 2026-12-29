@@ -214,12 +214,111 @@ const WORDS = {
   'now':         { th: 'ตอนนี้', say: 'tawn-níi', en: 'now', look: 'The word now', tile: 'now' },
   'yet':         { th: 'หรือยัง', say: 'rǔe-yang', en: 'yet? / not yet', look: 'The word yet, with a question mark', tile: 'yet?', forms: { 'ยัง': 'yang' } },
   'food':        { th: 'อาหาร', say: 'aa-hǎan', en: 'food', look: 'A table full of different dishes' },
-  'each-other':  { th: 'กัน', say: 'kan', en: "let's, together", look: "The word let's", tile: "let's" }
+  'each-other':  { th: 'กัน', say: 'kan', en: "let's, together", look: "The word let's", tile: "let's" },
+
+  // Lesson 12
+  'put-in':      { th: 'ใส่', say: 'sài', en: 'put in', look: 'A hand dropping something red into a bowl' },
+  'chilli':      { th: 'พริก', say: 'phrík', en: 'chilli', look: 'A long red pod with a green stem' },
+  'egg':         { th: 'ไข่', say: 'khài', en: 'egg', look: 'One in its shell, one fried' },
+  'sweet':       { th: 'หวาน', say: 'wǎan', en: 'sweet', look: 'A cake with pink icing and a cherry' },
+  'banana':      { th: 'กล้วย', say: 'klûai', en: 'banana', look: 'A yellow bunch' },
+  'kilo':        { th: 'กิโล', say: 'kì-loo', en: 'kilo', look: 'A kitchen scale with one weight on it' },
+  'vegetable':   { th: 'ผัก', say: 'phàk', en: 'vegetable', look: 'A cabbage, a carrot and a green stalk' },
+  'sugar':       { th: 'น้ำตาล', say: 'nám-taan', en: 'sugar', look: 'A bowl of white crystals with a spoon' },
+  'less':        { th: 'น้อย', say: 'nói', en: 'little, not much', look: 'The words not much', tile: 'not much' },
+  'fruit':       { th: 'ผลไม้', say: 'phǒn-lá-máai', en: 'fruit', look: 'A mango, a melon slice and grapes' },
+  'sour':        { th: 'เปรี้ยว', say: 'prîao', en: 'sour', look: 'A cut lime beside a man with a puckered face' },
+  'full':        { th: 'อิ่ม', say: 'ìm', en: 'full, had enough to eat', look: 'A man holding his round belly, empty plates before him' },
+  'allergic':    { th: 'แพ้', say: 'pháe', en: 'allergic', look: 'A woman with red spots on her face' },
+  'peanut':      { th: 'ถั่วลิสง', say: 'thùa-lí-sǒng', en: 'peanut', look: 'Nuts, one shell open' },
+  'salty':       { th: 'เค็ม', say: 'khem', en: 'salty', look: 'A dried fish with white grains and a shaker' },
+  'morning':     { th: 'ตอนเช้า', say: 'tawn-cháao', en: 'in the morning', look: 'The sun coming up behind hills' },
+
+
+  // Lesson 13
+  'restaurant':  { th: 'ร้านอาหาร', say: 'ráan-aa-hǎan', en: 'restaurant', look: 'A house with tables outside and a sign with a bowl' },
+  'menu':        { th: 'เมนู', say: 'mee-nuu', en: 'menu', look: 'An open card with dishes and prices' },
+  'order':       { th: 'สั่ง', say: 'sàng', en: 'order', look: 'A guest pointing at a dish, a waiter writing it down' },
+  'tea':         { th: 'ชา', say: 'chaa', en: 'tea', look: 'A pot and a cup with a small bag on a string' },
+  'cold':        { th: 'เย็น', say: 'yen', en: 'cold', look: 'A blue thermometer with a snowflake' },
+  'ice':         { th: 'น้ำแข็ง', say: 'nám-khǎeng', en: 'ice', look: 'Three clear cubes' },
+  'beer':        { th: 'เบียร์', say: 'bia', en: 'beer', look: 'A golden mug with white foam' },
+  'more':        { th: 'อีก', say: 'ìik', en: 'another, more', look: 'The words one more', tile: 'one more' },
+  'plate':       { th: 'จาน', say: 'jaan', en: 'plate', look: 'An empty white disc with a fork and a spoon' },
+  'wait':        { th: 'รอ', say: 'raw', en: 'wait', look: 'A man on a chair beside a big hourglass' },
+  'run-out':     { th: 'หมด', say: 'mòt', en: 'all gone, sold out', look: 'Three empty places in a tray, crossed out' },
+  'vegetarian':  { th: 'มังสวิรัติ', say: 'mang-sà-wí-rát', en: 'vegetarian', look: 'A plate of greens with a leaf, a chicken leg crossed out', forms: { 'เจ': 'jee' } },
+  'hot':         { th: 'ร้อน', say: 'ráwn', en: 'hot', look: 'A red thermometer with a sun' },
+  'recommend':   { th: 'แนะนำ', say: 'náe-nam', en: 'recommend', look: 'The word recommend', tile: 'recommend' },
+  'enough':      { th: 'พอ', say: 'phaw', en: 'enough', look: 'The word enough', tile: 'enough' },
+  'bill':        { th: 'เช็คบิล', say: 'chék-bin', en: 'the bill, please', look: 'A long paper with prices and a sum below' },
+  'takeaway':    { th: 'ห่อกลับบ้าน', say: 'hàw-klàp-bâan', en: 'wrap it to take home', look: 'A bag with a food box, an arrow to a house' },
+
+
+  // Lesson 14
+  'room':        { th: 'ห้อง', say: 'hông', en: 'room', look: 'A bed, a lamp and a door seen from the front' },
+  'reserve':     { th: 'จอง', say: 'jawng', en: 'book, reserve', look: 'The word reserve', tile: 'reserve' },
+  'night':       { th: 'คืน', say: 'khuen', en: 'night', look: 'A bed under a window with the moon' },
+  'vacant':      { th: 'ว่าง', say: 'wâang', en: 'free, not taken', look: 'Three doors, two with red lamps, one open with a green lamp' },
+  'key':         { th: 'กุญแจ', say: 'kun-jae', en: 'key', look: 'A golden one on a ring with a tag' },
+  'aircon':      { th: 'แอร์', say: 'ae', en: 'air conditioning', look: 'A white box on a wall, blowing blue air' },
+  'wifi':        { th: 'ไวไฟ', say: 'wai-fai', en: 'wifi', look: 'Curved waves above a dot' },
+  'free':        { th: 'ฟรี', say: 'frii', en: 'free of charge', look: 'A price tag with a zero, a coin crossed out' },
+  'towel':       { th: 'ผ้าเช็ดตัว', say: 'phâa-chét-tua', en: 'towel', look: 'A striped cloth hanging on a rail' },
+  'tonight':     { th: 'คืนนี้', say: 'khuen-níi', en: 'tonight', look: 'A calendar page with one day circled, the moon above it' },
+  'password':    { th: 'รหัส', say: 'rá-hàt', en: 'password', look: 'A lock above a box with four stars' },
+  'use':         { th: 'ใช้', say: 'chái', en: 'use', look: 'The word use', tile: 'use' },
+  'cash':        { th: 'เงินสด', say: 'ngoen-sòt', en: 'cash', look: 'Notes and coins, a bank card crossed out' },
+  'card':        { th: 'บัตร', say: 'bàt', en: 'card', look: 'A blue one with a chip' },
+  'tomorrow':    { th: 'พรุ่งนี้', say: 'phrûng-níi', en: 'tomorrow', look: 'A calendar page, an arrow from the circled day to the next' },
+  'cash-machine': { th: 'ตู้เอทีเอ็ม', say: 'tûu-ee-thii-em', en: 'cash machine', look: 'A machine in a wall with a screen, notes coming out' },
+  'change':      { th: 'ทอน', say: 'thawn', en: 'give change', look: 'A hand giving back a small note and coins for a big note' },
+
+
+  // Lesson 15
+  'train':       { th: 'รถไฟ', say: 'rót-fai', en: 'train', look: 'A long one on rails' },
+  'leave':       { th: 'ออก', say: 'àwk', en: 'leave', look: 'A train pulling away from a woman who waves' },
+  'station':     { th: 'สถานี', say: 'sà-thǎa-nii', en: 'station', look: 'A platform with a roof, a clock and rails' },
+  'ticket':      { th: 'ตั๋ว', say: 'tǔa', en: 'ticket', look: 'A small paper with a torn edge' },
+  'sheet':       { th: 'ใบ', say: 'bai', en: 'word for counting tickets', look: 'The word piece', tile: 'piece' },
+  'boat':        { th: 'เรือ', say: 'ruea', en: 'boat', look: 'A long wooden one on the water' },
+  'oclock':      { th: 'โมง', say: 'moong', en: "o'clock, in the daytime", look: 'A clock with a sun' },
+  'car':         { th: 'รถ', say: 'rót', en: 'car', look: 'A red one from the side' },
+  'when':        { th: 'เมื่อไหร่', say: 'mûea-rài', en: 'when', look: 'The word when, with a question mark', tile: 'when?' },
+  'afternoon':   { th: 'บ่าย', say: 'bàai', en: 'afternoon, 1 to 4', look: 'A clock with the hours from one to four marked, a sun going down' },
+  'plane':       { th: 'เครื่องบิน', say: 'khrûeang-bin', en: 'plane', look: 'A white one in the sky' },
+  'day':         { th: 'วัน', say: 'wan', en: 'day', look: 'A calendar block with one page, a sun on it' },
+  'evening-hour': { th: 'ทุ่ม', say: 'thûm', en: 'hour of the evening: one is 7 pm', look: 'A clock with the hours from seven to eleven marked, a moon' },
+  'bus':         { th: 'รถเมล์', say: 'rót-mee', en: 'bus', look: 'A long red one with many windows' },
+  'traffic-jam': { th: 'รถติด', say: 'rót-tìt', en: 'traffic jam', look: 'Many cars close behind each other' },
+  'hour':        { th: 'ชั่วโมง', say: 'chûa-moong', en: 'hour', look: 'A clock with a whole round marked' },
+  'on-holiday':  { th: 'เที่ยว', say: 'thîao', en: 'travel for fun', look: 'A man with a hat and a camera under a palm tree' },
+
+
+  // Lesson 16
+  'sick':        { th: 'ไม่สบาย', say: 'mâi-sà-baai', en: 'ill', look: 'A pale man in bed' },
+  'doctor':      { th: 'หมอ', say: 'mǎw', en: 'doctor', look: 'A woman in a white coat with a stethoscope' },
+  'medicine':    { th: 'ยา', say: 'yaa', en: 'medicine', look: 'A bottle with pills beside it' },
+  'stomach':     { th: 'ท้อง', say: 'tháwng', en: 'stomach', look: 'The middle of a body, marked with a circle' },
+  'ache':        { th: 'ปวด', say: 'pùat', en: 'ache', look: 'A man holding his head, red flashes around it' },
+  'fever':       { th: 'ไข้', say: 'khâi', en: 'fever', look: 'A red face with a thermometer in the mouth' },
+  'hospital':    { th: 'โรงพยาบาล', say: 'roong-phá-yaa-baan', en: 'hospital', look: 'A big white building with a red cross' },
+  'need':        { th: 'ต้อง', say: 'tông', en: 'have to', look: 'The words have to', tile: 'have to' },
+  'hurt':        { th: 'เจ็บ', say: 'jèp', en: 'it hurts', look: 'A knee with a scratch and a red burst' },
+  'around-here': { th: 'แถวนี้', say: 'thǎew-níi', en: 'around here', look: 'The words near here', tile: 'near here' },
+  'pharmacy':    { th: 'ร้านขายยา', say: 'ráan-khǎai-yaa', en: 'pharmacy', look: 'A shop with a green cross and bottles in the window' },
+  'know':        { th: 'รู้', say: 'rúu', en: 'know', look: 'The word know', tile: 'know' },
+  'passport':    { th: 'พาสปอร์ต', say: 'pháat-sà-pàwt', en: 'passport', look: 'A dark red booklet with a golden globe' },
+  'gone':        { th: 'หาย', say: 'hǎai', en: 'missing, lost', look: 'The dotted outline of a bag on an empty table, a question mark in it' },
+  'police':      { th: 'ตำรวจ', say: 'tam-rùat', en: 'police', look: 'A man in a brown uniform with a cap and a badge' },
+  'phone-call':  { th: 'โทร', say: 'thoo', en: 'make a call', look: 'A woman with a mobile at her ear' }
 };
-// People's names: used in sentences, not counted as vocabulary.
+// Names of people and towns: used in sentences, not counted as vocabulary.
 const NAMES = {
   'tom':  { th: 'ทอม', say: 'thawm', en: 'Tom', look: 'Tom', who: 'tom' },
   'nok':  { th: 'นก', say: 'nók', en: 'Nok', look: 'Nok', who: 'nok' },
   'lek':  { th: 'เล็ก', say: 'lék', en: 'Lek', look: 'Lek', who: 'lek' },
-  'mali': { th: 'มะลิ', say: 'má-lí', en: 'Mali', look: 'Mali', who: 'mali' }
+  'mali': { th: 'มะลิ', say: 'má-lí', en: 'Mali', look: 'Mali', who: 'mali' },
+  'bangkok':    { th: 'กรุงเทพ', say: 'krung-thêep', en: 'Bangkok', look: 'Bangkok' },
+  'chiang-mai': { th: 'เชียงใหม่', say: 'chiang-mài', en: 'Chiang Mai', look: 'Chiang Mai' }
 };

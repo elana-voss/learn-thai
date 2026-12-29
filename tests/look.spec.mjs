@@ -60,7 +60,7 @@ const THIRD = {
   '3-ask-dialog': async app => { await go(app, 'Dialog', 8); await quiet(app); }
 };
 // The later lessons: new places, numbers, long lines, everything switched on.
-const LATER_ONES = Object.fromEntries([4, 5, 6, 7, 8, 9, 10, 11].flatMap(n => [
+const LATER_ONES = Object.fromEntries([4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16].flatMap(n => [
   [`${n}-start`, async () => {}],
   [`${n}-question`, async app => { await part(app, 'Part 3'); await toTap(app); await quiet(app); }],
   [`${n}-build`, async app => { await part(app, 'Part 4'); await toBuild(app); await quiet(app); await both(app); }],
@@ -124,7 +124,7 @@ test('a very long name never moves anything', async ({ app }) => {
 });
 
 // White spots appeared on a phone in pictures that were drawn again and again while something moved (see DESIGN.md).
-for (const [lesson, step, moves] of [[1, 'Part 1', '.cue[data-is=listen]'], [1, 'Dialog', '.waves'], [1, 'Your turn', '.waves'], [1, 'Part 1', '#guide .run'], [2, 'Dialog', '.waves'], [2, 'Your turn', '.waves'], [3, 'Dialog', '.waves'], [5, 'Dialog', '.waves'], [6, 'Dialog', '.waves'], [8, 'Dialog', '.waves'], [10, 'Dialog', '.waves']]) test(`nothing is drawn again while something moves: lesson ${lesson}, ${step}, ${moves}`, async ({ app, browser }) => {
+for (const [lesson, step, moves] of [[1, 'Part 1', '.cue[data-is=listen]'], [1, 'Dialog', '.waves'], [1, 'Your turn', '.waves'], [1, 'Part 1', '#guide .run'], [2, 'Dialog', '.waves'], [2, 'Your turn', '.waves'], [3, 'Dialog', '.waves'], [5, 'Dialog', '.waves'], [6, 'Dialog', '.waves'], [8, 'Dialog', '.waves'], [10, 'Dialog', '.waves'], [14, 'Dialog', '.waves'], [15, 'Dialog', '.waves']]) test(`nothing is drawn again while something moves: lesson ${lesson}, ${step}, ${moves}`, async ({ app, browser }) => {
   const { page } = app;
   await app.open({ speed: 1, lag: 1, length: 60000, all: true, lesson });
   await page.click('#begin'); await app.jump(step);
