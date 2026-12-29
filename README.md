@@ -3,7 +3,8 @@
 Browser app for learning spoken Thai with pictures and sound. No reading, writing or grammar lessons.
 Modelled on Total Physical Response lessons. Goal: A1 listening and speaking (about 500 words in two phases).
 
-Status: lesson 1 of phase 1, as a test. The Thai is checked by AI only, see "Language" in `PLAN.md`.
+Status: all 32 lessons are built. The Thai is checked by AI only, see "Language" in `PLAN.md`.
+Live at https://elana-voss.github.io/learn-thai/ (GitHub Pages, from the branch `main`: a push is live a minute or two later). After every change of the app run `npm run offline` before the commit; a test checks it.
 
 ## Run
 Open `index.html` in a browser. Nothing to install or build.
@@ -26,6 +27,8 @@ Tests run in Chrome where the app is built, never on GitHub: failed runs there s
 - `memory.js`: word memory, decides when a word comes back. Scheduling by `lib/ts-fsrs.js` (`npm run lib` makes it again)
 - `lib/floating-ui.js`: keeps the bubble of a tapped word on the screen (Floating UI, MIT; `npm run lib` too)
 - `app.js`: lesson steps, the same for every lesson
+- `offline.js`: saves the app on the device; `sw.js` does the work and is written by Workbox (`npm run offline`, settings in `tools/offline.mjs`). A newer version is saved in the background and used at the next start, never during a lesson
+- `manifest.webmanifest`, `icons/`: name and icon for the home screen (`npm run icons`)
 - `PLAN.md`: what is left until version 1.0
 - `DESIGN.md`, `style.css`: design rules and look
 - `fonts/`: Sarabun, SIL Open Font License (latin, and latin-ext for the tone marks)

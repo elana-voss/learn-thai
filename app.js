@@ -341,7 +341,7 @@ function list() {
     : `<h1>All lessons done</h1><p>${due ? 'Keep your words fresh.' : `Next review ${when(Memory.next())}.`} Tap a lesson to do it again.</p>`}${(first ? b => b.reverse() : b => b)([
     now && btn('go', 'play', from ? 'Continue' : 'Start', first ? 'plain' : ''),
     due && btn('review', 'again', `Review ${count(Math.min(due, Memory.MOST))}`, first ? '' : 'plain')
-  ].filter(Boolean)).join('')}</div>
+  ].filter(Boolean)).join('')}${Offline.line()}</div>
   <div class="list col">${topics.map(t => `<h2>${t}</h2><ol>${LESSONS.filter(l => l.topic === t).map(row).join('')}</ol>`).join('')}
   ${coming.length ? `<h2>Coming later</h2><ul>${coming.map(t => `<li>${t}</li>`).join('')}</ul>` : ''}
   ${Object.keys(S.words).length || LESSONS.some(l => S.lessons[l.id]?.step) ? '<button class="all" id="fresh">Start fresh</button>' : ''}</div>`;

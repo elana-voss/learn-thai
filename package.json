@@ -7,7 +7,9 @@
     "walk": "node tools/walk.mjs",
     "test": "node --test tests/content.test.mjs tests/memory.test.mjs tests/plan.test.mjs && playwright test",
     "look": "playwright test look --project=chromium --update-snapshots=all",
-    "lib": "echo \"export { fsrs, createEmptyCard, Rating } from 'ts-fsrs';\" | esbuild --bundle --minify --format=iife --global-name=FSRS --banner:js=\"/* ts-fsrs 6.0.1, MIT License, https://github.com/open-spaced-repetition/ts-fsrs */\" --outfile=lib/ts-fsrs.js && echo \"export { computePosition, offset, flip, shift, arrow } from '@floating-ui/dom';\" | esbuild --bundle --minify --format=iife --global-name=Float --banner:js=\"/* @floating-ui/dom 1.8.1, MIT License, https://github.com/floating-ui/floating-ui */\" --outfile=lib/floating-ui.js"
+    "lib": "echo \"export { fsrs, createEmptyCard, Rating } from 'ts-fsrs';\" | esbuild --bundle --minify --format=iife --global-name=FSRS --banner:js=\"/* ts-fsrs 6.0.1, MIT License, https://github.com/open-spaced-repetition/ts-fsrs */\" --outfile=lib/ts-fsrs.js && echo \"export { computePosition, offset, flip, shift, arrow } from '@floating-ui/dom';\" | esbuild --bundle --minify --format=iife --global-name=Float --banner:js=\"/* @floating-ui/dom 1.8.1, MIT License, https://github.com/floating-ui/floating-ui */\" --outfile=lib/floating-ui.js",
+    "offline": "node tools/offline.mjs",
+    "icons": "node tools/icons.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.12.1",
@@ -16,6 +18,7 @@
     "esbuild": "0.28.2",
     "howler": "2.2.4",
     "ts-fsrs": "6.0.1",
+    "workbox-build": "7.4.1",
     "zod": "4.6.7"
   }
 }

@@ -13,7 +13,7 @@ Done: lesson 1 with six steps, design rules (`DESIGN.md`), lesson data separate 
 Milestone 1 also brought: central word list, lesson list, resuming at the exact place, pausing when the app is hidden or a call comes in, loading per lesson, short scenes for abstract words, recordings checked by speech recognition, and automatic tests. Milestone 2 brought the word memory with review and start fresh.
 
 **Missing**
-- More lessons, own address, offline use.
+- Done on 29 December 2026: all 32 lessons, the address on GitHub Pages, offline use.
 
 ## 3. Rules for all lessons
 - About 16 new words. Length: 15 minutes including review, to be corrected after timing real beginners. Leave at any point, resume at the same item.
@@ -55,7 +55,7 @@ Our own code: lesson steps, drawings.
 
 - **One central word list** with permanent, unique IDs. Lessons refer to it. Without it, words can't be followed across lessons.
 - **Saved progress** has a version number, so later changes can convert old data. The app asks the browser to keep it permanently.
-- **Safari** deletes data of sites unused for seven days, except apps on the home screen. On iPhone a home-screen app may start with its own empty data, so the app suggests installing before the first lesson, and a backup file can move progress.
+- **Safari** deletes data of sites unused for seven days, except apps on the home screen. On iPhone a home-screen app may start with its own empty data.
 - **Release path:** a change is recorded and tested on its own branch, is tried by the owner, is approved, and only then goes live. Approvals are stored per recording, so a changed line needs a new approval. The last version can be restored at once.
 - **Updates** never interrupt a running lesson.
 
@@ -108,7 +108,7 @@ Each ends with something the owner can try.
 3. **Lesson 2,** in the new flow, with review, old words and a dialog at the end. The Thai of the phase 1 word list and lessons 1 and 2 passes the language check. *Done when the owner likes both lessons.*
 4. **First beginner test** with lessons 1 and 2, including the check after a week. Method, length and pace are corrected here, before more lessons are made.
 5. **Lessons 3 to 8,** through all gates.
-6. **Own address, offline use, home screen, backup file, feedback contact, error reports.** *Done when it works on the owner's phone without a connection.*
+6. **Address on GitHub Pages, offline use, home screen** (built on 29 December 2026), feedback contact, error reports. No backup file (the owner, 29 December 2026). *Done when it works on the owner's phone without a connection.*
 7. **Lessons 9 to 16,** then a second beginner test.
 8. **Version 1.0.** Privacy page, credits, note that the voices are synthetic, final licence check.
 9. **Phase 2.** 16 more lessons to complete A1.
@@ -117,8 +117,8 @@ Each ends with something the owner can try.
 | Decision | Needed by | Recommendation |
 |---|---|---|
 | Paid Azure key | 1 | Done |
-| Hosting | 6 | Decided: later. GitHub Pages is possible, with a public repo or a paid GitHub plan. Until then the owner tests in Claude |
-| Same progress on phone and PC? | 6 | Not in 1.0. The backup file moves progress by hand. Real sync needs accounts and a server |
+| Hosting | 6 | Decided on 29 December 2026: GitHub Pages with a public repo, no address of its own |
+| Same progress on phone and PC? | 6 | Not in 1.0. Real sync needs accounts and a server |
 | Just for you, or public? | 8 | Decides how much of milestone 8 is needed |
 
 ## 9. Risks

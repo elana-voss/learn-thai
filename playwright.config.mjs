@@ -6,7 +6,7 @@ export default defineConfig({
   reporter: [['list']],
   snapshotPathTemplate: 'tests/look/{arg}{ext}',
   expect: { toHaveScreenshot: { animations: 'disabled', maxDiffPixelRatio: process.env.CI ? 0.002 : 0.02 } },
-  use: { baseURL: 'http://localhost:8123' },
+  use: { baseURL: 'http://localhost:8123', serviceWorkers: 'block' },
   webServer: { command: 'python3 -m http.server 8123', port: 8123, reuseExistingServer: true, stderr: 'ignore', stdout: 'ignore' },
   // Chrome only: the owner's decision, 27 December 2026.
   projects: [

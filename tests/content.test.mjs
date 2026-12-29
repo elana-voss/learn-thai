@@ -129,3 +129,12 @@ test('the app takes every sentence apart into exactly its words', () => {
   };
   LESSONS.forEach(check);
 });
+test('sw.js saves the app as it is now, and everything that index.html loads', async () => {
+  const { manifest } = await import('../tools/offline.mjs'), { manifestEntries } = await manifest(), sw = readFileSync('sw.js', 'utf8'), urls = new Set(manifestEntries.map(e => e.url));
+  for (const e of manifestEntries) assert.ok(sw.includes(e.integrity) && sw.includes(`"${e.url}"`), `${e.url} has changed: npm run offline`);
+  assert.equal(sw.match(/integrity:"sha256-/g).length, urls.size, 'npm run offline');
+  for (const [, url] of readFileSync('index.html', 'utf8').matchAll(/(?:src|href)="([^"]+)"/g)) assert.ok(urls.has(url), `${url} is not saved`);
+  for (const [, url] of readFileSync('style.css', 'utf8').matchAll(/url\(['"]?([^)'"]+)/g)) assert.ok(urls.has(url), `${url} is not saved`);
+  const CLIPS = new Function(readFileSync('audio/clips.js', 'utf8') + ';return CLIPS')();
+  for (const [file] of Object.values(CLIPS)) assert.ok(urls.has(`audio/packs/${file}.mp3`), `${file} is not saved`);
+});
