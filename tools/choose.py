@@ -34,7 +34,7 @@ def hear(x):  # it sometimes adds a polite ending or misses a short word, so it 
     return out
 
 # Spellings of the same sound. The ending ค่ะ or คะ is told apart by its melody, not by its spelling.
-SAME = [('\u0E4D\u0E32', '\u0E33'), ('คะ', 'ค่ะ'), ('มั้ย', 'ไหม'), ('ชั้น', 'ฉัน'), ('ธอม', 'ทอม'), ('มลิ', 'มะลิ'), ('มะมะลิ', 'มะลิ'), ('หนี้', 'นี่'), ('น็อค', 'น็อก')]
+SAME = [('\u0E4D\u0E32', '\u0E33'), ('คะ', 'ค่ะ'), ('มั้ย', 'ไหม'), ('ชั้น', 'ฉัน'), ('ธอม', 'ทอม'), ('มลิ', 'มะลิ'), ('มะมะลิ', 'มะลิ'), ('หนี้', 'นี่'), ('น็อค', 'น็อก'), ('เช็ก', 'เช็ค'), ('เช็คบิน', 'เช็คบิล'), ('รถเมย์', 'รถเมล์')]
 # Recognition writes numbers as digits, Thai or ours. They are read out: 11 as สิบเอ็ด, 089 digit by digit.
 DIGIT = ['ศูนย์', 'หนึ่ง', 'สอง', 'สาม', 'สี่', 'ห้า', 'หก', 'เจ็ด', 'แปด', 'เก้า']
 def read_out(m):
@@ -49,7 +49,8 @@ def plain(s):
     for a, b in SAME: s = s.replace(a, b)
     return re.sub(r'([\u0E01-\u0E2E][\u0E31-\u0E4E]+)\1', r'\1', s)
 
-once = lambda s: s.replace('ตุ๊กตุ๊ก', 'ตุ๊ก') # the second system hears this word only once
+# The second system hears tuk-tuk only once, and writes ticket (ตั๋ว) as body (ตัว), also when the proven voices say it. The first one has to hear both exactly.
+once = lambda s: s.replace('ตุ๊กตุ๊ก', 'ตุ๊ก').replace('ตั๋ว', 'ตัว')
 def pitch(x, sex):
     lo, hi = (65, 320) if sex == 'm' else (110, 480)
     s = parselmouth.Sound(np.concatenate([np.zeros(1600), x, np.zeros(1600)]).astype(float), 16000)
