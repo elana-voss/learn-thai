@@ -119,3 +119,13 @@ test('every recording passed the check of tools/choose.py', () => {
     assert.ok(heard[file].heard && heard[file].second, `${id}: not heard by both`);
   }
 });
+
+test('the app takes every sentence apart into exactly its words', () => {
+  const app = readFileSync('app.js', 'utf8'), wordsOf = new Function('W', app.slice(app.indexOf('function wordsOf(x)'), app.indexOf('/* A sentence is put together')) + ';return wordsOf')(ALL);
+  const check = x => {
+    if (!x || typeof x !== 'object') return;
+    if (x.th && x.parts) assert.equal(wordsOf(x).map(w => w.th).join(''), x.th.replaceAll(' ', ''), x.th);
+    Object.values(x).forEach(check);
+  };
+  LESSONS.forEach(check);
+});

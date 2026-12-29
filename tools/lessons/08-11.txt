@@ -1,0 +1,168 @@
+id lesson8
+topic Shopping
+title At the market
+place market
+things []
+right seller
+partner seller
+guest nok
+asker nok
+note this one, that one and that are kept apart, and so are buy and shirt, which sound alike.
+groups want-to buy hat | market shirt big | colour red white | that black or | this-one shoes small | that-one beautiful language
+part
+tom: want-to buy hat = I'd like to buy a hat.
+part
+mali: want-to go market = I'd like to go to the market.
+tom: shirt big very = The shirt is very big.
+part
+mali: have colour red question = Do you have it in red?
+tom: like colour white = I like white.
+part
+mali: that what = What is that?
+tom: white or black = White or black?
+part
+mali: this-one how-much = How much is this one?
+tom: shoes small very = The shoes are very small.
+part
+mali: take that-one = I'll take that one.
+tom: hat beautiful very = The hat is very beautiful.
+mali: language thai call:2 what = What is it called in Thai?
+dialog At the market you look for a shirt. In the end you buy a hat.
+> want-to buy what = What would you like to buy? | give
+< want-to buy shirt / have colour white question = A shirt. Do you have it in white? | self
+> have / this-one two hundred baht = Yes. This one is two hundred baht. | giveOut
+< small too / that how-much = It is too small. How much is that? | give
+> that-one hundred baht = That one is a hundred baht. | giveOut
+< beautiful very / take hat = It is very beautiful. I'll take the hat. | thumb
+? shirt how-much = How much is the shirt? > two hundred baht = Two hundred baht.
+? tom buy what = What did you buy, Tom? > buy hat = A hat.
+! you like colour what = What colour do you like? > like colour red = I like red. > like colour white = I like white.
+---
+id lesson9
+topic Shopping
+title Does it fit?
+place shop
+things [['trousers', 200, 338, .8]]
+right clerk
+partner clerk
+guest lek
+asker lek
+note Blue and green are kept apart, and so are new and old.
+groups trousers blue size | try-on fit other | new green good | already broken old | shop today yellow | exchange which-one than-this
+part
+tom: trousers colour blue = Blue trousers.
+mali: have size big question = Do you have a big size?
+part
+tom: try-on can question = Can I try it on?
+mali: fit question = Does it fit?
+tom: have colour other question = Do you have another colour?
+part
+mali: trousers new colour green = The new trousers are green.
+tom: this-one good question = Is this one good?
+part
+mali: phone broken already = The phone is broken.
+tom: bag old very = The bag is very old.
+part
+mali: today shop close = The shop is closed today.
+tom: green or yellow = Green or yellow?
+mali: shop open already = The shop is open now.
+part
+tom: exchange can question = Can I exchange it?
+mali: which-one good = Which one is good?
+tom: have big than-this question = Do you have a bigger one?
+dialog The trousers you bought today are too small. You change them.
+> want-to exchange what = What would you like to change? | give
+< exchange trousers / small too = These trousers. They are too small. | fan
+> have size big than-this / try-on question = There is a bigger size. Would you like to try it on? | giveOut
+< try-on / have colour blue question = Yes. Do you have it in blue? | give
+> have / this-one fit question = We do. Does this one fit? | giveOut
+< fit / take this-one = It fits. I'll take this one. | thumb
+? tom exchange what = What did you change, Tom? > exchange trousers = The trousers.
+? trousers new colour what = What colour are the new trousers? > colour blue = Blue.
+! today you buy what = What have you bought today? > buy water and coffee = Water and coffee. > buy shoes = Shoes.
+---
+id lesson10
+topic Directions and help
+title Left, right, straight on
+place road
+things [['light', 354, 196, 1.25]]
+right lady
+partner lady
+guest lek
+asker lek
+note Left and right are kept apart, and so are next to and behind.
+groups temple near how | turn left straight | traffic-light arrive right | behind road lost | soi next-to help | home go-back
+part
+tom: temple be-at where = Where is the temple?
+mali: temple be-at near question = Is the temple near?
+tom: go temple how = How do I get to the temple?
+part
+mali: turn left = Turn left.
+tom: straight already turn left = Straight on, then turn left.
+part
+mali: in-front have traffic-light = There's a traffic light ahead.
+tom: arrive traffic-light turn right = Turn right at the traffic light.
+part
+mali: toilet be-at behind = The toilet is at the back.
+tom: this road what = Which road is this?
+mali: lost already = I'm lost.
+part
+tom: hotel be-at in soi = The hotel is in the side street.
+mali: temple be-at next-to hotel = The temple is next to the hotel.
+tom: help softly = Please help me.
+part
+tom: go-back hotel = I'm going back to the hotel.
+mali: go-back home how = How do I get home?
+dialog You are lost and ask a passer-by the way to the temple.
+> go where:2 = Where are you going? | give
+< go temple / lost already = To the temple. I'm lost. | fan
+> straight / arrive traffic-light turn left = Straight on. At the traffic light turn left. | far
+< turn left yes question / far question = So I turn left? Is it far? | give
+> not far / temple be-at next-to market = Not far. The temple is next to the market. | far
+< understand already / thanks = I understand. Thank you. | wai
+? arrive traffic-light turn left or turn right = Left or right at the traffic light? > turn left = Left.
+? temple be-at where = Where is the temple? > be-at next-to market = Next to the market.
+! home you be-at near what = What is your home near to? > be-at near market = It's near the market. > be-at near temple = It's near a temple.
+---
+id lesson11
+topic Food
+title Are you hungry?
+place street
+things []
+right nok
+partner nok
+guest lek
+asker lek
+note The three ways of cooking are kept apart.
+groups hungry rice yet | now noodles delicious | chicken deep-fried pork | stir-fried shrimp fish | beef grilled food | we each-other
+part
+tom: hungry question = Are you hungry?
+mali: eat rice yet = Have you eaten yet?
+tom: yet:2 = Not yet.
+part
+mali: now hungry very = I'm very hungry now.
+tom: want-to eat noodles = I'd like to eat noodles.
+mali: noodles delicious question = Are the noodles delicious?
+part
+tom: chicken deep-fried delicious very = The fried chicken is very delicious.
+mali: i-m not eat pork = I don't eat pork.
+part
+tom: take rice stir-fried shrimp = I'd like shrimp fried rice.
+mali: he-she like eat fish = He likes to eat fish.
+part
+mali: chicken grilled delicious = The grilled chicken is delicious.
+tom: like food thai question = Do you like Thai food?
+mali: you eat beef question = Do you eat beef?
+part
+tom: we hungry already = We're hungry now.
+mali: go eat rice each-other = Let's go and eat.
+dialog You and Nok are hungry. You agree on what to eat.
+> eat rice yet = Have you eaten yet? | give
+< yet:2 / hungry very = Not yet. I'm very hungry. | self
+> want-to eat what = What would you like to eat? | give
+< want-to eat noodles / and-you = I'd like noodles. And you? | give
+> want-to eat rice stir-fried shrimp = I'd like shrimp fried rice. | self
+< go eat each-other = Let's go and eat. | thumb
+? tom eat rice yet = Have you eaten yet, Tom? > yet:2 = Not yet.
+? nok want-to eat what = What does Nok want to eat? > rice stir-fried shrimp = Shrimp fried rice.
+! you like eat food thai what = What Thai food do you like? > like eat chicken grilled = I like grilled chicken. > like eat noodles = I like noodles.

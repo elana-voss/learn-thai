@@ -135,7 +135,8 @@ function wordsOf(x) {
   let rest = x.th;
   return x.parts.map(id => {
     const gap = rest[0] === ' '; rest = rest.trimStart();
-    const [th, say] = Object.entries({ [W[id].th]: W[id].say, ...W[id].forms }).find(([th]) => rest.startsWith(th));
+    // A form can begin like the word itself: the longest one that fits is meant.
+    const [th, say] = Object.entries({ [W[id].th]: W[id].say, ...W[id].forms }).filter(([th]) => rest.startsWith(th)).sort((a, b) => b[0].length - a[0].length)[0];
     rest = rest.slice(th.length);
     if (th.endsWith('ๆ')) rest = rest.trimStart(); // this sign is always followed by a space
     return { id, th, say, gap };

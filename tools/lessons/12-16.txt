@@ -1,0 +1,208 @@
+id lesson12
+topic Food
+title Not too spicy
+place eatery
+things [['hotbowl', 62, 356], ['bowl', 338, 356]]
+right cook
+partner cook
+guest nok
+asker nok
+note Sweet, sour and salty are kept apart.
+groups put-in chilli egg | sweet banana kilo | vegetable sugar less | fruit sour full | allergic peanut | salty morning
+part
+tom: not put-in chilli = No chilli, please.
+mali: put-in egg question = Would you like egg in it?
+part
+tom: banana sweet very = The banana is very sweet.
+mali: this-one kilo how-much = How much is a kilo of this?
+part
+tom: spicy less = Not too spicy, please.
+mali: stir-fried vegetable not spicy = Stir-fried vegetables, not spicy.
+tom: put-in sugar a-little = Just a little sugar.
+part
+tom: fruit sour very = The fruit is very sour.
+mali: full already = I'm full.
+part
+mali: i-m allergic peanut = I'm allergic to peanuts.
+tom: allergic shrimp question = Are you allergic to shrimp?
+part
+mali: salty very = Very salty.
+tom: morning drink coffee = In the morning I drink coffee.
+dialog You order noodles, not too spicy. You are allergic to peanuts.
+> take what = What would you like? | give
+< take noodles chicken / spicy less = Chicken noodles, please. Not too spicy. | self
+> put-in egg question = Would you like egg in it? | give
+< put-in / but i-m allergic peanut = Yes. But I'm allergic to peanuts. | fan
+> delicious question = Is it good? | thumb
+< delicious very / full already = Very good. I'm full. | heart
+? tom allergic what = What are you allergic to, Tom? > allergic peanut = Peanuts.
+? tom eat peanut can question = Can you eat peanuts, Tom? > not can = No, I can't.
+! morning you eat what = What do you eat in the morning? > eat banana and egg = Bananas and eggs. > eat fruit = Fruit.
+---
+id lesson13
+topic Ordering
+title At the restaurant
+place eatery
+things [['bottle', 62, 352, .8], ['cup', 338, 356]]
+right waiter
+partner waiter
+guest nok
+asker nok
+note Hot and cold are kept apart.
+groups restaurant menu order | tea cold ice | beer more plate | wait run-out vegetarian | hot recommend enough | bill takeaway
+part
+tom: restaurant be-at where = Where is the restaurant?
+mali: ask-for menu = May I have the menu?
+tom: order already = I've ordered.
+part
+mali: tea cold sweet very = The iced tea is very sweet.
+tom: ask-for ice a-little = A little ice, please.
+part
+mali: take beer two bottle = Two bottles of beer, please.
+tom: ask-for more one plate = One more plate, please.
+part
+mali: wait how-many minute = How many minutes do we wait?
+tom: fish run-out already = The fish has run out.
+mali: have food vegetarian question = Do you have vegetarian food?
+part
+tom: coffee hot one glass = One hot coffee.
+mali: have what recommend question = What do you recommend?
+tom: enough already = That's enough.
+part
+mali: takeaway can question = Can you wrap it to take home?
+tom: bill = The bill, please.
+dialog You have been waiting a long time for your food. The fish has run out.
+> order yet = Have you ordered yet? | give
+< order already / wait long-time already = Yes. I've been waiting a long time. | fan
+> sorry / fish run-out already = Sorry. The fish has run out. | wai
+< take chicken / ask-for beer more one bottle = Then chicken. And one more bottle of beer, please. | self
+> take what more question = Would you like anything else? | give
+< enough already / thanks = That's enough, thank you. | wai
+? have fish question = Is there any fish? > run-out already = No, it has run out.
+? tom take what = What would you like, Tom? > take chicken and beer = Chicken and beer.
+! you like drink tea or coffee = Do you prefer tea or coffee? > like drink coffee = Coffee. > like drink tea = Tea.
+---
+id lesson14
+topic Ordering
+title Booking a room
+place lobby
+things []
+right host
+partner host
+guest lek
+asker lek
+note Night and tonight are kept apart, and so are vacant and free, cash and change.
+groups room reserve night | vacant key aircon | wifi free towel | tonight password use | cash card tomorrow | cash-machine change
+part
+mali: reserve room two night = A room for two nights, please.
+part
+tom: have room vacant question = Do you have a free room?
+mali: key room be-at where = Where is the room key?
+tom: room have aircon question = Does the room have air conditioning?
+part
+mali: have wifi free question = Is there free wifi?
+tom: ask-for towel = A towel, please.
+part
+mali: want-to reserve table tonight = I'd like to book a table for tonight.
+tom: password wifi what = What is the wifi password?
+mali: use wifi can question = Can I use the wifi?
+part
+tom: pay card can question = Can I pay by card?
+mali: pay cash = I'll pay cash.
+tom: tomorrow go market = I'm going to the market tomorrow.
+part
+mali: cash-machine be-at where = Where is the cash machine?
+tom: change three ten baht = Thirty baht change.
+dialog You booked a room, but the hotel can't find your name. There is still one free.
+> reserve room yet = Have you booked a room? | give
+< reserve already / name tom = Yes. The name is Tom. | self
+> sorry / not have name you but have room vacant = Sorry. Your name isn't here, but there is a free room. | wai
+< have aircon question / two night how-much = Does it have air conditioning? How much are two nights? | give
+> have / two night one thousand baht = Yes. Two nights are a thousand baht. | thumb
+< take / pay cash = I'll take it. I'll pay cash. | give
+? room have aircon question = Does the room have air conditioning? > have = Yes, it does.
+? tom pay card or cash = Are you paying by card or in cash, Tom? > pay cash = In cash.
+! tomorrow you go where:2 = Where are you going tomorrow? > go market = To the market. > go temple = To a temple.
+---
+id lesson15
+topic Taking rides
+title When does it leave?
+place station
+things []
+right agent
+partner agent
+guest nok
+asker nok
+note Car, bus and train are kept apart, and so are the words for the time of day.
+groups train leave station | ticket sheet boat | oclock car when | afternoon plane day | evening-hour bus traffic-jam | hour on-holiday
+part
+tom: train leave already = The train has left.
+mali: station train be-at where = Where is the railway station?
+part
+tom: ask-for ticket two sheet = Two tickets, please.
+mali: ticket boat how-much = How much is a boat ticket?
+part
+tom: boat leave eight oclock = The boat leaves at eight in the morning.
+mali: park car can question = Can I park the car?
+tom: go chiang-mai when = When are you going to Chiang Mai?
+part
+mali: leave afternoon two oclock = It leaves at two in the afternoon.
+tom: plane arrive already = The plane has arrived.
+mali: come how-many day = How many days are you here?
+part
+tom: train arrive two evening-hour = The train arrives at eight in the evening.
+mali: bus go airport question = Does the bus go to the airport?
+tom: today traffic-jam very = There's a lot of traffic today.
+part
+mali: walk one hour = One hour on foot.
+tom: come on-holiday ten day = I'm here on holiday for ten days.
+dialog You want two train tickets to Chiang Mai. The train has already left, but there is another one tonight.
+> go where:2 = Where to? | give
+< go chiang-mai / ticket two sheet how-much = To Chiang Mai. How much are two tickets? | give
+> sorry / train leave already = Sorry. The train has already left. | wai
+< have train more question / leave how-many oclock = Is there another train? What time does it leave? | fan
+> have / leave two evening-hour / eight hundred baht = Yes. It leaves at eight in the evening. Eight hundred baht. | give
+< take two sheet / thanks = Two, please. Thank you. | wai
+? tom go where:2 = Where are you going, Tom? > go chiang-mai = To Chiang Mai.
+? tom take ticket how-many sheet = How many tickets are you buying, Tom? > two sheet = Two.
+! you come on-holiday how-many day = How many days are you on holiday? > ten day = Ten days. > seven day = Seven days.
+---
+id lesson16
+topic Directions and help
+title Getting help
+place road
+things [['policecar', 196, 258, 1.9]]
+right police
+partner police
+guest nok
+asker nok
+note Hurt and ache are kept apart, and so are need and stomach, which sound alike.
+groups sick doctor medicine | stomach ache fever | hospital need hurt | around-here pharmacy know | passport gone | police phone-call
+part
+mali: i-m sick = I'm ill.
+tom: help call doctor softly = Call a doctor, please.
+mali: want-to buy medicine = I'd like to buy medicine.
+part
+tom: ache stomach very = I have a bad stomach ache.
+mali: have fever question = Do you have a fever?
+part
+tom: need go hospital = I have to go to hospital.
+mali: hurt here = It hurts here.
+part
+tom: around-here have pharmacy question = Is there a pharmacy near here?
+mali: i-m not know = I don't know.
+part
+tom: passport gone = My passport is gone.
+part
+mali: need phone-call call police = I have to call the police.
+tom: station police be-at where = Where is the police station?
+dialog Your bag is gone, with your passport. The police have found it.
+> have what give help question = How can I help? | give
+< bag i-m gone / passport be-at in bag = My bag is gone. My passport is in the bag. | fan
+> bag colour what / gone where = What colour is the bag? Where did you lose it? | give
+< colour black / gone on car songthaew = Black. I lost it on the songthaew. | self
+> this-one yes question = Is it this one? | thumb
+< yes / thanks very = Yes! Thank you very much. | wai
+? bag colour what = What colour is the bag? > colour black = Black.
+? passport be-at where = Where is the passport? > be-at in bag = In the bag.
+! home you be-at near hospital question = Is your home near a hospital? > near = Yes, it is. > not near = No, it isn't.

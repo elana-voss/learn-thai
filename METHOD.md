@@ -93,7 +93,7 @@ All lessons use one template: parts, then the dialog and the role play, each wit
 - Lessons 4 to 7 were built together on 29 December 2026: 65 words, 56 pictures. The blind check of the Thai found nothing wrong and seven lines to improve; 53 of 56 pictures were guessed right, the unclear ones were drawn again. The owner tried lesson 4 on 29 December 2026.
 - Lessons 8 to 11 were built together on 29 December 2026: 70 words, 54 pictures, three new people (seller, clerk, lady) and a market stall. The blind check of the Thai found nothing wrong and four lines to improve; 51 of 55 pictures were guessed right, the unclear ones were drawn again or became a word tile (we).
 - Lessons 12 to 16 were built together on 29 December 2026, and course 1 is complete: 83 words, 72 pictures, six new people (cook, waiter, host, agent, police, doctor), a hotel lobby and a railway station. The blind check of the Thai found nothing wrong and three lines to improve; nearly all pictures were guessed right, six were drawn again. Course 2 (lessons 17 to 32) is only planned in outline: its sentences and dialogs have to be written first.
-- `tools/make_lesson.py` writes the lesson files from a short description.
+- `tools/make_lesson.py` writes the lesson files from a short description; those of lessons 4 to 16 are in `tools/lessons/`.
 
 ## Sources
 - Three at a time: https://methodsoflanguageteaching.byu.edu/total-physical-response ; 12 to 36 an hour: https://www2.vobs.at/ball-online/manual/TPR_Design.htm
