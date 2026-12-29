@@ -1,4 +1,4 @@
-// Plays the recorded clips (audio/, made by tools/record.mjs).
+// Plays the recorded clips (audio/packs, made by tools/record.mjs, choose.py and pack.mjs).
 // A line without a clip falls back to the device's Thai voice, then to Claude's.
 const Sound = (() => {
   const synth = window.speechSynthesis;
@@ -27,7 +27,12 @@ const Sound = (() => {
   const open = (src, more) => new Promise(done => {
     const h = new Howl({ src: [src], onload: () => done(h), onloaderror: () => done(null), ...more });
   });
-  const loadOne = id => loading[id] ??= open('audio/' + clips[id]).then(h => { if (h) ready[id] = h; else delete loading[id]; });
+  // Several recordings come in one file. Each is cut out of it and handed to the player as it is.
+  const packs = {};
+  const pack = name => packs[name] ??= fetch(`audio/packs/${name}.mp3`).then(r => r.ok ? r.blob() : null).catch(() => null).then(b => { if (!b) delete packs[name]; return b; });
+  const cut = async id => { const [name, from, size] = clips[id], all = await pack(name); return all && all.slice(from, from + size, 'audio/mpeg'); };
+  const asText = blob => new Promise(done => { const f = new FileReader(); f.onload = () => done(f.result); f.readAsDataURL(blob); });
+  const loadOne = id => loading[id] ??= cut(id).then(async b => b && open(await asText(b))).then(h => { if (h) ready[id] = h; else delete loading[id]; });
   // How long a line takes to say, in ms. Taken from its recording, or guessed from its letters if there is none.
   const length = (th, sex) => ready[`${sex}|${th}`]?.duration() * 1000 || 400 + th.replace(/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E ]/g, '').length * 95;
 
@@ -58,7 +63,7 @@ const Sound = (() => {
     if (clips[id] && !ready[id]) { await soon(loadOne(id), 5000); if (me !== latest) return; }
     let howl = ready[id];
     // Slower needs the browser's stretching player, which keeps the pitch.
-    if (howl && rate < NORMAL) { howl = await (slow[id] ??= open('audio/' + clips[id], { html5: true, rate: rate / NORMAL })) || howl; if (me !== latest) return; }
+    if (howl && rate < NORMAL) { howl = await (slow[id] ??= cut(id).then(b => b && open(URL.createObjectURL(b), { format: ['mp3'], html5: true, rate: rate / NORMAL }))) || howl; if (me !== latest) return; }
     if (howl && await playClip(howl, onstart)) return;
     return speak(th, { sex, rate, onstart });
   }

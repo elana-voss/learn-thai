@@ -105,8 +105,8 @@ if os.path.isdir('chosen'): os.rmdir('chosen')
 if bad:  # what is good is kept, so that only the rest is recorded again; the app goes on with the recordings it had
     json.dump({**kept, **heard}, open('audio/heard.json', 'w'), ensure_ascii=False, indent=1)
     print('\nNo good take, so the app keeps its old recordings for now:\n' + '\n'.join(bad)); sys.exit(1)
-names = {l['id']: l['file'] + '.mp3' for l in lines}; keep = set(names.values())
+keep = {l['file'] + '.mp3' for l in lines}
 for f in glob.glob('audio/*.mp3'):
     if os.path.basename(f) not in keep: os.remove(f)
 json.dump(heard, open('audio/heard.json', 'w'), ensure_ascii=False, indent=1)
-open('audio/clips.js', 'w').write('// Written by tools/choose.py. Do not edit.\nconst CLIPS = ' + json.dumps(names, ensure_ascii=False, indent=1) + ';\n')
+subprocess.run(['node', 'tools/pack.mjs'], check=True)

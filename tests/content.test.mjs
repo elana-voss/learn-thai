@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { test } from 'node:test';
 import { z } from 'zod';
-import { lines, read } from '../tools/record.mjs';
+import { fileOf, lines, read } from '../tools/record.mjs';
 
 const data = read(), { WORDS, NAMES, COURSE, LESSONS } = data, ALL = { ...WORDS, ...NAMES };
 const art = readFileSync('art.js', 'utf8');
@@ -97,11 +97,14 @@ test('pictures are plain shapes, and whatever moves only uses transform and opac
   for (const [, name, body] of css.matchAll(/@keyframes (\w+)\{((?:[^{}]*\{[^{}]*\})*)\}/g)) for (const [, prop] of body.matchAll(/([\w-]+):/g)) assert.ok(['transform', 'opacity'].includes(prop), `${name} moves ${prop}`);
 });
 
-test('every line is recorded', () => {
-  const clips = new Function(readFileSync('audio/clips.js', 'utf8') + '\nreturn CLIPS;')();
-  for (const id of lines(data).keys()) {
-    assert.ok(clips[id], `${id} has no recording`);
-    assert.ok(existsSync('audio/' + clips[id]) && statSync('audio/' + clips[id]).size > 2000, id);
+test('every line is recorded, and the app gets exactly this recording', () => {
+  const clips = new Function(readFileSync('audio/clips.js', 'utf8') + '\nreturn CLIPS;')(), packs = {};
+  for (const [id, line] of lines(data)) {
+    const file = `audio/${fileOf(line)}.mp3`;
+    assert.ok(existsSync(file) && statSync(file).size > 2000, `${id} has no recording`);
+    assert.ok(clips[id], `${id}: run node tools/pack.mjs`);
+    const [name, from, size] = clips[id], pack = packs[name] ??= readFileSync(`audio/packs/${name}.mp3`);
+    assert.ok(readFileSync(file).equals(pack.subarray(from, from + size)), `${id}: run node tools/pack.mjs`);
   }
 });
 
@@ -110,8 +113,8 @@ test('a line has a gap only between two sentences', () => {
 });
 
 test('every recording passed the check of tools/choose.py', () => {
-  const heard = JSON.parse(readFileSync('audio/heard.json', 'utf8')), CLIPS = new Function(readFileSync('audio/clips.js', 'utf8') + '\nreturn CLIPS;')();
-  for (const [id, file] of Object.entries(CLIPS)) {
+  const heard = JSON.parse(readFileSync('audio/heard.json', 'utf8')), all = [...lines(data)].map(([id, line]) => [id, fileOf(line) + '.mp3']);
+  for (const [id, file] of all) {
     assert.equal(heard[file]?.said, id.slice(2), id);
     assert.ok(heard[file].heard && heard[file].second, `${id}: not heard by both`);
   }
