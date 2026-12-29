@@ -577,7 +577,7 @@ With: a ticket seller, a woman
 < go chiang-mai ticket two sheet how-much | To Chiang Mai. How much are two tickets?
 > sorry train leave already | Sorry, the train has already left.
 < have train more question leave how-many oclock | Is there another train? What time does it leave?
-> have leave two evening-hour two sheet eight hundred baht | Yes. It leaves at eight in the evening. Two tickets are eight hundred baht.
+> have leave two evening-hour two sheet eight hundred baht | Yes, at eight in the evening. Eight hundred baht for two.
 < take two sheet thanks | Two, please. Thank you.
 ? tom go where:2 | Where is Tom going? > go chiang-mai
 ? tom take ticket how-many sheet | How many tickets does Tom take? > two sheet

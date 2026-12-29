@@ -44,7 +44,7 @@ LESSONS.push({
     { th: 'ขอโทษค่ะ รถไฟออกแล้วค่ะ', en: 'Sorry. The train has already left.', parts: ['sorry', 'polite-f', 'train', 'leave', 'already', 'polite-f'], pose: 'wai',
       m: { th: 'มีรถไฟอีกไหมครับ ออกกี่โมงครับ', en: 'Is there another train? What time does it leave?', parts: ['have', 'train', 'more', 'question', 'polite-m', 'leave', 'how-many', 'oclock', 'polite-m'], pose: 'fan' },
       f: { th: 'มีรถไฟอีกไหมคะ ออกกี่โมงคะ', en: 'Is there another train? What time does it leave?', parts: ['have', 'train', 'more', 'question', 'polite-f', 'leave', 'how-many', 'oclock', 'polite-f'], pose: 'fan' } },
-    { th: 'มีค่ะ ออกสองทุ่มค่ะ สองใบแปดร้อยบาทค่ะ', en: 'Yes. It leaves at eight in the evening. Two tickets are eight hundred baht.', parts: ['have', 'polite-f', 'leave', 'two', 'evening-hour', 'polite-f', 'two', 'sheet', 'eight', 'hundred', 'baht', 'polite-f'], pose: 'give',
+    { th: 'มีค่ะ ออกสองทุ่มค่ะ สองใบแปดร้อยบาทค่ะ', en: 'Yes, at eight in the evening. Eight hundred baht for two.', parts: ['have', 'polite-f', 'leave', 'two', 'evening-hour', 'polite-f', 'two', 'sheet', 'eight', 'hundred', 'baht', 'polite-f'], pose: 'give',
       m: { th: 'เอาสองใบครับ ขอบคุณครับ', en: 'Two, please. Thank you.', parts: ['take', 'two', 'sheet', 'polite-m', 'thanks', 'polite-m'], pose: 'wai' },
       f: { th: 'เอาสองใบค่ะ ขอบคุณค่ะ', en: 'Two, please. Thank you.', parts: ['take', 'two', 'sheet', 'polite-f', 'thanks', 'polite-f'], pose: 'wai' } }
   ],

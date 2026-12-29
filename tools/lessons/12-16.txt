@@ -161,7 +161,7 @@ dialog You want two train tickets to Chiang Mai. The train has already left, but
 < go chiang-mai / ticket two sheet how-much = To Chiang Mai. How much are two tickets? | give
 > sorry / train leave already = Sorry. The train has already left. | wai
 < have train more question / leave how-many oclock = Is there another train? What time does it leave? | fan
-> have / leave two evening-hour / two sheet eight hundred baht = Yes. It leaves at eight in the evening. Two tickets are eight hundred baht. | give
+> have / leave two evening-hour / two sheet eight hundred baht = Yes, at eight in the evening. Eight hundred baht for two. | give
 < take two sheet / thanks = Two, please. Thank you. | wai
 ? tom go where:2 = Where are you going, Tom? > go chiang-mai = To Chiang Mai.
 ? tom take ticket how-many sheet = How many tickets are you buying, Tom? > two sheet = Two.
