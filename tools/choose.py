@@ -91,7 +91,7 @@ for l in lines:
         end = ending(x) if sex == 'f' and re.search('ค(ะ|่ะ)$', th) else None
         if end is not None and (end > -1 if th.endswith('ค่ะ') else end < -1.5): right = False; why.append(f'ending goes {end:+.1f}')
         if not right: why.append(f'{first} / {second[0]}'); continue
-        takes.append(dict(path=path, x=x, first=first, second=second[0], like=alike(x, ref, sex) if ref is not None else 0))
+        takes.append(dict(path=path, x=x, first=first, second=next(t for t in second if once(want) in once(plain(t))), like=alike(x, ref, sex) if ref is not None else 0))
     if not takes: bad.append(f'{sex}|{th}: ' + '; '.join(why)); continue
     middle = np.median([len(t['x']) for t in takes])  # a take that is much longer or shorter than the others is suspicious
     best = max(takes, key=lambda t: t['like'] - 2 * max(0, abs(len(t['x']) / middle - 1) - .1))

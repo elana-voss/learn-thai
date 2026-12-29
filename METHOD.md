@@ -89,7 +89,9 @@ Decided by the owner on 29 December 2026: a switch beside English, off at first.
 All lessons use one template: parts, then the dialog and the role play, each with its questions. From lesson 2 on a review comes first. A lesson file holds only content.
 - Lesson 1 has parts of 2-3 words. The owner likes it (28 December 2026).
 - Lesson 2 has 3, 2, 3, 3, 3, 3. he-she and understand sound alike and are kept apart. The owner tried it on 28 December 2026.
-- Lesson 3 has six parts of three. It is the first with many new pictures; an AI that didn't know the words guessed 14 of 15 ("bye" was drawn again). Not built: choosing one's own country. The other lessons wait for the owner's OK, then come in groups of about four.
+- Lesson 3 has six parts of three. It is the first with many new pictures; an AI that didn't know the words guessed 14 of 15 ("bye" was drawn again). Not built: choosing one's own country. 
+- Lessons 4 to 7 were built together on 29 December 2026: 65 words, 56 pictures. The blind check of the Thai found nothing wrong and seven lines to improve; 53 of 56 pictures were guessed right, the unclear ones were drawn again. The owner has not tried them yet. The next group of about four waits for that.
+- `tools/make_lesson.py` writes the lesson files from a short description.
 
 ## Sources
 - Three at a time: https://methodsoflanguageteaching.byu.edu/total-physical-response ; 12 to 36 an hour: https://www2.vobs.at/ball-online/manual/TPR_Design.htm
