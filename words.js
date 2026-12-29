@@ -369,7 +369,7 @@ const WORDS = {
   'yesterday':   { th: 'เมื่อวาน', say: 'mûea-waan', en: 'yesterday', look: 'A calendar page, an arrow from the circled day back to the blue day before it' },
   'ago':         { th: 'ที่แล้ว', say: 'thîi-láew', en: 'last, after week or month', look: 'A calendar page, a big arrow from the grey row at the bottom up to the blue row at the top' },
   'half':        { th: 'ครึ่ง', say: 'khrûeng', en: 'half past', look: 'A clock with its right half orange and one hand pointing straight down' },
-  'dont':        { th: 'อย่า', say: 'yàa', en: "don't", look: "The word don't", tile: "don't" },
+  'dont':        { th: 'อย่า', say: 'yàa', en: "don't", look: "The word don't", tile: "don't", who: 'nok' },
   'na':          { th: 'นะ', say: 'ná', en: 'makes it friendly, like okay?', look: 'A speech bubble with a grey line that ends in a smile' },
 
 

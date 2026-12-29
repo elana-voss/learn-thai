@@ -78,7 +78,7 @@ dialog At a food stall you order papaya salad and sticky rice to take away.
 > take spicy question = Would you like it spicy? | give
 < spicy a-little / not put-in fish-sauce = A little spicy. No fish sauce, please. | fan
 > takeaway question = Shall I wrap it to take home? | give
-< takeaway / total how-much = Yes, please. How much is it altogether? | give
+< help takeaway softly / total how-much = Please wrap it for me. How much is it altogether? | give
 ? tom take sticky-rice how-many bag-unit = How many bags of sticky rice are you taking, Tom? > two bag-unit = Two bags.
 ? tom put-in fish-sauce question = Do you take fish sauce, Tom? > not put-in = No, I don't.
 ! you like papaya-salad question = Do you like papaya salad? > like very = Yes, very much. > not like = No, I don't.

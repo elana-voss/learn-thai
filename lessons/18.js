@@ -45,8 +45,8 @@ LESSONS.push({
       m: { th: 'เผ็ดนิดหน่อยครับ ไม่ใส่น้ำปลาครับ', en: 'A little spicy. No fish sauce, please.', parts: ['spicy', 'a-little', 'polite-m', 'not', 'put-in', 'fish-sauce', 'polite-m'], pose: 'fan' },
       f: { th: 'เผ็ดนิดหน่อยค่ะ ไม่ใส่น้ำปลาค่ะ', en: 'A little spicy. No fish sauce, please.', parts: ['spicy', 'a-little', 'polite-f', 'not', 'put-in', 'fish-sauce', 'polite-f'], pose: 'fan' } },
     { th: 'ห่อกลับบ้านไหมคะ', en: 'Shall I wrap it to take home?', parts: ['takeaway', 'question', 'polite-f'], pose: 'give',
-      m: { th: 'ห่อกลับบ้านครับ ทั้งหมดเท่าไหร่ครับ', en: 'Yes, please. How much is it altogether?', parts: ['takeaway', 'polite-m', 'total', 'how-much', 'polite-m'], pose: 'give' },
-      f: { th: 'ห่อกลับบ้านค่ะ ทั้งหมดเท่าไหร่คะ', en: 'Yes, please. How much is it altogether?', parts: ['takeaway', 'polite-f', 'total', 'how-much', 'polite-f'], pose: 'give' } }
+      m: { th: 'ช่วยห่อกลับบ้านหน่อยครับ ทั้งหมดเท่าไหร่ครับ', en: 'Please wrap it for me. How much is it altogether?', parts: ['help', 'takeaway', 'softly', 'polite-m', 'total', 'how-much', 'polite-m'], pose: 'give' },
+      f: { th: 'ช่วยห่อกลับบ้านหน่อยค่ะ ทั้งหมดเท่าไหร่คะ', en: 'Please wrap it for me. How much is it altogether?', parts: ['help', 'takeaway', 'softly', 'polite-f', 'total', 'how-much', 'polite-f'], pose: 'give' } }
   ],
   questions: {
     about: [
