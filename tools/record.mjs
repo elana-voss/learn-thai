@@ -25,7 +25,7 @@ export function lines({ WORDS, NAMES, LESSONS }) {
   for (const l of LESSONS) {
     const sex = who => l.cast[who || l.partner].voice;
     const add = (th, s) => out.set(`${s}|${th}`, { th, sex: s });
-    for (const id of l.groups.flat()) add(WORDS[id].th, sex(WORDS[id].who));
+    for (const id of l.groups.flat()) for (const th of [WORDS[id].th, ...Object.keys(WORDS[id].forms || {})]) add(th, sex(WORDS[id].who)); // every form can be tapped in the dialogs
     for (const t of l.tones || []) add(WORDS[t.id].th, sex());
     for (const x of [...l.scene, ...Object.values(l.intros || {}).flat()]) add(x.th, sex(x.who));
     for (const s of l.flow.flat()) if (!s.m) add(s.th, sex(s.who));
