@@ -82,7 +82,7 @@ async function hearOnce(region, key, mp3, pause) {
 if (process.argv[1]?.endsWith('record.mjs')) {
   // "list" prints every line with the name of its recording, for tools/choose.py.
   const all = [...lines(read())].map(([id, line]) => ({ id, ...line, file: fileOf(line) }));
-  if (process.argv[2] === 'list') { console.log(JSON.stringify(all)); process.exit(); }
+  if (process.argv[2] === 'list') { await new Promise(done => process.stdout.write(JSON.stringify(all), done)); process.exit(); } // waits until all of it is out
   const key = process.env.AZURE_SPEECH_KEY?.trim();
   if (!key) throw new Error('AZURE_SPEECH_KEY is missing.');
   const open = all.filter(x => !existsSync(`audio/${x.file}.mp3`)), heard = {};

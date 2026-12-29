@@ -247,7 +247,7 @@ Note: Total is drawn as several things in one bracket.
 ## 7. Take me there
 Topic: Taking rides
 Can do: take a taxi, motorbike or songthaew, and get out where you want
-Main: taxi แท็กซี่ taxi, songthaew สองแถว songthaew, motorbike มอเตอร์ไซค์ motorbike, airport สนามบิน airport, helmet หมวกกันน็อก helmet, get-on ขึ้น get on, get-off ลง get off, meter มิเตอร์ taxi meter, park จอด stop the car, call เรียก call, far ไกล far, fast เร็ว fast, in-front ข้างหน้า in front, ahead, long-time นาน a long time
+Main: taxi แท็กซี่ taxi, songthaew สองแถว songthaew, motorbike มอเตอร์ไซค์ motorbike, airport สนามบิน airport, helmet หมวกกันน็อก helmet, get-on ขึ้น get on, get-off ลง get off, meter มิเตอร์ taxi meter, park จอด stop the car, call เรียก/เรียกว่า call, far ไกล far, fast เร็ว fast, in-front ข้างหน้า in front, ahead, long-time นาน a long time
 Borrowed: minute นาที minute, too เกินไป/ไป too much
 Patterns: go X how-many minute; X here can question; X too
 Tiles: long-time=a long time; too=too
@@ -296,14 +296,14 @@ Confusable: this-one that-one that; buy shirt; (this-one: this 1); (colour: four
 - this-one how-much | How much is this one?
 - take that-one | I'll take that one.
 - have colour red question | Do you have it in red?
-- colour white or colour black | White or black?
+- white or black | White or black?
 - this-one colour what | What colour is this one?
 - hat beautiful very | The hat is very beautiful.
 - shoes small very | The shoes are very small.
 - shirt big very | The shirt is very big.
 - go buy shoes | I'm going to buy shoes.
 - take water or coffee | Would you like water or coffee?
-- this language thai call what | What is this called in Thai?
+- this language thai call:2 what | What is this called in Thai?
 Dialog: At the market you look for a shirt. In the end you buy a hat.
 With: a seller, a woman
 > want-to buy what | What would you like to buy?
@@ -323,13 +323,13 @@ Can do: try something on, ask for another size, change something
 Main: try-on ลอง try, size ไซส์ size, trousers กางเกง trousers, fit พอดี it fits, new ใหม่ new, old เก่า old, blue น้ำเงิน blue, green เขียว green, yellow เหลือง yellow, other อื่น other, broken เสีย broken, exchange เปลี่ยน change, exchange, shop ร้าน shop
 Borrowed: which-one อันไหน which one, good ดี good, today วันนี้ today, already แล้ว already, than-this กว่านี้ more than this
 Patterns: X already; have X other question; which-one X
-Tiles: other=other; which-one=which one?; already=already; than-this=than this
+Tiles: other=other; good=good; which-one=which one?; already=already; than-this=than this
 Confusable: blue green; old new; (new: not, question 1); (old: nine 5)
 - try-on can question | Can I try it on?
 - have size big question | Do you have a big size?
 - have colour other question | Do you have another colour?
 - trousers colour blue | Blue trousers.
-- colour green or colour yellow | Green or yellow?
+- green or yellow | Green or yellow?
 - this-one new question | Is this one new?
 - bag old very | The bag is very old.
 - phone broken already | The phone is broken.
@@ -376,7 +376,7 @@ Confusable: left right; next-to behind; (near: far 7); (go-back: and 4)
 - go-back hotel | I'm going back to the hotel.
 - go-back home how | How do I get home?
 - shop be-at next-to temple | The shop is next to the temple.
-- temple near question | Is the temple near?
+- temple be-at near question | Is the temple near?
 - help:2 | Help!
 - help softly lost already | Please help me, I'm lost.
 Dialog: You are lost and ask a passer-by the way to the temple.
