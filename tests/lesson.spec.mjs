@@ -457,6 +457,18 @@ test('questions: the pictures of the answer come only with the answer; a questio
   await next.click(); await expect(page.locator('h2')).toContainText('Lesson done');
 });
 
+test('no text before something was said, with both switches on', async ({ app }) => {
+  const { page } = app, none = async () => { await expect(page.locator('#letters')).toHaveText(''); await expect(page.locator('#meaning')).toHaveText(''); await expect(page.locator('.toggle:visible')).toHaveCount(0); await expect(page.locator('#row svg')).toHaveCount(0); };
+  await app.open({ all: true, lesson: 3, speed: 1, lag: 5, length: 60 });
+  await page.click('#begin'); await app.jump('Part 1'); await page.click('[data-for=letters]'); await page.click('[data-for=meaning]');
+  for (const [step, title] of [['Dialog', 'A question about the dialog'], ['Your turn', 'A question about you']]) {
+    await app.jump(step); await none();
+    await page.click('#next'); await expect(page.locator('#letters')).not.toHaveText('');
+    while (await page.locator('#guide').textContent() !== title) await skip(page);
+    await none();
+  }
+});
+
 test('the Thai in our letters: a switch of its own beside English, put together from the words, and the picture keeps its size', async ({ app }) => {
   const { page } = app, abc = page.locator('[data-for=letters]'), en = page.locator('[data-for=meaning]'), text = page.locator('#letters');
   await app.open({ speed: 1, lag: 5, length: 60 });

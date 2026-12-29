@@ -145,15 +145,15 @@ function lettersOf(x) {
 }
 /* In the dialogs the text keeps as much place as the longest line needs, so that the picture above never changes its size. */
 let lines = null;
+function texts(all) { lines = all; mean(null); } // a new dialog screen: the place is kept, nothing is shown before it is said
 // A word in our letters is never split at its hyphens.
 function put(t, text) { const e = $('#' + t); if (t === 'letters') e.innerHTML = text && text.split(' ').map(w => `<span>${w}</span>`).join(' '); else e.textContent = text; }
 const TEXTS = ['letters', 'meaning'];
-function room(all) {
-  lines = all;
+function room() {
   for (const t of TEXTS) {
     const e = $('#' + t); if (!e || e.hidden) continue;
     e.style.minHeight = '';
-    e.style.minHeight = Math.max(...all.map(l => { put(t, t === 'letters' ? lettersOf(l) : l.en); return e.offsetHeight; })) + 'px';
+    e.style.minHeight = Math.max(...lines.map(l => { put(t, t === 'letters' ? lettersOf(l) : l.en); return e.offsetHeight; })) + 'px';
   }
 }
 /* The pictures of the sentence being said, below the scene of a dialog. The place for them is always kept, so nothing jumps.
@@ -176,7 +176,7 @@ for (const by of ['pointerdown', 'wheel', 'keydown']) stage.addEventListener(by,
 function showMeaning() {
   if (!$('#meaning')) return;
   for (const t of TEXTS) $('#' + t).hidden = !S[t];
-  if (lines) room(lines);
+  if (lines) room(); // measures with every line, so the text is put in only afterwards
   for (const t of TEXTS) {
     put(t, S[t] && shown?.[t] || '');
     const b = $(`.toggle[data-for=${t}]`); b?.setAttribute('aria-pressed', S[t]); b?.classList.toggle('off', !shown);
@@ -404,19 +404,19 @@ function start() {
 
 /* The dialog, heard line by line: each Next says one, the voice button says it again. Nothing runs by itself. */
 const BEGIN = 'Tap Next to begin', GO_ON = 'Tap Next';
-function tell(lines, draw, at, end) {
-  let slow = false, n = Math.min(at || 0, lines.length - 1) - 1, run = 0; // n = the line said last
-  stage.innerHTML = `<div class="scene" id="pic">${draw(lines[n + 1])}</div>${row}${caption}${dock(key('slow', 'slow', 'Slower'), { steps: true })}`;
+function tell(all, draw, at, end) {
+  let slow = false, n = Math.min(at || 0, all.length - 1) - 1, run = 0; // n = the line said last
+  stage.innerHTML = `<div class="scene" id="pic">${draw(all[n + 1])}</div>${row}${caption}${dock(key('slow', 'slow', 'Slower'), { steps: true })}`;
   const picture = $('#pic');
-  mean(null); room(lines); bar((n + 1) / lines.length); keep(n + 1);
+  texts(all); bar((n + 1) / all.length); keep(n + 1);
   async function play(i) {
-    const l = lines[n = i], me = ++run;
-    bar(n / lines.length); keep(n); guide('Listen'); ready(false);
+    const l = all[n = i], me = ++run;
+    bar(n / all.length); keep(n); guide('Listen'); ready(false);
     await voice(l.th, l.who, { rate: slow ? .68 : .8, started: () => { picture.innerHTML = draw(l, true); mean(l); showRow(l.parts); slide(Sound.length(l.th, sexOf(l.who)) * (slow ? .8 / .68 : 1)); } });
     if (me !== run || !picture.isConnected) return; // something newer took over
     picture.innerHTML = draw(l); cue('idle'); guide(GO_ON); ready(true);
   }
-  nav({ next: () => n + 1 < lines.length ? play(n + 1) : end(), again: () => play(Math.max(n, 0)) });
+  nav({ next: () => n + 1 < all.length ? play(n + 1) : end(), again: () => play(Math.max(n, 0)) });
   on('slow', e => { slow = !slow; e.currentTarget.setAttribute('aria-pressed', slow); if (n >= 0) { hush(); play(n); } });
   cue(); guide(BEGIN); ready(true);
 }
@@ -677,8 +677,7 @@ function exchange(kind, s, mine, first, next) {
   const onward = { begin: ask, ask: answer, answer: own ? next : compare, compare: next, done: next };
   nav({ next: () => onward[now](), again: () => now === 'compare' || now === 'done' ? compare() : ask() });
   on('answer', async () => { hush(); now = 'ask'; if (await say(mine, self, 'Listen')) answer(); });
-  mean(null);
-  room([...LESSON.scene.flatMap(x => [x, x[S.speaker]]), ...Object.values(LESSON.questions).flat().flatMap(q => [q[S.speaker], q[S.speaker].answer])]);
+  texts([...LESSON.scene.flatMap(x => [x, x[S.speaker]]), ...Object.values(LESSON.questions).flat().flatMap(q => [q[S.speaker], q[S.speaker].answer])]);
   if (first) { cue(); guide(ASKS[kind] || BEGIN); ready(true); } else ask();
 }
 

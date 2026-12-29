@@ -30,7 +30,7 @@ const SCREENS = {
   done: async app => { await part(app, 'Part 3'); await toSay(app); await quick(app); await expect(app.page.locator('#guide')).toHaveText('Done', { timeout: 9000 }); await quiet(app); },
   'part-end': async app => { await part(app, 'Part 3'); await toBuild(app); await next(app, 1); await quiet(app); },
   choose: async app => { await app.page.click('#begin'); await app.page.click('.stops [aria-label="Dialog"]'); },
-  listen: async app => { await go(app, 'Dialog'); },
+  listen: async app => { await app.page.click('#begin'); await both(app); await app.jump('Dialog'); },
   line: async app => { await go(app, 'Dialog', 1); await quiet(app); await both(app); },
   // Somebody speaks: the speech sign is on.
   talking: async app => { await go(app, 'Your turn', 1); await app.page.evaluate(() => { window.lag = 1; window.length_ = 60000; }); await app.page.click('#cue'); await expect(app.page.locator('.waves')).toBeVisible(); },
