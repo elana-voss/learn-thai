@@ -327,6 +327,18 @@ test('a review word shows its buttons and, switched on, its words from the start
   await expect(page.locator('#letters')).not.toHaveText('');
 });
 
+test('the dot of the review says so when no word is due, and Next goes on', async ({ app }) => {
+  const { page } = app;
+  await at(page, '2027-03-01');
+  await app.open({ all: true, lesson: 2, speed: 4, saved: { 'learn-thai': { v: 9, speaker: 'm', meaning: false, letters: true, lessons: { lesson1: DONE }, words: Object.fromEntries(['hello', 'you'].map(id => [id, { since: 20600, last: 20878, due: 20950, again: false, card: { due: '2027-05-12', stability: 80, difficulty: 5, elapsed_days: 0, scheduled_days: 72, reps: 3, lapses: 0, state: 2 } }])) } } });
+  await page.click('#begin'); expect(await app.step()).toBe('Part 1'); // nothing to ask: straight on
+  await app.jump('Review'); expect(await app.step()).toBe('Review');
+  await expect(page.locator('.lead')).toContainText('Nothing to review now'); await expect(page.locator('.lead p')).toHaveText(/^Next review on .+\.$/);
+  await expect(page.locator('.toggle:visible')).toHaveCount(0); await expect(page.locator('#next')).toHaveClass(/ready/);
+  const n = await app.said(); await page.waitForTimeout(1500); expect(await app.step()).toBe('Review'); expect(await app.said()).toBe(n);
+  await page.click('#next'); expect(await app.step()).toBe('Part 1');
+});
+
 test('leaving a review keeps what was answered', async ({ app }) => {
   const { page } = app;
   await app.open({ list: true, saved: { 'learn-thai': { v: 5, speaker: 'm', meaning: false, words: learned(), lessons: { lesson1: DONE } } } });

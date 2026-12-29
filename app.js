@@ -3,7 +3,7 @@ const $ = s => document.querySelector(s);
 const stage = $('#stage'), road = $('#road');
 const W = { ...WORDS, ...NAMES };
 /* The steps of a lesson. Progress is stored under these names, so the order can change. */
-const STEP = { review: ['Review', at => review()], dialog: ['Dialog', at => listen(at)], talk: ['Your turn', at => talk(at)] };
+const STEP = { review: ['Review', (at, tapped) => review(tapped)], dialog: ['Dialog', at => listen(at)], talk: ['Your turn', at => talk(at)] };
 // A lesson runs in small parts, each with 2-3 words, then a dialog (see METHOD.md). Lesson 1 has nothing to review.
 const stepsOf = l => [...(l === LESSONS[0] ? [] : ['review']), ...l.flow.map((x, i) => 'part' + (i + 1)), 'dialog', 'talk'];
 const END = 'end', partOf = step => /^part/.test(step) ? step.slice(4) - 1 : -1;
@@ -248,7 +248,7 @@ function drawRoad() {
     road.dataset.of = LESSON.id;
     road.innerHTML = `<button class="home" aria-label="All lessons">${ICON.home}</button><p id="stepname"></p><nav class="stops" aria-label="Lesson steps">${steps.map(s => `<button aria-label="${nameOf(s)}" title="${nameOf(s)}"></button>`).join('')}</nav><div id="bar"><i></i></div>`;
     road.querySelector('.home').onclick = list;
-    road.querySelectorAll('.stops button').forEach((b, i) => { b.onclick = () => go(steps[i]); });
+    road.querySelectorAll('.stops button').forEach((b, i) => { b.onclick = () => go(steps[i], null, true); });
   }
   road.querySelectorAll('.stops button').forEach((b, i) => {
     b.classList.toggle('done', P.done.includes(steps[i]));
@@ -257,13 +257,13 @@ function drawRoad() {
   road.querySelector('.stops').hidden = alone;
   $('#stepname').textContent = $('#stepname').title = nameOf(here === END ? steps.at(-1) : here || '');
 }
-function go(step, at = null) {
+function go(step, at = null, tapped = false) { // tapped = by its dot
   hush();
   shown = lines = null;
   here = step; alone = false;
   if (step) { P.step = step; P.at = at; }
   guide(''); save(); drawRoad();
-  if (!step) start(); else if (step === END) finish(); else if (partOf(step) >= 0) part(partOf(step), at); else STEP[step][1](at);
+  if (!step) start(); else if (step === END) finish(); else if (partOf(step) >= 0) part(partOf(step), at); else STEP[step][1](at, tapped);
   if (here !== step) return; // a review with nothing to ask went straight on
   announce(step && step !== END ? `${nameOf(step)}. ${line.textContent}` : LESSON.title);
   stage.focus({ preventScroll: true });
@@ -377,9 +377,9 @@ function startFresh() {
 /* Review: words from earlier lessons that are due, hear one and tap its picture. The first step of a lesson,
    or alone from the list. Every answer is saved at once, so it can be left at any time. */
 function reviewAlone() { hush(); shown = lines = null; here = 'review'; alone = true; drawRoad(); announce('Review'); scrollTo(0, 0); review(); }
-function review() {
+function review(tapped) {
   const ids = alone ? Memory.due().slice(0, Memory.MOST) : dueHere();
-  if (!ids.length) { pass(); return; }
+  if (!ids.length) { tapped ? nothing() : pass(); return; }
   const queue = [...ids], missed = [], known = Object.keys(S.words);
   function show(i) {
     if (i >= queue.length) { alone ? end() : complete(); return; }
@@ -404,6 +404,14 @@ function review() {
   }
   Sound.load(ids.map(id => [sexOf(whoSays(id)), W[id].th]));
   show(0);
+}
+/* The dot of the review was tapped, but no word is due. Words are never asked before their time. */
+function nothing() {
+  const day = Memory.next();
+  bar(1);
+  stage.innerHTML = `<div class="scene">${place(person(LESSON.right, { x: 276, y: 268, s: 1.15, flip: true }) + person(LESSON.left, { x: 116, y: 268, s: 1.15 }))}</div>
+  <div class="lead col"><h2>Nothing to review now</h2>${day > Memory.dayOf() ? `<p>Next review ${when(day)}.</p>` : ''}</div>${dock('', { sound: false, steps: true })}`;
+  nav({ next: pass, again: () => {} }); ready(true);
 }
 /* A button that starts a step once its sound is there. */
 function loadThen(id, step, f) {
