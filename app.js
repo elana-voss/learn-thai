@@ -127,7 +127,7 @@ const speakTime = s => 1000 + Math.round(2 * Sound.length(s.th, sexOf(s.who)));
 const CHIME = 350; // the sound for right or wrong ends before any Thai starts
 
 /* Two switches for the whole lesson: English, and the Thai in our letters. Both are text below the picture and belong to what
-   was said last. Where there is nothing to show, or it would give the answer away, the buttons are not there. */
+   was said last, or is asked for. Where there is nothing to show, the buttons are not there. */
 let shown = null;
 function mean(x) { shown = x && { meaning: x.en, letters: lettersOf(x) }; showMeaning(); }
 /* The words of a sentence, each in the form it has there. */
@@ -571,7 +571,7 @@ function pick(id, ids, { tile = pic, who = whoSays(id) }, done) {
   let answer = null, asked = false; // nothing can be tapped before the question was asked
   guide('Tap the picture you hear');
   stage.innerHTML = `<div class="work"><div class="grid pick">${ids.map(x => `<button class="tile ${tile === pic ? '' : 'tone'}" data-id="${x}" aria-label="${W[x].look}">${tile(x)}</button>`).join('')}</div>${caption}</div>${dock()}`;
-  mean(null);
+  mean(W[id]);
   const say = () => { asked = true; return voice(W[id].th, who, { then: 'idle' }); };
   nav({ next: () => done(answer), wait: true, again: say, resume: () => answer ? done(true) : say() });
   stage.querySelectorAll('.tile').forEach(b => { b.onclick = async () => {
@@ -582,8 +582,7 @@ function pick(id, ids, { tile = pic, who = whoSays(id) }, done) {
     if (!answer) b.classList.add('wrong');
     stage.querySelector(`.tile[data-id="${id}"]`).classList.add('right');
     announce(answer ? 'Right' : `It was: ${W[id].en}`);
-    mean(W[id]);
-    if (answer) { cue('idle'); hold(false); if (await after(S.meaning || S.letters ? 1500 : 1000)) done(true); }
+    if (answer) { cue('idle'); hold(false); if (await after(1000)) done(true); }
     else { ready(true); guide('This is the right one. Tap Next.'); if (await after(CHIME)) say(); }
   }; });
   first(say);

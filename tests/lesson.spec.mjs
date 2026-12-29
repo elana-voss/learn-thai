@@ -102,18 +102,18 @@ test('Stop is there only while something runs that it can stop', async ({ app })
   await page.click('.stops [aria-label="Dialog"]'); await expect(pause).toBeHidden();
 });
 
-test('English: a button below the picture, gone while it would give the answer away', async ({ app }) => {
+test('English: a button below the picture, on every screen, also while a picture has to be tapped', async ({ app }) => {
   const { page } = app, eye = page.locator('[data-for=meaning]'), text = page.locator('#meaning');
   await app.open({ speed: 1, lag: 5, length: 100 });
   await page.click('#begin');
   await expect(text).toHaveText('');
   await eye.click();
   await expect(eye).toHaveAttribute('aria-pressed', 'true'); await expect(text).not.toHaveText('');
-  await toTap(page); await app.question();
-  await expect(eye).toBeHidden(); await expect(text).toHaveText('');
+  await toTap(page); await expect(eye).toBeVisible(); await expect(text).not.toHaveText(''); // from the start
+  await app.question();
   const id = await app.asked(), en = await page.evaluate(id => WORDS[id].en, id);
-  await app.tap(id);
-  await expect(eye).toBeVisible(); await expect(text).toHaveText(en);
+  await expect(text).toHaveText(en);
+  await app.tap(id); await expect(eye).toBeVisible(); await expect(text).toHaveText(en);
   await toSay(page); await expect(text).not.toHaveText(''); // stays on
   await eye.click(); await expect(text).toHaveText('');
   expect((await app.saved()).meaning).toBe(false);
@@ -313,6 +313,18 @@ test('review: taught today, asked tomorrow, then further away; a missed word ret
   await expect(page.locator('#review')).toHaveCount(0);
   await at(page, '2027-04-20'); await page.reload();
   await expect(page.locator('#review')).toHaveText('Review 16 words');
+});
+
+test('a review word shows its buttons and, switched on, its words from the start', async ({ app }) => {
+  const { page } = app, on = ['[data-for=letters]', '[data-for=meaning]'];
+  await app.open({ all: true, lesson: 2, speed: 1, lag: 5, length: 60, saved: { 'learn-thai': { v: 9, speaker: 'm', meaning: false, letters: false, lessons: {}, words: Object.fromEntries('hello you name what'.split(' ').map(id => [id, { since: 20000, last: null, due: 20001, again: false, card: null }])) } } });
+  await page.click('#begin'); expect(await app.step()).toBe('Review');
+  for (const b of on) { await expect(page.locator(b)).toBeVisible(); await page.click(b); }
+  expect(await app.said()).toBe(0); await expect(page.locator('#letters')).not.toHaveText(''); await expect(page.locator('#meaning')).not.toHaveText('');
+  await app.question(); const id = await app.asked();
+  await expect(page.locator('#meaning')).toHaveText(await page.evaluate(id => WORDS[id].en, id));
+  await app.tap(id); await expect.poll(() => page.locator('#meaning').textContent()).not.toBe(await page.evaluate(id => WORDS[id].en, id)); // the next word, with its own words
+  await expect(page.locator('#letters')).not.toHaveText('');
 });
 
 test('leaving a review keeps what was answered', async ({ app }) => {
@@ -524,8 +536,8 @@ test('the Thai in our letters: a switch of its own beside English, put together 
   await app.open({ speed: 1, lag: 5, length: 60 });
   await page.click('#begin');
   await expect(text).toBeHidden(); await abc.click(); await expect(text).toHaveText('sà-wàt-dii'); await expect(page.locator('#meaning')).toBeHidden();
-  await toTap(page); await app.question(); await expect(abc).toBeHidden(); await expect(text).toHaveText(''); // as with English
-  const id = await app.asked(); await app.tap(id); await expect(text).toHaveText(await page.evaluate(id => WORDS[id].say, id));
+  await toTap(page); await expect(abc).toBeVisible(); await app.question(); // as with English
+  const id = await app.asked(); await expect(text).toHaveText(await page.evaluate(id => WORDS[id].say, id));
   await app.jump('Dialog'); await page.click('#next'); await en.click();
   await expect(text).toHaveText('sà-wàt-dii khâ, khun sà-baai-dii mǎi khá');
   const high = () => page.locator('#pic').evaluate(e => e.getBoundingClientRect().height), h = await high();
