@@ -11,6 +11,7 @@ Sentences leave out the polite endings, the lessons add them. `i-m` is what a ma
 - `?` a question about the dialog, asked after it was heard, and its short answer. Tom stands for the part the learner chose, Tom or Mali. `!` a question about the learner's own life. Both are tried in one lesson first.
 - `Tiles:` words without a clear picture, with the exact text on their tile. Everything else is drawn. Words without an English word get a symbol: polite endings, question, softly.
 - `Confusable:` words that sound or mean nearly the same. Within a lesson they don't come new in the same part. In brackets: a word of this lesson and the older or later one it is mixed up with, with its lesson; they are never offered together before both are known well. See `METHOD.md`.
+For course 2 (lessons 17 to 32) this file has the outline. The sentences, dialogs and questions are in `tools/lessons/17-20.txt` and so on, the words with their transliteration and what their picture shows in `tools/lessons/words-17-32.txt`.
 The plan says which words a lesson has, not how they are divided into parts. That is decided when the lesson is built, by the rule in `METHOD.md`, "How many words in a part".
 No word has to be forced into a later lesson: the word memory asks for each one again in the review that opens the next lessons.
 
@@ -620,6 +621,7 @@ With: a policeman, a man
 # Course 2
 
 ## 17. My family and me
+Topic: Everyday life
 Can do: say who is who, how old you are and what you do
 Words: family ครอบครัว family, father พ่อ father, mother แม่ mother, older-sibling พี่ older brother or sister, younger-sibling น้อง younger brother or sister, child ลูก son or daughter, husband สามี husband, wife ภรรยา wife, partner แฟน boyfriend or girlfriend, also husband or wife, marry แต่งงาน marry, be เป็น be, of ของ of, belonging to, age อายุ age, year ปี year, work ทำงาน work, do ทำ do, make
 Patterns: X be Y; X age how-much; X age number year; have X how-many person; mother of i-m; work what
@@ -629,6 +631,7 @@ Dialog: You show Nok a family photo. She asks who is who.
 Note: Own country and own job are the learner's own answers. Ages only of adults: for small children Thai uses another word than ปี.
 
 ## 18. Street food
+Topic: Everyday life
 Can do: order and buy at a food stall
 Words: papaya-salad ส้มตำ papaya salad, sticky-rice ข้าวเหนียว sticky rice, curry แกง curry, mango มะม่วง mango, coconut มะพร้าว coconut, lime มะนาว lime, fish-sauce น้ำปลา fish sauce, boil ต้ม boil, taste ชิม taste, milk นม milk, bread ขนมปัง bread, juice น้ำผลไม้ juice, spoon ช้อน spoon, fork ส้อม fork, bag-unit ถุง bag, unit for food to take away, skewer ไม้ stick, unit for grilled food
 Patterns: take X number bag-unit; put-in X a-little; X have question
@@ -636,6 +639,7 @@ Confusable: mango lime; coconut mango; sticky-rice (rice 11); (skewer: question 
 Dialog: At a food stall you order papaya salad and sticky rice to take away. The cook asks how spicy.
 
 ## 19. Days and plans
+Topic: Everyday life
 Can do: agree a day and a time
 Words: monday วันจันทร์ Monday, tuesday วันอังคาร Tuesday, wednesday วันพุธ Wednesday, thursday วันพฤหัส Thursday, friday วันศุกร์ Friday, saturday วันเสาร์ Saturday, sunday วันอาทิตย์ Sunday, yesterday เมื่อวาน yesterday, week อาทิตย์ week, month เดือน month, coming หน้า next, after week or month, ago ที่แล้ว last, after week or month, half ครึ่ง half past, meet เจอ meet, will จะ will, dont อย่า don't, before an action
 Patterns: X will Y; meet each-other monday; two evening-hour half; week coming; week ago; monday vacant question; dont late
@@ -645,6 +649,7 @@ Dialog: You and Lek agree when to meet next week. The first day does not suit hi
 Note: Weekdays are one week strip in the Thai day colours, with the English name. Next and last week are drawn as a calendar with the row lit.
 
 ## 20. An ordinary day
+Topic: Everyday life
 Can do: tell someone about your day
 Words: wake-up ตื่น wake up, shower อาบน้ำ take a shower, sleep นอน sleep, cook ทำอาหาร cook, wash ซักผ้า wash clothes, read อ่าน read, rest พัก rest, finished เสร็จ finished, before ก่อน before, after หลังจาก after, then แล้วก็ and then, every ทุก every, sometimes บางครั้ง sometimes, noon เที่ยง noon, evening ตอนเย็น late afternoon and early evening, late สาย late, not on time, early-hour ตี hour from 1 to 5 in the night, before the number, midnight เที่ยงคืน midnight
 Patterns: X then Y; X finished already; every day X; sometimes X; early-hour two; midnight
@@ -653,14 +658,16 @@ Confusable: before after; (noon: on-holiday 15); midnight noon
 Dialog: Nok asks about your day: when you get up, what you do, when you sleep.
 
 ## 21. Finding a room
+Topic: Living here
 Can do: look at a room and rent it
-Words: bed เตียง bed, kitchen ครัว kitchen, bedroom ห้องนอน bedroom, light ไฟ light, fan พัดลม fan, fridge ตู้เย็น fridge, television ทีวี television, lift ลิฟต์ lift, rent เช่า/ค่าเช่า rent (the second form is the price), deposit มัดจำ deposit, clean สะอาด clean, dirty สกปรก dirty, noisy เสียงดัง noisy, quiet เงียบ quiet, per ละ per, ten-thousand หมื่น 10000
-Patterns: rent:2 month per how-much; have X question; X too
-Tiles: deposit=deposit; per=per
+Words: bed เตียง bed, kitchen ครัว kitchen, bedroom ห้องนอน bedroom, light ไฟ light, fan พัดลม fan, fridge ตู้เย็น fridge, television ทีวี television, lift ลิฟต์ lift, rent เช่า rent, rent-price ค่าเช่า the rent, deposit มัดจำ deposit, clean สะอาด clean, dirty สกปรก dirty, noisy เสียงดัง noisy, quiet เงียบ quiet, per ละ per, ten-thousand หมื่น 10000
+Patterns: rent-price month per how-much; have X question; X too
+Tiles: deposit=deposit; per=per; rent-price=the rent
 Confusable: noisy quiet; clean dirty
 Dialog: You look at a room. You ask the rent and the deposit, and whether it is quiet.
 
 ## 22. Weather and nature
+Topic: Living here
 Can do: talk about the weather and make a plan around it
 Words: sunshine แดด sunshine, rain ฝนตก it is raining, rainy-season หน้าฝน rainy season, weather อากาศ weather, cold-weather หนาว cold (weather), umbrella ร่ม umbrella, sea ทะเล sea, island เกาะ island, mountain ภูเขา mountain, river แม่น้ำ river, tree ต้นไม้ tree, maybe อาจจะ maybe, if ถ้า if, why ทำไม why, because เพราะ because
 Patterns: if X will Y; X maybe Y; why not X; X because Y
@@ -669,6 +676,7 @@ Confusable: why because; cold-weather (cold 13); rain rainy-season
 Dialog: You and a friend want to go to an island. It may rain.
 
 ## 23. Free time
+Topic: Living here
 Can do: say what you do for fun, suggest doing something together
 Words: play เล่น play, song เพลง song, film หนัง film, football ฟุตบอล football, swim ว่ายน้ำ swim, run วิ่ง run, dance เต้น dance, sing ร้องเพลง sing, take-photo ถ่ายรูป take a photo, see เห็น see, learn เรียน learn, book หนังสือ book, fun สนุก fun, boring น่าเบื่อ boring, often บ่อย often, together ด้วยกัน together, also ก็ also, before the action
 Patterns: like X; go X together question; X often; i-m also like
@@ -677,6 +685,7 @@ Confusable: song sing; film book; play dance; fun boring; (together: each-other 
 Dialog: Lek asks what you like doing. You agree on something for the weekend.
 
 ## 24. My body
+Topic: Living here
 Can do: tell a doctor what hurts
 Words: head หัว head, hair ผม hair, face หน้า face, eye ตา eye, ear หู ear, mouth ปาก mouth, tooth ฟัน tooth, arm แขน arm, hand มือ hand, leg ขา leg, foot เท้า foot, back หลัง back, cough ไอ cough, better ดีขึ้น better, times ครั้ง times, how often, pill เม็ด pill, unit for tablets
 Patterns: ache X; X better already; day how-many times; times number pill; hurt X
@@ -686,6 +695,7 @@ Dialog: At the doctor: you say what hurts and for how many days, and hear how of
 Note: Words that sound like another one are only asked inside a phrase. The learner only sees people touch their own head.
 
 ## 25. People and feelings
+Topic: People and town
 Can do: describe someone, say how you feel and why
 Words: man ผู้ชาย man, woman ผู้หญิง woman, kid เด็ก child, old-person แก่ old (of people), tall สูง tall, short เตี้ย short, fat อ้วน fat, thin ผอม thin, kind ใจดี kind, funny ตลก funny, love รัก love, happy ดีใจ glad, sad เสียใจ sad or upset (not for saying sorry), angry โกรธ angry, afraid กลัว afraid, tired เหนื่อย tired, a-lot เยอะ a lot
 Patterns: X because Y; X very but Y
@@ -695,6 +705,7 @@ Dialog: You look for a friend in a crowd and describe him to Nok.
 Note: แก่, อ้วน and เตี้ย are blunt when said to someone's face.
 
 ## 26. Work and study
+Topic: People and town
 Can do: say what you do
 Words: job งาน job, company บริษัท company, office ออฟฟิศ office, school โรงเรียน school, teacher ครู teacher, student นักเรียน school pupil, uni-student นักศึกษา university student, computer คอมพิวเตอร์ computer, internet อินเทอร์เน็ต internet, customer ลูกค้า customer, busy ยุ่ง busy, start เริ่ม start, at ที่ at, difficult ยาก difficult, easy ง่าย easy
 Patterns: X be teacher; work at X; X difficult question
@@ -704,6 +715,7 @@ Dialog: You meet a new neighbour. You ask each other about your work.
 Note: Own job: the learner chooses it from a list, as in 17.
 
 ## 27. On the phone
+Topic: People and town
 Can do: call, send a message, agree to talk later
 Words: phone-hello ฮัลโหล hello on the phone, moment แป๊บนึง one moment, later ทีหลัง later, hear ได้ยิน hear, send ส่ง send, message ข้อความ message, line ไลน์ Line app, ask ถาม ask, answer ตอบ answer a message, battery แบต battery, charge ชาร์จ charge, address ที่อยู่ address, remember จำได้ remember; not remember is จำไม่ได้, forget ลืม forget
 Patterns: not hear; X later; send X give i-m; remember not can
@@ -712,6 +724,7 @@ Confusable: ask answer; remember forget; (hear: listen 3); (ask: ask-for 4)
 Dialog: You call Nok, but you can hardly hear her. You agree to write instead.
 
 ## 28. In town
+Topic: People and town
 Can do: get everyday things done
 Words: bank ธนาคาร bank, withdraw กดเงิน take out money at a machine, post-office ไปรษณีย์ post office, supermarket ซูเปอร์มาร์เก็ต supermarket, corner-shop เซเว่น convenience store, mall ห้าง shopping mall, hairdresser ร้านตัดผม hairdresser, laundry ร้านซักรีด laundry, park-garden สวน park, bridge สะพาน bridge, building ตึก building, city เมือง city, opposite ตรงข้าม opposite, map แผนที่ map, price ราคา price, sell ขาย sell
 Patterns: withdraw where; X sell what; price X; X be-at opposite Y
@@ -719,6 +732,7 @@ Confusable: supermarket corner-shop mall
 Dialog: You need cash and a haircut. Lek tells you where to go.
 
 ## 29. A long trip
+Topic: Travel and saying goodbye
 Can do: travel through the country
 Words: coach รถทัวร์ long-distance bus, trip เที่ยว one run of a bus, train or boat, first แรก first, last สุดท้าย last, next ต่อไป next, luggage กระเป๋าเดินทาง suitcase, seat ที่นั่ง seat, return-ticket ไปกลับ return, one-way เที่ยวเดียว one way, miss-ride ตกรถ miss a bus or train, visa วีซ่า visa, country ประเทศ country, westerner ฝรั่ง western foreigner, drive ขับรถ drive a car, driver คนขับ driver, petrol น้ำมัน petrol, danger อันตราย dangerous
 Patterns: train trip last leave how-many oclock; drive go X; need have X
@@ -728,6 +742,7 @@ Dialog: You have missed the last bus and ask when the first one leaves tomorrow.
 Note: First, last and next are drawn as a row of buses with the place lit.
 
 ## 30. Comparing things
+Topic: Travel and saying goodbye
 Can do: compare and say what you like better
 Words: more-than กว่า more than, most ที่สุด most, same เหมือนกัน the same, different ต่างกัน different, long ยาว long, short-length สั้น short (of things), heavy หนัก heavy, light-weight เบา light, correct ถูกต้อง correct, wrong ผิด wrong, only แค่ only, think คิดว่า think that, wear ใส่ wear, repair ซ่อม repair, find หาเจอ find; not find is หาไม่เจอ, enter เข้า go in
 Patterns: X expensive more-than Y; X most; think X
@@ -736,6 +751,7 @@ Confusable: same different; correct wrong; long short-length; (wear: put-in 12);
 Dialog: You choose between two bags with Nok.
 
 ## 31. Birthdays and dates
+Topic: Travel and saying goodbye
 Can do: say dates, talk about birthdays
 Words: january มกราคม January, february กุมภาพันธ์ February, march มีนาคม March, april เมษายน April, may พฤษภาคม May, june มิถุนายน June, july กรกฎาคม July, august สิงหาคม August, september กันยายน September, october ตุลาคม October, november พฤศจิกายน November, december ธันวาคม December, date วันที่ date, before the number, birthday วันเกิด birthday, born เกิด be born, gift ของขวัญ gift
 Patterns: date number month; birthday date how-much; born year
@@ -745,6 +761,7 @@ Dialog: Lek has a birthday next month. You ask the date and plan a gift with Nok
 Note: Months are calendar pages with the English name, three to a part. Date is in the first part, so that months can be used at once. New year is year and new.
 
 ## 32. Looking back, saying goodbye
+Topic: Travel and saying goodbye
 Can do: talk about photos of your trip, say what you have done, say goodbye
 Words: ever เคย have ever, just เพิ่ง just now, soon เร็วๆนี้ soon, plan แผน plan, ready พร้อม ready, visit ไปเยี่ยม visit a person, dog หมา dog, cat แมว cat, elephant ช้าง elephant, bird นก bird, monkey ลิง monkey, smile ยิ้ม smile, everyone ทุกคน everyone, good-luck โชคดี good luck, miss-someone คิดถึง miss someone, photo รูป photo
 Patterns: ever X question; just X; not-yet not X; miss-someone you; see photo

@@ -312,7 +312,84 @@ const WORDS = {
   'passport':    { th: 'พาสปอร์ต', say: 'pháat-sà-pàwt', en: 'passport', look: 'A dark red booklet with a golden globe' },
   'gone':        { th: 'หาย', say: 'hǎai', en: 'missing, lost', look: 'The dotted outline of a bag on an empty table, a question mark in it' },
   'police':      { th: 'ตำรวจ', say: 'tam-rùat', en: 'police', look: 'A man in a brown uniform with a cap and a badge' },
-  'phone-call':  { th: 'โทร', say: 'thoo', en: 'make a call', look: 'A woman with a mobile at her ear' }
+  'phone-call':  { th: 'โทร', say: 'thoo', en: 'make a call', look: 'A woman with a mobile at her ear' },
+
+  // Lesson 17
+  'family':      { th: 'ครอบครัว', say: 'khrâwp-khrua', en: 'family', look: 'A father, a mother and two children close together' },
+  'father':      { th: 'พ่อ', say: 'phâw', en: 'father', look: 'A father, a mother and a child, the man with the moustache in colour in a light circle, the others pale' },
+  'be':          { th: 'เป็น', say: 'pen', en: 'be, is', look: 'The word is', tile: 'is' },
+  'mother':      { th: 'แม่', say: 'mâe', en: 'mother', look: 'The same three, the woman in colour in a light circle, the others pale' },
+  'older-sibling': { th: 'พี่', say: 'phîi', en: 'older brother or sister', look: 'A big girl in colour in a light circle, a small boy beside her pale' },
+  'of':          { th: 'ของ', say: 'khǎwng', en: 'of, belonging to', look: 'The word of', tile: 'of' },
+  'work':        { th: 'ทำงาน', say: 'tham-ngaan', en: 'work', look: 'A man at a desk with a computer and papers' },
+  'younger-sibling': { th: 'น้อง', say: 'náwng', en: 'younger brother or sister', look: 'A small boy in colour in a light circle, a big girl beside him pale' },
+  'child':       { th: 'ลูก', say: 'lûuk', en: 'son or daughter', look: 'The same three, the small boy in front in colour in a light circle, the grown-ups pale' },
+  'age':         { th: 'อายุ', say: 'aa-yú', en: 'age', look: 'A baby, a boy, a man and an old man in a row, under them 1, 8, 35, 80' },
+  'year':        { th: 'ปี', say: 'pii', en: 'year', look: 'A calendar sheet with 2027 at the top and twelve small months' },
+  'partner':     { th: 'แฟน', say: 'faen', en: 'boyfriend or girlfriend, partner', look: 'A man and a woman hand in hand, a heart above' },
+  'husband':     { th: 'สามี', say: 'sǎa-mii', en: 'husband', look: 'A wedding couple, the man with the bow tie in colour, the bride pale' },
+  'marry':       { th: 'แต่งงาน', say: 'tàeng-ngaan', en: 'marry', look: 'Two golden rings linked together, one with a diamond' },
+  'wife':        { th: 'ภรรยา', say: 'phan-rá-yaa', en: 'wife', look: 'A wedding couple, the bride with veil and flowers in colour, the man pale' },
+  'do':          { th: 'ทำ', say: 'tham', en: 'do, make', look: 'The word do', tile: 'do' },
+
+
+  // Lesson 18
+  'papaya-salad': { th: 'ส้มตำ', say: 'sôm-tam', en: 'papaya salad', look: 'A plate of pale green strips with tomatoes and chillies, a mortar behind it' },
+  'sticky-rice': { th: 'ข้าวเหนียว', say: 'khâao-nǐao', en: 'sticky rice', look: 'A small woven basket with a lump of white grains' },
+  'bag-unit':    { th: 'ถุง', say: 'thǔng', en: 'bag of something to take away', look: 'A clear plastic pouch with soup, tied with a rubber band' },
+  'taste':       { th: 'ชิม', say: 'chim', en: 'taste, try food', look: 'A woman looking up, a small spoon at her lips, a steaming pot beside her' },
+  'curry':       { th: 'แกง', say: 'kaeng', en: 'curry', look: 'A bowl of red sauce with green leaves and pieces of meat' },
+  'mango':       { th: 'มะม่วง', say: 'má-mûang', en: 'mango', look: 'A yellow fruit, one half cut in cubes' },
+  'lime':        { th: 'มะนาว', say: 'má-naao', en: 'lime', look: 'Two small round green fruits and a cut slice in front' },
+  'fish-sauce':  { th: 'น้ำปลา', say: 'nám-plaa', en: 'fish sauce', look: 'A tall brown bottle with a fish on its label' },
+  'boil':        { th: 'ต้ม', say: 'tôm', en: 'boil, boiled', look: 'A see-through pot of bubbling water on a flame, an egg in it' },
+  'skewer':      { th: 'ไม้', say: 'máai', en: 'stick, for grilled food', look: 'Two wooden sticks with grilled meat' },
+  'milk':        { th: 'นม', say: 'nom', en: 'milk', look: 'A white carton and a full glass' },
+  'bread':       { th: 'ขนมปัง', say: 'khà-nǒm-pang', en: 'bread', look: 'A loaf with two slices cut off' },
+  'coconut':     { th: 'มะพร้าว', say: 'má-phráao', en: 'coconut', look: 'A green one with a straw, a brown half beside it' },
+  'spoon':       { th: 'ช้อน', say: 'cháwn', en: 'spoon', look: 'A big silver one, alone' },
+  'juice':       { th: 'น้ำผลไม้', say: 'nám-phǒn-lá-máai', en: 'fruit juice', look: 'A glass of orange drink with a straw and a slice on the rim, a whole orange beside it' },
+  'fork':        { th: 'ส้อม', say: 'sôm', en: 'fork', look: 'A big silver one with four prongs, alone' },
+
+
+  // Lesson 19
+  'monday':      { th: 'วันจันทร์', say: 'wan-jan', en: 'Monday', look: 'Seven pale blocks, the yellow one grown into a large sign with MON' },
+  'tuesday':     { th: 'วันอังคาร', say: 'wan-ang-khaan', en: 'Tuesday', look: 'Seven pale blocks, the pink one grown into a large sign with TUE' },
+  'wednesday':   { th: 'วันพุธ', say: 'wan-phút', en: 'Wednesday', look: 'Seven pale blocks, the green one grown into a large sign with WED' },
+  'thursday':    { th: 'วันพฤหัส', say: 'wan-phá-rúe-hàt', en: 'Thursday', look: 'Seven pale blocks, the orange one grown into a large sign with THU' },
+  'friday':      { th: 'วันศุกร์', say: 'wan-sùk', en: 'Friday', look: 'Seven pale blocks, the light blue one grown into a large sign with FRI' },
+  'meet':        { th: 'เจอ', say: 'joe', en: 'meet', look: 'Two people coming together, waving' },
+  'saturday':    { th: 'วันเสาร์', say: 'wan-sǎo', en: 'Saturday', look: 'Seven pale blocks, the purple one grown into a large sign with SAT' },
+  'sunday':      { th: 'วันอาทิตย์', say: 'wan-aa-thít', en: 'Sunday', look: 'Seven pale blocks, the red one grown into a large sign with SUN' },
+  'will':        { th: 'จะ', say: 'jà', en: 'will', look: 'The word will', tile: 'will' },
+  'week':        { th: 'อาทิตย์', say: 'aa-thít', en: 'week', look: 'A calendar page, one whole row large, its seven days in seven colours' },
+  'coming':      { th: 'หน้า', say: 'nâa', en: 'next, after week or month', look: 'A calendar page, a big arrow from the grey row at the top down to the red row at the bottom' },
+  'month':       { th: 'เดือน', say: 'duean', en: 'month', look: 'A calendar page, all days marked' },
+  'yesterday':   { th: 'เมื่อวาน', say: 'mûea-waan', en: 'yesterday', look: 'A calendar page, an arrow from the circled day back to the blue day before it' },
+  'ago':         { th: 'ที่แล้ว', say: 'thîi-láew', en: 'last, after week or month', look: 'A calendar page, a big arrow from the grey row at the bottom up to the blue row at the top' },
+  'half':        { th: 'ครึ่ง', say: 'khrûeng', en: 'half past', look: 'A clock with its right half orange and one hand pointing straight down' },
+  'dont':        { th: 'อย่า', say: 'yàa', en: "don't", look: "The word don't", tile: "don't" },
+
+
+  // Lesson 20
+  'wake-up':     { th: 'ตื่น', say: 'tùen', en: 'wake up', look: 'A man sitting up in bed, stretching, an alarm clock ringing' },
+  'shower':      { th: 'อาบน้ำ', say: 'àap-náam', en: 'take a shower', look: 'A man under a shower, foam on his hair' },
+  'then':        { th: 'แล้วก็', say: 'láew-kô', en: 'and then', look: 'The word then', tile: 'then' },
+  'every':       { th: 'ทุก', say: 'thúk', en: 'every', look: 'The word every', tile: 'every' },
+  'read':        { th: 'อ่าน', say: 'àan', en: 'read', look: 'A woman with an open book before her' },
+  'late':        { th: 'สาย', say: 'sǎai', en: 'late, not on time', look: 'A man running, a clock behind him, drops of sweat' },
+  'cook':        { th: 'ทำอาหาร', say: 'tham-aa-hǎan', en: 'cook', look: 'A woman at a stove, stirring in a pan' },
+  'finished':    { th: 'เสร็จ', say: 'sèt', en: 'finished', look: 'The word finished', tile: 'finished' },
+  'sometimes':   { th: 'บางครั้ง', say: 'baang-khráng', en: 'sometimes', look: 'The word sometimes', tile: 'sometimes' },
+  'noon':        { th: 'เที่ยง', say: 'thîang', en: 'noon', look: 'A clock at twelve, the sun right above it' },
+  'rest':        { th: 'พัก', say: 'phák', en: 'rest, take a break', look: 'A man leaning back in an armchair, feet up' },
+  'before':      { th: 'ก่อน', say: 'kàwn', en: 'before, first', look: 'The word before', tile: 'before' },
+  'evening':     { th: 'ตอนเย็น', say: 'tawn-yen', en: 'late afternoon and early evening', look: 'The sun going down behind houses, a red sky' },
+  'wash':        { th: 'ซักผ้า', say: 'sák-phâa', en: 'wash clothes', look: 'A washing machine with clothes behind the round window' },
+  'sleep':       { th: 'นอน', say: 'nawn', en: 'sleep', look: 'A woman in bed at night with closed eyes, the letter z three times, a moon above' },
+  'after':       { th: 'หลังจาก', say: 'lǎng-jàak', en: 'after', look: 'The word after', tile: 'after' },
+  'midnight':    { th: 'เที่ยงคืน', say: 'thîang-khuen', en: 'midnight', look: 'A clock at twelve on a dark sky, the moon right above it' },
+  'early-hour':  { th: 'ตี', say: 'tii', en: 'hour from 1 to 5 in the night', look: 'A clock on a dark sky, the hours from one to five marked' }
 };
 // Names of people and towns: used in sentences, not counted as vocabulary.
 const NAMES = {

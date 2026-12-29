@@ -1,0 +1,169 @@
+id lesson17
+topic Everyday life
+title My family and me
+place home
+things [['frame', 200, 346]]
+right nok
+partner nok
+guest lek
+asker lek
+note Older and younger, husband and wife, work and do are kept apart.
+groups family father be | mother older-sibling of | work younger-sibling child | age year partner | husband marry | wife do
+part
+tom: this family i-m = This is my family.
+mali: this father i-m = This is my father.
+tom: he-she be friend i-m = He is my friend.
+part
+mali: mother of i-m = My mother.
+tom: have older-sibling two person = I have two older brothers.
+part
+mali: father work where = Where does your father work?
+tom: younger-sibling work already = My younger brother has a job.
+mali: have child how-many person = How many children do you have?
+part
+tom: age how-much = How old are you?
+mali: age three ten year = I'm thirty.
+tom: have partner yet = Do you have a girlfriend or boyfriend?
+part
+mali: marry already = I'm married.
+tom: husband be-at where = Where is your husband?
+part
+mali: do what = What are you doing?
+tom: this wife i-m = This is my wife.
+dialog You show Nok a photo of your family. She asks who is who.
+> this family you yes question = Is this your family? | give
+< yes / this father and mother i-m = Yes. This is my father and my mother. | give
+> this who / younger-sibling yes question = Who is this? Your younger brother? | give
+< not yes / this older-sibling i-m = No, this is my older brother. | self
+> older-sibling you work what = What does your brother do? | give
+< older-sibling be doctor = He is a doctor. | thumb
+? older-sibling of tom work what = What does your brother do, Tom? > be doctor = He is a doctor.
+? tom have older-sibling question = Do you have an older brother, Tom? > have = Yes, I do.
+! you have older-sibling younger-sibling how-many person = How many brothers and sisters do you have? > have two person = Two. > have one person = One.
+---
+id lesson18
+topic Everyday life
+title Street food
+place street
+things []
+right cook
+partner cook
+guest nok
+asker nok
+note Mango and lime, coconut and mango are kept apart.
+groups papaya-salad sticky-rice bag-unit | taste curry mango | lime fish-sauce boil | skewer milk bread | coconut spoon | juice fork
+part
+tom: papaya-salad spicy very = The papaya salad is very spicy.
+mali: take sticky-rice two bag-unit = Two bags of sticky rice, please.
+part
+tom: taste can question = Can I taste it?
+mali: curry spicy question = Is the curry spicy?
+tom: sticky-rice mango sweet very = The mango sticky rice is very sweet.
+part
+mali: put-in lime a-little = A little lime, please.
+tom: not put-in fish-sauce = No fish sauce, please.
+mali: take egg boil = A boiled egg, please.
+part
+tom: pork grilled five skewer = Five sticks of grilled pork.
+mali: coffee put-in milk question = Would you like milk in your coffee?
+tom: have bread question = Do you have bread?
+part
+mali: water coconut delicious very = The coconut water is delicious.
+tom: ask-for spoon softly = May I have a spoon, please?
+part
+mali: juice how-much = How much is the juice?
+tom: not have fork = I don't have a fork.
+dialog At a food stall you order papaya salad and sticky rice to take away.
+> take what = What would you like? | give
+< take papaya-salad / sticky-rice two bag-unit = Papaya salad, please. And two bags of sticky rice. | give
+> take spicy question = Would you like it spicy? | give
+< spicy a-little / not put-in fish-sauce = A little spicy. No fish sauce, please. | fan
+> takeaway question = Shall I wrap it to take home? | give
+< takeaway / total how-much = Yes, please. How much is it altogether? | give
+? tom take sticky-rice how-many bag-unit = How many bags of sticky rice are you taking, Tom? > two bag-unit = Two bags.
+? tom put-in fish-sauce question = Do you take fish sauce, Tom? > not put-in = No, I don't.
+! you like papaya-salad question = Do you like papaya salad? > like very = Yes, very much. > not like = No, I don't.
+---
+id lesson19
+topic Everyday life
+title Days and plans
+place street
+things []
+right lek
+partner lek
+guest nok
+asker nok
+note Sunday and week sound alike and are kept apart, and so are next and last.
+groups monday tuesday wednesday | thursday friday meet | saturday sunday will | week coming month | yesterday ago | half dont
+part
+tom: today monday = Today is Monday.
+mali: tuesday vacant question = Are you free on Tuesday?
+tom: wednesday not vacant = I'm not free on Wednesday.
+part
+mali: meet each-other friday = See you on Friday.
+tom: go thursday = I'm going on Thursday.
+part
+mali: will go saturday = I'll go on Saturday.
+tom: sunday will do what = What will you do on Sunday?
+part
+mali: week coming go chiang-mai = I'm going to Chiang Mai next week.
+tom: month coming vacant question = Are you free next month?
+part
+mali: yesterday go where:2 = Where did you go yesterday?
+tom: come week ago = I came last week.
+part
+mali: two evening-hour half = Half past eight in the evening.
+tom: dont go today = Don't go today.
+dialog You and Lek agree when to meet next week. The first day does not suit him.
+> week coming vacant question = Are you free next week? | give
+< vacant / meet each-other tuesday question = Yes. Shall we meet on Tuesday? | give
+> tuesday not vacant / friday can question = I'm not free on Tuesday. Is Friday all right? | fan
+< can / how-many oclock = Yes. What time? | give
+> two evening-hour half can question = Half past eight in the evening? | give
+< can / meet each-other friday = All right. See you on Friday. | thumb
+? tuesday lek vacant question = Is Lek free on Tuesday? > not vacant = No, he isn't.
+? meet each-other how-many oclock = What time are you meeting? > two evening-hour half = At half past eight in the evening.
+! saturday you will do what = What will you do on Saturday? > will go market = I'll go to the market. > will go eat rice and friend = I'll go and eat with a friend.
+---
+id lesson20
+topic Everyday life
+title An ordinary day
+place home
+things [['cup', 200, 356]]
+right nok
+partner nok
+guest lek
+asker lek
+note Before and after, noon and midnight are kept apart.
+groups wake-up shower then | every read late | cook finished sometimes | noon rest before | evening wash sleep | after midnight early-hour
+part
+tom: wake-up six oclock = I get up at six.
+mali: shower then eat rice = I take a shower and then I eat.
+part
+tom: drink coffee every day = I drink coffee every day.
+mali: today wake-up late = I got up late today.
+tom: read what = What are you reading?
+part
+mali: cook finished already = I've finished cooking.
+tom: sometimes cook = Sometimes I cook.
+part
+mali: noon already = It's noon now.
+tom: rest before = Take a rest first.
+mali: eat rice before go = Eat before you go.
+part
+tom: evening wash = I wash my clothes in the evening.
+mali: sleep how-many oclock = What time do you go to bed?
+part
+tom: sleep midnight = I go to bed at midnight.
+mali: wake-up early-hour five = I get up at five in the morning.
+tom: after shower do what = What do you do after your shower?
+dialog Nok asks about your day: when you get up, what you do, when you go to bed.
+> every day you wake-up how-many oclock = What time do you get up every day? | give
+< wake-up seven oclock / shower then drink coffee = At seven. I take a shower and then I drink coffee. | self
+> evening do what = What do you do in the evening? | give
+< sometimes cook / sometimes go eat rice and friend = Sometimes I cook. Sometimes I go out to eat with a friend. | give
+> sleep how-many oclock = What time do you go to bed? | give
+< sleep midnight / tomorrow wake-up late = At midnight. Tomorrow I'll get up late. | fan
+? tom wake-up how-many oclock = What time do you get up, Tom? > seven oclock = At seven.
+? tom sleep how-many oclock = What time do you go to bed, Tom? > midnight = At midnight.
+! today you wake-up how-many oclock = What time did you get up today? > six oclock = At six. > eight oclock = At eight.

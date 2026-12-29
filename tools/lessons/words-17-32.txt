@@ -1,0 +1,275 @@
+# The words of course 2, before they go into words.js (tools/add_words.py). id|Thai|in our letters|English|what the picture shows|word tile
+## 17
+family|ครอบครัว|khrâwp-khrua|family|A father, a mother and two children close together
+father|พ่อ|phâw|father|A father, a mother and a child, the man with the moustache in colour in a light circle, the others pale
+be|เป็น|pen|be, is|The word is|is
+mother|แม่|mâe|mother|The same three, the woman in colour in a light circle, the others pale
+older-sibling|พี่|phîi|older brother or sister|A big girl in colour in a light circle, a small boy beside her pale
+of|ของ|khǎwng|of, belonging to|The word of|of
+work|ทำงาน|tham-ngaan|work|A man at a desk with a computer and papers
+younger-sibling|น้อง|náwng|younger brother or sister|A small boy in colour in a light circle, a big girl beside him pale
+child|ลูก|lûuk|son or daughter|The same three, the small boy in front in colour in a light circle, the grown-ups pale
+age|อายุ|aa-yú|age|A baby, a boy, a man and an old man in a row, under them 1, 8, 35, 80
+year|ปี|pii|year|A calendar sheet with 2027 at the top and twelve small months
+partner|แฟน|faen|boyfriend or girlfriend, partner|A man and a woman hand in hand, a heart above
+husband|สามี|sǎa-mii|husband|A wedding couple, the man with the bow tie in colour, the bride pale
+marry|แต่งงาน|tàeng-ngaan|marry|Two golden rings linked together, one with a diamond
+wife|ภรรยา|phan-rá-yaa|wife|A wedding couple, the bride with veil and flowers in colour, the man pale
+do|ทำ|tham|do, make|The word do|do
+## 18
+papaya-salad|ส้มตำ|sôm-tam|papaya salad|A plate of pale green strips with tomatoes and chillies, a mortar behind it
+sticky-rice|ข้าวเหนียว|khâao-nǐao|sticky rice|A small woven basket with a lump of white grains
+bag-unit|ถุง|thǔng|bag of something to take away|A clear plastic pouch with soup, tied with a rubber band
+taste|ชิม|chim|taste, try food|A woman looking up, a small spoon at her lips, a steaming pot beside her
+curry|แกง|kaeng|curry|A bowl of red sauce with green leaves and pieces of meat
+mango|มะม่วง|má-mûang|mango|A yellow fruit, one half cut in cubes
+lime|มะนาว|má-naao|lime|Two small round green fruits and a cut slice in front
+fish-sauce|น้ำปลา|nám-plaa|fish sauce|A tall brown bottle with a fish on its label
+boil|ต้ม|tôm|boil, boiled|A see-through pot of bubbling water on a flame, an egg in it
+skewer|ไม้|máai|stick, for grilled food|Two wooden sticks with grilled meat
+milk|นม|nom|milk|A white carton and a full glass
+bread|ขนมปัง|khà-nǒm-pang|bread|A loaf with two slices cut off
+coconut|มะพร้าว|má-phráao|coconut|A green one with a straw, a brown half beside it
+spoon|ช้อน|cháwn|spoon|A big silver one, alone
+juice|น้ำผลไม้|nám-phǒn-lá-máai|fruit juice|A glass of orange drink with a straw and a slice on the rim, a whole orange beside it
+fork|ส้อม|sôm|fork|A big silver one with four prongs, alone
+## 19
+monday|วันจันทร์|wan-jan|Monday|Seven pale blocks, the yellow one grown into a large sign with MON
+tuesday|วันอังคาร|wan-ang-khaan|Tuesday|Seven pale blocks, the pink one grown into a large sign with TUE
+wednesday|วันพุธ|wan-phút|Wednesday|Seven pale blocks, the green one grown into a large sign with WED
+thursday|วันพฤหัส|wan-phá-rúe-hàt|Thursday|Seven pale blocks, the orange one grown into a large sign with THU
+friday|วันศุกร์|wan-sùk|Friday|Seven pale blocks, the light blue one grown into a large sign with FRI
+meet|เจอ|joe|meet|Two people coming together, waving
+saturday|วันเสาร์|wan-sǎo|Saturday|Seven pale blocks, the purple one grown into a large sign with SAT
+sunday|วันอาทิตย์|wan-aa-thít|Sunday|Seven pale blocks, the red one grown into a large sign with SUN
+will|จะ|jà|will|The word will|will
+week|อาทิตย์|aa-thít|week|A calendar page, one whole row large, its seven days in seven colours
+coming|หน้า|nâa|next, after week or month|A calendar page, a big arrow from the grey row at the top down to the red row at the bottom
+month|เดือน|duean|month|A calendar page, all days marked
+yesterday|เมื่อวาน|mûea-waan|yesterday|A calendar page, an arrow from the circled day back to the blue day before it
+ago|ที่แล้ว|thîi-láew|last, after week or month|A calendar page, a big arrow from the grey row at the bottom up to the blue row at the top
+half|ครึ่ง|khrûeng|half past|A clock with its right half orange and one hand pointing straight down
+dont|อย่า|yàa|don't|The word don't|don't
+## 20
+wake-up|ตื่น|tùen|wake up|A man sitting up in bed, stretching, an alarm clock ringing
+shower|อาบน้ำ|àap-náam|take a shower|A man under a shower, foam on his hair
+then|แล้วก็|láew-kô|and then|The word then|then
+every|ทุก|thúk|every|The word every|every
+read|อ่าน|àan|read|A woman with an open book before her
+late|สาย|sǎai|late, not on time|A man running, a clock behind him, drops of sweat
+cook|ทำอาหาร|tham-aa-hǎan|cook|A woman at a stove, stirring in a pan
+finished|เสร็จ|sèt|finished|The word finished|finished
+sometimes|บางครั้ง|baang-khráng|sometimes|The word sometimes|sometimes
+noon|เที่ยง|thîang|noon|A clock at twelve, the sun right above it
+rest|พัก|phák|rest, take a break|A man leaning back in an armchair, feet up
+before|ก่อน|kàwn|before, first|The word before|before
+evening|ตอนเย็น|tawn-yen|late afternoon and early evening|The sun going down behind houses, a red sky
+wash|ซักผ้า|sák-phâa|wash clothes|A washing machine with clothes behind the round window
+sleep|นอน|nawn|sleep|A woman in bed at night with closed eyes, the letter z three times, a moon above
+after|หลังจาก|lǎng-jàak|after|The word after|after
+midnight|เที่ยงคืน|thîang-khuen|midnight|A clock at twelve on a dark sky, the moon right above it
+early-hour|ตี|tii|hour from 1 to 5 in the night|A clock on a dark sky, the hours from one to five marked
+## 21
+rent|เช่า|châo|rent|A key handed over for a note
+bedroom|ห้องนอน|hông-nawn|bedroom|A house cut open, the room with the bed lit
+bed|เตียง|tiang|bed|A wide one with two pillows
+clean|สะอาด|sà-àat|clean|A shining white plate and a sponge, sparkles
+kitchen|ครัว|khrua|kitchen|A stove, a sink and pans on the wall
+fridge|ตู้เย็น|tûu-yen|fridge|A tall white one, its door open, food inside
+rent-price|ค่าเช่า|khâa-châo|the rent|The words the rent|the rent
+per|ละ|lá|per, a|The word per|per
+ten-thousand|หมื่น|mùen|ten thousand|The number 10000
+quiet|เงียบ|ngîap|quiet|A woman with her finger on her lips
+fan|พัดลม|phát-lom|fan|A standing one with blue blades
+light|ไฟ|fai|light, lamp|A glowing bulb
+deposit|มัดจำ|mát-jam|deposit|The word deposit|deposit
+lift|ลิฟต์|líp|lift|Two sliding doors, an arrow up and an arrow down
+dirty|สกปรก|sòk-kà-pròk|dirty|A plate with brown stains, two flies
+noisy|เสียงดัง|sǐang-dang|noisy, loud|A big loudspeaker, a man holding his ears
+television|ทีวี|thii-wii|television|A wide screen on a low cupboard
+## 22
+weather|อากาศ|aa-kàat|weather|The word weather|weather
+sea|ทะเล|thá-lee|sea|Blue waves and a beach
+sunshine|แดด|dàet|sunshine|A big sun with rays falling on a parasol
+rain|ฝนตก|fǒn-tòk|it is raining|A grey cloud with many drops
+umbrella|ร่ม|rôm|umbrella|A red one, open
+if|ถ้า|thâa|if|The word if|if
+island|เกาะ|kò|island|A small piece of land with palms in the middle of the water
+maybe|อาจจะ|àat-jà|maybe|The word maybe|maybe
+mountain|ภูเขา|phuu-khǎo|mountain|Two high green ones, one with a white top
+why|ทำไม|tham-mai|why|The word why, with a question mark|why?
+river|แม่น้ำ|mâe-náam|river|A blue band winding between green banks, a small boat on it
+cold-weather|หนาว|nǎao|cold, of the weather|A man with a scarf and a woolly hat, shivering
+because|เพราะ|phró|because|The word because|because
+rainy-season|หน้าฝน|nâa-fǒn|rainy season|A calendar page full of clouds with drops
+tree|ต้นไม้|tôn-máai|tree|A big one with a thick trunk
+## 23
+film|หนัง|nǎng|film|A cinema screen, a film strip and popcorn
+fun|สนุก|sà-nùk|fun|Two friends laughing on a slide, arms up
+play|เล่น|lên|play|A child with a ball and building blocks
+swim|ว่ายน้ำ|wâai-náam|swim|A woman in the water, one arm forward
+football|ฟุตบอล|fút-bawn|football|A black and white ball before a goal
+often|บ่อย|bòi|often|The word often|often
+song|เพลง|phleeng|song, music|A sheet with notes, two notes flying off
+run|วิ่ง|wîng|run|A man running on a track
+also|ก็|kô|also|The word also|also
+book|หนังสือ|nǎng-sǔe|book|A thick closed one, red
+learn|เรียน|rian|learn, study|A woman at a school desk before a blackboard with 1 + 1
+boring|น่าเบื่อ|nâa-bùea|boring|A man yawning, his head on his hand
+take-photo|ถ่ายรูป|thàai-rûup|take a photo|A woman holding a camera to her eye, a flash
+together|ด้วยกัน|dûai-kan|together|The word together|together
+dance|เต้น|tên|dance|A man and a woman dancing, a glitter ball above
+sing|ร้องเพลง|ráwng-phleeng|sing|A woman with a microphone, mouth open, notes around her
+see|เห็น|hěn|see|The word see|see
+## 24
+head|หัว|hǔa|head|A man pointing at the top of his own head, it is lit
+eye|ตา|taa|eye|A face, one eye lit with a ring
+hand|มือ|mue|hand|An open one with five fingers
+leg|ขา|khǎa|leg|The lower half of a person, one lit from hip to foot
+tooth|ฟัน|fan|tooth|A big white one
+better|ดีขึ้น|dii-khûen|better|The word better|better
+arm|แขน|khǎen|arm|A man, one lit from shoulder to hand
+mouth|ปาก|pàak|mouth|Red lips, slightly open
+cough|ไอ|ai|cough|A man with his fist before his mouth, small clouds
+back|หลัง|lǎng|back|A person from behind, the middle lit
+foot|เท้า|tháao|foot|A bare one with five toes
+ear|หู|hǔu|ear|A big one from the side
+pill|เม็ด|mét|pill, unit for tablets|Three round white tablets on a hand
+times|ครั้ง|khráng|times, how often|The word times|times
+hair|ผม|phǒm|hair|A woman from behind, long shining black hair, a comb in it
+face|หน้า|nâa|face|A round smiling one in a mirror
+## 25
+man|ผู้ชาย|phûu-chaai|man|A row of a man, a woman and a child, the man lit
+tall|สูง|sǔung|tall|A very long man beside a measuring stick
+kind|ใจดี|jai-dii|kind|The word kind|kind
+woman|ผู้หญิง|phûu-yǐng|woman|A row of a man, a woman and a child, the woman lit
+funny|ตลก|tà-lòk|funny|A man with a red nose and a silly hat, others laughing
+thin|ผอม|phǎwm|thin|A very narrow man, his belt pulled tight
+kid|เด็ก|dèk|child|A row of a man, a woman and a child, the child lit
+short|เตี้ย|tîa|short, of people|A small man beside a tall measuring stick
+tired|เหนื่อย|nùeai|tired|A man bent forward, tongue out, sweat
+love|รัก|rák|love|A big red heart between two people
+happy|ดีใจ|dii-jai|glad, happy|A woman jumping with joy, arms up
+a-lot|เยอะ|yóe|a lot|A huge heap of apples beside one apple
+angry|โกรธ|kròot|angry|A red face with frowning brows, steam from the ears
+afraid|กลัว|klua|afraid|A pale man shaking, hands at his cheeks, a spider
+fat|อ้วน|ûan|fat|A very round man
+sad|เสียใจ|sǐa-jai|sad, sorry for something|A woman with tears
+old-person|แก่|kàe|old, of people|An old man with white hair and a stick
+## 26
+job|งาน|ngaan|job, work|The word job|job
+at|ที่|thîi|at|The word at|at
+company|บริษัท|baw-rí-sàt|company|A glass office tower with a logo board
+school|โรงเรียน|roong-rian|school|A low building with a clock, a flag and a playground
+teacher|ครู|khruu|teacher|A woman with a pointer before a blackboard
+difficult|ยาก|yâak|difficult|The word difficult|difficult
+start|เริ่ม|rôem|start|The word start|start
+busy|ยุ่ง|yûng|busy|A man at a desk, two phones ringing, heaps of paper
+office|ออฟฟิศ|óp-fít|office|A room with desks, screens and swivel chairs
+student|นักเรียน|nák-rian|school pupil|A boy in school uniform with a backpack
+easy|ง่าย|ngâai|easy|The word easy|easy
+computer|คอมพิวเตอร์|khawm-phíw-tôe|computer|An open laptop
+uni-student|นักศึกษา|nák-sùek-sǎa|university student|A young woman with a flat square hat and a scroll
+customer|ลูกค้า|lûuk-kháa|customer|A shop counter, the woman before it lit
+internet|อินเทอร์เน็ต|in-thoe-nét|internet|A globe with a net of lines and small screens
+## 27
+phone-hello|ฮัลโหล|han-lǒo|hello, on the phone|A man with a mobile at his ear, a speech bubble with a waving hand
+hear|ได้ยิน|dâai-yin|hear|The word hear|hear
+moment|แป๊บนึง|páep-nueng|one moment|The words one moment|one moment
+send|ส่ง|sòng|send|A paper plane flying out of a mobile
+message|ข้อความ|khâw-khwaam|message|Two speech bubbles with lines on a screen
+later|ทีหลัง|thii-lǎng|later|The word later|later
+line|ไลน์|laai|the Line app|A green rounded square with a white speech bubble
+address|ที่อยู่|thîi-yùu|address|An envelope with a stamp and three written lines
+forget|ลืม|luem|forget|The word forget|forget
+battery|แบต|bàet|battery|A phone screen with a nearly empty red bar
+ask|ถาม|thǎam|ask|A woman with a question mark in her speech bubble, a man listening
+charge|ชาร์จ|cháat|charge|A mobile on a cable with a flash of lightning
+answer|ตอบ|tàwp|answer|A man with a tick in his speech bubble, a woman listening
+remember|จำได้|jam-dâai|remember|The word remember|remember
+## 28
+bank|ธนาคาร|thá-naa-khaan|bank|A stone house with columns, a coin in the gable
+withdraw|กดเงิน|kòt-ngoen|take out money at a machine|A man at a cash machine, a finger on the keys
+opposite|ตรงข้าม|trong-khâam|opposite|Two houses facing each other across a road, a double arrow
+corner-shop|เซเว่น|see-wên|convenience store, 7-Eleven|A bright small shop with a 24 on its sign
+sell|ขาย|khǎai|sell|A stall woman handing a mango over, a coin coming in
+post-office|ไปรษณีย์|prai-sà-nii|post office|A house with an envelope on its sign, a red letterbox
+mall|ห้าง|hâang|shopping mall|A big glass building with shopping bags on its front
+price|ราคา|raa-khaa|price|A tag with 250 on a shirt
+map|แผนที่|phǎen-thîi|map|A folded sheet with roads, a river and a pin
+hairdresser|ร้านตัดผม|ráan-tàt-phǒm|hairdresser, barber|A shop with scissors on its sign and a chair in the window
+building|ตึก|tùek|building|A plain high block with many windows
+city|เมือง|mueang|city, town|Many towers and houses close together
+laundry|ร้านซักรีด|ráan-sák-rîit|laundry|A shop with a shirt on its sign, an iron and folded clothes
+park-garden|สวน|sǔan|park, garden|A lawn with a bench, trees and flowers
+supermarket|ซูเปอร์มาร์เก็ต|suu-pôe-maa-kèt|supermarket|A full shopping trolley before shelves
+bridge|สะพาน|sà-phaan|bridge|A red arch over a river
+## 29
+coach|รถทัวร์|rót-thua|long-distance bus|A high blue one with dark windows, suitcases in its open side
+first|แรก|râek|first|Three buses in a row, the front one lit
+trip|เที่ยว|thîao|one run of a bus, train or boat|The word trip|trip
+miss-ride|ตกรถ|tòk-rót|miss a bus or train|A man running behind a bus that drives off
+seat|ที่นั่ง|thîi-nâng|seat|One lit in a plan of a bus from above
+luggage|กระเป๋าเดินทาง|krà-pǎo-doen-thaang|suitcase, luggage|A red one with wheels and stickers
+last|สุดท้าย|sùt-tháai|last|Three buses in a row, the rear one lit
+return-ticket|ไปกลับ|pai-klàp|there and back|Two towns, an arrow there and an arrow back
+visa|วีซ่า|wii-sâa|visa|A page of a passport with a big stamp
+drive|ขับรถ|khàp-rót|drive|A man behind a steering wheel, seen from the front
+petrol|น้ำมัน|nám-man|petrol, oil|A red pump with a hose
+danger|อันตราย|an-tà-raai|dangerous|A yellow triangle with an exclamation mark
+next|ต่อไป|tàw-pai|next|Three buses in a row, the middle one lit, an arrow to it
+one-way|เที่ยวเดียว|thîao-diao|one way|Two towns, one arrow there
+country|ประเทศ|prà-thêet|country|A map of Asia, one land lit
+westerner|ฝรั่ง|fà-ràng|western foreigner|A blond man with sunglasses, shorts and a backpack
+driver|คนขับ|khon-khàp|driver|A man with a cap beside a bus, one hand on it
+## 30
+long|ยาว|yaao|long|A very long pencil above a little one, the long one lit
+more-than|กว่า|kwàa|more, more than|The words more than|more than
+wear|ใส่|sài|wear, put on|A woman pulling on a jacket
+heavy|หนัก|nàk|heavy|A man hardly lifting a huge weight
+most|ที่สุด|thîi-sùt|most|The word most|most
+think|คิดว่า|khít-wâa|think that|The words I think|I think
+short-length|สั้น|sân|short, of things|A very long pencil above a little one, the little one lit
+same|เหมือนกัน|mǔean-kan|the same|Two equal apples with an equals sign between them
+only|แค่|khâe|only|The word only|only
+light-weight|เบา|bao|light, not heavy|A woman lifting a box on one finger, a feather
+repair|ซ่อม|sôm|repair|A bicycle upside down, a man with a spanner
+correct|ถูกต้อง|thùuk-tông|correct|A sheet with 1 + 1 = 2 and a green tick
+different|ต่างกัน|tàang-kan|different|An apple and a banana with a crossed equals sign between them
+find|หาเจอ|hǎa-joe|find|A key in the grass under a magnifying glass, a tick
+wrong|ผิด|phìt|wrong|A sheet with 1 + 1 = 3 and a red cross
+enter|เข้า|khâo|go in|A man walking through a doorway, an arrow into it
+## 31
+date|วันที่|wan-thîi|date, before the number|The word date|date
+january|มกราคม|mók-kà-raa-khom|January|A calendar sheet JAN, fireworks
+february|กุมภาพันธ์|kum-phaa-phan|February|A calendar sheet FEB, a red heart
+birthday|วันเกิด|wan-kòet|birthday|A cake with burning candles, balloons
+march|มีนาคม|mii-naa-khom|March|A calendar sheet MAR, a kite
+april|เมษายน|mee-sǎa-yon|April|A calendar sheet APR, a water pistol
+may|พฤษภาคม|phrúet-sà-phaa-khom|May|A calendar sheet MAY, a rocket
+june|มิถุนายน|mí-thù-naa-yon|June|A calendar sheet JUN, a green rice plant
+august|สิงหาคม|sǐng-hǎa-khom|August|A calendar sheet AUG, a white jasmine flower
+july|กรกฎาคม|kà-rák-kà-daa-khom|July|A calendar sheet JUL, a tall candle
+september|กันยายน|kan-yaa-yon|September|A calendar sheet SEP, a cloud with rain
+october|ตุลาคม|tù-laa-khom|October|A calendar sheet OCT, a rowing boat
+november|พฤศจิกายน|phrúet-sà-jì-kaa-yon|November|A calendar sheet NOV, a floating lantern
+december|ธันวาคม|than-waa-khom|December|A calendar sheet DEC, a woolly hat
+born|เกิด|kòet|be born|A baby in a cradle, a star above
+gift|ของขวัญ|khǎwng-khwǎn|gift|A box with a big red bow
+## 32
+photo|รูป|rûup|photo, picture|Two prints with a beach and a smiling couple
+elephant|ช้าง|cháang|elephant|A grey one, its trunk up
+everyone|ทุกคน|thúk-khon|everyone|Six people close together, waving
+ever|เคย|khoei|ever, have done before|The word ever|ever
+smile|ยิ้ม|yím|smile|A mouth with a wide curve and white teeth, dimples
+monkey|ลิง|ling|monkey|A brown one hanging from a branch by its tail
+just|เพิ่ง|phôeng|just now|The word just|just
+dog|หมา|mǎa|dog|A brown one, sitting, tongue out
+ready|พร้อม|phráwm|ready|The word ready|ready
+cat|แมว|maew|cat|An orange one with a curled tail
+miss-someone|คิดถึง|khít-thǔeng|miss someone|A woman looking at a picture of a friend, a heart and a tear
+plan|แผน|phǎen|plan|The word plan|plan
+soon|เร็วๆนี้|rew-rew-níi|soon|The word soon|soon
+good-luck|โชคดี|chôok-dii|good luck|The words good luck|good luck
+bird|นก|nók|bird|A small blue one on a branch
+visit|ไปเยี่ยม|pai-yîam|visit someone|A woman with flowers at the door of an old lady

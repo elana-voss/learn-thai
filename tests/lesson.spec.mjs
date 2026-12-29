@@ -28,7 +28,7 @@ const toBuild = async page => { while (!await page.locator('.slots').count()) aw
 // Taps Next whenever it is highlighted.
 const through = async page => { while (!await page.locator('#all').count()) { await page.evaluate(() => document.querySelector('#next.ready')?.click()); await page.waitForTimeout(8); } };
 
-for (const lesson of Array.from({ length: 16 }, (_, i) => i + 1)) test(`lesson ${lesson} can be played from start to end`, async ({ app }) => {
+for (const lesson of Array.from({ length: 20 }, (_, i) => i + 1)) test(`lesson ${lesson} can be played from start to end`, async ({ app }) => {
   const { page } = app;
   await app.open({ all: true, lesson, speed: 40 });
   await page.click('#begin');

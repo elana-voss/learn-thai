@@ -1,0 +1,174 @@
+id lesson29
+topic Travel and saying goodbye
+title A long trip
+place station
+things []
+right agent
+partner agent
+guest nok
+asker nok
+note First, last and next are kept apart.
+groups coach first trip | miss-ride seat luggage | last return-ticket visa | drive petrol danger | next one-way country | westerner driver
+part
+tom: coach leave how-many oclock = What time does the bus leave?
+mali: trip first six oclock = The first one is at six.
+part
+tom: miss-ride already = I've missed the bus.
+mali: have seat question = Are there any seats?
+tom: luggage gone = My suitcase is gone.
+part
+mali: trip last leave already = The last one has left.
+tom: take ticket return-ticket = A return ticket, please.
+mali: need have visa question = Do I need a visa?
+part
+tom: drive can question = Can you drive?
+mali: petrol run-out already = We're out of petrol.
+tom: danger very = It's very dangerous.
+part
+mali: trip next how-many oclock = What time is the next one?
+tom: take ticket one-way = A one-way ticket, please.
+mali: come from country what = Which country do you come from?
+part
+tom: be westerner yes question = He is a westerner, right?
+mali: driver kind very = The driver is very kind.
+dialog You have missed the last bus and ask when the first one leaves tomorrow.
+> have what give help question = How can I help? | give
+< i-m miss-ride / trip last leave already yes question = I've missed the bus. The last one has left, right? | fan
+> yes / tomorrow trip first six oclock = Yes. Tomorrow the first one is at six. | give
+< have seat question / two person = Are there any seats? Two people. | give
+> have / one-way or return-ticket = Yes. One way or return? | give
+< one-way / thanks = One way. Thank you. | wai
+? trip first how-many oclock = What time is the first one? > six oclock = At six.
+? tom take one-way or return-ticket = Are you taking a one-way or a return ticket, Tom? > take one-way = One way.
+! you drive can question = Can you drive? > can = Yes, I can. > not can = No, I can't.
+---
+id lesson30
+topic Travel and saying goodbye
+title Comparing things
+place market
+things []
+right nok
+partner nok
+guest lek
+asker lek
+note Long and short, same and different, correct and wrong are kept apart.
+groups long more-than wear | heavy most think | short-length same only | light-weight repair correct | different find | wrong enter
+part
+tom: trousers long too = The trousers are too long.
+mali: this-one expensive more-than = This one is more expensive.
+tom: wear which-one = Which one will you wear?
+part
+mali: bag heavy very = The bag is very heavy.
+tom: this-one beautiful most = This one is the most beautiful.
+mali: think expensive = I think it's expensive.
+part
+tom: this-one short-length more-than = This one is shorter.
+mali: same question = Are they the same?
+tom: only two hundred baht = Only two hundred baht.
+part
+mali: this-one light-weight more-than = This one is lighter.
+tom: repair can question = Can you repair it?
+mali: correct = That's correct.
+part
+tom: different how = How are they different?
+mali: find already = I've found it.
+part
+tom: wrong already = That's wrong.
+mali: enter go can question = Can I go in?
+dialog You choose between two bags with Nok.
+> like which-one = Which one do you like? | give
+< this-one beautiful more-than / but heavy = This one is more beautiful. But it's heavy. | give
+> that-one light-weight more-than = That one is lighter. | giveOut
+< colour same question = Are they the same colour? | give
+> not same / but that-one only three hundred baht = No, they aren't. But that one is only three hundred baht. | giveOut
+< take that-one / good most = I'll take that one. It's the best. | thumb
+? which-one light-weight more-than = Which one is lighter? > that-one = That one.
+? that-one how-much = How much is that one? > three hundred baht = Three hundred baht.
+! you think language thai difficult question = Do you think Thai is difficult? > difficult very = Yes, very. > not difficult = No, I don't.
+---
+id lesson31
+topic Travel and saying goodbye
+title Birthdays and dates
+place eatery
+things [['cup', 62, 356], ['cup', 338, 356]]
+right nok
+partner nok
+guest lek
+asker nok
+note June and July, March and May, January and November are kept apart.
+groups date january february | birthday march april | may june august | july september october | november december | born gift
+part
+tom: date five january = The fifth of January.
+mali: date ten february = The tenth of February.
+part
+tom: birthday when = When is your birthday?
+mali: go month march = I'm going in March.
+tom: april hot very = April is very hot.
+part
+mali: come month june = I came in June.
+tom: august vacant question = Are you free in August?
+mali: may rain = It rains in May.
+part
+tom: date two july = The second of July.
+mali: september rain a-lot = It rains a lot in September.
+tom: october go sea = In October I'm going to the sea.
+part
+mali: november cold-weather a-little = November is a little cold.
+tom: december go-back home = I'm going home in December.
+part
+mali: born month what = Which month were you born in?
+tom: want-to buy gift = I'd like to buy a present.
+dialog Lek has a birthday next month. You ask the date and plan a present with Nok.
+> month coming birthday lek = Lek's birthday is next month. | give
+< date how-much = What date? | give
+> date ten december = The tenth of December. | self
+< buy gift what good = What present shall we buy? | give
+> lek like read book = Lek likes reading books. | thumb
+< good / go buy book each-other = Good. Let's go and buy a book. | thumb
+? birthday lek date how-much = What date is Lek's birthday? > date ten december = The tenth of December.
+? tom will buy what = What will you buy, Tom? > buy book = A book.
+! birthday you date how-much = What date is your birthday? > date five may = The fifth of May. > date two october = The second of October.
+---
+id lesson32
+topic Travel and saying goodbye
+title Looking back, saying goodbye
+place home
+things [['glass', 62, 352], ['glass', 338, 352]]
+right nok
+partner nok
+guest lek
+asker lek
+note Just and soon are kept apart. Nok also means bird.
+groups photo elephant everyone | ever smile monkey | just dog ready | cat miss-someone plan | soon good-luck | bird visit
+part
+tom: ask-for look photo softly = May I see the photos, please?
+mali: elephant big very = The elephant is very big.
+tom: everyone be-at where = Where is everyone?
+part
+mali: ever go bangkok question = Have you ever been to Bangkok?
+tom: smile softly = Smile, please.
+mali: afraid monkey = I'm afraid of monkeys.
+part
+tom: just come = I've just arrived.
+mali: dog be-at under table = The dog is under the table.
+tom: ready yet = Are you ready?
+part
+mali: cat sleep on chair = The cat is sleeping on the chair.
+tom: miss-someone you very = I miss you very much.
+mali: have plan question = Do you have a plan?
+part
+tom: will come more soon = I'll come again soon.
+mali: good-luck = Good luck.
+part
+tom: bird be-at on tree = The bird is in the tree.
+mali: visit mother = I'm visiting my mother.
+dialog Your last day. You look at your photos with Nok and say goodbye.
+> look photo each-other = Let's look at the photos. | give
+< elephant big very / everyone smile = The elephant is very big. Everyone is smiling. | give
+> will go-back home when = When are you going home? | give
+< tomorrow / i-m will miss-someone everyone = Tomorrow. I'll miss everyone. | heart
+> meet each-other soon / good-luck = See you soon. Good luck! | wai
+< thanks very / bye = Thank you very much. Bye-bye! | wave
+? tom will go-back home when = When are you going home, Tom? > tomorrow = Tomorrow.
+? in photo have what = What is in the photo? > have elephant = An elephant.
+! you ever go chiang-mai question = Have you ever been to Chiang Mai? > ever go = Yes, I have. > not-yet not ever go = No, not yet.

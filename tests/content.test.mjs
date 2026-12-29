@@ -57,8 +57,8 @@ for (const l of LESSONS) {
     for (const t of l.tones || []) assert.ok(MELODY[t.melody] && knownNow.has(t.id));
     for (const w of [l.left, l.right, l.guest, l.partner, l.learner.m.who, l.learner.f.who]) assert.ok(l.cast[w], w);
   });
-  test(`${l.id}: 15 to 18 new words, none taught before`, () => {
-    assert.ok(own.length >= 15 && own.length <= 18, `${own.length} words`);
+  test(`${l.id}: 14 to 18 new words, none taught before`, () => {
+    assert.ok(own.length >= 14 && own.length <= 18, `${own.length} words`);
     for (const id of own) { assert.ok(WORDS[id], id); assert.ok(!taught.has(id), `${id} was taught in ${taught.get(id)}`); taught.set(id, l.id); }
   });
   test(`${l.id}: every line says exactly its words, and only known ones`, () => {

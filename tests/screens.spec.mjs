@@ -14,7 +14,7 @@ const check = () => {
   for (const id of ['letters', 'meaning']) { const e = document.getElementById(id); if (e && !e.hidden && /undefined|null|NaN/.test(e.textContent)) out.push('odd text: ' + e.textContent); }
   return out;
 };
-for (const [width, height] of [[320, 568], [390, 700]]) for (let lesson = 1; lesson <= 16; lesson++) test(`every screen of lesson ${lesson} at ${width}`, async ({ app }) => {
+for (const [width, height] of [[320, 568], [390, 700]]) for (let lesson = 1; lesson <= 20; lesson++) test(`every screen of lesson ${lesson} at ${width}`, async ({ app }) => {
   const { page } = app, found = {}; let n = 0;
   await page.setViewportSize({ width, height });
   await app.open({ all: true, lesson, speed: 30, lag: 60000, length: 1 });
