@@ -169,6 +169,7 @@ function slide(ms, delay = 0) {
     const done = Math.min(1, Math.max(0, (performance.now() - from) / ms));
     r.scrollLeft = far * done;
     if (done < 1) requestAnimationFrame(step);
+    else setTimeout(() => me === slid && r.scrollTo({ left: 0, behavior: 'smooth' }), 800); // at rest it shows its beginning
   });
 }
 /* A tap on a picture of the row says that word. A bubble above it shows the word in our letters and in English, whatever the
@@ -475,8 +476,9 @@ function loadThen(id, what, f, now) {
 /* Start */
 function start() {
   const from = openAt(), first = stepsOf(LESSON)[0], fromBefore = from || first !== 'review' ? 0 : dueHere().length;
+  const isNew = !LESSONS.some(l => l !== LESSON && S.lessons[l.id]?.done.length); // how it works is said until a step of another lesson is done
   stage.innerHTML = `<div class="start"><div class="scene">${place(person(LESSON.right, { x: 270, y: 268, s: 1.15, pose: 'wai' }) + person(LESSON.left, { x: 128, y: 268, s: 1.15, pose: 'wai' }))}</div>
-  <div class="intro col"><h1>${LESSON.title}</h1><p>You will hear only Thai. The pictures show what it means. EN adds the English, abc the Thai in our letters. Tap a dot at the top to jump ahead.</p>
+  <div class="intro col"><h1>${LESSON.title}</h1>${isNew ? '<p>You will hear only Thai. The pictures show what it means. EN adds the English, abc the Thai in our letters. Tap a dot at the top to jump ahead.</p>' : ''}
   ${btn('begin', 'play', from ? 'Continue the lesson' : 'Start the lesson')}
   ${fromBefore ? `<p>It begins with ${count(fromBefore)} from before. <button class="all" id="skip">Skip them</button></p>` : ''}</div></div>`;
   loadThen('begin', from ? from[0] : first, () => { if (!from) P.missed = []; go(...(from || [first])); });
@@ -509,7 +511,7 @@ function choose(then) {
   const { m, f } = LESSON.learner, face = who => `${pic(who)}<span>${W[who].en}</span>`;
   guide('Who do you want to play?');
   stage.innerHTML = `<div class="work"><div class="who" role="group" aria-label="Who do you want to play?"><button data-s="m">${face(m.who)}</button><button data-s="f">${face(f.who)}</button></div></div>`;
-  stage.querySelectorAll('[data-s]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.s === S.speaker); b.onclick = () => { hush(); S.speaker = b.dataset.s; save(); then(); }; });
+  stage.querySelectorAll('[data-s]').forEach(b => { b.onclick = () => { hush(); S.speaker = b.dataset.s; save(); then(); }; });
 }
 
 /* Dialog: only listening. By now its words are known. It is the learner's own dialog: first heard, then played. */
@@ -592,7 +594,7 @@ function part(n, at) {
       if (fresh && !await after(QUIET)) return;
       if (await turns(it, done)) next();
     };
-    nav({ next, again: () => $('#rec.live') ? say(id, { next, done }) : play() });
+    nav({ next, again: () => $('#rec.used') ? say(id, { next, done }) : play() }); // after a recording it can be recorded again
     on('rec', () => { setPaused(false); phases(...REPEAT); recordMe(it, then => voice(it.th, it.who, { then })); });
     play(true);
   }
@@ -659,17 +661,17 @@ async function recordMe(x, say) {
   b.disabled = false;
   if (old() || me !== turn) { Sound.stopRecording(); return; }
   cue('say'); phase(1); waits = true; runs(true); // the recording has a Stop of its own
-  b.classList.add('live'); face('stop', 'Stop');
+  b.classList.add('used', 'live'); face('stop', 'Stop'); guide('Say it, then tap Stop');
   const compare = async () => {
-    phase(2); ready(false); waits = false;
+    phases(...REPEAT); phase(2); ready(false); waits = false;
     if (!await say('say') || old()) return;
     const now = turn; runs(true); await Sound.playRecording();
-    if (!old() && now === turn) { cue('idle'); ready(true); runs(false); }
+    if (!old() && now === turn) { cue('idle'); ready(true); runs(false); guide(GO_ON); }
   };
   b.onclick = async () => {
     b.onclick = null;
     await Sound.stopRecording(); if (old()) return;
-    b.classList.remove('live'); face('again', 'Compare');
+    b.classList.remove('live'); face('compare', 'Compare');
     b.onclick = () => { setPaused(false); hush(); compare(); };
     compare();
   };
@@ -791,9 +793,9 @@ function exchange(kind, s, mine, first, next) {
 /* Finish */
 function finish() {
   bar(1);
-  const again = P.missed.slice(0, 6), next = LESSONS[LESSONS.indexOf(LESSON) + 1];
+  const again = P.missed.slice(0, 6), next = LESSONS[LESSONS.indexOf(LESSON) + 1], left = toDo(LESSON).filter(s => !S.lessons[LESSON.id].done.includes(s));
   stage.innerHTML = `<div class="scene">${place(person(LESSON.guest, { x: 330, y: 280, s: .95, mouth: 'happy' }) + person(LESSON.right, { x: 212, y: 268, s: 1.1, pose: 'wai', mouth: 'happy' }) + person(LESSON.left, { x: 90, y: 268, s: 1.1, pose: 'wai', mouth: 'happy' }))}</div>
-  <div class="lead col"><h2>${again.length ? 'Lesson done. Hear these once more.' : 'Lesson done.'}</h2>
+  <div class="lead col"><h2>${left.length ? 'Almost done.' : 'Lesson done.'}${again.length ? ' Hear these once more.' : ''}</h2>${left.length ? `<p>Still open: ${left.map(s => nameOf(s).replace(' ', '&nbsp;')).join(', ')}. Tap a dot at the top.</p>` : ''}
   </div><div class="grid small">${again.map(x => `<button class="tile" data-id="${x}" aria-label="${W[x].en}">${pic(x)}</button>`).join('')}</div>
   <div class="end">${next ? btn('more', 'play', 'Next lesson') : ''}${btn('all', '', 'All lessons', next ? 'plain' : '')}</div>`;
   stage.querySelectorAll('.tile').forEach(b => { b.onclick = () => word(b.dataset.id); });

@@ -127,7 +127,6 @@ main:focus{outline:0}
 .who button{position:relative;text-align:left}
 .who svg{display:block;width:100%}
 .who span{display:block;padding:6px 8px;font-weight:600}
-.who button[aria-pressed=true]::after{content:"";position:absolute;inset:0;border:3px solid var(--active)}
 .btn{width:100%;min-height:50px;padding:10px 16px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:var(--corner);background:var(--text);color:var(--paper);font-weight:600}
 /* While its sound is loading the button fills from left to right: a second, dark copy of it is uncovered. */
 .btn.loading{position:relative;background:var(--line);color:var(--text)}

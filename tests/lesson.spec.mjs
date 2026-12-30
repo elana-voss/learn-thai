@@ -140,7 +140,7 @@ test('nobody is asked who they are at the start; the part to play is chosen befo
   await expect(page.locator('#guide')).toHaveText('Who do you want to play?');
   await page.click('[data-s=f]');
   await through(page);
-  await expect(page.locator('h2')).toContainText('Lesson done');
+  await expect(page.locator('.lead')).toContainText('Almost done. Still open: Part 1, Part 2, Part 3, Part 4, Part 5, Part 6, Variations. Tap a dot at the top.', { useInnerText: true });
   // Heard once, one question about it, then played, and one question about the learner, which has no right answer to hear.
   const want = await page.evaluate(() => { const l = LESSONS[0], lines = l.scene.flatMap(s => [s.th, s.f.th]), q = l.questions; return [...lines, q.about[0].f.th, q.about[0].f.answer.th, ...lines, q.own[0].f.th]; });
   expect((await page.evaluate(() => said)).slice(-want.length)).toEqual(want);
@@ -384,7 +384,7 @@ test('in the dialog the right answer is said after the learner\'s turn', async (
   const { page } = app;
   await app.open(); await page.click('#begin'); await app.jump('Your turn');
   await through(page);
-  await expect(page.locator('h2')).toContainText('Lesson done');
+  await expect(page.locator('h2')).toContainText('Almost done');
   const want = await page.evaluate(() => [...LESSONS[0].scene.flatMap(s => [s.th, s.m.th]), LESSONS[0].questions.own[0].m.th]);
   expect((await page.evaluate(() => said)).slice(-want.length)).toEqual(want);
 });
@@ -440,6 +440,7 @@ test('a long row of pictures slides along with the voice, stops when moved by ha
   await page.click('#begin'); await app.jump('Dialog'); await page.click('#next');
   await expect.poll(async () => (await at())[1]).toBeGreaterThan(300); const far = (await at())[1];
   await expect.poll(async () => (await at())[0], { timeout: 9000 }).toBe(far); // all of them were to be seen
+  await expect.poll(async () => (await at())[0], { timeout: 4000 }).toBe(0); // at rest it shows its beginning
   await page.click('#cue');
   await expect.poll(async () => (await at())[0]).toBeLessThan(far / 2);
   await page.locator('#row').dispatchEvent('pointerdown');
@@ -510,7 +511,7 @@ test('questions: the pictures of the answer come only with the answer; a questio
   await next.click(); await answer();
   await page.click('#answer'); await expect.poll(last).toBe(q.own.answer.th); // somebody else's answer as an example
   await answer(); expect(await rowShows(page, q.own.parts)).toBe(true);
-  await next.click(); await expect(page.locator('h2')).toContainText('Lesson done');
+  await next.click(); await expect(page.locator('h2')).toContainText('Almost done');
 });
 
 test('no text before something was said, with both switches on', async ({ app }) => {

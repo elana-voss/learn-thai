@@ -114,6 +114,7 @@ All lessons use one template: parts, then the dialog and the role play, each wit
 - Course 2 (lessons 17 to 32) is written in full in `tools/lessons/`: sentences, dialogs, questions. A review of its teaching (29 December 2026) found the sentences thinner than at the end of course 1 and too few earlier words; they were rewritten: half of them now have four words or more, 183 of the 270 words of course 1 come back, and the learner asks more in the dialogs. The softener na is taught in lesson 19. All Thai was read twice by another AI and corrected.
 - Lessons 17 to 20 were built on 29 December 2026: 67 words, 56 pictures.
 - Lessons 21 to 32 were built together on 29 December 2026, and course 2 is complete: 192 words, 152 pictures, a doctor's room, a phone call seen from both sides, a neighbour. Another AI guessed the pictures without knowing the words; seven were improved, and boring, next and country became word tiles. All 434 pictures of both courses were then compared with each other.
+- All 32 lessons were checked again on 30 December 2026: the code (18 bugs, each now has a test), all 1,284 lines by two fresh AIs (one wrong line, one contradiction, twelve lines of Thai and about forty English ones improved), and every kind of screen of every lesson by two more (nine pictures redrawn, the station without a train, Thai and English of a line close together). Another one used the app from the start like a beginner.
 - `tools/make_lesson.py` writes the lesson files from the descriptions in `tools/lessons/`.
 
 ## Sources

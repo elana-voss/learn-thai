@@ -50,6 +50,7 @@ test('recording yourself plays the original, then you', async ({ page, context }
   await page.click('#rec');
   await expect(page.locator('#rec')).toHaveText('Stop');
   await expect(page.locator('#pause')).toBeHidden(); // one Stop, not two
+  await expect(page.locator('#guide')).toHaveText('Say it, then tap Stop');
   await page.waitForTimeout(800);
   const n = await page.evaluate(() => plays.length);
   await page.click('#rec');
@@ -57,6 +58,8 @@ test('recording yourself plays the original, then you', async ({ page, context }
   await expect.poll(() => page.evaluate(() => plays.length), { timeout: 10000 }).toBe(n + 2);
   expect(await page.evaluate(() => plays.at(-1).src)).toMatch(/^blob:/);
   await expect(page.locator('#next.ready')).toBeVisible({ timeout: 10000 });
+  await page.click('#cue'); // heard again, it can be recorded again
+  await expect(page.locator('#rec')).toHaveText('Record');
 });
 
 test('slower keeps the pitch and still plays', async ({ page }) => {
