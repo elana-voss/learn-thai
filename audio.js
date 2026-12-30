@@ -28,11 +28,19 @@ const Sound = (() => {
     const h = new Howl({ src: [src], onload: () => done(h), onloaderror: () => done(null), ...more });
   });
   // Several recordings come in one file. Each is cut out of it and handed to the player as it is.
-  const packs = {};
-  const pack = name => packs[name] ??= fetch(`audio/packs/${name}.mp3`).then(r => r.ok ? r.blob() : null).catch(() => null).then(b => { if (!b) delete packs[name]; return b; });
+  const packs = {}, got = {}, size = {}; // got = bytes received so far, size = all bytes of a file
+  for (const [name, from, long] of Object.values(clips)) size[name] = Math.max(size[name] || 0, from + long);
+  const watching = new Set(), moved = () => watching.forEach(f => f());
+  const fetched = async name => {
+    const r = await fetch(`audio/packs/${name}.mp3`); if (!r.ok) return null;
+    const bits = [], from = r.body.getReader(); got[name] = 0;
+    for (let x; !(x = await from.read()).done;) { bits.push(x.value); got[name] += x.value.length; moved(); }
+    return new Blob(bits);
+  };
+  const pack = name => packs[name] ??= fetched(name).catch(() => null).then(b => { if (!b) { delete packs[name]; delete got[name]; } return b; });
   const cut = async id => { const [name, from, size] = clips[id], all = await pack(name); return all && all.slice(from, from + size, 'audio/mpeg'); };
   const asText = blob => new Promise(done => { const f = new FileReader(); f.onload = () => done(f.result); f.readAsDataURL(blob); });
-  const loadOne = id => loading[id] ??= cut(id).then(async b => b && open(await asText(b))).then(h => { if (h) ready[id] = h; else delete loading[id]; });
+  const loadOne = id => loading[id] ??= cut(id).then(async b => b && open(await asText(b))).then(h => { if (h) ready[id] = h; else delete loading[id]; moved(); });
   // How long a line takes to say, in ms. Taken from its recording, or guessed from its letters if there is none.
   const length = (th, sex) => ready[`${sex}|${th}`]?.duration() * 1000 || 400 + th.replace(/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E ]/g, '').length * 95;
 
@@ -41,7 +49,19 @@ const Sound = (() => {
   const chime = right => { chimes[!!right].play(); };
 
   const soon = (work, ms) => Promise.race([work, new Promise(r => setTimeout(r, ms))]);
-  const load = lines => soon(Promise.all(lines.map(l => l.join('|')).filter(id => clips[id]).map(loadOne)), 10000);
+  /* Loads these lines. progress is told how much is there, from 0 to 1: a file counts while it arrives, a line once it can be played.
+     It gives up when nothing has moved for ten seconds; what is missing is then loaded when it is needed. */
+  function load(lines, progress) {
+    const ids = [...new Set(lines.map(l => l.join('|')))].filter(id => clips[id]), files = [...new Set(ids.filter(id => !ready[id]).map(id => clips[id][0]))];
+    const sum = (list, f) => list.reduce((n, x) => n + f(x), 0), all = sum(files, f => size[f]) + sum(ids, id => clips[id][2]);
+    return new Promise(done => {
+      let limit;
+      const end = () => { clearTimeout(limit); watching.delete(step); done(); };
+      const step = () => { clearTimeout(limit); limit = setTimeout(end, 10000); progress?.((sum(files, f => got[f] || 0) + sum(ids, id => ready[id] ? clips[id][2] : 0)) / all); };
+      watching.add(step); step();
+      Promise.all(ids.map(loadOne)).then(end);
+    });
+  }
   const voice = () => voices.length ? 'device' : claudeVoice ? 'claude' : synth ? 'untested' : 'none';
   const engine = () => Object.keys(clips).length ? 'clips' : voice();
 

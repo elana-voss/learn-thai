@@ -416,11 +416,20 @@ function nothing() {
   <div class="lead col"><h2>Nothing to review now</h2>${day > Memory.dayOf() ? `<p>Next review ${when(day)}.</p>` : ''}</div>${dock('', { sound: false, steps: true })}`;
   nav({ next: pass, again: () => {} }); ready(true);
 }
-/* A button that starts a step once its sound is there. */
+/* A button that starts a step. It can be tapped once the sound of the step is there. */
 function loadThen(id, step, f) {
   const b = $('#' + id), label = b.innerHTML;
-  b.disabled = true; b.textContent = 'Loading sound';
-  Sound.load(stepLines(step)).then(() => { b.disabled = false; b.innerHTML = label; if (b.isConnected) Sound.load(stepLines()); });
+  let part = 0;
+  const fill = () => b.style.setProperty('--part', Math.floor(part * 100) + '%');
+  b.disabled = true; b.setAttribute('aria-busy', 'true');
+  // Sound that is there at once needs no sign. Otherwise the button fills from left to right with what has been loaded.
+  const slow = setTimeout(() => { b.classList.add('loading'); fill(); b.innerHTML = `${label}<span class="fill" aria-hidden="true">${label}</span>`; }, 300);
+  Sound.load(stepLines(step), x => { part = x; fill(); }).then(async () => {
+    clearTimeout(slow);
+    if (b.classList.contains('loading')) { part = 1; fill(); await new Promise(r => setTimeout(r, 250)); } // it is seen to be full
+    b.classList.remove('loading'); b.innerHTML = label; b.disabled = false; b.removeAttribute('aria-busy');
+    if (b.isConnected) Sound.load(stepLines());
+  });
   b.onclick = f;
 }
 

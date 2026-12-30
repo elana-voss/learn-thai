@@ -14,6 +14,7 @@ Read before changing any screen. Nothing goes to the owner before the check at t
 9. **Mistakes are easy to make good:** show the right answer, say what to do next, no dead ends. (Nielsen 3, 5, 9)
 10. **No explanation should be needed.** If a screen needs one, the screen is wrong. (Nielsen 10)
 11. **When a flow changes, everything made for the old flow is checked again:** labels, bars, buttons, pauses, sounds.
+12. **Waiting is shown where the learner is waiting.** While the sound of a step loads, the button that starts it fills from left to right with what has really been loaded, and can be tapped when it is full. Sound that is there at once needs no sign.
 
 ## Times
 Starting values. Only trying it out shows whether they are right.

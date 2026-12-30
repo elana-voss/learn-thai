@@ -130,7 +130,11 @@ main:focus{outline:0}
 .who span{display:block;padding:6px 8px;font-weight:600}
 .who button[aria-pressed=true]::after{content:"";position:absolute;inset:0;border:3px solid var(--active)}
 .btn{width:100%;min-height:50px;padding:10px 16px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:var(--corner);background:var(--text);color:var(--paper);font-weight:600}
-.btn:disabled{background:var(--line);color:var(--soft)}
+/* While its sound is loading the button fills from left to right: a second, dark copy of it is uncovered. */
+.btn.loading{position:relative;background:var(--line);color:var(--text)}
+.fill{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:inherit;border-radius:inherit;background:var(--text);color:var(--paper);clip-path:inset(0 calc(100% - var(--part)) 0 0);transition:clip-path .2s linear}
+.btn.plain.loading{background:none}
+.btn.plain .fill{background:var(--line);color:var(--text)}
 .btn.plain{background:none;color:var(--text);border:1px solid var(--text)}
 .btn+.btn{margin-top:8px}
 .btn .i{width:20px;height:20px}
@@ -161,4 +165,4 @@ dialog p{margin:6px 0 16px}
 /* Nine dots and a name don't fit side by side on the narrowest phones. The screen before a step says its name. */
 @media(max-width:350px){#road:has(.stops button:nth-child(9)) #stepname{visibility:hidden}}
 @media(max-height:640px){:root{--sheet:min(100%,56vh)}.work:has(#letters:not([hidden])){--sheet:min(100%,53vh)}.start .scene{min-height:150px}}
-@media(prefers-reduced-motion:reduce){#bar i,.tile{transition:none}.waves svg,.cue i::after{animation:none!important}}
+@media(prefers-reduced-motion:reduce){#bar i,.tile,.fill{transition:none}.waves svg,.cue i::after{animation:none!important}}
