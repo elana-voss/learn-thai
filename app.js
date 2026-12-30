@@ -757,8 +757,8 @@ function questions(kind, i, before, first = true) {
    first  the screen waits before the first line; after that, Next already asks for the next one. */
 function exchange(kind, s, mine, first, next) {
   const host = s.who || LESSON.partner, self = LESSON.learner[S.speaker].who, own = kind === 'own';
-  const draw = talking => place((s.show ? person(s.show, { x: 318, y: 280, s: .95 }) : '') +
-    person(host, { x: s.show ? 146 : 200, y: 262, s: 1.3, pose: talking || s.show ? s.pose : idle(host), mouth: talking ? 'talk' : 'smile' })) + (talking ? sounds(s.show ? 200 : 254, 206) : '');
+  const draw = talking => place((s.show ? person(s.show, { x: 330, y: 280, s: .95 }) : '') +
+    person(host, { x: s.show ? 122 : 200, y: 262, s: 1.3, pose: talking || s.show ? s.pose : idle(host), mouth: talking ? 'talk' : 'smile' })) + (talking ? sounds(s.show ? 176 : 254, 206) : '');
   stage.innerHTML = `<div class="scene" id="pic">${draw()}</div>${row}${caption}${dock(own ? key('answer', 'talk', 'Example', true) : '', { steps: true })}`;
   const picture = $('#pic'), show = l => { mean(l); showRow(l); };
   let now = 'begin', run = 0;
