@@ -5,9 +5,9 @@ import { test } from 'node:test';
 import { z } from 'zod';
 import { fileOf, lines, read } from '../tools/record.mjs';
 
-const data = read(), { WORDS, NAMES, COURSE, LESSONS } = data, ALL = { ...WORDS, ...NAMES };
+const data = read(), { WORDS, NAMES, COURSE, LESSONS, OWN, VERSIONS } = data, every = { ...data, LESSONS: VERSIONS.flat().map(x => x[1]) }, ALL = { ...WORDS, ...NAMES };
 const art = readFileSync('art.js', 'utf8');
-const { PICS, PLACES, MELODY, ARMS, THINGS, PEOPLE } = new Function(art + '\nreturn { PICS, PLACES, MELODY, ARMS, THINGS, PEOPLE };')();
+const { PICS, PLACES, MELODY, ARMS, THINGS, PEOPLE } = new Function(art + readFileSync('flags.js', 'utf8') + '\nreturn { PICS, PLACES, MELODY, ARMS, THINGS, PEOPLE };')();
 const thai = z.string().regex(/^[\u0E00-\u0E7F ]+$/);
 const line = { th: thai, en: z.string().min(1), parts: z.array(z.string()).min(1) };
 const Spoken = z.object({ ...line, who: z.string() }).passthrough();
@@ -88,7 +88,7 @@ for (const l of LESSONS) {
       for (const s of flow[i]) {
         for (const p of s.parts) assert.ok(sofar.has(p), `part ${i + 1}: ${p} is not known yet`);
         assert.ok(s.parts.length >= 2 && s.parts.length <= 5 && new Set(s.parts).size === s.parts.length, s.th);
-        assert.ok(s.parts.some(p => g.includes(p)), `part ${i + 1}: ${s.th} uses no new word`);
+        if (!VERSIONS[LESSONS.indexOf(l)][1] || s.en !== "I'm a teacher.") assert.ok(s.parts.some(p => g.includes(p)), `part ${i + 1}: ${s.th} uses no new word`); // with a job of one's own this sentence has one
       }
     });
     assert.equal(l.scene.length, 3, 'the dialog has six lines');
@@ -101,6 +101,18 @@ for (const l of LESSONS) {
   });
 }
 
+test('every country and job fits into its lesson', () => {
+  assert.deepEqual(VERSIONS.map((v, i) => v.length > 1 ? i + 1 : 0).filter(Boolean), [3, 26]);
+  for (const [i, v] of VERSIONS.entries()) if (v.length > 1) for (const [id, l] of v) {
+    const known = new Set([...Object.keys(NAMES), ...LESSONS.slice(0, i).flatMap(x => x.groups.flat()), ...l.groups.flat()]);
+    Lesson.parse(l); assert.doesNotMatch(JSON.stringify(l), /[<>]|my-/, id);
+    const check = x => { if (!x || typeof x !== 'object') return; if (x.parts) assert.ok(x.parts.every(p => known.has(p)), `${id}: ${x.en}`); Object.values(x).forEach(check); }; check(l);
+    for (const s of l.flow.flat()) if (!s.m) assert.ok(s.parts.length <= 5, s.en);
+  }
+  const ids = Object.values(OWN).flatMap(k => Object.entries(k)); assert.equal(new Set(ids.map(x => x[0])).size, ids.length);
+  for (const [id, o] of ids) assert.ok(o.is ? taught.has(o.is) : !taught.has(id) && o.th && o.say, id);
+});
+
 // Blinking white dots on a phone: see "Drawing" in DESIGN.md.
 test('pictures are plain shapes, and whatever moves only uses transform and opacity', () => {
   const tricks = /<(pattern|clipPath|mask|filter|linearGradient|radialGradient)|url\(#|opacity=/;
@@ -111,7 +123,7 @@ test('pictures are plain shapes, and whatever moves only uses transform and opac
 
 test('every line is recorded, and the app gets exactly this recording', () => {
   const clips = new Function(readFileSync('audio/clips.js', 'utf8') + '\nreturn CLIPS;')(), packs = {};
-  for (const [id, line] of lines(data)) {
+  for (const [id, line] of lines(every)) {
     const file = `audio/${fileOf(line)}.mp3`;
     assert.ok(existsSync(file) && statSync(file).size > 2000, `${id} has no recording`);
     assert.ok(clips[id], `${id}: run node tools/pack.mjs`);
@@ -121,11 +133,11 @@ test('every line is recorded, and the app gets exactly this recording', () => {
 });
 
 test('a line has a gap only between two sentences', () => {
-  for (const { th } of lines(data).values()) for (const part of th.replaceAll('ๆ ', 'ๆ').split(' ').slice(0, -1)) assert.match(part, /(ครับ|ค่ะ|คะ|กาแฟ)$/, th);
+  for (const { th } of lines(every).values()) for (const part of th.replaceAll('ๆ ', 'ๆ').split(' ').slice(0, -1)) assert.match(part, /(ครับ|ค่ะ|คะ|กาแฟ)$/, th);
 });
 
 test('every recording passed the check of tools/choose.py', () => {
-  const heard = JSON.parse(readFileSync('audio/heard.json', 'utf8')), all = [...lines(data)].map(([id, line]) => [id, fileOf(line) + '.mp3']);
+  const heard = JSON.parse(readFileSync('audio/heard.json', 'utf8')), all = [...lines(every)].map(([id, line]) => [id, fileOf(line) + '.mp3']);
   for (const [id, file] of all) {
     assert.equal(heard[file]?.said, id.slice(2), id);
     assert.ok(heard[file].heard && heard[file].second, `${id}: not heard by both`);
@@ -139,7 +151,7 @@ test('the app takes every sentence apart into exactly its words', () => {
     if (x.th && x.parts) assert.equal(wordsOf(x).map(w => w.th).join(''), x.th.replaceAll(' ', ''), x.th);
     Object.values(x).forEach(check);
   };
-  LESSONS.forEach(check);
+  every.LESSONS.forEach(check);
 });
 test('sw.js saves the app as it is now, and everything that index.html loads', async () => {
   const { manifest } = await import('../tools/offline.mjs'), { manifestEntries } = await manifest(), sw = readFileSync('sw.js', 'utf8'), urls = new Set(manifestEntries.map(e => e.url));

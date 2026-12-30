@@ -62,6 +62,13 @@ Agreed with the owner on 27 December 2026.
 - No English word for it (polite endings, the question word, the word that makes a request friendly): a symbol.
 - `COURSE.md` lists the word tiles of every lesson. Each tile has its own text, never the same twice. The pictures of lesson 1 stay as they are.
 
+## About you
+Agreed with the owner on 30 December 2026: before lesson 1 the learner picks a country and a job, nothing more. It can be skipped and changed at any time.
+- The two words are taught like all others where they are needed: the country in the last part of lesson 3, the job in the last part of lesson 26 and in its dialog. The lessons keep their steps.
+- Without a choice it is England and teacher, words that are taught anyway.
+- A choice made after the lesson was done: the part with the new word is offered again. A word that is no longer chosen leaves the reviews.
+- "Bye" moved from lesson 3 to lesson 5 to make room: never more than three new words in a part.
+
 ## Variations
 The owner's idea of 30 December 2026: a step of its own between the last part and the dialog, to hear differences. The owner tried it in lessons 1 and 2 and liked it; then it was planned for all lessons, reviewed and built.
 - A sentence is heard, then its pictures are put in order. Then the same sentence comes again, slightly changed, and so on. Nothing runs by itself: each Next says one sentence.

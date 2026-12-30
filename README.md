@@ -18,6 +18,7 @@ Tests run in Chrome where the app is built, never on GitHub: failed runs there s
 - `UX.md`: rules for using it, and the check before anything is shown
 - `COURSE.md`: the plan of all lessons, read by the tests. `npm run plan` prints it with the Thai sentences
 - `words.js`: every word of the course, once, with a permanent ID
+- `own.js`: the countries and jobs to choose from under "About you", and how they get into lessons 3 and 26. `flags.js` has the flags (`tools/flags.mjs`, country-flag-icons, MIT)
 - `course.js`: the topics in order
 - `lessons/`: one file per lesson, with everything that belongs to it
 - `art.js`: pictures

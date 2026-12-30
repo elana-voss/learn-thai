@@ -20,7 +20,7 @@ Every screen and every lesson follows these. The values live at the top of `styl
 | Lines | 1px |
 
 ## Top bar
-One line: house (goes to the lesson list), step name, dots. Before a lesson begins the same line shows only the house with "All lessons" beside it. At the end of a lesson "All lessons" is an outlined button below "Next lesson".
+One line: house (goes to the lesson list), step name, dots. "About you" and the start of a lesson: the same line shows only the house with "All lessons" beside it. At the end of a lesson "All lessons" is an outlined button below "Next lesson".
 - Only the name may shrink. It never wraps and ends in "…".
 - Dots: filled grey is done, active colour is current, hollow is still to come.
 - The thin line at the bottom edge fills once per step and never starts over.

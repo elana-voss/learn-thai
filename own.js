@@ -69,7 +69,7 @@ const OWN = {
   }
 };
 // Their pictures: the flags are in flags.js, the jobs in art.js.
-for (const kind of Object.values(OWN)) for (const [id, w] of Object.entries(kind)) if (!w.is) WORDS[id] = { look: w.en, ...w };
+for (const [kind, all] of Object.entries(OWN)) for (const [id, w] of Object.entries(all)) if (!w.is) WORDS[id] = { look: (kind === 'job' ? 'A person at work: ' : 'A flag: ') + w.en, ...w };
 
 /* A lesson with the learner's own country and job in it. Without a choice it is England and teacher. */
 function personal(lesson, { country, job } = {}) {

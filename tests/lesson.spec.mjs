@@ -247,9 +247,9 @@ test('works when the browser refuses to save', async ({ app }) => {
 });
 
 test('the list: what is done, what is next, and each lesson keeps its own progress', async ({ app }) => {
-  const { page } = app, row = n => page.locator('.list button').nth(n - 1);
-  await app.open({ second: true, list: true });
-  await expect(page.locator('.list button')).toHaveCount(2);
+  const { page } = app, row = n => page.locator('.list [data-id]').nth(n - 1);
+  await app.open({ second: true, list: true }); await page.click('#skip'); // "About you"
+  await expect(page.locator('.list [data-id]')).toHaveCount(2);
   await expect(row(1)).toHaveClass('now');
   await expect(page.locator('#go')).toHaveText('Start');
   await row(2).click(); // nothing is locked
@@ -264,7 +264,7 @@ test('the list: what is done, what is next, and each lesson keeps its own progre
 test('steps that were jumped over are offered again, and only then is the lesson done', async ({ app }) => {
   const { page } = app;
   await app.open({ list: true, saved: { 'learn-thai': { v: 5, speaker: 'm', meaning: false, words: {}, lessons: { lesson1: { ...DONE, done: ['part2', 'dialog', 'talk'] } } } } });
-  await expect(page.locator('.list small').first()).toHaveText('3 of 8 steps done');
+  await expect(page.locator('.list [data-id] small').first()).toHaveText('3 of 9 steps done');
   await page.click('#go');
   expect(await app.step()).toBe('Part 1');
 });
@@ -273,10 +273,10 @@ test('a finished lesson stays marked when it is repeated', async ({ app }) => {
   const { page } = app;
   await app.open({ list: true, saved: { 'learn-thai': { v: 5, speaker: 'm', meaning: false, words: learned(), lessons: { lesson1: { ...DONE, missed: ['you'] } } } } });
   await expect(page.locator('#go')).toHaveCount(0);
-  await page.click('.list button');
+  await page.click('.list [data-id]');
   await expect(page.locator('#begin')).toHaveText('Start the lesson');
   await page.click('#begin'); await page.click('.home');
-  await expect(page.locator('.list small').first()).toHaveText('Done');
+  await expect(page.locator('.list [data-id] small').first()).toHaveText('Done');
 });
 
 /* Word memory. The date is set by hand. */
@@ -364,7 +364,7 @@ test('the second lesson begins with the words of the first, on the same day too,
 });
 
 test('start fresh asks first, then erases everything', async ({ app }) => {
-  const { page } = app, saved = { 'learn-thai': { v: 5, speaker: 'f', meaning: true, words: learned(), lessons: { lesson1: DONE } } };
+  const { page } = app, saved = { 'learn-thai': { v: 5, own: {}, speaker: 'f', meaning: true, words: learned(), lessons: { lesson1: DONE } } };
   await app.open({ list: true, saved });
   await page.click('#fresh'); await page.click('#keep');
   await expect(page.locator('dialog')).toHaveCount(0);

@@ -373,7 +373,7 @@ function list() {
   };
   stage.innerHTML = `<div class="scene low">${place(person(LESSON.right, { x: 276, y: 268, s: 1.15, pose: now ? 'rest' : 'wai', mouth: 'smile', flip: true }) + person(LESSON.left, { x: 116, y: 268, s: 1.15, pose: 'wai', mouth: 'smile' }))}</div>
   <div class="intro col">${!begun
-    ? '<h1>About you</h1><p>Two questions before you begin: your country and your job. Then you learn to say them in Thai.</p>'
+    ? '<h1>About you</h1><p>Two questions before you begin: your country and your job. The lessons teach you to say them in Thai.</p>'
     : now
     ? `<h1>${LESSON.title}</h1>`
     : `<h1>All lessons done</h1><p>${due ? 'Keep your words fresh.' : `Next review ${when(Memory.next())}.`} Tap a lesson to do it again.</p>`}${!begun ? btn('tell', 'play', 'Start') + btn('skip', '', 'Skip', 'plain') : (first ? b => b.reverse() : b => b)([

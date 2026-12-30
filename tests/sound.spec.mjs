@@ -16,7 +16,7 @@ const watch = page => page.addInitScript(() => {
     };
   });
 });
-const open = async page => { await page.goto('/'); await page.click('.list button'); };
+const open = async page => { await page.goto('/'); await page.click('.list [data-id]'); };
 
 test('clips play at once from memory, even on a slow connection', async ({ page, context }) => {
   await watch(page);
