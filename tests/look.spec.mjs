@@ -78,7 +78,7 @@ const DUE = {
   'due-lesson': { second: true }, 'due-only': {},
   'start-review': { second: true, show: async app => { await app.page.click('#go'); } },
   review: { show: async app => { await app.page.click('#review'); await quiet(app); } },
-  'review-end': { show: async app => { await app.page.click('#review'); await wrong2(app); for (let i = 0; i < 17; i++) await skip(app.page); } },
+  'review-end': { show: async app => { await app.page.click('#review'); await wrong2(app); while (await app.page.locator('#next').count()) await skip(app.page); } },
   fresh: { show: async app => { await app.page.click('#fresh'); } }
 };
 const wrong2 = async app => app.page.evaluate(() => [...document.querySelectorAll('.pick .tile')].find(x => x.dataset.id !== 'you').click());
@@ -105,6 +105,7 @@ for (const [name, show] of [...Object.entries(SCREENS), ...Object.entries(SECOND
       return out;
     });
     expect(loose).toEqual([]);
+    await page.evaluate(() => { const r = document.querySelector('#row'); r?.dispatchEvent(new Event('pointerdown', { bubbles: true })); if (r) r.scrollLeft = 0; }); // a long row stands still at its beginning
     await expect(page).toHaveScreenshot(`${name}-${width}.png`);
     if (width === 390) {
       const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
