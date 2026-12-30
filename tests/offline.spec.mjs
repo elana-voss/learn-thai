@@ -19,7 +19,7 @@ test('saved at the first visit, then everything works without a connection', asy
   await expect(page.locator('#offline')).toContainText('now works offline', { timeout: 60_000 });
   await server.stop();
   await page.reload();
-  await expect(page.locator('.list li')).toHaveCount(32);
+  await expect(page.locator('.list [data-id]')).toHaveCount(32);
   await expect(page.locator('#offline')).toHaveCount(0);
   const missing = await page.evaluate(async () => {
     const bad = []; await document.fonts.ready;
