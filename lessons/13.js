@@ -5,7 +5,7 @@ LESSONS.push({
   title: 'At the restaurant',
   cast: { tom: { voice: 'm' }, waiter: { voice: 'm' }, nok: { voice: 'f' }, mali: { voice: 'f' } },
   place: 'eatery',
-  things: [['bottle', 62, 352, .8], ['cup', 338, 356]],
+  things: [['bottle', 62, 352, .8], ['beer', 338, 356]],
   left: 'tom', right: 'waiter', guest: 'nok',
   partner: 'waiter',
   learner: { m: { who: 'tom' }, f: { who: 'mali' } },

@@ -146,11 +146,10 @@ function texts(all) { lines = all; mean(null); } // a new dialog screen: the pla
 function put(t, text) { const e = $('#' + t); if (t === 'letters') e.innerHTML = text && text.split(' ').map(w => `<span>${w}</span>`).join(' '); else e.textContent = text; }
 const TEXTS = ['letters', 'meaning'];
 function room() {
-  for (const t of TEXTS) {
-    const e = $('#' + t); if (!e || e.hidden) continue;
-    e.style.minHeight = '';
-    e.style.minHeight = Math.max(...lines.map(l => { put(t, t === 'letters' ? lettersOf(l) : l.en); return e.offsetHeight; })) + 'px';
-  }
+  const box = $('#letters')?.parentNode; if (!box) return;
+  const on = TEXTS.filter(t => !$('#' + t).hidden);
+  box.style.minHeight = '';
+  if (on.length) box.style.minHeight = Math.max(...lines.map(l => { for (const t of on) put(t, t === 'letters' ? lettersOf(l) : l.en); return box.offsetHeight; })) + 'px';
 }
 /* The pictures of the sentence being said, below the scene of a dialog. The place for them is always kept, so nothing jumps.
    Five fit. If there are more, the row slides along while the sentence is said, until the learner moves it by hand. */

@@ -5,7 +5,7 @@ LESSONS.push({
   title: 'Does it fit?',
   cast: { tom: { voice: 'm' }, lek: { voice: 'm' }, clerk: { voice: 'm' }, mali: { voice: 'f' } },
   place: 'shop',
-  things: [['trousers', 200, 338, .8]],
+  things: [['brownTrousers', 52, 401, .74]],
   left: 'tom', right: 'clerk', guest: 'lek',
   partner: 'clerk',
   learner: { m: { who: 'tom' }, f: { who: 'mali' } },

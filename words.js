@@ -151,7 +151,7 @@ const WORDS = {
   'that':        { th: 'นั่น', say: 'nân', en: 'that', look: 'The word that', tile: 'that' },
   'this-one':    { th: 'อันนี้', say: 'an-níi', en: 'this one', look: 'The words this one', tile: 'this one' },
   'that-one':    { th: 'อันนั้น', say: 'an-nán', en: 'that one', look: 'The words that one', tile: 'that one' },
-  'want-to':     { th: 'อยาก', say: 'yàak', en: 'would like to', look: 'The words want to', tile: 'want to' },
+  'want-to':     { th: 'อยาก', say: 'yàak', en: 'want to, would like to', look: 'The words want to', tile: 'want to' },
   'or':          { th: 'หรือ', say: 'rǔe', en: 'or', look: 'The word or', tile: 'or' },
   'language':    { th: 'ภาษา', say: 'phaa-sǎa', en: 'language', look: 'The word language', tile: 'language' },
 
@@ -244,7 +244,7 @@ const WORDS = {
   'cold':        { th: 'เย็น', say: 'yen', en: 'cold', look: 'A blue thermometer with a snowflake' },
   'ice':         { th: 'น้ำแข็ง', say: 'nám-khǎeng', en: 'ice', look: 'Three clear cubes' },
   'beer':        { th: 'เบียร์', say: 'bia', en: 'beer', look: 'A golden mug with white foam' },
-  'more':        { th: 'อีก', say: 'ìik', en: 'another, more', look: 'The words one more', tile: 'one more' },
+  'more':        { th: 'อีก', say: 'ìik', en: 'another, more', look: 'The word more', tile: 'more' },
   'plate':       { th: 'จาน', say: 'jaan', en: 'plate', look: 'An empty white disc with a fork and a spoon' },
   'wait':        { th: 'รอ', say: 'raw', en: 'wait', look: 'A man on a chair beside a big hourglass' },
   'run-out':     { th: 'หมด', say: 'mòt', en: 'all gone, sold out', look: 'A full bowl, an arrow, the same bowl empty with a few crumbs, a red cross' },

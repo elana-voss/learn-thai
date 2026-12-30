@@ -118,6 +118,7 @@ const wheel = (x, y, r = 14) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${C.
 const words = (t, x, y, size, c = C.ink) => `<text x="${x}" y="${y}" font-size="${size}" font-weight="600" text-anchor="middle" fill="${c}">${t}</text>`;
 // Things that stand on a table, are held up in a scene, or stand in the street. Drawn around 0,0, about 60 wide.
 const tee = (c, line, inner = '') => `<path d="M-30-36l18-8q12 11 24 0l18 8l16 24l-17 11l-5-8v49h-48v-49l-5 8l-17-11z" fill="${c}"/><path d="M-12-44q12 11 24 0" fill="none" stroke="${line}" stroke-width="5"/>${inner}`;
+const trousers = (c, line) => `<path d="M-30-46h60l8 94H9L0-10L-9 48h-29z" fill="${c}"/><path d="M-30-46h60l1 13h-62z" fill="${line}"/><path d="M0-33v22" stroke="${line}" stroke-width="4"/>`;
 const THINGS = {
   cup: `<path d="M-22-14h40v18a16 16 0 0 1-16 16h-8a16 16 0 0 1-16-16z" fill="#fff"/><path d="M18-8h6a9 9 0 0 1 0 18h-8" fill="none" stroke="#fff" stroke-width="6"/><ellipse cx="-2" cy="-14" rx="20" ry="5" fill="#6b3a1c"/><path d="M-10-26q-6-8 0-14t0-14M6-26q-6-8 0-14t0-14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`,
   bowl: `<ellipse cx="0" cy="-10" rx="32" ry="10" fill="#fff"/><path d="M-32-10h64q-3 32-32 32t-32-32z" fill="#2b4aa0"/><path d="M-26-11q26-22 52 0z" fill="#ffc629"/><circle cx="-8" cy="-16" r="4" fill="#d81e2c"/><circle cx="9" cy="-15" r="4" fill="#7dbb3c"/>`,
@@ -133,7 +134,8 @@ const THINGS = {
   plane: `<path d="M-58-2l-12-30h17l18 22z" fill="#d81e2c"/><path d="M-62 0q4-13 22-13h62q28 2 36 15q-9 9-36 9h-66q-16 0-18-11z" fill="#fff"/><path d="M-12 3h30l-34 36h-17z" fill="#9aa3b5"/><path d="M-28-4h.1M-12-4h.1M4-4h.1M20-4h.1" stroke="#2b4aa0" stroke-width="7" stroke-linecap="round"/>`,
   bag: `<path d="M-24-22q0-30 24-30t24 30" fill="none" stroke="#ae1420" stroke-width="9"/><path d="M-42-24h84l8 66q0 6-6 6h-88q-6 0-6-6z" fill="#d81e2c"/><path d="M-42-24h84l3 26q-45 16-90 0z" fill="#ae1420"/><path d="M-9-2H9v16H-9z" fill="#ffc629"/>`,
   shirt: tee('#157a6e', '#0e5c53'),
-  trousers: `<path d="M-30-46h60l8 94H9L0-10L-9 48h-29z" fill="#2450b8"/><path d="M-30-46h60l1 13h-62z" fill="#193a8c"/><path d="M0-33v22" stroke="#193a8c" stroke-width="4"/>`,
+  beer: `<path d="M14-24h8q10 0 10 10v12q0 11-11 11h-7" fill="none" stroke="#fff" stroke-width="6"/><path d="M-20-34h36v50q0 6-6 6h-24q-6 0-6-6z" fill="#fff"/><path d="M-16-30h28v44q0 4-4 4h-20q-4 0-4-4z" fill="#ffb81f"/><path d="M-23-31q-3-11 8-11q5-9 14-5q9-6 14 3q12 0 9 12q-6 7-12 1q-6 8-12 1q-7 8-12 1q-6 4-9-2z" fill="#fff"/>`,
+  trousers: trousers('#2450b8', '#193a8c'), brownTrousers: trousers('#8a5628', '#5f3a1a'),
   frame: `<path d="M-38-34h76v60h-76z" fill="#8a5628"/><path d="M-31-27h62v46h-62z" fill="#c4e7f1"/>${[[-15, -6, '#2b4aa0', '#8a4b25', 9], [2, -8, '#d81e2c', '#1c1a2b', 9], [17, 1, '#157a6e', '#1c1a2b', 7]].map(([x, y, c, h, r]) => `<path d="M${x - r} 19v-6q0-${r} ${r}-${r}t${r} ${r}v6z" fill="${c}"/><circle cx="${x}" cy="${y}" r="${r - 1}" fill="#dc9c68"/><path d="M${x - r + 1} ${y}a${r - 1} ${r - 1} 0 0 1 ${2 * r - 2} 0q-${r - 1}-5-${2 * r - 2} 0z" fill="${h}"/>`).join('')}`,
   shoe: `<path d="M-42-30q10 8 24 2L6-10Q18-4 34-2Q46 2 46 18H-42z" fill="#d81e2c"/><path d="M-44 17H48v7q0 6-6 6H-38q-6 0-6-6z" fill="#fff"/><path d="M-11-15l8-10M0-8l8-10" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`,
   hat: `<ellipse cx="0" cy="20" rx="64" ry="18" fill="#c9962f"/><ellipse cx="0" cy="16" rx="64" ry="17" fill="#e8b84f"/><path d="M-35 14C-38-36 38-36 35 14q-35 15-70 0z" fill="#f6d27c"/><path d="M-36 0q36 15 72 0l-1 14q-35 15-70 0z" fill="#d81e2c"/>`,
@@ -803,7 +805,7 @@ function duo(a, left, right) {
 }
 // A word without a clear picture is shown as the short English word on a plain tile (see METHOD.md).
 const tile = text => {
-  const lines = text.split(' '), size = Math.min(66, 320 / Math.max(...lines.map(l => l.length + .5 * (l.match(/[mw]/g) || []).length))), top = 100 + size * (.35 - (lines.length - 1) * .55);
+  const lines = text.split(' '), size = Math.min(66, 160 / (1.1 * lines.length - .1), 320 / Math.max(...lines.map(l => l.length + .5 * (l.match(/[mw]/g) || []).length))), top = 100 + size * (.35 - (lines.length - 1) * .55);
   return `<path fill="#d3e2f8" d="M0 0h200v200H0z"/><g font-weight="600" font-size="${size}" text-anchor="middle" fill="#1c1d1f">${lines.map((l, i) => `<text x="100" y="${top + i * size * 1.1}">${l}</text>`).join('')}</g>`;
 };
 const pic = id => `<svg viewBox="0 0 200 200" aria-hidden="true">${WORDS[id]?.tile ? tile(WORDS[id].tile) : `<path fill="${PICS[id][0]}" d="M0 0h200v200H0z"/>${PICS[id][1]()}`}</svg>`;
@@ -890,14 +892,14 @@ function lobby(front, things = []) {
   ${front}
   <rect x="-2400" y="392" width="5200" height="60" fill="#8a5628"/><rect x="-2400" y="372" width="5200" height="28" fill="#c98b4e"/><path d="M30 368a22 20 0 0 1 44 0z" fill="${C.gold}"/><path d="M26 366h52v7H26z" fill="#8a5628"/><circle cx="52" cy="345" r="4" fill="#8a5628"/>${things.map(t => thing(...t)).join('')}</svg>`;
 }
-// A railway station: a train at the platform, a roof on posts, a clock, the ticket counter in front.
+// A station for trains and coaches: an empty platform, a roof on posts, a clock, the ticket counter in front.
 function station(front, things = []) {
   return `<svg class="street" viewBox="0 0 400 440" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
   <rect x="-2400" y="-300" width="5200" height="740" fill="#8fd3e8"/><path d="M-2400 210Q-900 120 100 190T2800 170V300H-2400z" fill="#4fa79a"/>
-  <path d="M-2400 128h5200v116h-5200z" fill="#d81e2c"/><path d="M-2400 196h5200v14h-5200z" fill="#fff"/>${Array.from({ length: 24 }, (_, i) => `<path d="M${-780 + i * 72} 144h50v38h-50z" fill="#c4e7f1"/>`).join('')}${[-352, 98, 548].map(x => `<path d="M${x} 128h12v116h-12z" fill="#ae1420"/>`).join('')}
+  ${[-560, -340, -120, 104, 322, 540, 760].map((x, i) => `<circle cx="${x}" cy="${184 - i % 2 * 6}" r="26" fill="#157a6e"/><path d="M${x - 4} 200h8v32h-8z" fill="#8a5628"/>`).join('')}<path d="M-2400 222h5200v24h-5200z" fill="#9aa3b5"/>
   <rect x="-2400" y="244" width="5200" height="200" fill="#c9cfd8"/><rect x="-2400" y="244" width="5200" height="9" fill="${C.gold}"/>
   ${[-420, -180, 28, 360, 600, 840].map(x => `<path d="M${x} 40h12v214h-12z" fill="#56607f"/>`).join('')}<path d="M-2400-300h5200V44h-5200z" fill="#157a6e"/><path d="M-2400 36h5200v14h-5200z" fill="#0e5c53"/>
-  <path d="M196 48h8v14h-8z" fill="${C.ink}"/><circle cx="200" cy="88" r="28" fill="${C.ink}"/><circle cx="200" cy="88" r="22" fill="#fff"/><path d="M200 88V73M200 88l-10 8" stroke="${C.ink}" stroke-width="4" stroke-linecap="round"/>
+  <path d="M196 48h8v14h-8z" fill="${C.ink}"/><circle cx="200" cy="88" r="28" fill="${C.ink}"/><circle cx="200" cy="88" r="22" fill="#fff"/><path d="M200 88l9 8M200 88l13-8" stroke="${C.ink}" stroke-width="4" stroke-linecap="round"/>
   ${front}
   <rect x="-2400" y="392" width="5200" height="60" fill="#1f3780"/><rect x="-2400" y="374" width="5200" height="26" fill="#2b4aa0"/>${things.map(t => thing(...t)).join('')}</svg>`;
 }

@@ -24,7 +24,7 @@ LESSONS.push({
     [{ who: 'tom', th: 'ผมชอบกินเผ็ดครับ', en: 'I like spicy food.', parts: ['i-m', 'like', 'eat', 'spicy', 'polite-m'] }],
     [{ who: 'tom', th: 'พูดไทยได้ไหมครับ', en: 'Can you speak Thai?', parts: ['speak', 'thai', 'can', 'question', 'polite-m'] },
       { who: 'mali', th: 'ไม่ได้ค่ะ', en: "No, I can't.", parts: ['not', 'can', 'polite-f'] }],
-    [{ who: 'tom', th: 'เขาพูดอังกฤษได้ครับ', en: 'She can speak English.', parts: ['he-she', 'speak', 'english', 'can', 'polite-m'] },
+    [{ who: 'tom', th: 'เขาพูดอังกฤษได้ครับ', en: 'He can speak English.', parts: ['he-she', 'speak', 'english', 'can', 'polite-m'] },
       { who: 'mali', th: 'พูดได้นิดหน่อยค่ะ', en: 'I can speak a little.', parts: ['speak', 'can', 'a-little', 'polite-f'] }],
     [{ who: 'tom', th: 'ขอโทษครับ', en: 'Sorry.', parts: ['sorry', 'polite-m'] },
       { who: 'mali', th: 'ไม่เป็นไรค่ะ', en: "Never mind, that's all right.", parts: ['never-mind', 'polite-f'] },

@@ -43,7 +43,7 @@ id lesson13
 topic Ordering
 title At the restaurant
 place eatery
-things [['bottle', 62, 352, .8], ['cup', 338, 356]]
+things [['bottle', 62, 352, .8], ['beer', 338, 356]]
 right waiter
 partner waiter
 guest nok

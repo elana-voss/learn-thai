@@ -42,7 +42,7 @@ id lesson9
 topic Shopping
 title Does it fit?
 place shop
-things [['trousers', 200, 338, .8]]
+things [['brownTrousers', 52, 401, .74]]
 right clerk
 partner clerk
 guest lek
