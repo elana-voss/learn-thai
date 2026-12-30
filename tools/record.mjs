@@ -10,6 +10,8 @@ const VOICES = { m: 'th-TH-Pattara:DragonLatestNeural', f: 'th-TH-Premwadee:Drag
 const REFERENCE = { m: 'th-TH-NiwatNeural', f: 'th-TH-PremwadeeNeural' }; // Azure's older voices: never in the app, only to compare the melody
 const TAKES = 3; // these voices say a line a little differently every time
 const AGAIN = existsSync('audio/again.json') ? JSON.parse(readFileSync('audio/again.json', 'utf8')) : {}; // lines of which no take was good enough: how often they were sent back
+// The man's voice reads the usual spelling of Ireland wrongly (aw-laen, six takes of six). He gets it as it sounds.
+const asSpoken = (th, sex) => sex === 'm' ? th.replace('ไอร์แลนด์', 'ไอแลนด์') : th;
 export const fileOf = ({ th, sex }) => `${sex}-${createHash('sha256').update([th, VOICES[sex], 'plain', AGAIN[`${sex}|${th}`] || 0].join('|')).digest('hex').slice(0, 10)}`;
 const REGIONS = ['westeurope', 'northeurope', 'germanywestcentral', 'swedencentral', 'francecentral', 'switzerlandnorth', 'switzerlandwest', 'norwayeast', 'uksouth', 'ukwest', 'italynorth',
   'southeastasia', 'eastasia', 'japaneast', 'japanwest', 'koreacentral', 'centralindia', 'australiaeast', 'eastus', 'eastus2', 'westus', 'westus2', 'westus3', 'centralus', 'northcentralus',
@@ -48,7 +50,7 @@ async function findRegion(key) {
   throw new Error('The key was not accepted in any known region.');
 }
 async function record(region, key, { th, sex }, voices = VOICES) {
-  const body = `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="th-TH"><voice name="${voices[sex]}">${th}</voice></speak>`;
+  const body = `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="th-TH"><voice name="${voices[sex]}">${asSpoken(th, sex)}</voice></speak>`;
   for (let i = 0; i < 12; i++) {
     const r = await fetch(`https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`, { method: 'POST', body,
       headers: { 'Ocp-Apim-Subscription-Key': key, 'Content-Type': 'application/ssml+xml', 'X-Microsoft-OutputFormat': 'riff-24khz-16bit-mono-pcm', 'User-Agent': 'learn-thai' } });
