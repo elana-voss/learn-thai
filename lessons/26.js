@@ -4,7 +4,7 @@ LESSONS.push({
   topic: 'People and town',
   title: 'Work and study',
   cast: { tom: { voice: 'm' }, neighbour: { voice: 'm' }, nok: { voice: 'f' }, mali: { voice: 'f' } },
-  place: 'street',
+  place: 'road',
   things: [],
   left: 'tom', right: 'neighbour', guest: 'nok',
   partner: 'neighbour',

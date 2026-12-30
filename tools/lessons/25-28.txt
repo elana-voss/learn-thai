@@ -6,7 +6,7 @@ things []
 right nok
 partner nok
 guest lek
-asker nok
+asker seller
 note Tall and short, angry and sad are kept apart.
 groups man tall kind | woman funny thin | kid short tired | love happy a-lot | angry afraid fat | sad old-person more-than
 part
@@ -45,7 +45,7 @@ dialog You look for a friend in a crowd and describe him to Nok.
 id lesson26
 topic People and town
 title Work and study
-place street
+place road
 things []
 right neighbour
 partner neighbour

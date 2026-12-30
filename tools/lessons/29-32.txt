@@ -15,7 +15,7 @@ mali: trip first six oclock = The first one is at six.
 part
 tom: miss-ride because wake-up late = I missed the bus because I got up late.
 mali: have seat question = Are there any seats?
-tom: luggage be-at on car = The suitcase is on the bus.
+tom: luggage be-at on coach = The suitcase is on the coach.
 part
 mali: trip last leave already = The last one has left.
 tom: take ticket return-ticket = A return ticket, please.
@@ -92,7 +92,7 @@ things [['cup', 62, 356], ['cup', 338, 356]]
 right nok
 partner nok
 guest lek
-asker nok
+asker cook
 note June and July, March and May, January and November are kept apart.
 groups date january february | birthday march april | may june august | july september october | november december | born gift
 part
@@ -130,7 +130,7 @@ id lesson32
 topic Travel and saying goodbye
 title Looking back, saying goodbye
 place home
-things [['glass', 62, 352], ['glass', 338, 352]]
+things [['glass', 62, 352], ['frame', 338, 346]]
 right nok
 partner nok
 guest lek

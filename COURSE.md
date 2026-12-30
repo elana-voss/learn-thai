@@ -178,7 +178,7 @@ Can do: count, order a number of things, give a phone number
 Main: zero ศูนย์ 0, one หนึ่ง/เอ็ด 1 (the second form after ten), two สอง 2, three สาม 3, four สี่ 4, five ห้า 5, six หก 6, seven เจ็ด 7, eight แปด 8, nine เก้า 9, ten สิบ 10, how-many กี่ how many
 Borrowed: person คน person, bottle ขวด bottle, take เอา take, want, phone-number เบอร์โทร phone number, bye บ๊ายบาย bye (casual)
 Patterns: X number unit; how-many unit; take X
-Tiles: how-many=how many?; take=I'd like
+Tiles: how-many=how many?; take=take
 Confusable: two three; four ten; five nine; how-many (what 1); (five: look-for 4)
 - have how-many person | How many people are there?
 - four person | Four people.
@@ -478,7 +478,7 @@ Can do: order a whole meal, get it to take away, and pay
 Main: restaurant ร้านอาหาร restaurant, menu เมนู menu, order สั่ง order, recommend แนะนำ recommend, tea ชา tea, beer เบียร์ beer, hot ร้อน hot, cold เย็น cold, ice น้ำแข็ง ice, plate จาน plate, bill เช็คบิล the bill, please, vegetarian มังสวิรัติ vegetarian, takeaway ห่อกลับบ้าน wrap it to take home, run-out หมด sold out
 Borrowed: wait รอ wait, enough พอ enough, more อีก another, more
 Patterns: ask-for X number unit; have what X question; X run-out already
-Tiles: recommend=recommend; enough=enough; more=one more
+Tiles: recommend=recommend; enough=enough; more=more
 Confusable: hot cold; (tea: slowly 2); (enough: fit 9)
 - ask-for menu | May I have the menu?
 - have what recommend question | What do you recommend?

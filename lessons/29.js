@@ -23,7 +23,7 @@ LESSONS.push({
       { who: 'mali', th: 'เที่ยวแรกหกโมงค่ะ', en: 'The first one is at six.', parts: ['trip', 'first', 'six', 'oclock', 'polite-f'] }],
     [{ who: 'tom', th: 'ตกรถเพราะตื่นสายครับ', en: 'I missed the bus because I got up late.', parts: ['miss-ride', 'because', 'wake-up', 'late', 'polite-m'] },
       { who: 'mali', th: 'มีที่นั่งไหมคะ', en: 'Are there any seats?', parts: ['have', 'seat', 'question', 'polite-f'] },
-      { who: 'tom', th: 'กระเป๋าเดินทางอยู่บนรถครับ', en: 'The suitcase is on the bus.', parts: ['luggage', 'be-at', 'on', 'car', 'polite-m'] }],
+      { who: 'tom', th: 'กระเป๋าเดินทางอยู่บนรถทัวร์ครับ', en: 'The suitcase is on the coach.', parts: ['luggage', 'be-at', 'on', 'coach', 'polite-m'] }],
     [{ who: 'mali', th: 'เที่ยวสุดท้ายออกแล้วค่ะ', en: 'The last one has left.', parts: ['trip', 'last', 'leave', 'already', 'polite-f'] },
       { who: 'tom', th: 'เอาตั๋วไปกลับครับ', en: 'A return ticket, please.', parts: ['take', 'ticket', 'return-ticket', 'polite-m'] },
       { who: 'mali', th: 'ต้องมีวีซ่าไหมคะ', en: 'Do I need a visa?', parts: ['need', 'have', 'visa', 'question', 'polite-f'] }],

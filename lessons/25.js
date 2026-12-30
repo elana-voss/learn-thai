@@ -3,7 +3,7 @@ LESSONS.push({
   id: 'lesson25',
   topic: 'People and town',
   title: 'People and feelings',
-  cast: { tom: { voice: 'm' }, lek: { voice: 'm' }, nok: { voice: 'f' }, mali: { voice: 'f' } },
+  cast: { tom: { voice: 'm' }, lek: { voice: 'm' }, nok: { voice: 'f' }, mali: { voice: 'f' }, seller: { voice: 'f' } },
   place: 'market',
   things: [],
   left: 'tom', right: 'nok', guest: 'lek',
@@ -67,14 +67,14 @@ LESSONS.push({
   ],
   questions: {
     about: [
-      { m: { who: 'nok', th: 'ทอมหาใครคะ', en: 'Who are you looking for, Tom?', parts: ['tom', 'look-for', 'who', 'polite-f'], pose: 'give', answer: { th: 'หาเพื่อนครับ', en: 'A friend.', parts: ['look-for', 'friend', 'polite-m'] } },
-        f: { who: 'nok', th: 'มะลิหาใครคะ', en: 'Who are you looking for, Mali?', parts: ['mali', 'look-for', 'who', 'polite-f'], pose: 'give', answer: { th: 'หาเพื่อนค่ะ', en: 'A friend.', parts: ['look-for', 'friend', 'polite-f'] } } },
-      { m: { who: 'nok', th: 'เสื้อเพื่อนทอมสีอะไรคะ', en: "What colour is your friend's shirt, Tom?", parts: ['shirt', 'friend', 'tom', 'colour', 'what', 'polite-f'], pose: 'give', answer: { th: 'สีเขียวครับ', en: 'Green.', parts: ['colour', 'green', 'polite-m'] } },
-        f: { who: 'nok', th: 'เสื้อเพื่อนมะลิสีอะไรคะ', en: "What colour is your friend's shirt, Mali?", parts: ['shirt', 'friend', 'mali', 'colour', 'what', 'polite-f'], pose: 'give', answer: { th: 'สีเขียวค่ะ', en: 'Green.', parts: ['colour', 'green', 'polite-f'] } } }
+      { m: { who: 'seller', th: 'ทอมหาใครคะ', en: 'Who are you looking for, Tom?', parts: ['tom', 'look-for', 'who', 'polite-f'], pose: 'give', answer: { th: 'หาเพื่อนครับ', en: 'A friend.', parts: ['look-for', 'friend', 'polite-m'] } },
+        f: { who: 'seller', th: 'มะลิหาใครคะ', en: 'Who are you looking for, Mali?', parts: ['mali', 'look-for', 'who', 'polite-f'], pose: 'give', answer: { th: 'หาเพื่อนค่ะ', en: 'A friend.', parts: ['look-for', 'friend', 'polite-f'] } } },
+      { m: { who: 'seller', th: 'เสื้อเพื่อนทอมสีอะไรคะ', en: "What colour is your friend's shirt, Tom?", parts: ['shirt', 'friend', 'tom', 'colour', 'what', 'polite-f'], pose: 'give', answer: { th: 'สีเขียวครับ', en: 'Green.', parts: ['colour', 'green', 'polite-m'] } },
+        f: { who: 'seller', th: 'เสื้อเพื่อนมะลิสีอะไรคะ', en: "What colour is your friend's shirt, Mali?", parts: ['shirt', 'friend', 'mali', 'colour', 'what', 'polite-f'], pose: 'give', answer: { th: 'สีเขียวค่ะ', en: 'Green.', parts: ['colour', 'green', 'polite-f'] } } }
     ],
     own: [
-      { m: { who: 'nok', th: 'เพื่อนคุณเป็นคนยังไงคะ', en: 'What is your friend like?', parts: ['friend', 'you', 'be', 'person', 'how', 'polite-f'], pose: 'give', answer: { th: 'ใจดีมากครับ', en: 'Very kind.', parts: ['kind', 'very', 'polite-m'] } },
-        f: { who: 'nok', th: 'เพื่อนคุณเป็นคนยังไงคะ', en: 'What is your friend like?', parts: ['friend', 'you', 'be', 'person', 'how', 'polite-f'], pose: 'give', answer: { th: 'ตลกมากค่ะ', en: 'Very funny.', parts: ['funny', 'very', 'polite-f'] } } }
+      { m: { who: 'seller', th: 'เพื่อนคุณเป็นคนยังไงคะ', en: 'What is your friend like?', parts: ['friend', 'you', 'be', 'person', 'how', 'polite-f'], pose: 'give', answer: { th: 'ใจดีมากครับ', en: 'Very kind.', parts: ['kind', 'very', 'polite-m'] } },
+        f: { who: 'seller', th: 'เพื่อนคุณเป็นคนยังไงคะ', en: 'What is your friend like?', parts: ['friend', 'you', 'be', 'person', 'how', 'polite-f'], pose: 'give', answer: { th: 'ตลกมากค่ะ', en: 'Very funny.', parts: ['funny', 'very', 'polite-f'] } } }
     ]
   }
 });

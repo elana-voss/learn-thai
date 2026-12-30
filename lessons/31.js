@@ -3,7 +3,7 @@ LESSONS.push({
   id: 'lesson31',
   topic: 'Travel and saying goodbye',
   title: 'Birthdays and dates',
-  cast: { tom: { voice: 'm' }, lek: { voice: 'm' }, nok: { voice: 'f' }, mali: { voice: 'f' } },
+  cast: { tom: { voice: 'm' }, lek: { voice: 'm' }, nok: { voice: 'f' }, mali: { voice: 'f' }, cook: { voice: 'f' } },
   place: 'eatery',
   things: [['cup', 62, 356], ['cup', 338, 356]],
   left: 'tom', right: 'nok', guest: 'lek',
@@ -65,14 +65,14 @@ LESSONS.push({
   ],
   questions: {
     about: [
-      { m: { who: 'nok', th: 'วันเกิดเล็กวันที่เท่าไหร่คะ', en: "What date is Lek's birthday?", parts: ['birthday', 'lek', 'date', 'how-much', 'polite-f'], pose: 'give', answer: { th: 'วันที่ยี่สิบแปดธันวาคมครับ', en: 'The twenty-eighth of December.', parts: ['date', 'twenty', 'eight', 'december', 'polite-m'] } },
-        f: { who: 'nok', th: 'วันเกิดเล็กวันที่เท่าไหร่คะ', en: "What date is Lek's birthday?", parts: ['birthday', 'lek', 'date', 'how-much', 'polite-f'], pose: 'give', answer: { th: 'วันที่ยี่สิบแปดธันวาคมค่ะ', en: 'The twenty-eighth of December.', parts: ['date', 'twenty', 'eight', 'december', 'polite-f'] } } },
-      { m: { who: 'nok', th: 'ทอมจะซื้ออะไรคะ', en: 'What will you buy, Tom?', parts: ['tom', 'will', 'buy', 'what', 'polite-f'], pose: 'give', answer: { th: 'ซื้อหนังสือครับ', en: 'A book.', parts: ['buy', 'book', 'polite-m'] } },
-        f: { who: 'nok', th: 'มะลิจะซื้ออะไรคะ', en: 'What will you buy, Mali?', parts: ['mali', 'will', 'buy', 'what', 'polite-f'], pose: 'give', answer: { th: 'ซื้อหนังสือค่ะ', en: 'A book.', parts: ['buy', 'book', 'polite-f'] } } }
+      { m: { who: 'cook', th: 'วันเกิดเล็กวันที่เท่าไหร่คะ', en: "What date is Lek's birthday?", parts: ['birthday', 'lek', 'date', 'how-much', 'polite-f'], pose: 'give', answer: { th: 'วันที่ยี่สิบแปดธันวาคมครับ', en: 'The twenty-eighth of December.', parts: ['date', 'twenty', 'eight', 'december', 'polite-m'] } },
+        f: { who: 'cook', th: 'วันเกิดเล็กวันที่เท่าไหร่คะ', en: "What date is Lek's birthday?", parts: ['birthday', 'lek', 'date', 'how-much', 'polite-f'], pose: 'give', answer: { th: 'วันที่ยี่สิบแปดธันวาคมค่ะ', en: 'The twenty-eighth of December.', parts: ['date', 'twenty', 'eight', 'december', 'polite-f'] } } },
+      { m: { who: 'cook', th: 'ทอมจะซื้ออะไรคะ', en: 'What will you buy, Tom?', parts: ['tom', 'will', 'buy', 'what', 'polite-f'], pose: 'give', answer: { th: 'ซื้อหนังสือครับ', en: 'A book.', parts: ['buy', 'book', 'polite-m'] } },
+        f: { who: 'cook', th: 'มะลิจะซื้ออะไรคะ', en: 'What will you buy, Mali?', parts: ['mali', 'will', 'buy', 'what', 'polite-f'], pose: 'give', answer: { th: 'ซื้อหนังสือค่ะ', en: 'A book.', parts: ['buy', 'book', 'polite-f'] } } }
     ],
     own: [
-      { m: { who: 'nok', th: 'วันเกิดคุณวันที่เท่าไหร่คะ', en: 'What date is your birthday?', parts: ['birthday', 'you', 'date', 'how-much', 'polite-f'], pose: 'give', answer: { th: 'วันที่ห้าพฤษภาคมครับ', en: 'The fifth of May.', parts: ['date', 'five', 'may', 'polite-m'] } },
-        f: { who: 'nok', th: 'วันเกิดคุณวันที่เท่าไหร่คะ', en: 'What date is your birthday?', parts: ['birthday', 'you', 'date', 'how-much', 'polite-f'], pose: 'give', answer: { th: 'วันที่สองตุลาคมค่ะ', en: 'The second of October.', parts: ['date', 'two', 'october', 'polite-f'] } } }
+      { m: { who: 'cook', th: 'วันเกิดคุณวันที่เท่าไหร่คะ', en: 'What date is your birthday?', parts: ['birthday', 'you', 'date', 'how-much', 'polite-f'], pose: 'give', answer: { th: 'วันที่ห้าพฤษภาคมครับ', en: 'The fifth of May.', parts: ['date', 'five', 'may', 'polite-m'] } },
+        f: { who: 'cook', th: 'วันเกิดคุณวันที่เท่าไหร่คะ', en: 'What date is your birthday?', parts: ['birthday', 'you', 'date', 'how-much', 'polite-f'], pose: 'give', answer: { th: 'วันที่สองตุลาคมค่ะ', en: 'The second of October.', parts: ['date', 'two', 'october', 'polite-f'] } } }
     ]
   }
 });

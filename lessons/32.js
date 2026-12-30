@@ -5,7 +5,7 @@ LESSONS.push({
   title: 'Looking back, saying goodbye',
   cast: { tom: { voice: 'm' }, lek: { voice: 'm' }, nok: { voice: 'f' }, mali: { voice: 'f' } },
   place: 'home',
-  things: [['glass', 62, 352], ['glass', 338, 352]],
+  things: [['glass', 62, 352], ['frame', 338, 346]],
   left: 'tom', right: 'nok', guest: 'lek',
   partner: 'nok',
   learner: { m: { who: 'tom' }, f: { who: 'mali' } },
