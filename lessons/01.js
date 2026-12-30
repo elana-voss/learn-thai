@@ -29,6 +29,16 @@ LESSONS.push({
     [{ who: 'tom', th: 'คุณสบายดีไหมครับ', en: 'How are you?', parts: ['you', 'fine', 'question', 'polite-m'] }],
     [{ who: 'mali', th: 'ไม่ใช่ค่ะ', en: "No, that's not right.", parts: ['not', 'yes', 'polite-f'] }]
   ],
+  // Variations, before the dialog: sets of sentences, each a little different from the one before. All from at most eight words a set.
+  vary: [
+    [
+      { who: 'tom', th: 'นี่ใครครับ', en: 'Who is this?', parts: ['this', 'who', 'polite-m'] },
+      { who: 'tom', th: 'นี่อะไรครับ', en: 'What is this?', parts: ['this', 'what', 'polite-m'] },
+      { who: 'tom', th: 'นี่เพื่อนครับ', en: 'This is a friend.', parts: ['this', 'friend', 'polite-m'] },
+      { who: 'tom', th: 'นี่เพื่อนผมครับ', en: 'This is my friend.', parts: ['this', 'friend', 'i-m', 'polite-m'] },
+      { who: 'tom', th: 'ไม่ใช่เพื่อนผมครับ', en: "That's not my friend.", parts: ['not', 'yes', 'friend', 'i-m', 'polite-m'] }
+    ]
+  ],
   // Words that need a short scene before their picture makes sense. react = the listener's face.
   intros: {
     'polite-m': [

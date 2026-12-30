@@ -35,7 +35,7 @@ await page.evaluate(() => {
     if (grid && !document.querySelector('.pick .tile.right') && !grid.dataset.soon) {
       grid.dataset.soon = 1;
       setTimeout(() => {
-        const sentence = LESSONS.flatMap(l => [...l.flow.flat().flatMap(s => s.m ? [s.m, s.f] : [s])]).find(s => s.th === heard);
+        const sentence = LESSONS.flatMap(l => [...(l.vary || []).flat(), ...l.flow.flat().flatMap(s => s.m ? [s.m, s.f] : [s])]).find(s => s.th === heard);
         const id = grid.matches('.pick') ? asked : sentence?.parts[document.querySelectorAll('.slot.full').length];
         const tile = grid.querySelector(`[data-id="${id}"]:not(.used)`);
         delete grid.dataset.soon;

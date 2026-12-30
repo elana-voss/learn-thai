@@ -58,6 +58,7 @@ main:focus{outline:0}
 .big svg,.tile svg,.slot svg{display:block;width:100%}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
 .grid.small{grid-template-columns:repeat(3,1fr)}
+.grid.small.four{grid-template-columns:repeat(4,1fr)}
 .grid:not(.small) .tile:last-child:nth-child(3){grid-column:1/-1;width:calc(50% - var(--gap)/2);justify-self:center}
 .tile{position:relative;transition:opacity .2s}
 .tile:focus-visible{z-index:1}

@@ -4,7 +4,7 @@ name: Record
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [record] # not main: what is on main is live, and new lines have no recording yet
     paths: ['lessons/**', 'words.js', 'tools/record.mjs', 'audio/again.json']
 permissions:
   contents: write

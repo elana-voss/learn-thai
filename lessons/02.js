@@ -33,6 +33,22 @@ LESSONS.push({
       { who: 'mali', th: 'พูดอีกครั้งได้ไหมคะ', en: 'Can you say it again?', parts: ['speak', 'again', 'can', 'question', 'polite-f'] },
       { who: 'tom', th: 'ผมชอบกาแฟ แล้วคุณล่ะครับ', en: 'I like coffee. And you?', parts: ['i-m', 'like', 'coffee', 'and-you', 'polite-m'] }]
   ],
+  vary: [
+    [
+      { who: 'mali', th: 'เขาชอบกาแฟค่ะ', en: 'He likes coffee.', parts: ['he-she', 'like', 'coffee', 'polite-f'] },
+      { who: 'mali', th: 'เขาไม่ชอบกาแฟค่ะ', en: "He doesn't like coffee.", parts: ['he-she', 'not', 'like', 'coffee', 'polite-f'] },
+      { who: 'mali', th: 'เขาไม่ดื่มกาแฟค่ะ', en: "He doesn't drink coffee.", parts: ['he-she', 'not', 'drink', 'coffee', 'polite-f'] },
+      { who: 'mali', th: 'เขาไม่กินเผ็ดค่ะ', en: "He doesn't eat spicy food.", parts: ['he-she', 'not', 'eat', 'spicy', 'polite-f'] },
+      { who: 'mali', th: 'เขาชอบกินเผ็ดค่ะ', en: 'He likes spicy food.', parts: ['he-she', 'like', 'eat', 'spicy', 'polite-f'] }
+    ],
+    [
+      { who: 'tom', th: 'พูดไทยได้ไหมครับ', en: 'Can you speak Thai?', parts: ['speak', 'thai', 'can', 'question', 'polite-m'] },
+      { who: 'tom', th: 'พูดอังกฤษได้ไหมครับ', en: 'Can you speak English?', parts: ['speak', 'english', 'can', 'question', 'polite-m'] },
+      { who: 'tom', th: 'พูดอังกฤษไม่ได้ครับ', en: "I can't speak English.", parts: ['speak', 'english', 'not', 'can', 'polite-m'] },
+      { who: 'tom', th: 'พูดไทยไม่ได้ครับ', en: "I can't speak Thai.", parts: ['speak', 'thai', 'not', 'can', 'polite-m'] },
+      { who: 'tom', th: 'พูดไทยได้นิดหน่อยครับ', en: 'I can speak a little Thai.', parts: ['speak', 'thai', 'can', 'a-little', 'polite-m'] }
+    ]
+  ],
   notAsExtra: ['polite-m', 'polite-f', 'i-m', 'i-f', 'never-mind', 'and-you'],
   // Lunch with Lek. You don't catch his second question and ask him to say it again.
   scene: [

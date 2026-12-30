@@ -20,6 +20,7 @@ const Lesson = z.object({
   groups: z.array(z.array(z.string()).min(2).max(3)).min(1), // the rule for the size is in METHOD.md
   intros: z.record(z.string(), z.array(Spoken)).optional(),
   flow: z.array(z.array(z.union([Spoken, z.object({ m: z.object(line), f: z.object(line) }).strict()])).min(1)),
+  vary: z.array(z.array(Spoken).min(4).max(6)).min(1).max(2).optional(),
   tones: z.array(z.object({ id: z.string(), melody: z.string() })).min(2).optional(), notAsExtra: z.array(z.string()),
   things: z.array(Thing).optional(),
   scene: z.array(z.object({ ...line, m: z.object(line), f: z.object(line) }).passthrough()).min(1),
@@ -46,7 +47,7 @@ const known = new Set(Object.keys(NAMES)), taught = new Map(), seen = new Set();
 for (const l of LESSONS) {
   const taughtBefore = [...known], own = l.groups.flat(); own.forEach(id => known.add(id));
   const knownNow = new Set(known);
-  const flow = l.flow.map(p => p.flatMap(s => s.m ? [s.m, s.f] : [s])), spoken = [...flow.flat(), ...l.scene, ...l.scene.flatMap(s => [s.m, s.f]), ...Object.values(l.questions).flat().flatMap(q => [q.m, q.f, q.m.answer, q.f.answer]), ...Object.values(l.intros || {}).flat()];
+  const flow = l.flow.map(p => p.flatMap(s => s.m ? [s.m, s.f] : [s])), spoken = [...flow.flat(), ...(l.vary || []).flat(), ...l.scene, ...l.scene.flatMap(s => [s.m, s.f]), ...Object.values(l.questions).flat().flatMap(q => [q.m, q.f, q.m.answer, q.f.answer]), ...Object.values(l.intros || {}).flat()];
   test(`${l.id}: file is valid`, () => {
     Lesson.parse(l);
     assert.ok(!seen.has(l.id)); seen.add(l.id);
@@ -56,6 +57,15 @@ for (const l of LESSONS) {
     for (const x of spoken) assert.ok(!x.pose || ARMS[x.pose], x.pose);
     for (const t of l.tones || []) assert.ok(MELODY[t.melody] && knownNow.has(t.id));
     for (const w of [l.left, l.right, l.guest, l.partner, l.learner.m.who, l.learner.f.who]) assert.ok(l.cast[w], w);
+  });
+  if (l.vary) test(`${l.id}: variations change one or two words at a time and share eight pictures`, () => {
+    for (const set of l.vary) {
+      assert.ok(new Set(set.flatMap(s => s.parts)).size <= 8); assert.equal(new Set(set.map(s => s.th)).size, set.length); assert.equal(new Set(set.map(s => s.who)).size, 1);
+      set.forEach((s, i) => {
+        assert.ok(s.parts.length <= 5 && new Set(s.parts).size === s.parts.length && s.parts.every(p => knownNow.has(p)), s.en);
+        if (i) { const a = set[i - 1].parts, n = Math.max(s.parts.filter(p => !a.includes(p)).length, a.filter(p => !s.parts.includes(p)).length); assert.ok(n >= 1 && n <= 2, `${s.en} changes ${n} words`); }
+      });
+    }
   });
   test(`${l.id}: 14 to 18 new words, none taught before`, () => {
     assert.ok(own.length >= 14 && own.length <= 18, `${own.length} words`);

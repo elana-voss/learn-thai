@@ -11,7 +11,7 @@ const play = async (app, end = () => app.page.locator('#all').count()) => {
       let id;
       if (grid.matches('.pick')) id = [...grid.children].map(x => x.dataset.id).find(x => WORDS[x].th === last);
       else {
-        const all = LESSONS.flatMap(l => [...(l.build || []), ...(l.flow || []).flat().flatMap(s => s.m ? [s.m, s.f] : [s])]);
+        const all = LESSONS.flatMap(l => [...(l.vary || []).flat(), ...(l.flow || []).flat().flatMap(s => s.m ? [s.m, s.f] : [s])]);
         id = all.find(s => s.th === last)?.parts[document.querySelectorAll('.slot.full').length];
       }
       if (id) grid.querySelector(`.tile[data-id="${id}"]:not(.used)`)?.click();
@@ -19,7 +19,7 @@ const play = async (app, end = () => app.page.locator('#all').count()) => {
     await app.page.waitForTimeout(8);
   }
 };
-const DONE = { step: 'end', at: null, done: ['part1', 'part2', 'part3', 'part4', 'part5', 'part6', 'dialog', 'talk'], missed: [] };
+const DONE = { step: 'end', at: null, done: ['part1', 'part2', 'part3', 'part4', 'part5', 'part6', 'vary', 'dialog', 'talk'], missed: [] };
 // The words of lesson 1, taught on this day.
 const learned = (date = new Date(), missed) => { const d = new Date(date), day = Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); return Object.fromEntries('hello polite-m polite-f i-m i-f name you what this who friend fine question thanks yes not'.split(' ').map(id => [id, { since: day, last: null, due: day + 1, again: id === missed, card: null }])); };
 const nextTo = async (page, what) => { while (!await page.locator(what).count()) await skip(page); };
@@ -36,7 +36,7 @@ for (const lesson of Array.from({ length: 32 }, (_, i) => i + 1)) test(`lesson $
   await expect(page.locator('h2')).toContainText('Lesson done');
   const saved = await app.saved(), p = saved.lessons['lesson' + lesson];
   const { words, parts } = await page.evaluate(n => ({ words: LESSONS[n - 1].groups.flat(), parts: LESSONS[n - 1].flow.map((x, i) => 'part' + (i + 1)) }), lesson);
-  expect(p.done).toEqual([...(lesson === 1 ? [] : ['review']), ...parts, 'dialog', 'talk']);
+  expect(p.done).toEqual([...(lesson === 1 ? [] : ['review']), ...parts, ...(lesson <= 2 ? ['vary'] : []), 'dialog', 'talk']);
   expect(p.missed).toEqual([]);
   expect(Object.keys(saved.words).sort()).toEqual(words.sort());
 });

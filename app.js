@@ -3,9 +3,9 @@ const $ = s => document.querySelector(s);
 const stage = $('#stage'), road = $('#road');
 const W = { ...WORDS, ...NAMES };
 /* The steps of a lesson. Progress is stored under these names, so the order can change. */
-const STEP = { review: ['Review', (at, tapped) => review(tapped)], dialog: ['Dialog', at => listen(at)], talk: ['Your turn', at => talk(at)] };
+const STEP = { review: ['Review', (at, tapped) => review(tapped)], vary: ['Variations', at => vary(at)], dialog: ['Dialog', at => listen(at)], talk: ['Your turn', at => talk(at)] };
 // A lesson runs in small parts, each with 2-3 words, then a dialog (see METHOD.md). Lesson 1 has nothing to review.
-const stepsOf = l => [...(l === LESSONS[0] ? [] : ['review']), ...l.flow.map((x, i) => 'part' + (i + 1)), 'dialog', 'talk'];
+const stepsOf = l => [...(l === LESSONS[0] ? [] : ['review']), ...l.flow.map((x, i) => 'part' + (i + 1)), ...(l.vary ? ['vary'] : []), 'dialog', 'talk'];
 const END = 'end', partOf = step => /^part/.test(step) ? step.slice(4) - 1 : -1;
 const nameOf = step => partOf(step) >= 0 ? `Part ${partOf(step) + 1}` : STEP[step]?.[0] || '';
 
@@ -303,7 +303,7 @@ function stepLines(i) {
     ...LESSON.flow[n].flatMap(both), ...(LESSON.tones || []).map(t => [sexOf(LESSON.partner), W[t.id].th])];
   const spoken = [...LESSON.scene.flatMap(s => [s, s.m, s.f]), ...Object.values(LESSON.questions).flat().flatMap(q => [q.m, q.m.answer, q.f, q.f.answer])];
   const single = spoken.flatMap(wordsOf).map(w => [sexOf(whoSays(w.id)), w.th]); // the words that can be tapped
-  const lines = k => k === 'review' ? dueHere().map(word) : partOf(k) >= 0 ? part(partOf(k)) : [...LESSON.scene.flatMap(s => [line(s), ...both(s)]), ...asks, ...single];
+  const lines = k => k === 'review' ? dueHere().map(word) : k === 'vary' ? LESSON.vary.flat().map(line) : partOf(k) >= 0 ? part(partOf(k)) : [...LESSON.scene.flatMap(s => [line(s), ...both(s)]), ...asks, ...single];
   return i ? lines(i) : stepsOf(LESSON).flatMap(lines);
 }
 
@@ -568,8 +568,7 @@ function part(n, at) {
     });
   }
   function sentence(s, { next, done }) {
-    guide('Tap the pictures in the order you hear');
-    buildOne(s, known, { next, full: async (say, fresh) => {
+    buildOne(s, offer([s], known, 6), { next, full: async (say, fresh) => {
       phases(...REPEAT); phase(0, 0);
       if (fresh && !await after(QUIET)) return;
       if (await turns(s, done)) next();
@@ -639,12 +638,31 @@ async function recordMe(x, say) {
   };
 }
 
-/* Hear a sentence, tap its pictures in order. Full is called when it is complete, and again when it is replayed. */
-function buildOne(s, words, { next, full }) {
-  const extra = shuffle(words.filter(x => !s.parts.includes(x) && !LESSON.notAsExtra.includes(x))).slice(0, 6 - s.parts.length);
+/* Variations: a sentence is heard and put in order, then it comes again slightly changed. All sentences of a set have the same
+   pictures to choose from, in the same places, so that only listening tells what has changed. Each Next says one, as in the dialog. */
+function vary(at) {
+  const all = LESSON.vary.flatMap(set => { const tiles = offer(set, LESSON.groups.flat(), 8); return set.map(s => ({ s, tiles })); });
+  function show(i, first) {
+    if (i >= all.length) { complete(); return; }
+    const { s, tiles } = all[i];
+    bar(i / all.length); keep(i);
+    buildOne(s, tiles, { steps: true, soon: !first, next: () => show(i + 1), full: (say, fresh) => { if (fresh) { bar((i + 1) / all.length); guide(GO_ON); cue('idle'); ready(true); } else say(); } });
+  }
+  show(Math.min(at || 0, all.length - 1), true);
+}
+
+/* The pictures to choose from: the words of these sentences, filled up with other known ones. */
+function offer(sentences, words, size) {
+  const own = [...new Set(sentences.flatMap(s => s.parts))];
+  return shuffle([...own, ...shuffle(words.filter(x => !own.includes(x) && !LESSON.notAsExtra.includes(x))).slice(0, Math.max(0, size - own.length))]);
+}
+/* Hear a sentence, tap its pictures in order. Full is called when it is complete, and again when it is replayed.
+   steps = it waits for Next, as in the dialogs. soon = it is said at once. */
+function buildOne(s, tiles, { next, full, steps, soon }) {
   let at = 0, wrong = 0, asked = false;
+  guide('Tap the pictures in the order you hear');
   stage.innerHTML = `<div class="work"><div class="slots">${s.parts.map(() => '<div class="slot"></div>').join('')}</div>${caption}
-  <div class="grid small">${shuffle([...s.parts, ...extra]).map(x => `<button class="tile" data-id="${x}" aria-label="${W[x].look}">${pic(x)}</button>`).join('')}</div></div>${dock()}`;
+  <div class="grid small${tiles.length > 6 ? ' four' : ''}">${tiles.map(x => `<button class="tile" data-id="${x}" aria-label="${W[x].look}">${pic(x)}</button>`).join('')}</div></div>${dock('', { steps })}`;
   mean(s);
   const done = () => at === s.parts.length;
   const say = () => { asked = true; return voice(s.th, s.who); };
@@ -672,7 +690,7 @@ function buildOne(s, words, { next, full }) {
       after(CHIME).then(ok => ok && full(say, true));
     }
   }; });
-  first(again);
+  soon ? again() : first(again);
 }
 
 /* Your turn */

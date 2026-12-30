@@ -24,10 +24,10 @@ for (const [width, height] of [[320, 568], [390, 700]]) for (let lesson = 1; les
   await look('start'); await page.click('#begin');
   const steps = await page.locator('.stops button').evaluateAll(b => b.map(x => x.getAttribute('aria-label')));
   for (const s of steps) {
-    await page.evaluate(d => { window.lag = d ? 1 : 60000; }, s === 'Dialog' || s === 'Your turn');
+    await page.evaluate(d => { window.lag = d ? 1 : 60000; }, ['Variations', 'Dialog', 'Your turn'].includes(s));
     await app.jump(s);
     for (let i = 0; i < 60; i++) {
-      await page.waitForTimeout(s === 'Dialog' || s === 'Your turn' ? 45 : 4);
+      await page.waitForTimeout(['Variations', 'Dialog', 'Your turn'].includes(s) ? 45 : 4);
       await look(`${s} ${i}`);
       if (await page.locator('.lead').count() || await app.step().catch(() => s) !== s) break;
       if (await page.locator('.pick').count()) { await page.evaluate(() => document.querySelector('#next').click()); continue; }
