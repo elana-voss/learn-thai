@@ -245,7 +245,11 @@ const word = (id, o) => voice(W[id].th, whoSays(id), o);
 function hush() { turn++; slid++; Sound.stop(); runs(false); }
 
 function drawRoad() {
-  road.hidden = !here;
+  road.hidden = false;
+  if (!here) { // before a lesson there is only the way back, in the place where the house always is
+    road.dataset.of = ''; road.innerHTML = `<button class="home named">${ICON.home}<span>All lessons</span></button>`;
+    road.querySelector('.home').onclick = list; return;
+  }
   const steps = stepsOf(LESSON), at = here === END ? steps.length - 1 : steps.indexOf(here);
   if (road.dataset.of !== LESSON.id) {
     road.dataset.of = LESSON.id;
@@ -437,11 +441,10 @@ function loadThen(id, step, f) {
 function start() {
   const from = openAt(), first = stepsOf(LESSON)[0], fromBefore = from || first !== 'review' ? 0 : dueHere().length;
   stage.innerHTML = `<div class="start"><div class="scene">${place(person(LESSON.right, { x: 270, y: 268, s: 1.15, pose: 'wai' }) + person(LESSON.left, { x: 128, y: 268, s: 1.15, pose: 'wai' }))}</div>
-  <div class="intro col"><button class="all" id="all">All lessons</button><h1>${LESSON.title}</h1><p>You will hear only Thai. The pictures show what it means. EN adds the English, abc the Thai in our letters. Tap a dot at the top to jump ahead.</p>
+  <div class="intro col"><h1>${LESSON.title}</h1><p>You will hear only Thai. The pictures show what it means. EN adds the English, abc the Thai in our letters. Tap a dot at the top to jump ahead.</p>
   <p class="note" id="note" hidden></p>
   ${btn('begin', 'play', from ? 'Continue the lesson' : 'Start the lesson')}
   ${fromBefore ? `<p>It begins with ${count(fromBefore)} from before. <button class="all" id="skip">Skip them</button></p>` : ''}</div></div>`;
-  on('all', list);
   loadThen('begin', from ? from[0] : first, () => { if (!from) P.missed = []; go(...(from || [first])); });
   on('skip', () => { here = 'review'; pass(); });
   const check = () => {
@@ -768,7 +771,7 @@ function finish() {
   stage.innerHTML = `<div class="scene">${place(person(LESSON.guest, { x: 330, y: 280, s: .95, mouth: 'happy' }) + person(LESSON.right, { x: 212, y: 268, s: 1.1, pose: 'wai', mouth: 'happy' }) + person(LESSON.left, { x: 90, y: 268, s: 1.1, pose: 'wai', mouth: 'happy' }))}</div>
   <div class="lead col"><h2>${again.length ? 'Lesson done. Hear these once more.' : 'Lesson done.'}</h2>
   </div><div class="grid small sheet">${again.map(x => `<button class="tile" data-id="${x}" aria-label="${W[x].en}">${pic(x)}</button>`).join('')}</div>
-  <div class="end">${next ? btn('more', 'play', 'Next lesson') : ''}${next ? '<button class="all" id="all">All lessons</button>' : btn('all', '', 'All lessons')}</div>`;
+  <div class="end">${next ? btn('more', 'play', 'Next lesson') : ''}${btn('all', '', 'All lessons', next ? 'plain' : '')}</div>`;
   stage.querySelectorAll('.tile').forEach(b => { b.onclick = () => word(b.dataset.id); });
   on('all', list); on('more', () => open(next));
 }

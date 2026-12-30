@@ -623,3 +623,14 @@ test('variations: each Next says one sentence, the pictures to choose from stay 
   }
   await expect(page.locator('h2')).toHaveText('Next: Dialog');
 });
+
+test('the way back to all lessons is at the top before a lesson and a button at its end', async ({ app }) => {
+  const { page } = app, top = page.locator('.home');
+  await app.open({ all: true, lesson: 2, speed: 40 });
+  await expect(top).toHaveText('All lessons'); await expect(page.locator('.stops')).toHaveCount(0);
+  await top.click(); await expect(page.locator('.list')).toBeVisible(); await expect(page.locator('#road')).toBeHidden();
+  await page.click('.list [data-id="lesson2"]'); await page.click('#begin'); await expect(page.locator('.stops button')).toHaveCount(10); await expect(top).toHaveText('');
+  await app.jump('Your turn'); await through(page);
+  await expect(page.locator('#more')).toBeVisible(); await expect(page.locator('#all')).toHaveClass(/plain/);
+  await page.click('#all'); await expect(page.locator('.list')).toBeVisible();
+});

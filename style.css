@@ -27,6 +27,7 @@ main:focus{outline:0}
 /* Top bar: one line. Only the name may shrink; it ends in an ellipsis. */
 #road{flex:none;position:relative;height:52px;padding-inline:12px;display:grid;grid-template-columns:28px minmax(0,1fr) auto;column-gap:6px;align-items:center}
 .home{height:52px;color:var(--soft)}
+.home.named{grid-column:1/-1;justify-self:start;display:flex;align-items:center;gap:8px;color:var(--text);font-size:var(--body);font-weight:600}
 #stepname{font-size:var(--body);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stops{display:flex}
 .stops button{width:24px;height:52px;display:grid;place-items:center}
@@ -159,7 +160,6 @@ dialog p{margin:6px 0 16px}
 .list small{font-size:var(--small);color:var(--soft)}
 .list ul{color:var(--soft)}
 .list ul li{padding:3px 0}
-.end .all{display:block;margin:8px auto 0}
 .end{padding:14px var(--edge) max(14px,env(safe-area-inset-bottom));width:100%;max-width:480px;margin-inline:auto}
 @media(max-width:380px){#road{padding-inline:8px;column-gap:4px}#stepname{font-size:var(--small)}}
 /* Nine dots and a name don't fit side by side on the narrowest phones. The screen before a step says its name. */
