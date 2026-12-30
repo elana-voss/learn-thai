@@ -11,7 +11,7 @@ const Offline = (() => {
   async function start() {
     const old = await SW.getRegistration();
     // A newer version was saved since the last visit: change to it now, before anything was tapped, never during a lesson.
-    if (old?.waiting && document.querySelector('.list')) { SW.addEventListener('controllerchange', () => location.reload(), { once: true }); old.waiting.postMessage({ type: 'SKIP_WAITING' }); return; }
+    if (old?.waiting && document.querySelector('.list')) { old.waiting.postMessage({ type: 'SKIP_WAITING' }); return; }
     const first = !old?.active, now = await SW.register('sw.js'), work = now.installing;
     if (!first || !work) return; // later versions are saved without a word
     say('saving');
@@ -20,6 +20,8 @@ const Offline = (() => {
       if (work.state === 'redundant') say('stopped');
     });
   }
+  // The new version has taken over, here or in another tab: the old page would look for its sounds in the new files.
+  if (SW?.controller) SW.addEventListener('controllerchange', () => location.reload());
   if (SW) addEventListener('load', () => start().catch(() => {})); // no secure address, or a browser that does not allow it: the app works online only
   return { line };
 })();

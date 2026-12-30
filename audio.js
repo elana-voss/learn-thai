@@ -1,14 +1,12 @@
 // Plays the recorded clips (audio/packs, made by tools/record.mjs, choose.py and pack.mjs).
-// A line without a clip falls back to the device's Thai voice, then to Claude's.
+// A line whose clip can't be had falls back to the device's Thai voice.
 const Sound = (() => {
   const synth = window.speechSynthesis;
-  let voices = [], claudeVoice = null, current = null, finish = null;
+  let voices = [], current = null, finish = null;
   const isThai = v => /^th([-_]|$)/i.test(v.lang);
   const findVoices = () => { voices = synth ? synth.getVoices().filter(isThai) : []; };
   findVoices();
   synth?.addEventListener?.('voiceschanged', findVoices);
-  // Inside the Claude app the browser voice may be missing; its own voice is the fallback.
-  window.claude?.use?.('tts').then(t => { claudeVoice = t; t?.onState?.(({ state }) => { if (state === 'speaking') begin(); }); }, () => {});
 
   const clips = typeof CLIPS === 'undefined' ? {} : CLIPS;
   const NORMAL = 0.8; // the app's normal rate: recordings play as they are, a browser voice is slowed to this
@@ -50,20 +48,19 @@ const Sound = (() => {
 
   const soon = (work, ms) => Promise.race([work, new Promise(r => setTimeout(r, ms))]);
   /* Loads these lines. progress is told how much is there, from 0 to 1: a file counts while it arrives, a line once it can be played.
-     It gives up when nothing has moved for ten seconds; what is missing is then loaded when it is needed. */
+     It gives up when nothing has moved for ten seconds, and reports whether everything is there. */
   function load(lines, progress) {
     const ids = [...new Set(lines.map(l => l.join('|')))].filter(id => clips[id]), files = [...new Set(ids.filter(id => !ready[id]).map(id => clips[id][0]))];
     const sum = (list, f) => list.reduce((n, x) => n + f(x), 0), all = sum(files, f => size[f]) + sum(ids, id => clips[id][2]);
     return new Promise(done => {
       let limit;
-      const end = () => { clearTimeout(limit); watching.delete(step); done(); };
+      const end = () => { clearTimeout(limit); watching.delete(step); done(ids.every(id => ready[id])); };
       const step = () => { clearTimeout(limit); limit = setTimeout(end, 10000); progress?.((sum(files, f => got[f] || 0) + sum(ids, id => ready[id] ? clips[id][2] : 0)) / all); };
       watching.add(step); step();
       Promise.all(ids.map(loadOne)).then(end);
     });
   }
-  const voice = () => voices.length ? 'device' : claudeVoice ? 'claude' : synth ? 'untested' : 'none';
-  const engine = () => Object.keys(clips).length ? 'clips' : voice();
+  const hasVoice = () => voices.length > 0;
 
   // onstart fires when sound is really heard, so the screen never says "listen" too early.
   let started = null;
@@ -72,7 +69,6 @@ const Sound = (() => {
     started = null; latest++;
     if (playing) { const p = playing; playing = null; p.howl.stop(p.id); }
     synth?.cancel();
-    try { claudeVoice?.stop(); } catch {}
     current = null;
     finish?.(); finish = null;
   }
@@ -110,19 +106,15 @@ const Sound = (() => {
   }
   function speak(th, { sex, rate, onstart }) {
     return new Promise(resolve => {
-      const kind = voice(), length = 2500 + th.length * 190 / rate;
+      const length = 2500 + th.length * 190 / rate;
       let limit;
       const done = () => { clearTimeout(limit); if (finish === done) { finish = null; started = null; } resolve(); };
       finish = done;
-      if (kind === 'none') { onstart?.(); limit = setTimeout(done, 900); return; }
+      if (!synth) { onstart?.(); limit = setTimeout(done, 900); return; }
       // Some browsers never report the end of speech, so there is always a time limit.
       // It starts counting at the first sound, because a voice can take seconds to arrive.
       started = () => { clearTimeout(limit); limit = setTimeout(done, length); onstart?.(); };
-      limit = setTimeout(done, kind === 'claude' ? 15000 : length + 2000);
-      if (kind === 'claude') {
-        claudeVoice.speak(th, { language: 'th', rate: Math.max(0.7, rate), voice: sex === 'm' ? 'rounded' : 'airy' }).then(done, done);
-        return;
-      }
+      limit = setTimeout(done, length + 2000);
       const u = current = new SpeechSynthesisUtterance(th);
       u.lang = 'th-TH';
       if (voices.length) u.voice = voices[0];
@@ -139,7 +131,7 @@ const Sound = (() => {
   async function record() {
     stop();
     session('play-and-record');
-    stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { session('playback'); throw e; }
     const bits = [];
     rec = new MediaRecorder(stream);
     rec.ondataavailable = e => bits.push(e.data);
@@ -156,6 +148,6 @@ const Sound = (() => {
   async function stopRecording() { if (rec) { const e = rec.ended; if (rec.state !== 'inactive') rec.stop(); await e; } }
   const playRecording = async () => { stop(); const me = latest, howl = await own; if (howl && me === latest) await playClip(howl); };
   const quiet = () => { stop(); if (rec) stopRecording(); };
-  const api = { say, load, length, chime, stop: quiet, engine, canRecord, record, stopRecording, playRecording };
+  const api = { say, load, length, chime, stop: quiet, hasVoice, canRecord, record, stopRecording, playRecording };
   return api;
 })();

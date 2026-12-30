@@ -12,7 +12,7 @@ test('a new learner is asked for country and job first; the lessons then use the
   expect(await page.evaluate(() => LESSONS[2].groups[5])).toEqual(['water', 'from', 'germany']);
   expect(await page.evaluate(() => [LESSONS[2].flow[5].at(-1).en, LESSONS[25].scene[0].m.en])).toEqual(['I come from Germany.', "I'm an engineer. And you?"]);
   await page.click('.list [data-id="lesson3"]'); await page.click('#begin'); await app.jump('Part 6'); const seen = new Set();
-  while (await app.step() === 'Part 6' && !await page.locator('.lead').count()) { for (const t of await page.evaluate(() => said)) seen.add(t); if (await page.locator('.slots').count()) seen.add(...await page.locator('.grid [data-id=germany]').evaluateAll(e => e.map(x => x.dataset.id))); await page.waitForTimeout(60); await skip(page); }
+  while (await app.step() === 'Part 6' && !await page.locator('.lead').count()) { for (const t of await page.evaluate(() => said)) seen.add(t); if (await page.locator('.slots').count()) seen.add(...await page.locator('.grid [data-id=germany]').evaluateAll(e => e.map(x => x.dataset.id))); await page.waitForTimeout(140); await skip(page); }
   expect(seen.has('เยอรมัน')).toBe(true);
 });
 test('skipped: England and teacher stay, and it can be done later', async ({ app }) => {
@@ -28,7 +28,7 @@ test('another choice later: the old word is not asked any more, and the part wit
   await expect(page.locator('[data-id=lesson3]')).toContainText('Done');
   await row(page).click(); await expect(page.locator('[data-id=spain]')).toHaveAttribute('aria-pressed', 'true'); await page.click('[data-id=usa]'); await page.click('#none');
   const s = await app.saved(); expect(Object.keys(s.words)).toEqual(['water']); expect(s.lessons.lesson3.done).not.toContain('part6');
-  await expect(page.locator('[data-id=lesson3]')).toContainText('9 of 10');
+  await expect(page.locator('[data-id=lesson3]')).toContainText('8 of 9');
 });
 for (const [width, height] of [[320, 568], [390, 700]]) test(`the two pickers fit at ${width}`, async ({ app }) => {
   const { page } = app; await page.setViewportSize({ width, height }); await app.open({ all: true, list: true }); await page.click('#tell');

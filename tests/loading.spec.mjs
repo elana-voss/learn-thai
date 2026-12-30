@@ -30,7 +30,7 @@ test('sound that is there at once: no sign of loading', async ({ page }) => {
   await page.addInitScript(() => { window.signs = 0; new MutationObserver(() => { if (document.querySelector('.loading')) signs++; }).observe(document, { subtree: true, childList: true, attributes: true }); });
   await page.goto(s.url); await page.click('.list [data-id="lesson1"]'); await expect(page.locator('#begin')).toBeEnabled(); expect(await page.evaluate(() => signs)).toBe(0); s.stop();
 });
-test('sound that stops arriving: after ten seconds the lesson can be started all the same', async ({ page }) => {
+test('sound that stops arriving: after ten seconds it says so and offers to try again', async ({ page }) => {
   const s = await serve(Infinity); await page.goto(s.url); await page.click('.list [data-id="lesson1"]');
-  await expect(page.locator('#begin')).toHaveClass(/loading/); await expect(page.locator('#begin')).toBeEnabled({ timeout: 13_000 }); s.stop();
+  await expect(page.locator('#begin')).toHaveClass(/loading/); await expect(page.locator('#begin')).toHaveText('Try again', { timeout: 13_000 }); await expect(page.locator('.note')).toContainText('could not be loaded'); s.stop();
 });

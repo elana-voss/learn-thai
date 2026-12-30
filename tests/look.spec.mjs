@@ -70,10 +70,10 @@ const LATER_ONES = Object.fromEntries([4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
 const lessonOf = name => +/^\d+/.exec(name)?.[0] || 1;
 const SAVED = {
   lessons: { 'learn-thai': { v: 9, speaker: 'm', meaning: false, words: {}, lessons: { lesson1: { step: 'end', at: null, done: ['part1', 'part2', 'part3', 'part4', 'part5', 'part6', 'vary', 'dialog', 'talk'], missed: [] }, lesson2: { step: 'part3', at: null, done: ['review', 'part1', 'part2'], missed: [] } } } },
-  'lessons-done': { 'learn-thai': { v: 5, speaker: 'm', meaning: false, words: {}, lessons: { lesson1: { step: 'end', at: null, done: ['part1', 'part2', 'part3', 'part4', 'part5', 'part6', 'vary', 'dialog', 'talk'], missed: [] } } } }
+  'lessons-done': { 'learn-thai': { v: 9, speaker: 'm', meaning: false, words: {}, lessons: { lesson1: { step: 'end', at: null, done: ['part1', 'part2', 'part3', 'part4', 'part5', 'part6', 'vary', 'dialog', 'talk'], missed: [] } } } }
 };
 // A learner with words due: 20 days after the first lesson, with a missed word.
-const LATER = { 'learn-thai': { v: 5, speaker: 'm', meaning: false, lessons: SAVED['lessons-done']['learn-thai'].lessons, words: Object.fromEntries('hello polite-m polite-f i-m i-f you name what who this friend fine thanks yes not question'.split(' ').map(id => [id, { since: 20000, last: null, due: 20001, again: id === 'you', card: null }])) } };
+const LATER = { 'learn-thai': { v: 9, speaker: 'm', meaning: false, lessons: SAVED['lessons-done']['learn-thai'].lessons, words: Object.fromEntries('hello polite-m polite-f i-m i-f you name what who this friend fine thanks yes not question'.split(' ').map(id => [id, { since: 20000, last: null, due: 20001, again: id === 'you', card: null }])) } };
 const DUE = {
   'due-lesson': { second: true }, 'due-only': {},
   'start-review': { second: true, show: async app => { await app.page.click('#go'); } },

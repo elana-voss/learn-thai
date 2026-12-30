@@ -14,24 +14,24 @@ Every screen and every lesson follows these. The values live at the top of `styl
 | What | Value |
 |---|---|
 | Font | Sarabun, 400 for text, 600 for names and titles |
-| Sizes | 14 labels, 16 text, 20 English meaning, 30 title |
-| Colours | paper `#fff`, text `#1d1f21`, soft `#6b7075`, line `#d9dcde`, active `#b4125f` |
+| Sizes | 14 labels, 16 text, 18 Thai in our letters, 20 English meaning, 30 title |
+| Colours | paper `#fff`, text `#1d1f21`, soft `#6b7075`, line `#d9dcde`, active `#b4125f`, grey strip `#eceeef`, light colour for progress `#f6d0e0` |
 | Corners | 3px on buttons, none on pictures |
 | Lines | 1px |
 
 ## Top bar
 One line: house (goes to the lesson list), step name, dots. "About you" and the start of a lesson: the same line shows only the house with "All lessons" beside it. At the end of a lesson "All lessons" is an outlined button below "Next lesson".
-- Only the name may shrink. It never wraps and ends in "…".
+- Only the name may shrink. It never wraps and ends in "…". On phones narrower than 350 px it is left out.
 - Dots: filled grey is done, active colour is current, hollow is still to come.
 - The thin line at the bottom edge fills once per step and never starts over.
 
 ## Instruction line
 - Bold text only. No lines, no icons, nothing else inside.
 - Two backgrounds, and they always mean the same: grey says what to do now, the light colour is progress.
-One line of fixed height under the top bar, on every step. It says what to do now, in a few words.
+One line under the top bar, always the same height, on every step. It says what to do now, in a few words.
 - Only while the learner repeats has it three sections: Listen, Repeat, Listen again. The section fills with the light colour while it lasts and stays filled; the text of what is still to come is a little lighter. "Done": the whole strip is filled.
 - Hearing is always called "Listen".
-- A question is announced in grey first ("A question about the dialog", "A question about you"), then come the sections. A question about oneself has only two, Listen and Answer: there is nothing to compare with.
+- A question is announced first ("A question about the dialog", "A question about you"). After a question about oneself there is no comparing, but "Example" says how somebody else answers, once the question was heard.
 - What isn't in use at a moment isn't on the screen. When a step changes, everything made for the old step is checked again.
 - No separate instruction screens.
 
@@ -76,7 +76,7 @@ One dot each: Review (from lesson 2 on), Part 1, Part 2 and so on, Variations, D
 
 ## Behaviour
 - The parts run by themselves. Going back is done with the dots. Stop is there only on screens that move on by themselves. It ends the current sentence; it then says Play, which says it again from the start. While a recording runs only its own Stop is there. When a word or sentence is finished, the instruction line says "Done"; between two parts a screen says what comes next. Times are in `UX.md`.
-- The dialog, "Your turn" and their questions never run by themselves. There is no Stop; Next is always there and highlighted when it is time for it. The line above the picture says one thing at a time: Tap Next to begin, Listen, Answer aloud then tap Next, Compare, Tap Next. There is no clock for the answer.
+- Variations, the dialog, "Your turn" and their questions never run by themselves. There is no Stop; Next is always there and highlighted when it is time for it. The line above the picture says one thing at a time: Tap Next to begin, Listen, Answer aloud then tap Next, Compare, Tap Next. There is no clock for the answer.
 - A right answer moves on. In the parts Next is there only when the lesson waits for it: after a mistake and after recording oneself.
 - A word may come back, but each time in a new task or a new sentence. The same question returns only after a mistake.
 - Every right and every wrong answer has its own short sound. It ends before any Thai starts. Speaking is not judged, so it has none.

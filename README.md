@@ -7,7 +7,7 @@ Status: all 32 lessons are built. The Thai is checked by AI only, see "Language"
 Live at https://elana-voss.github.io/learn-thai/ (GitHub Pages, from the branch `main`: a push is live a minute or two later). After every change of the app run `npm run offline` before the commit; a test checks it.
 
 ## Run
-Open `index.html` in a browser. Nothing to install or build.
+`python3 -m http.server` in this folder, then open http://localhost:8000. Nothing to install or build. (Opened as a file, the browser blocks the recordings.)
 
 ## Tests
 `npm ci`, then `npm test`: lesson files and recordings, every step played by a robot, every screen compared with its reference picture, accessibility.
@@ -22,9 +22,8 @@ Tests run in Chrome where the app is built, never on GitHub: failed runs there s
 - `course.js`: the topics in order
 - `lessons/`: one file per lesson, with everything that belongs to it
 - `art.js`: pictures
-- `audio.js`: plays the clips, optional recording of the learner
-- `audio/`: recorded clips. GitHub records new lines when a change of `lessons/` or `words.js` is pushed to the branch `record` (never to `main`: that is live) and puts the takes on the branch `takes`; that is all that runs there (`tools/record.mjs`, needs the `AZURE_SPEECH_KEY` secret). Then `tools/choose.py` checks them here, keeps the best ones, and `tools/pack.mjs` puts them together into three files for each lesson, `audio/packs/`, which the app loads
-- `audio.js`: plays the recordings with `lib/howler.js` (Howler, MIT)
+- `audio/`: recorded clips. GitHub records new lines when a change of `lessons/`, `words.js`, `own.js`, `tools/record.mjs` or `audio/again.json` is pushed to the branch `record` (never to `main`: that is live) and puts the takes on the branch `takes`; that is all that runs there (`tools/record.mjs`, needs the `AZURE_SPEECH_KEY` secret). Then `tools/choose.py` checks them here, keeps the best ones, and `tools/pack.mjs` puts them together into a few files for each lesson and one for each country and job, `audio/packs/`, which the app loads
+- `audio.js`: plays the recordings with `lib/howler.js` (Howler, MIT), and records the learner if wanted
 - `memory.js`: word memory, decides when a word comes back. Scheduling by `lib/ts-fsrs.js` (`npm run lib` makes it again)
 - `lib/floating-ui.js`: keeps the bubble of a tapped word on the screen (Floating UI, MIT; `npm run lib` too)
 - `app.js`: lesson steps, the same for every lesson

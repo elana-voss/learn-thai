@@ -1,6 +1,6 @@
 // Every word of the whole course, once. The ID is permanent: progress is stored under it, so never rename or reuse one.
 // th = spoken Thai, en = meaning, look = what the picture shows (read out by screen readers without giving the meaning away),
-// say = the Thai in our letters (rules in METHOD.md), forms = other ways it is said, tile = shown as this English word instead of a picture (see METHOD.md), who = always said by this person, forms = other spellings of the same word.
+// say = the Thai in our letters (rules in METHOD.md), forms = other ways it is said or written, tile = shown as this English word instead of a picture (see METHOD.md), who = always said by this person.
 // Thai wording is checked by AI only, see "Language" in PLAN.md.
 const WORDS = {
   'hello':    { th: 'สวัสดี', say: 'sà-wàt-dii', en: 'hello, also goodbye', look: 'A woman with her palms together' },

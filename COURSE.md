@@ -11,7 +11,7 @@ Sentences leave out the polite endings, the lessons add them. `i-m` is what a ma
 - `?` a question about the dialog, asked after it was heard, and its short answer. Tom stands for the part the learner chose, Tom or Mali. `!` a question about the learner's own life. Both are tried in one lesson first.
 - `Tiles:` words without a clear picture, with the exact text on their tile. Everything else is drawn. Words without an English word get a symbol: polite endings, question, softly.
 - `Confusable:` words that sound or mean nearly the same. Within a lesson they don't come new in the same part. In brackets: a word of this lesson and the older or later one it is mixed up with, with its lesson; they are never offered together before both are known well. See `METHOD.md`.
-For course 2 (lessons 17 to 32) this file has the outline. The sentences, dialogs and questions are in `tools/lessons/17-20.txt` and so on, the words with their transliteration and what their picture shows in `tools/lessons/words-17-32.txt`.
+For course 2 (lessons 17 to 32) this file has the outline. The sentences, dialogs and questions are in `tools/lessons/17-20.txt` and so on.
 The plan says which words a lesson has, not how they are divided into parts. That is decided when the lesson is built, by the rule in `METHOD.md`, "How many words in a part".
 No word has to be forced into a later lesson: the word memory asks for each one again in the review that opens the next lessons.
 

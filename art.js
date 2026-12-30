@@ -929,8 +929,8 @@ const sounds = (x, y, flip) => `<div class="waves" aria-hidden="true">${['M0-9q8
 const MELODY = { mid: 'M10 32H110', low: 'M10 40Q50 44 110 54', high: 'M10 26Q60 24 110 8', falling: 'M10 16Q46 0 68 16T110 52', rising: 'M10 40Q46 62 70 40T110 8' };
 const contour = shape => `<svg viewBox="0 0 120 60" aria-hidden="true"><path d="${MELODY[shape]}" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>`;
 const ICON = Object.fromEntries(Object.entries({
-  play: 'M7 4l13 8-13 8z', pause: 'M6 4h4v16H6zM14 4h4v16h-4z', next: 'M5 4l10 8-10 8zM16 4h3v16h-3z', stop: 'M6 6h12v12H6z'
+  play: 'M7 4l13 8-13 8z', next: 'M5 4l10 8-10 8zM16 4h3v16h-3z', stop: 'M6 6h12v12H6z'
 }).map(([k, d]) => [k, `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="currentColor"/></svg>`]).concat(Object.entries({
   talk: 'M9 12a4 4 0 1 0-.01 0M2 20.500q0-5.500 7-5.500t7 5.500M16.500 6q2 2.500 0 5M19.800 4q4 4.500 0 9', 
-  check: 'M5 12.500l4.500 4.500L19 7.500', ear: 'M4 9v6h4l5 4V5L8 9zM16 9q3 3 0 6M18.500 6q6 6 0 12', again: 'M19 12a7 7 0 1 1-2-5M17 2v5h-5', slow: 'M12 3a9 9 0 1 0 .01 0M12 7v5l4 2', mic: 'M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM6 11a6 6 0 0 0 12 0M12 17v4', back: 'M15 5l-7 7 7 7', home: 'M4 11l8-7 8 7v9H4z'
+  check: 'M5 12.500l4.500 4.500L19 7.500', ear: 'M4 9v6h4l5 4V5L8 9zM16 9q3 3 0 6M18.500 6q6 6 0 12', again: 'M19 12a7 7 0 1 1-2-5M17 2v5h-5', slow: 'M12 3a9 9 0 1 0 .01 0M12 7v5l4 2', mic: 'M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM6 11a6 6 0 0 0 12 0M12 17v4', home: 'M4 11l8-7 8 7v9H4z'
 }).map(([k, d]) => [k, `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>`])));
