@@ -32,9 +32,26 @@ LESSONS.push({
       { who: 'tom', th: 'หนังน่าเบื่อมากครับ', en: 'The film is very boring.', parts: ['film', 'boring', 'very', 'polite-m'] }],
     [{ who: 'mali', th: 'ช่วยถ่ายรูปให้หน่อยค่ะ', en: 'Take a photo of us, please.', parts: ['help', 'take-photo', 'give', 'softly', 'polite-f'] },
       { who: 'tom', th: 'กินข้าวด้วยกันไหมครับ', en: 'Shall we eat together?', parts: ['eat', 'rice', 'together', 'question', 'polite-m'] },
-      { who: 'mali', th: 'ฉันเต้นไม่ได้ค่ะ', en: "I can't dance.", parts: ['i-f', 'dance', 'not', 'can', 'polite-f'] }],
+      { who: 'mali', th: 'ฉันไม่ชอบเต้นค่ะ', en: "I don't like dancing.", parts: ['i-f', 'not', 'like', 'dance', 'polite-f'] }],
     [{ who: 'tom', th: 'ร้องเพลงด้วยกันนะครับ', en: "Let's sing together, okay?", parts: ['sing', 'together', 'na', 'polite-m'] },
       { who: 'mali', th: 'เห็นไฟแดงไหมคะ', en: 'Do you see the traffic light?', parts: ['see', 'traffic-light', 'question', 'polite-f'] }]
+  ],
+  vary: [
+    [
+      { who: 'tom', th: 'หนังสนุกไหมครับ', en: 'Is the film fun?', parts: ['film', 'fun', 'question', 'polite-m'] },
+      { who: 'tom', th: 'หนังน่าเบื่อไหมครับ', en: 'Is the film boring?', parts: ['film', 'boring', 'question', 'polite-m'] },
+      { who: 'tom', th: 'หนังสือน่าเบื่อไหมครับ', en: 'Is the book boring?', parts: ['book', 'boring', 'question', 'polite-m'] },
+      { who: 'tom', th: 'หนังสือน่าเบื่อมากครับ', en: 'The book is very boring.', parts: ['book', 'boring', 'very', 'polite-m'] },
+      { who: 'tom', th: 'หนังสือสนุกมากครับ', en: 'The book is a lot of fun.', parts: ['book', 'fun', 'very', 'polite-m'] },
+      { who: 'tom', th: 'หนังสนุกมากครับ', en: 'The film is a lot of fun.', parts: ['film', 'fun', 'very', 'polite-m'] }
+    ],
+    [
+      { who: 'mali', th: 'ฉันชอบว่ายน้ำค่ะ', en: 'I like swimming.', parts: ['i-f', 'like', 'swim', 'polite-f'] },
+      { who: 'mali', th: 'ฉันก็ชอบว่ายน้ำค่ะ', en: 'I like swimming too.', parts: ['i-f', 'also', 'like', 'swim', 'polite-f'] },
+      { who: 'mali', th: 'ฉันก็ชอบเต้นค่ะ', en: 'I like dancing too.', parts: ['i-f', 'also', 'like', 'dance', 'polite-f'] },
+      { who: 'mali', th: 'ฉันไม่ชอบเต้นค่ะ', en: "I don't like dancing.", parts: ['i-f', 'not', 'like', 'dance', 'polite-f'] },
+      { who: 'mali', th: 'ฉันไม่ชอบว่ายน้ำค่ะ', en: "I don't like swimming.", parts: ['i-f', 'not', 'like', 'swim', 'polite-f'] }
+    ]
   ],
   notAsExtra: ['polite-m', 'polite-f', 'i-m', 'i-f', 'never-mind', 'and-you'],
   // Lek asks what you like doing. You agree on something for the weekend.

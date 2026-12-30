@@ -33,6 +33,22 @@ LESSONS.push({
     [{ who: 'tom', th: 'กระเป๋าอยู่ใต้เก้าอี้ครับ', en: 'The bag is under the chair.', parts: ['bag', 'be-at', 'under', 'chair', 'polite-m'] },
       { who: 'mali', th: 'หยิบกระเป๋าให้หน่อยค่ะ', en: 'Pass me the bag, please.', parts: ['pick-up', 'bag', 'give', 'softly', 'polite-f'] }]
   ],
+  vary: [
+    [
+      { who: 'tom', th: 'โทรศัพท์อยู่บนโต๊ะครับ', en: 'The phone is on the table.', parts: ['phone', 'be-at', 'on', 'table', 'polite-m'] },
+      { who: 'tom', th: 'โทรศัพท์อยู่ในกระเป๋าครับ', en: 'The phone is in the bag.', parts: ['phone', 'be-at', 'in', 'bag', 'polite-m'] },
+      { who: 'tom', th: 'กระเป๋าอยู่บนโต๊ะครับ', en: 'The bag is on the table.', parts: ['bag', 'be-at', 'on', 'table', 'polite-m'] },
+      { who: 'tom', th: 'กระเป๋าอยู่ใต้โต๊ะครับ', en: 'The bag is under the table.', parts: ['bag', 'be-at', 'under', 'table', 'polite-m'] },
+      { who: 'tom', th: 'โทรศัพท์อยู่ใต้โต๊ะครับ', en: 'The phone is under the table.', parts: ['phone', 'be-at', 'under', 'table', 'polite-m'] }
+    ],
+    [
+      { who: 'mali', th: 'เปิดประตูหน่อยค่ะ', en: 'Open the door, please.', parts: ['open', 'door', 'softly', 'polite-f'] },
+      { who: 'mali', th: 'ปิดประตูหน่อยค่ะ', en: 'Close the door, please.', parts: ['close', 'door', 'softly', 'polite-f'] },
+      { who: 'mali', th: 'ปิดหน้าต่างหน่อยค่ะ', en: 'Close the window, please.', parts: ['close', 'window', 'softly', 'polite-f'] },
+      { who: 'mali', th: 'เปิดหน้าต่างได้ไหมคะ', en: 'Can you open the window?', parts: ['open', 'window', 'can', 'question', 'polite-f'] },
+      { who: 'mali', th: 'เปิดประตูได้ไหมคะ', en: 'Can you open the door?', parts: ['open', 'door', 'can', 'question', 'polite-f'] }
+    ]
+  ],
   notAsExtra: ['polite-m', 'polite-f', 'i-m', 'i-f', 'never-mind', 'and-you'],
   // Lek can't find his phone. You help him look.
   scene: [

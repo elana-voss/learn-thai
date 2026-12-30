@@ -36,6 +36,22 @@ LESSONS.push({
     [{ who: 'tom', th: 'เสียใจเพราะแฟนโกรธครับ', en: "I'm sad because my girlfriend is angry.", parts: ['sad', 'because', 'partner', 'angry', 'polite-m'] },
       { who: 'mali', th: 'เขาแก่กว่าฉันค่ะ', en: 'He is older than me.', parts: ['he-she', 'old-person', 'more-than', 'i-f', 'polite-f'] }]
   ],
+  vary: [
+    [
+      { who: 'tom', th: 'ผู้ชายสูงกว่าผู้หญิงครับ', en: 'The man is taller than the woman.', parts: ['man', 'tall', 'more-than', 'woman', 'polite-m'] },
+      { who: 'tom', th: 'ผู้หญิงสูงกว่าผู้ชายครับ', en: 'The woman is taller than the man.', parts: ['woman', 'tall', 'more-than', 'man', 'polite-m'] },
+      { who: 'tom', th: 'เขาสูงกว่าผมครับ', en: 'He is taller than me.', parts: ['he-she', 'tall', 'more-than', 'i-m', 'polite-m'] },
+      { who: 'tom', th: 'เขาแก่กว่าผมครับ', en: 'He is older than me.', parts: ['he-she', 'old-person', 'more-than', 'i-m', 'polite-m'] },
+      { who: 'tom', th: 'ผมแก่กว่าเขาครับ', en: "I'm older than him.", parts: ['i-m', 'old-person', 'more-than', 'he-she', 'polite-m'] }
+    ],
+    [
+      { who: 'mali', th: 'เขาดีใจมากค่ะ', en: 'He is very happy.', parts: ['he-she', 'happy', 'very', 'polite-f'] },
+      { who: 'mali', th: 'เขาเสียใจมากค่ะ', en: 'He is very sad.', parts: ['he-she', 'sad', 'very', 'polite-f'] },
+      { who: 'mali', th: 'ทำไมเขาเสียใจคะ', en: 'Why is he sad?', parts: ['why', 'he-she', 'sad', 'polite-f'] },
+      { who: 'mali', th: 'ทำไมเขาโกรธคะ', en: 'Why is he angry?', parts: ['why', 'he-she', 'angry', 'polite-f'] },
+      { who: 'mali', th: 'เขาไม่โกรธค่ะ', en: "He isn't angry.", parts: ['he-she', 'not', 'angry', 'polite-f'] }
+    ]
+  ],
   notAsExtra: ['polite-m', 'polite-f', 'i-m', 'i-f', 'never-mind', 'and-you'],
   // You look for a friend in a crowd and describe him to Nok.
   scene: [

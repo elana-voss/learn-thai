@@ -34,6 +34,24 @@ LESSONS.push({
     [{ who: 'tom', th: 'ร้านปิดเที่ยงคืนครับ', en: 'The shop closes at midnight.', parts: ['shop', 'close', 'midnight', 'polite-m'] },
       { who: 'mali', th: 'ตื่นตีห้าค่ะ', en: 'I get up at five in the morning.', parts: ['wake-up', 'early-hour', 'five', 'polite-f'] }]
   ],
+  vary: [
+    [
+      { who: 'tom', th: 'ทำอาหารทุกวันครับ', en: 'I cook every day.', parts: ['cook', 'every', 'day', 'polite-m'] },
+      { who: 'tom', th: 'ซักผ้าทุกวันครับ', en: 'I do the washing every day.', parts: ['wash', 'every', 'day', 'polite-m'] },
+      { who: 'tom', th: 'ซักผ้าตอนเย็นครับ', en: 'I do the washing in the evening.', parts: ['wash', 'evening', 'polite-m'] },
+      { who: 'tom', th: 'ทำอาหารตอนเย็นครับ', en: 'I cook in the evening.', parts: ['cook', 'evening', 'polite-m'] },
+      { who: 'tom', th: 'บางครั้งทำอาหารตอนเย็นครับ', en: 'Sometimes I cook in the evening.', parts: ['sometimes', 'cook', 'evening', 'polite-m'] },
+      { who: 'tom', th: 'บางครั้งซักผ้าตอนเย็นครับ', en: 'Sometimes I do the washing in the evening.', parts: ['sometimes', 'wash', 'evening', 'polite-m'] }
+    ],
+    [
+      { who: 'mali', th: 'อาบน้ำแล้วก็กินข้าวค่ะ', en: 'I take a shower, then I eat.', parts: ['shower', 'then', 'eat', 'rice', 'polite-f'] },
+      { who: 'mali', th: 'อาบน้ำก่อนกินข้าวค่ะ', en: 'I take a shower before I eat.', parts: ['shower', 'before', 'eat', 'rice', 'polite-f'] },
+      { who: 'mali', th: 'กินข้าวก่อนอาบน้ำค่ะ', en: 'I eat before I take a shower.', parts: ['eat', 'rice', 'before', 'shower', 'polite-f'] },
+      { who: 'mali', th: 'กินข้าวก่อนนอนค่ะ', en: 'I eat before I go to sleep.', parts: ['eat', 'rice', 'before', 'sleep', 'polite-f'] },
+      { who: 'mali', th: 'ซักผ้าก่อนนอนค่ะ', en: 'I do the washing before I go to sleep.', parts: ['wash', 'before', 'sleep', 'polite-f'] },
+      { who: 'mali', th: 'ซักผ้าแล้วก็นอนค่ะ', en: 'I do the washing, then I go to sleep.', parts: ['wash', 'then', 'sleep', 'polite-f'] }
+    ]
+  ],
   notAsExtra: ['polite-m', 'polite-f', 'i-m', 'i-f', 'never-mind', 'and-you'],
   // Nok wants to go to the market with you, but she gets up very early.
   scene: [

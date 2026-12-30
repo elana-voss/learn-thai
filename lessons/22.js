@@ -34,6 +34,24 @@ LESSONS.push({
       { who: 'mali', th: 'ตอนนี้หน้าฝนค่ะ', en: "It's the rainy season now.", parts: ['now', 'rainy-season', 'polite-f'] },
       { who: 'tom', th: 'จอดรถใต้ต้นไม้ครับ', en: "I'm parking the car under the tree.", parts: ['park', 'car', 'under', 'tree', 'polite-m'] }]
   ],
+  vary: [
+    [
+      { who: 'tom', th: 'ถ้าฝนตกไม่ไปครับ', en: "If it rains, I won't go.", parts: ['if', 'rain', 'not', 'go', 'polite-m'] },
+      { who: 'tom', th: 'ถ้าหนาวไม่ไปครับ', en: "If it's cold, I won't go.", parts: ['if', 'cold-weather', 'not', 'go', 'polite-m'] },
+      { who: 'tom', th: 'ไม่ไปเพราะหนาวครับ', en: "I'm not going because it's cold.", parts: ['not', 'go', 'because', 'cold-weather', 'polite-m'] },
+      { who: 'tom', th: 'ไม่ไปเพราะฝนตกครับ', en: "I'm not going because it's raining.", parts: ['not', 'go', 'because', 'rain', 'polite-m'] },
+      { who: 'tom', th: 'ไม่มาเพราะฝนตกครับ', en: "He isn't coming because it's raining.", parts: ['not', 'come', 'because', 'rain', 'polite-m'] },
+      { who: 'tom', th: 'ถ้าฝนตกไม่มาครับ', en: "If it rains, he won't come.", parts: ['if', 'rain', 'not', 'come', 'polite-m'] }
+    ],
+    [
+      { who: 'mali', th: 'อยากไปทะเลค่ะ', en: "I'd like to go to the sea.", parts: ['want-to', 'go', 'sea', 'polite-f'] },
+      { who: 'mali', th: 'อยากไปภูเขาค่ะ', en: "I'd like to go to the mountains.", parts: ['want-to', 'go', 'mountain', 'polite-f'] },
+      { who: 'mali', th: 'อาจจะไปภูเขาค่ะ', en: "Maybe I'll go to the mountains.", parts: ['maybe', 'go', 'mountain', 'polite-f'] },
+      { who: 'mali', th: 'อาจจะไปเกาะค่ะ', en: "Maybe I'll go to an island.", parts: ['maybe', 'go', 'island', 'polite-f'] },
+      { who: 'mali', th: 'พรุ่งนี้อาจจะไปเกาะค่ะ', en: 'Tomorrow I may go to an island.', parts: ['tomorrow', 'maybe', 'go', 'island', 'polite-f'] },
+      { who: 'mali', th: 'พรุ่งนี้อาจจะไปทะเลค่ะ', en: 'Tomorrow I may go to the sea.', parts: ['tomorrow', 'maybe', 'go', 'sea', 'polite-f'] }
+    ]
+  ],
   notAsExtra: ['polite-m', 'polite-f', 'i-m', 'i-f', 'never-mind', 'and-you'],
   // You and Lek want to go to an island. It may rain.
   scene: [

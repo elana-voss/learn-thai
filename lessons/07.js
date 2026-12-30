@@ -35,6 +35,23 @@ LESSONS.push({
     [{ who: 'tom', th: 'ลงตรงนี้ครับ', en: "I'll get off here.", parts: ['get-off', 'here', 'polite-m'] },
       { who: 'mali', th: 'ไปสนามบินนานไหมคะ', en: 'Does it take long to the airport?', parts: ['go', 'airport', 'long-time', 'question', 'polite-f'] }]
   ],
+  vary: [
+    [
+      { who: 'tom', th: 'จอดตรงนี้ได้ไหมครับ', en: 'Can you stop here?', parts: ['park', 'here', 'can', 'question', 'polite-m'] },
+      { who: 'tom', th: 'จอดข้างหน้าได้ไหมครับ', en: 'Can you stop up ahead?', parts: ['park', 'in-front', 'can', 'question', 'polite-m'] },
+      { who: 'tom', th: 'ลงข้างหน้าได้ไหมครับ', en: 'Can I get off up ahead?', parts: ['get-off', 'in-front', 'can', 'question', 'polite-m'] },
+      { who: 'tom', th: 'ลงตรงนี้ได้ไหมครับ', en: 'Can I get off here?', parts: ['get-off', 'here', 'can', 'question', 'polite-m'] },
+      { who: 'tom', th: 'ขึ้นตรงนี้ได้ไหมครับ', en: 'Can I get on here?', parts: ['get-on', 'here', 'can', 'question', 'polite-m'] }
+    ],
+    [
+      { who: 'mali', th: 'ไปสนามบินเท่าไหร่คะ', en: 'How much to the airport?', parts: ['go', 'airport', 'how-much', 'polite-f'] },
+      { who: 'mali', th: 'ไปสนามบินไกลไหมคะ', en: 'Is it far to the airport?', parts: ['go', 'airport', 'far', 'question', 'polite-f'] },
+      { who: 'mali', th: 'ไปสนามบินนานไหมคะ', en: 'Does it take long to the airport?', parts: ['go', 'airport', 'long-time', 'question', 'polite-f'] },
+      { who: 'mali', th: 'ไปโรงแรมนานไหมคะ', en: 'Does it take long to the hotel?', parts: ['go', 'hotel', 'long-time', 'question', 'polite-f'] },
+      { who: 'mali', th: 'ไปโรงแรมไกลไหมคะ', en: 'Is it far to the hotel?', parts: ['go', 'hotel', 'far', 'question', 'polite-f'] },
+      { who: 'mali', th: 'ไปโรงแรมเท่าไหร่คะ', en: 'How much to the hotel?', parts: ['go', 'hotel', 'how-much', 'polite-f'] }
+    ]
+  ],
   notAsExtra: ['polite-m', 'polite-f', 'i-m', 'i-f', 'never-mind', 'and-you'],
   // You take a taxi to your hotel. The driver goes a bit too fast.
   scene: [

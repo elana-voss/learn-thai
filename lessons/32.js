@@ -34,6 +34,23 @@ LESSONS.push({
       { who: 'mali', th: 'นกอยู่บนต้นไม้ค่ะ', en: 'The bird is in the tree.', parts: ['bird', 'be-at', 'on', 'tree', 'polite-f'] },
       { who: 'tom', th: 'ไปเยี่ยมแม่ทุกอาทิตย์ครับ', en: 'I visit my mother every week.', parts: ['visit', 'mother', 'every', 'week', 'polite-m'] }]
   ],
+  vary: [
+    [
+      { who: 'tom', th: 'แมวนอนใต้โต๊ะครับ', en: 'The cat is sleeping under the table.', parts: ['cat', 'sleep', 'under', 'table', 'polite-m'] },
+      { who: 'tom', th: 'แมวนอนใต้เก้าอี้ครับ', en: 'The cat is sleeping under the chair.', parts: ['cat', 'sleep', 'under', 'chair', 'polite-m'] },
+      { who: 'tom', th: 'เห็นแมวใต้เก้าอี้ครับ', en: 'I see a cat under the chair.', parts: ['see', 'cat', 'under', 'chair', 'polite-m'] },
+      { who: 'tom', th: 'เห็นหมาใต้เก้าอี้ครับ', en: 'I see a dog under the chair.', parts: ['see', 'dog', 'under', 'chair', 'polite-m'] },
+      { who: 'tom', th: 'เห็นหมาใต้โต๊ะครับ', en: 'I see a dog under the table.', parts: ['see', 'dog', 'under', 'table', 'polite-m'] }
+    ],
+    [
+      { who: 'mali', th: 'ฉันจะคิดถึงคุณค่ะ', en: "I'll miss you.", parts: ['i-f', 'will', 'miss-someone', 'you', 'polite-f'] },
+      { who: 'mali', th: 'ฉันจะไปเยี่ยมคุณค่ะ', en: "I'll visit you.", parts: ['i-f', 'will', 'visit', 'you', 'polite-f'] },
+      { who: 'mali', th: 'ฉันจะไปเยี่ยมทุกคนค่ะ', en: "I'll visit everyone.", parts: ['i-f', 'will', 'visit', 'everyone', 'polite-f'] },
+      { who: 'mali', th: 'ฉันจะคิดถึงทุกคนค่ะ', en: "I'll miss everyone.", parts: ['i-f', 'will', 'miss-someone', 'everyone', 'polite-f'] },
+      { who: 'mali', th: 'ฉันคิดถึงทุกคนมากค่ะ', en: 'I miss everyone very much.', parts: ['i-f', 'miss-someone', 'everyone', 'very', 'polite-f'] },
+      { who: 'mali', th: 'ฉันคิดถึงคุณมากค่ะ', en: 'I miss you very much.', parts: ['i-f', 'miss-someone', 'you', 'very', 'polite-f'] }
+    ]
+  ],
   notAsExtra: ['polite-m', 'polite-f', 'i-m', 'i-f', 'never-mind', 'and-you'],
   // Your last day. You look at your photos with Nok and say goodbye.
   scene: [

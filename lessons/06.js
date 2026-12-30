@@ -33,6 +33,23 @@ LESSONS.push({
       { who: 'mali', th: 'เงินอยู่ในกระเป๋าค่ะ', en: 'The money is in the bag.', parts: ['money', 'be-at', 'in', 'bag', 'polite-f'] },
       { who: 'tom', th: 'ผมจ่ายครับ', en: "I'll pay.", parts: ['i-m', 'pay', 'polite-m'] }]
   ],
+  vary: [
+    [
+      { who: 'tom', th: 'นี่เท่าไหร่ครับ', en: 'How much is this?', parts: ['this', 'how-much', 'polite-m'] },
+      { who: 'tom', th: 'ทั้งหมดเท่าไหร่ครับ', en: 'How much is it altogether?', parts: ['total', 'how-much', 'polite-m'] },
+      { who: 'tom', th: 'ทั้งหมดสองร้อยบาทครับ', en: 'Two hundred baht altogether.', parts: ['total', 'two', 'hundred', 'baht', 'polite-m'] },
+      { who: 'tom', th: 'ทั้งหมดสองพันบาทครับ', en: 'Two thousand baht altogether.', parts: ['total', 'two', 'thousand', 'baht', 'polite-m'] },
+      { who: 'tom', th: 'นี่สองร้อยบาทครับ', en: 'This is two hundred baht.', parts: ['this', 'two', 'hundred', 'baht', 'polite-m'] }
+    ],
+    [
+      { who: 'mali', th: 'โรงแรมแพงมากค่ะ', en: 'The hotel is very expensive.', parts: ['hotel', 'expensive', 'very', 'polite-f'] },
+      { who: 'mali', th: 'โรงแรมถูกมากค่ะ', en: 'The hotel is very cheap.', parts: ['hotel', 'cheap', 'very', 'polite-f'] },
+      { who: 'mali', th: 'โรงแรมไม่ถูกค่ะ', en: "The hotel isn't cheap.", parts: ['hotel', 'not', 'cheap', 'polite-f'] },
+      { who: 'mali', th: 'โรงแรมแพงแต่ชอบค่ะ', en: 'The hotel is expensive, but I like it.', parts: ['hotel', 'expensive', 'but', 'like', 'polite-f'] },
+      { who: 'mali', th: 'ชอบแต่แพงมากค่ะ', en: "I like it, but it's very expensive.", parts: ['like', 'but', 'expensive', 'very', 'polite-f'] },
+      { who: 'mali', th: 'ถูกแต่ไม่ชอบค่ะ', en: "It's cheap, but I don't like it.", parts: ['cheap', 'but', 'not', 'like', 'polite-f'] }
+    ]
+  ],
   notAsExtra: ['polite-m', 'polite-f', 'i-m', 'i-f', 'never-mind', 'and-you'],
   // You ask a tuk-tuk driver for the fare to your hotel. It is too much at first.
   scene: [

@@ -35,6 +35,23 @@ LESSONS.push({
     [{ who: 'mali', th: 'ซูเปอร์มาร์เก็ตถูกกว่าห้างค่ะ', en: 'The supermarket is cheaper than the mall.', parts: ['supermarket', 'cheap', 'more-than', 'mall', 'polite-f'] },
       { who: 'tom', th: 'ถึงสะพานเลี้ยวขวาครับ', en: 'Turn right at the bridge.', parts: ['arrive', 'bridge', 'turn', 'right', 'polite-m'] }]
   ],
+  vary: [
+    [
+      { who: 'tom', th: 'ธนาคารอยู่ตรงข้ามโรงแรมครับ', en: 'The bank is opposite the hotel.', parts: ['bank', 'be-at', 'opposite', 'hotel', 'polite-m'] },
+      { who: 'tom', th: 'ธนาคารอยู่ข้างๆ โรงแรมครับ', en: 'The bank is next to the hotel.', parts: ['bank', 'be-at', 'next-to', 'hotel', 'polite-m'] },
+      { who: 'tom', th: 'ไปรษณีย์อยู่ข้างๆ โรงแรมครับ', en: 'The post office is next to the hotel.', parts: ['post-office', 'be-at', 'next-to', 'hotel', 'polite-m'] },
+      { who: 'tom', th: 'ไปรษณีย์อยู่ข้างๆ ธนาคารครับ', en: 'The post office is next to the bank.', parts: ['post-office', 'be-at', 'next-to', 'bank', 'polite-m'] },
+      { who: 'tom', th: 'ไปรษณีย์อยู่ตรงข้ามธนาคารครับ', en: 'The post office is opposite the bank.', parts: ['post-office', 'be-at', 'opposite', 'bank', 'polite-m'] },
+      { who: 'tom', th: 'โรงแรมอยู่ตรงข้ามธนาคารครับ', en: 'The hotel is opposite the bank.', parts: ['hotel', 'be-at', 'opposite', 'bank', 'polite-m'] }
+    ],
+    [
+      { who: 'mali', th: 'ซื้อรองเท้าที่ห้างค่ะ', en: "I'm buying shoes at the mall.", parts: ['buy', 'shoes', 'at', 'mall', 'polite-f'] },
+      { who: 'mali', th: 'ซื้อรองเท้าที่ตลาดค่ะ', en: "I'm buying shoes at the market.", parts: ['buy', 'shoes', 'at', 'market', 'polite-f'] },
+      { who: 'mali', th: 'ซื้ออาหารที่ตลาดค่ะ', en: "I'm buying food at the market.", parts: ['buy', 'food', 'at', 'market', 'polite-f'] },
+      { who: 'mali', th: 'ขายอาหารที่ตลาดค่ะ', en: 'I sell food at the market.', parts: ['sell', 'food', 'at', 'market', 'polite-f'] },
+      { who: 'mali', th: 'ขายรองเท้าที่ตลาดค่ะ', en: 'I sell shoes at the market.', parts: ['sell', 'shoes', 'at', 'market', 'polite-f'] }
+    ]
+  ],
   notAsExtra: ['polite-m', 'polite-f', 'i-m', 'i-f', 'never-mind', 'and-you'],
   // You need cash and a haircut. Lek tells you where to go.
   scene: [

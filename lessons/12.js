@@ -33,6 +33,23 @@ LESSONS.push({
     [{ who: 'mali', th: 'เค็มมากค่ะ', en: 'Very salty.', parts: ['salty', 'very', 'polite-f'] },
       { who: 'tom', th: 'ตอนเช้าดื่มกาแฟครับ', en: 'In the morning I drink coffee.', parts: ['morning', 'drink', 'coffee', 'polite-m'] }]
   ],
+  vary: [
+    [
+      { who: 'tom', th: 'ไม่ใส่ไข่ครับ', en: 'No egg, please.', parts: ['not', 'put-in', 'egg', 'polite-m'] },
+      { who: 'tom', th: 'ไม่ใส่ไก่ครับ', en: 'No chicken, please.', parts: ['not', 'put-in', 'chicken', 'polite-m'] },
+      { who: 'tom', th: 'ไม่ใส่พริกครับ', en: 'No chilli, please.', parts: ['not', 'put-in', 'chilli', 'polite-m'] },
+      { who: 'tom', th: 'ใส่พริกนิดหน่อยครับ', en: 'Just a little chilli.', parts: ['put-in', 'chilli', 'a-little', 'polite-m'] },
+      { who: 'tom', th: 'ใส่น้ำตาลนิดหน่อยครับ', en: 'Just a little sugar.', parts: ['put-in', 'sugar', 'a-little', 'polite-m'] },
+      { who: 'tom', th: 'ไม่ใส่น้ำตาลครับ', en: 'No sugar, please.', parts: ['not', 'put-in', 'sugar', 'polite-m'] }
+    ],
+    [
+      { who: 'mali', th: 'ฉันแพ้ถั่วลิสงค่ะ', en: "I'm allergic to peanuts.", parts: ['i-f', 'allergic', 'peanut', 'polite-f'] },
+      { who: 'mali', th: 'ฉันแพ้กุ้งค่ะ', en: "I'm allergic to shrimp.", parts: ['i-f', 'allergic', 'shrimp', 'polite-f'] },
+      { who: 'mali', th: 'ฉันไม่กินกุ้งค่ะ', en: "I don't eat shrimp.", parts: ['i-f', 'not', 'eat', 'shrimp', 'polite-f'] },
+      { who: 'mali', th: 'ฉันไม่กินถั่วลิสงค่ะ', en: "I don't eat peanuts.", parts: ['i-f', 'not', 'eat', 'peanut', 'polite-f'] },
+      { who: 'mali', th: 'ไม่ใส่ถั่วลิสงค่ะ', en: 'No peanuts, please.', parts: ['not', 'put-in', 'peanut', 'polite-f'] }
+    ]
+  ],
   notAsExtra: ['polite-m', 'polite-f', 'i-m', 'i-f', 'never-mind', 'and-you'],
   // You order noodles, not too spicy. You are allergic to peanuts.
   scene: [

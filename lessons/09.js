@@ -35,6 +35,24 @@ LESSONS.push({
       { who: 'mali', th: 'อันไหนดีคะ', en: 'Which one is good?', parts: ['which-one', 'good', 'polite-f'] },
       { who: 'tom', th: 'มีใหญ่กว่านี้ไหมครับ', en: 'Do you have a bigger one?', parts: ['have', 'big', 'than-this', 'question', 'polite-m'] }]
   ],
+  vary: [
+    [
+      { who: 'tom', th: 'มีไซส์อื่นไหมครับ', en: 'Do you have another size?', parts: ['have', 'size', 'other', 'question', 'polite-m'] },
+      { who: 'tom', th: 'ไม่มีไซส์อื่นครับ', en: "We don't have another size.", parts: ['not', 'have', 'size', 'other', 'polite-m'] },
+      { who: 'tom', th: 'ไม่มีสีอื่นครับ', en: "We don't have another colour.", parts: ['not', 'have', 'colour', 'other', 'polite-m'] },
+      { who: 'tom', th: 'ไม่มีสีเขียวครับ', en: "We don't have it in green.", parts: ['not', 'have', 'colour', 'green', 'polite-m'] },
+      { who: 'tom', th: 'มีสีเขียวไหมครับ', en: 'Do you have it in green?', parts: ['have', 'colour', 'green', 'question', 'polite-m'] },
+      { who: 'tom', th: 'มีสีอื่นไหมครับ', en: 'Do you have another colour?', parts: ['have', 'colour', 'other', 'question', 'polite-m'] }
+    ],
+    [
+      { who: 'mali', th: 'กางเกงพอดีไหมคะ', en: 'Do the trousers fit?', parts: ['trousers', 'fit', 'question', 'polite-f'] },
+      { who: 'mali', th: 'กางเกงไม่พอดีค่ะ', en: "The trousers don't fit.", parts: ['trousers', 'not', 'fit', 'polite-f'] },
+      { who: 'mali', th: 'รองเท้าไม่พอดีค่ะ', en: "The shoes don't fit.", parts: ['shoes', 'not', 'fit', 'polite-f'] },
+      { who: 'mali', th: 'รองเท้าใหม่พอดีไหมคะ', en: 'Do the new shoes fit?', parts: ['shoes', 'new', 'fit', 'question', 'polite-f'] },
+      { who: 'mali', th: 'เสื้อใหม่พอดีไหมคะ', en: 'Does the new shirt fit?', parts: ['shirt', 'new', 'fit', 'question', 'polite-f'] },
+      { who: 'mali', th: 'เสื้อใหม่ไม่พอดีค่ะ', en: "The new shirt doesn't fit.", parts: ['shirt', 'new', 'not', 'fit', 'polite-f'] }
+    ]
+  ],
   notAsExtra: ['polite-m', 'polite-f', 'i-m', 'i-f', 'never-mind', 'and-you'],
   // The trousers you bought today are too small. You change them.
   scene: [

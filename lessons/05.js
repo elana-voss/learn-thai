@@ -34,6 +34,23 @@ LESSONS.push({
     [{ who: 'mali', th: 'ขอเบอร์โทรได้ไหมคะ', en: 'Can I have your phone number?', parts: ['ask-for', 'phone-number', 'can', 'question', 'polite-f'] },
       { who: 'tom', th: 'ศูนย์แปดเก้าครับ', en: 'Zero eight nine.', parts: ['zero', 'eight', 'nine', 'polite-m'] }]
   ],
+  vary: [
+    [
+      { who: 'tom', th: 'เอาน้ำสองขวดครับ', en: "I'd like two bottles of water.", parts: ['take', 'water', 'two', 'bottle', 'polite-m'] },
+      { who: 'tom', th: 'มีน้ำสองขวดครับ', en: 'There are two bottles of water.', parts: ['have', 'water', 'two', 'bottle', 'polite-m'] },
+      { who: 'tom', th: 'มีน้ำกี่ขวดครับ', en: 'How many bottles of water are there?', parts: ['have', 'water', 'how-many', 'bottle', 'polite-m'] },
+      { who: 'tom', th: 'มีกี่คนครับ', en: 'How many people are there?', parts: ['have', 'how-many', 'person', 'polite-m'] },
+      { who: 'tom', th: 'มีสองคนครับ', en: 'There are two people.', parts: ['have', 'two', 'person', 'polite-m'] }
+    ],
+    [
+      { who: 'mali', th: 'มีเพื่อนกี่คนคะ', en: 'How many friends do you have?', parts: ['have', 'friend', 'how-many', 'person', 'polite-f'] },
+      { who: 'mali', th: 'มีเพื่อนสี่คนค่ะ', en: 'I have four friends.', parts: ['have', 'friend', 'four', 'person', 'polite-f'] },
+      { who: 'mali', th: 'มีเพื่อนสิบคนค่ะ', en: 'I have ten friends.', parts: ['have', 'friend', 'ten', 'person', 'polite-f'] },
+      { who: 'mali', th: 'มีสิบคนค่ะ', en: 'There are ten people.', parts: ['have', 'ten', 'person', 'polite-f'] },
+      { who: 'mali', th: 'มีสิบสี่คนค่ะ', en: 'There are fourteen people.', parts: ['have', 'ten', 'four', 'person', 'polite-f'] },
+      { who: 'mali', th: 'มีสิบเจ็ดคนค่ะ', en: 'There are seventeen people.', parts: ['have', 'ten', 'seven', 'person', 'polite-f'] }
+    ]
+  ],
   notAsExtra: ['polite-m', 'polite-f', 'i-m', 'i-f', 'never-mind', 'and-you'],
   // You have friends coming. Nok helps you shop.
   scene: [

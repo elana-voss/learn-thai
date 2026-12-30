@@ -74,7 +74,7 @@ early-hour|ตี|tii|hour from 1 to 5 in the night|A clock on a dark sky, the h
 rent|เช่า|châo|rent|A key handed over for a note
 bedroom|ห้องนอน|hông-nawn|bedroom|A house cut open, the room with the bed lit
 bed|เตียง|tiang|bed|A wide one with two pillows
-clean|สะอาด|sà-àat|clean|A shining white plate and a sponge, sparkles
+clean|สะอาด, สะอาดๆ|sà-àat, sà-àat-sà-àat|clean|A shining white plate and a sponge, sparkles
 kitchen|ครัว|khrua|kitchen|A stove, a sink and pans on the wall
 fridge|ตู้เย็น|tûu-yen|fridge|A tall white one, its door open, food inside
 rent-price|ค่าเช่า|khâa-châo|the rent|The words the rent|the rent

@@ -35,6 +35,24 @@ LESSONS.push({
     [{ who: 'mali', th: 'เดินหนึ่งชั่วโมงค่ะ', en: 'One hour on foot.', parts: ['walk', 'one', 'hour', 'polite-f'] },
       { who: 'tom', th: 'มาเที่ยวสิบวันครับ', en: "I'm here on holiday for ten days.", parts: ['come', 'on-holiday', 'ten', 'day', 'polite-m'] }]
   ],
+  vary: [
+    [
+      { who: 'tom', th: 'รถไฟออกแล้วครับ', en: 'The train has left.', parts: ['train', 'leave', 'already', 'polite-m'] },
+      { who: 'tom', th: 'เรือออกแล้วครับ', en: 'The boat has left.', parts: ['boat', 'leave', 'already', 'polite-m'] },
+      { who: 'tom', th: 'เรือถึงแล้วครับ', en: 'The boat has arrived.', parts: ['boat', 'arrive', 'already', 'polite-m'] },
+      { who: 'tom', th: 'เรือถึงเมื่อไหร่ครับ', en: 'When does the boat arrive?', parts: ['boat', 'arrive', 'when', 'polite-m'] },
+      { who: 'tom', th: 'รถไฟถึงเมื่อไหร่ครับ', en: 'When does the train arrive?', parts: ['train', 'arrive', 'when', 'polite-m'] },
+      { who: 'tom', th: 'รถไฟออกเมื่อไหร่ครับ', en: 'When does the train leave?', parts: ['train', 'leave', 'when', 'polite-m'] }
+    ],
+    [
+      { who: 'mali', th: 'ออกบ่ายสองโมงค่ะ', en: 'It leaves at two in the afternoon.', parts: ['leave', 'afternoon', 'two', 'oclock', 'polite-f'] },
+      { who: 'mali', th: 'ถึงบ่ายสองโมงค่ะ', en: 'It arrives at two in the afternoon.', parts: ['arrive', 'afternoon', 'two', 'oclock', 'polite-f'] },
+      { who: 'mali', th: 'ถึงบ่ายสามโมงค่ะ', en: 'It arrives at three in the afternoon.', parts: ['arrive', 'afternoon', 'three', 'oclock', 'polite-f'] },
+      { who: 'mali', th: 'ถึงสามทุ่มค่ะ', en: 'It arrives at nine in the evening.', parts: ['arrive', 'three', 'evening-hour', 'polite-f'] },
+      { who: 'mali', th: 'ออกสามทุ่มค่ะ', en: 'It leaves at nine in the evening.', parts: ['leave', 'three', 'evening-hour', 'polite-f'] },
+      { who: 'mali', th: 'ออกสองทุ่มค่ะ', en: 'It leaves at eight in the evening.', parts: ['leave', 'two', 'evening-hour', 'polite-f'] }
+    ]
+  ],
   notAsExtra: ['polite-m', 'polite-f', 'i-m', 'i-f', 'never-mind', 'and-you'],
   // You want two train tickets to Chiang Mai. The train has already left, but there is another one tonight.
   scene: [

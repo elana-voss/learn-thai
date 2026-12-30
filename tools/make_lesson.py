@@ -24,6 +24,14 @@ def line(text, sex, me=None):
         th.append(out.strip())
     if me == 'f': en = re.sub(r'\bTom\b', 'Mali', en)
     return f"th: {q(' '.join(th))}, en: {q(en)}, parts: [{', '.join(q(p) for p in parts)}]"
+def variations(n):
+    '''The sets of lesson n in tools/lessons/vary.txt, as they stand in the lesson file.'''
+    m = re.search(rf'(?ms)^## {n}\n(.*?)(?=^## |\Z)', open('tools/lessons/vary.txt').read()); sets = []
+    for l in m[1].strip().split('\n'):
+        if ' = ' in l: sets[-1][1].append(l)
+        else: sets.append((l, []))
+    one = lambda w, l: '      { who: ' + q(w) + ', ' + line(l, 'f' if w == 'mali' else 'm') + ' }'
+    return '  vary: [\n' + ',\n'.join('    [\n' + ',\n'.join(one(w, l) for l in ls) + '\n    ]' for w, ls in sets) + '\n  ],\n'
 def build(block):
     f, flow, scene, about, own = {}, [], [], [], []
     for raw in block.strip().split('\n'):
@@ -59,7 +67,7 @@ LESSONS.push({{
   flow: [
 {said}
   ],
-  notAsExtra: ['polite-m', 'polite-f', 'i-m', 'i-f', 'never-mind', 'and-you'],
+{variations(int(f['id'][6:]))}  notAsExtra: ['polite-m', 'polite-f', 'i-m', 'i-f', 'never-mind', 'and-you'],
   // {f['dialog']}
   scene: [
 {(',' + chr(10)).join(ex)}

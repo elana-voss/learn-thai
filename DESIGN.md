@@ -72,7 +72,7 @@ The voice button is the only round, filled control. It never changes size.
 | Learner's turn | speaking person | active |
 
 ## Order of steps
-One dot each: Review (from lesson 2 on), Part 1, Part 2 and so on, Variations (lessons 1 and 2 so far), Dialog, Your turn. The same for every lesson. When no word is due the lesson begins with Part 1; whoever taps the Review dot then reads that there is nothing to review now and when the next review is. Words are never asked before their time, not even for practice. The dialog comes only after its words are known.
+One dot each: Review (from lesson 2 on), Part 1, Part 2 and so on, Variations, Dialog, Your turn. The same for every lesson. When no word is due the lesson begins with Part 1; whoever taps the Review dot then reads that there is nothing to review now and when the next review is. Words are never asked before their time, not even for practice. The dialog comes only after its words are known.
 
 ## Behaviour
 - The parts run by themselves. Going back is done with the dots. Stop is there only on screens that move on by themselves. It ends the current sentence; it then says Play, which says it again from the start. While a recording runs only its own Stop is there. When a word or sentence is finished, the instruction line says "Done"; between two parts a screen says what comes next. Times are in `UX.md`.

@@ -36,6 +36,24 @@ LESSONS.push({
     [{ who: 'tom', th: 'กลับโรงแรมครับ', en: "I'm going back to the hotel.", parts: ['go-back', 'hotel', 'polite-m'] },
       { who: 'mali', th: 'กลับบ้านยังไงคะ', en: 'How do I get home?', parts: ['go-back', 'home', 'how', 'polite-f'] }]
   ],
+  vary: [
+    [
+      { who: 'tom', th: 'วัดอยู่ใกล้ไหมครับ', en: 'Is the temple near?', parts: ['temple', 'be-at', 'near', 'question', 'polite-m'] },
+      { who: 'tom', th: 'วัดอยู่ไกลไหมครับ', en: 'Is the temple far?', parts: ['temple', 'be-at', 'far', 'question', 'polite-m'] },
+      { who: 'tom', th: 'บ้านอยู่ไกลไหมครับ', en: 'Is your home far?', parts: ['home', 'be-at', 'far', 'question', 'polite-m'] },
+      { who: 'tom', th: 'บ้านอยู่ใกล้วัดครับ', en: 'My home is near the temple.', parts: ['home', 'be-at', 'near', 'temple', 'polite-m'] },
+      { who: 'tom', th: 'บ้านอยู่ข้างหลังวัดครับ', en: 'My home is behind the temple.', parts: ['home', 'be-at', 'behind', 'temple', 'polite-m'] },
+      { who: 'tom', th: 'วัดอยู่ข้างหลังบ้านครับ', en: 'The temple is behind my home.', parts: ['temple', 'be-at', 'behind', 'home', 'polite-m'] }
+    ],
+    [
+      { who: 'mali', th: 'เลี้ยวซ้ายค่ะ', en: 'Turn left.', parts: ['turn', 'left', 'polite-f'] },
+      { who: 'mali', th: 'เลี้ยวขวาค่ะ', en: 'Turn right.', parts: ['turn', 'right', 'polite-f'] },
+      { who: 'mali', th: 'ถึงไฟแดงเลี้ยวขวาค่ะ', en: 'Turn right at the traffic light.', parts: ['arrive', 'traffic-light', 'turn', 'right', 'polite-f'] },
+      { who: 'mali', th: 'ถึงไฟแดงเลี้ยวซ้ายค่ะ', en: 'Turn left at the traffic light.', parts: ['arrive', 'traffic-light', 'turn', 'left', 'polite-f'] },
+      { who: 'mali', th: 'ถึงวัดเลี้ยวซ้ายค่ะ', en: 'Turn left at the temple.', parts: ['arrive', 'temple', 'turn', 'left', 'polite-f'] },
+      { who: 'mali', th: 'เลี้ยวซ้ายข้างหน้าค่ะ', en: 'Turn left up ahead.', parts: ['turn', 'left', 'in-front', 'polite-f'] }
+    ]
+  ],
   notAsExtra: ['polite-m', 'polite-f', 'i-m', 'i-f', 'never-mind', 'and-you'],
   // You are lost and ask a passer-by the way to the temple.
   scene: [

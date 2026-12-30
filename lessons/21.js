@@ -36,6 +36,22 @@ LESSONS.push({
     [{ who: 'tom', th: 'เสียงดังนอนไม่ได้ครับ', en: "It's noisy, I can't sleep.", parts: ['noisy', 'sleep', 'not', 'can', 'polite-m'] },
       { who: 'mali', th: 'ดูทีวีทุกวันค่ะ', en: 'I watch television every day.', parts: ['look', 'television', 'every', 'day', 'polite-f'] }]
   ],
+  vary: [
+    [
+      { who: 'tom', th: 'อยากเช่าห้องเงียบๆ ครับ', en: "I'd like to rent a quiet room.", parts: ['want-to', 'rent', 'room', 'quiet', 'polite-m'] },
+      { who: 'tom', th: 'อยากเช่าห้องสะอาดๆ ครับ', en: "I'd like to rent a clean room.", parts: ['want-to', 'rent', 'room', 'clean', 'polite-m'] },
+      { who: 'tom', th: 'ห้องสะอาดไหมครับ', en: 'Is the room clean?', parts: ['room', 'clean', 'question', 'polite-m'] },
+      { who: 'tom', th: 'ห้องเสียงดังไหมครับ', en: 'Is the room noisy?', parts: ['room', 'noisy', 'question', 'polite-m'] },
+      { who: 'tom', th: 'ห้องเงียบไหมครับ', en: 'Is the room quiet?', parts: ['room', 'quiet', 'question', 'polite-m'] }
+    ],
+    [
+      { who: 'mali', th: 'ช่วยเปิดพัดลมหน่อยค่ะ', en: 'Turn on the fan, please.', parts: ['help', 'open', 'fan', 'softly', 'polite-f'] },
+      { who: 'mali', th: 'ช่วยปิดพัดลมหน่อยค่ะ', en: 'Turn off the fan, please.', parts: ['help', 'close', 'fan', 'softly', 'polite-f'] },
+      { who: 'mali', th: 'ช่วยปิดไฟหน่อยค่ะ', en: 'Turn off the light, please.', parts: ['help', 'close', 'light', 'softly', 'polite-f'] },
+      { who: 'mali', th: 'ช่วยเปิดไฟหน่อยค่ะ', en: 'Turn on the light, please.', parts: ['help', 'open', 'light', 'softly', 'polite-f'] },
+      { who: 'mali', th: 'ช่วยเปิดทีวีหน่อยค่ะ', en: 'Turn on the television, please.', parts: ['help', 'open', 'television', 'softly', 'polite-f'] }
+    ]
+  ],
   notAsExtra: ['polite-m', 'polite-f', 'i-m', 'i-f', 'never-mind', 'and-you'],
   // You look for a room. It must be quiet, and it is a bit expensive at first.
   scene: [

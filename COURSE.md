@@ -660,7 +660,7 @@ Dialog: Nok asks about your day: when you get up, what you do, when you sleep.
 ## 21. Finding a room
 Topic: Living here
 Can do: look at a room and rent it
-Words: bed เตียง bed, kitchen ครัว kitchen, bedroom ห้องนอน bedroom, light ไฟ light, fan พัดลม fan, fridge ตู้เย็น fridge, television ทีวี television, lift ลิฟต์ lift, rent เช่า rent, rent-price ค่าเช่า the rent, deposit มัดจำ deposit, clean สะอาด clean, dirty สกปรก dirty, noisy เสียงดัง noisy, quiet เงียบ/เงียบๆ quiet, per ละ per, ten-thousand หมื่น 10000
+Words: bed เตียง bed, kitchen ครัว kitchen, bedroom ห้องนอน bedroom, light ไฟ light, fan พัดลม fan, fridge ตู้เย็น fridge, television ทีวี television, lift ลิฟต์ lift, rent เช่า rent, rent-price ค่าเช่า the rent, deposit มัดจำ deposit, clean สะอาด/สะอาดๆ clean, dirty สกปรก dirty, noisy เสียงดัง noisy, quiet เงียบ/เงียบๆ quiet, per ละ per, ten-thousand หมื่น 10000
 Patterns: rent-price month per how-much; have X question; X too
 Tiles: deposit=deposit; per=per; rent-price=the rent
 Confusable: noisy quiet; clean dirty

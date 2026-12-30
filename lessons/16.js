@@ -32,6 +32,23 @@ LESSONS.push({
     [{ who: 'mali', th: 'ต้องโทรเรียกตำรวจค่ะ', en: 'I have to call the police.', parts: ['need', 'phone-call', 'call', 'police', 'polite-f'] },
       { who: 'tom', th: 'สถานีตำรวจอยู่ที่ไหนครับ', en: 'Where is the police station?', parts: ['station', 'police', 'be-at', 'where', 'polite-m'] }]
   ],
+  vary: [
+    [
+      { who: 'tom', th: 'ต้องไปโรงพยาบาลครับ', en: 'I have to go to hospital.', parts: ['need', 'go', 'hospital', 'polite-m'] },
+      { who: 'tom', th: 'ต้องไปร้านขายยาครับ', en: 'I have to go to the pharmacy.', parts: ['need', 'go', 'pharmacy', 'polite-m'] },
+      { who: 'tom', th: 'ไม่ต้องไปร้านขายยาครับ', en: "You don't have to go to the pharmacy.", parts: ['not', 'need', 'go', 'pharmacy', 'polite-m'] },
+      { who: 'tom', th: 'ไม่ต้องไปโรงพยาบาลครับ', en: "You don't have to go to hospital.", parts: ['not', 'need', 'go', 'hospital', 'polite-m'] },
+      { who: 'tom', th: 'ไม่อยากไปโรงพยาบาลครับ', en: "I don't want to go to hospital.", parts: ['not', 'want-to', 'go', 'hospital', 'polite-m'] }
+    ],
+    [
+      { who: 'mali', th: 'ปวดท้องไหมคะ', en: 'Does your stomach hurt?', parts: ['ache', 'stomach', 'question', 'polite-f'] },
+      { who: 'mali', th: 'ปวดท้องมากค่ะ', en: 'My stomach hurts a lot.', parts: ['ache', 'stomach', 'very', 'polite-f'] },
+      { who: 'mali', th: 'เขาปวดท้องมากค่ะ', en: 'His stomach hurts a lot.', parts: ['he-she', 'ache', 'stomach', 'very', 'polite-f'] },
+      { who: 'mali', th: 'เขามีไข้ค่ะ', en: 'He has a fever.', parts: ['he-she', 'have', 'fever', 'polite-f'] },
+      { who: 'mali', th: 'เขามีไข้ไหมคะ', en: 'Does he have a fever?', parts: ['he-she', 'have', 'fever', 'question', 'polite-f'] },
+      { who: 'mali', th: 'มีไข้ไหมคะ', en: 'Do you have a fever?', parts: ['have', 'fever', 'question', 'polite-f'] }
+    ]
+  ],
   notAsExtra: ['polite-m', 'polite-f', 'i-m', 'i-f', 'never-mind', 'and-you'],
   // Your bag is gone, with your passport. The police have found it.
   scene: [

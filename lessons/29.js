@@ -36,6 +36,23 @@ LESSONS.push({
       { who: 'tom', th: 'เคยไปอังกฤษไหมครับ', en: 'Have you ever been to England?', parts: ['ever', 'go', 'english', 'question', 'polite-m'] },
       { who: 'mali', th: 'เคยขับรถไหมคะ', en: 'Have you ever driven?', parts: ['ever', 'drive', 'question', 'polite-f'] }]
   ],
+  vary: [
+    [
+      { who: 'tom', th: 'เที่ยวแรกกี่โมงครับ', en: 'What time is the first one?', parts: ['trip', 'first', 'how-many', 'oclock', 'polite-m'] },
+      { who: 'tom', th: 'เที่ยวสุดท้ายกี่โมงครับ', en: 'What time is the last one?', parts: ['trip', 'last', 'how-many', 'oclock', 'polite-m'] },
+      { who: 'tom', th: 'เที่ยวต่อไปกี่โมงครับ', en: 'What time is the next one?', parts: ['trip', 'next', 'how-many', 'oclock', 'polite-m'] },
+      { who: 'tom', th: 'เที่ยวต่อไปหกโมงครับ', en: 'The next one is at six.', parts: ['trip', 'next', 'six', 'oclock', 'polite-m'] },
+      { who: 'tom', th: 'เที่ยวแรกหกโมงครับ', en: 'The first one is at six.', parts: ['trip', 'first', 'six', 'oclock', 'polite-m'] }
+    ],
+    [
+      { who: 'mali', th: 'เคยไปเชียงใหม่ไหมคะ', en: 'Have you ever been to Chiang Mai?', parts: ['ever', 'go', 'chiang-mai', 'question', 'polite-f'] },
+      { who: 'mali', th: 'เคยไปกรุงเทพไหมคะ', en: 'Have you ever been to Bangkok?', parts: ['ever', 'go', 'bangkok', 'question', 'polite-f'] },
+      { who: 'mali', th: 'เคยไปกรุงเทพค่ะ', en: "I've been to Bangkok.", parts: ['ever', 'go', 'bangkok', 'polite-f'] },
+      { who: 'mali', th: 'ไม่เคยไปกรุงเทพค่ะ', en: "I've never been to Bangkok.", parts: ['not', 'ever', 'go', 'bangkok', 'polite-f'] },
+      { who: 'mali', th: 'ไม่เคยไปเชียงใหม่ค่ะ', en: "I've never been to Chiang Mai.", parts: ['not', 'ever', 'go', 'chiang-mai', 'polite-f'] },
+      { who: 'mali', th: 'ไม่เคยขับรถค่ะ', en: "I've never driven.", parts: ['not', 'ever', 'drive', 'polite-f'] }
+    ]
+  ],
   notAsExtra: ['polite-m', 'polite-f', 'i-m', 'i-f', 'never-mind', 'and-you'],
   // You have missed the last bus and ask when the first one leaves tomorrow.
   scene: [

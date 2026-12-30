@@ -5,7 +5,7 @@ const W = { ...WORDS, ...NAMES };
 /* The steps of a lesson. Progress is stored under these names, so the order can change. */
 const STEP = { review: ['Review', (at, tapped) => review(tapped)], vary: ['Variations', at => vary(at)], dialog: ['Dialog', at => listen(at)], talk: ['Your turn', at => talk(at)] };
 // A lesson runs in small parts, each with 2-3 words, then a dialog (see METHOD.md). Lesson 1 has nothing to review.
-const stepsOf = l => [...(l === LESSONS[0] ? [] : ['review']), ...l.flow.map((x, i) => 'part' + (i + 1)), ...(l.vary ? ['vary'] : []), 'dialog', 'talk'];
+const stepsOf = l => [...(l === LESSONS[0] ? [] : ['review']), ...l.flow.map((x, i) => 'part' + (i + 1)), 'vary', 'dialog', 'talk'];
 const END = 'end', partOf = step => /^part/.test(step) ? step.slice(4) - 1 : -1;
 const nameOf = step => partOf(step) >= 0 ? `Part ${partOf(step) + 1}` : STEP[step]?.[0] || '';
 

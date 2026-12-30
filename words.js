@@ -396,7 +396,7 @@ const WORDS = {
   'rent':        { th: 'เช่า', say: 'châo', en: 'rent', look: 'A key handed over for a note' },
   'bedroom':     { th: 'ห้องนอน', say: 'hông-nawn', en: 'bedroom', look: 'A house cut open, the room with the bed lit' },
   'bed':         { th: 'เตียง', say: 'tiang', en: 'bed', look: 'A wide one with two pillows' },
-  'clean':       { th: 'สะอาด', say: 'sà-àat', en: 'clean', look: 'A shining white plate and a sponge, sparkles' },
+  'clean':       { th: 'สะอาด', say: 'sà-àat', en: 'clean', look: 'A shining white plate and a sponge, sparkles', forms: { 'สะอาดๆ': 'sà-àat-sà-àat' } },
   'kitchen':     { th: 'ครัว', say: 'khrua', en: 'kitchen', look: 'A stove, a sink and pans on the wall' },
   'fridge':      { th: 'ตู้เย็น', say: 'tûu-yen', en: 'fridge', look: 'A tall white one, its door open, food inside' },
   'rent-price':  { th: 'ค่าเช่า', say: 'khâa-châo', en: 'the rent', look: 'The words the rent', tile: 'the rent' },

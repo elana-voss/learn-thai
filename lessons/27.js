@@ -33,6 +33,23 @@ LESSONS.push({
     [{ who: 'tom', th: 'เขาไม่ตอบข้อความครับ', en: "He doesn't answer messages.", parts: ['he-she', 'not', 'answer', 'message', 'polite-m'] },
       { who: 'mali', th: 'จำได้ไหมคะ', en: 'Do you remember?', parts: ['remember', 'question', 'polite-f'] }]
   ],
+  vary: [
+    [
+      { who: 'tom', th: 'จะส่งที่อยู่ทีหลังครับ', en: "I'll send the address later.", parts: ['will', 'send', 'address', 'later', 'polite-m'] },
+      { who: 'tom', th: 'จะส่งข้อความทีหลังครับ', en: "I'll send a message later.", parts: ['will', 'send', 'message', 'later', 'polite-m'] },
+      { who: 'tom', th: 'จะส่งข้อความพรุ่งนี้ครับ', en: "I'll send a message tomorrow.", parts: ['will', 'send', 'message', 'tomorrow', 'polite-m'] },
+      { who: 'tom', th: 'จะโทรพรุ่งนี้ครับ', en: "I'll call tomorrow.", parts: ['will', 'phone-call', 'tomorrow', 'polite-m'] },
+      { who: 'tom', th: 'จะโทรทีหลังครับ', en: "I'll call later.", parts: ['will', 'phone-call', 'later', 'polite-m'] }
+    ],
+    [
+      { who: 'mali', th: 'อย่าลืมกุญแจนะคะ', en: "Don't forget the key, okay?", parts: ['dont', 'forget', 'key', 'na', 'polite-f'] },
+      { who: 'mali', th: 'อย่าลืมร่มนะคะ', en: "Don't forget the umbrella, okay?", parts: ['dont', 'forget', 'umbrella', 'na', 'polite-f'] },
+      { who: 'mali', th: 'อย่าลืมโทรศัพท์นะคะ', en: "Don't forget your phone, okay?", parts: ['dont', 'forget', 'phone', 'na', 'polite-f'] },
+      { who: 'mali', th: 'ลืมโทรศัพท์บ่อยค่ะ', en: 'I often forget my phone.', parts: ['forget', 'phone', 'often', 'polite-f'] },
+      { who: 'mali', th: 'ลืมกุญแจบ่อยค่ะ', en: 'I often forget my key.', parts: ['forget', 'key', 'often', 'polite-f'] },
+      { who: 'mali', th: 'ลืมร่มบ่อยค่ะ', en: 'I often forget my umbrella.', parts: ['forget', 'umbrella', 'often', 'polite-f'] }
+    ]
+  ],
   notAsExtra: ['polite-m', 'polite-f', 'i-m', 'i-f', 'never-mind', 'and-you'],
   // You call Nok, but she can hardly hear you. You agree to write instead.
   scene: [

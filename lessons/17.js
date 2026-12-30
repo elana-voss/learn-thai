@@ -34,6 +34,23 @@ LESSONS.push({
     [{ who: 'mali', th: 'วันนี้ทำอะไรคะ', en: 'What are you doing today?', parts: ['today', 'do', 'what', 'polite-f'] },
       { who: 'tom', th: 'นี่ภรรยาของพี่ครับ', en: "This is my brother's wife.", parts: ['this', 'wife', 'of', 'older-sibling', 'polite-m'] }]
   ],
+  vary: [
+    [
+      { who: 'tom', th: 'พ่อทำงานที่โรงพยาบาลครับ', en: 'My father works at a hospital.', parts: ['father', 'work', 'at', 'hospital', 'polite-m'] },
+      { who: 'tom', th: 'แม่ทำงานที่โรงพยาบาลครับ', en: 'My mother works at a hospital.', parts: ['mother', 'work', 'at', 'hospital', 'polite-m'] },
+      { who: 'tom', th: 'แม่ทำงานที่สนามบินครับ', en: 'My mother works at the airport.', parts: ['mother', 'work', 'at', 'airport', 'polite-m'] },
+      { who: 'tom', th: 'แม่ทำงานอะไรครับ', en: 'What does your mother do?', parts: ['mother', 'work', 'what', 'polite-m'] },
+      { who: 'tom', th: 'พ่อทำงานอะไรครับ', en: 'What does your father do?', parts: ['father', 'work', 'what', 'polite-m'] }
+    ],
+    [
+      { who: 'mali', th: 'มีลูกสองคนค่ะ', en: 'I have two children.', parts: ['have', 'child', 'two', 'person', 'polite-f'] },
+      { who: 'mali', th: 'มีพี่สองคนค่ะ', en: 'I have two older brothers.', parts: ['have', 'older-sibling', 'two', 'person', 'polite-f'] },
+      { who: 'mali', th: 'มีน้องสองคนค่ะ', en: 'I have two younger brothers.', parts: ['have', 'younger-sibling', 'two', 'person', 'polite-f'] },
+      { who: 'mali', th: 'มีน้องไหมคะ', en: 'Do you have a younger brother?', parts: ['have', 'younger-sibling', 'question', 'polite-f'] },
+      { who: 'mali', th: 'มีพี่ไหมคะ', en: 'Do you have an older brother?', parts: ['have', 'older-sibling', 'question', 'polite-f'] },
+      { who: 'mali', th: 'มีลูกไหมคะ', en: 'Do you have children?', parts: ['have', 'child', 'question', 'polite-f'] }
+    ]
+  ],
   notAsExtra: ['polite-m', 'polite-f', 'i-m', 'i-f', 'never-mind', 'and-you'],
   // You show Nok a photo of your family. She asks who is who.
   scene: [

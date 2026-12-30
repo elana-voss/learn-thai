@@ -36,7 +36,7 @@ for (const lesson of Array.from({ length: 32 }, (_, i) => i + 1)) test(`lesson $
   await expect(page.locator('h2')).toContainText('Lesson done');
   const saved = await app.saved(), p = saved.lessons['lesson' + lesson];
   const { words, parts } = await page.evaluate(n => ({ words: LESSONS[n - 1].groups.flat(), parts: LESSONS[n - 1].flow.map((x, i) => 'part' + (i + 1)) }), lesson);
-  expect(p.done).toEqual([...(lesson === 1 ? [] : ['review']), ...parts, ...(lesson <= 2 ? ['vary'] : []), 'dialog', 'talk']);
+  expect(p.done).toEqual([...(lesson === 1 ? [] : ['review']), ...parts, 'vary', 'dialog', 'talk']);
   expect(p.missed).toEqual([]);
   expect(Object.keys(saved.words).sort()).toEqual(words.sort());
 });

@@ -113,7 +113,7 @@ tom: film boring very = The film is very boring.
 part
 mali: help take-photo give softly = Take a photo of us, please.
 tom: eat rice together question = Shall we eat together?
-mali: i-m dance not can = I can't dance.
+mali: i-m not like dance = I don't like dancing.
 part
 tom: sing together na = Let's sing together, okay?
 mali: see traffic-light question = Do you see the traffic light?

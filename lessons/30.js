@@ -34,6 +34,23 @@ LESSONS.push({
       { who: 'mali', th: 'รหัสผิดค่ะ', en: 'The password is wrong.', parts: ['password', 'wrong', 'polite-f'] },
       { who: 'tom', th: 'เข้าไปได้ไหมครับ', en: 'Can I go in?', parts: ['enter', 'go', 'can', 'question', 'polite-m'] }]
   ],
+  vary: [
+    [
+      { who: 'tom', th: 'อันนี้หนักกว่าครับ', en: 'This one is heavier.', parts: ['this-one', 'heavy', 'more-than', 'polite-m'] },
+      { who: 'tom', th: 'อันนี้เบากว่าครับ', en: 'This one is lighter.', parts: ['this-one', 'light-weight', 'more-than', 'polite-m'] },
+      { who: 'tom', th: 'อันนั้นเบากว่าครับ', en: 'That one is lighter.', parts: ['that-one', 'light-weight', 'more-than', 'polite-m'] },
+      { who: 'tom', th: 'อันนั้นเบาที่สุดครับ', en: 'That one is the lightest.', parts: ['that-one', 'light-weight', 'most', 'polite-m'] },
+      { who: 'tom', th: 'อันนั้นหนักที่สุดครับ', en: 'That one is the heaviest.', parts: ['that-one', 'heavy', 'most', 'polite-m'] },
+      { who: 'tom', th: 'อันนั้นยาวที่สุดครับ', en: 'That one is the longest.', parts: ['that-one', 'long', 'most', 'polite-m'] }
+    ],
+    [
+      { who: 'mali', th: 'สีเหมือนกันไหมคะ', en: 'Are the colours the same?', parts: ['colour', 'same', 'question', 'polite-f'] },
+      { who: 'mali', th: 'สีไม่เหมือนกันค่ะ', en: "The colours aren't the same.", parts: ['colour', 'not', 'same', 'polite-f'] },
+      { who: 'mali', th: 'เสื้อไม่เหมือนกันค่ะ', en: "The shirts aren't the same.", parts: ['shirt', 'not', 'same', 'polite-f'] },
+      { who: 'mali', th: 'เสื้อต่างกันนิดหน่อยค่ะ', en: 'The shirts are a little different.', parts: ['shirt', 'different', 'a-little', 'polite-f'] },
+      { who: 'mali', th: 'สีต่างกันนิดหน่อยค่ะ', en: 'The colours are a little different.', parts: ['colour', 'different', 'a-little', 'polite-f'] }
+    ]
+  ],
   notAsExtra: ['polite-m', 'polite-f', 'i-m', 'i-f', 'never-mind', 'and-you'],
   // You choose between two bags with Nok.
   scene: [

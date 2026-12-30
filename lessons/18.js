@@ -35,6 +35,22 @@ LESSONS.push({
     [{ who: 'mali', th: 'น้ำผลไม้ใส่น้ำแข็งไหมคะ', en: 'Would you like ice in the juice?', parts: ['juice', 'put-in', 'ice', 'question', 'polite-f'] },
       { who: 'tom', th: 'ไม่ใช้ส้อมครับ', en: "I don't use a fork.", parts: ['not', 'use', 'fork', 'polite-m'] }]
   ],
+  vary: [
+    [
+      { who: 'tom', th: 'เอาน้ำมะม่วงครับ', en: 'Mango juice, please.', parts: ['take', 'water', 'mango', 'polite-m'] },
+      { who: 'tom', th: 'เอาน้ำมะพร้าวครับ', en: 'Coconut water, please.', parts: ['take', 'water', 'coconut', 'polite-m'] },
+      { who: 'tom', th: 'น้ำมะพร้าวหวานไหมครับ', en: 'Is the coconut water sweet?', parts: ['water', 'coconut', 'sweet', 'question', 'polite-m'] },
+      { who: 'tom', th: 'น้ำมะนาวหวานไหมครับ', en: 'Is the lime juice sweet?', parts: ['water', 'lime', 'sweet', 'question', 'polite-m'] },
+      { who: 'tom', th: 'น้ำมะม่วงหวานไหมครับ', en: 'Is the mango juice sweet?', parts: ['water', 'mango', 'sweet', 'question', 'polite-m'] }
+    ],
+    [
+      { who: 'mali', th: 'ชิมแกงได้ไหมคะ', en: 'Can I taste the curry?', parts: ['taste', 'curry', 'can', 'question', 'polite-f'] },
+      { who: 'mali', th: 'ชิมส้มตำได้ไหมคะ', en: 'Can I taste the papaya salad?', parts: ['taste', 'papaya-salad', 'can', 'question', 'polite-f'] },
+      { who: 'mali', th: 'ส้มตำเผ็ดไหมคะ', en: 'Is the papaya salad spicy?', parts: ['papaya-salad', 'spicy', 'question', 'polite-f'] },
+      { who: 'mali', th: 'แกงเผ็ดไหมคะ', en: 'Is the curry spicy?', parts: ['curry', 'spicy', 'question', 'polite-f'] },
+      { who: 'mali', th: 'แกงไม่เผ็ดค่ะ', en: "The curry isn't spicy.", parts: ['curry', 'not', 'spicy', 'polite-f'] }
+    ]
+  ],
   notAsExtra: ['polite-m', 'polite-f', 'i-m', 'i-f', 'never-mind', 'and-you'],
   // At a food stall you order papaya salad and sticky rice to take away.
   scene: [

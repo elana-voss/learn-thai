@@ -35,6 +35,23 @@ LESSONS.push({
       { who: 'mali', th: 'ไปกินข้าวกันค่ะ', en: "Let's go and eat.", parts: ['go', 'eat', 'rice', 'each-other', 'polite-f'] },
       { who: 'tom', th: 'ยังครับ', en: 'Not yet.', parts: ['not-yet', 'polite-m'] }]
   ],
+  vary: [
+    [
+      { who: 'tom', th: 'อยากกินก๋วยเตี๋ยวครับ', en: "I'd like to eat noodles.", parts: ['want-to', 'eat', 'noodles', 'polite-m'] },
+      { who: 'tom', th: 'อยากกินปลาครับ', en: "I'd like to eat fish.", parts: ['want-to', 'eat', 'fish', 'polite-m'] },
+      { who: 'tom', th: 'ไม่กินปลาครับ', en: "I don't eat fish.", parts: ['not', 'eat', 'fish', 'polite-m'] },
+      { who: 'tom', th: 'ไม่กินหมูครับ', en: "I don't eat pork.", parts: ['not', 'eat', 'pork', 'polite-m'] },
+      { who: 'tom', th: 'กินหมูไหมครับ', en: 'Do you eat pork?', parts: ['eat', 'pork', 'question', 'polite-m'] },
+      { who: 'tom', th: 'กินก๋วยเตี๋ยวไหมครับ', en: 'Would you like to eat noodles?', parts: ['eat', 'noodles', 'question', 'polite-m'] }
+    ],
+    [
+      { who: 'mali', th: 'กินข้าวหรือยังคะ', en: 'Have you eaten yet?', parts: ['eat', 'rice', 'yet', 'polite-f'] },
+      { who: 'mali', th: 'กินข้าวแล้วค่ะ', en: "I've eaten.", parts: ['eat', 'rice', 'already', 'polite-f'] },
+      { who: 'mali', th: 'หิวแล้วค่ะ', en: "I'm hungry now.", parts: ['hungry', 'already', 'polite-f'] },
+      { who: 'mali', th: 'หิวหรือยังคะ', en: 'Are you hungry yet?', parts: ['hungry', 'yet', 'polite-f'] },
+      { who: 'mali', th: 'ยังไม่หิวค่ะ', en: "I'm not hungry yet.", parts: ['not-yet', 'not', 'hungry', 'polite-f'] }
+    ]
+  ],
   notAsExtra: ['polite-m', 'polite-f', 'i-m', 'i-f', 'never-mind', 'and-you'],
   // You and Nok are hungry. You agree on what to eat.
   scene: [

@@ -35,6 +35,22 @@ LESSONS.push({
     [{ who: 'mali', th: 'ห่อกลับบ้านได้ไหมคะ', en: 'Can you wrap it to take home?', parts: ['takeaway', 'can', 'question', 'polite-f'] },
       { who: 'tom', th: 'เช็คบิลครับ', en: 'The bill, please.', parts: ['bill', 'polite-m'] }]
   ],
+  vary: [
+    [
+      { who: 'tom', th: 'เอาเบียร์หนึ่งขวดครับ', en: 'One bottle of beer, please.', parts: ['take', 'beer', 'one', 'bottle', 'polite-m'] },
+      { who: 'tom', th: 'เอาเบียร์สองขวดครับ', en: 'Two bottles of beer, please.', parts: ['take', 'beer', 'two', 'bottle', 'polite-m'] },
+      { who: 'tom', th: 'เอาอีกสองขวดครับ', en: 'Two more bottles, please.', parts: ['take', 'more', 'two', 'bottle', 'polite-m'] },
+      { who: 'tom', th: 'เอาอีกสองจานครับ', en: 'Two more plates, please.', parts: ['take', 'more', 'two', 'plate', 'polite-m'] },
+      { who: 'tom', th: 'เอาอีกหนึ่งจานครับ', en: 'One more plate, please.', parts: ['take', 'more', 'one', 'plate', 'polite-m'] }
+    ],
+    [
+      { who: 'mali', th: 'ชาหมดแล้วค่ะ', en: 'The tea has run out.', parts: ['tea', 'run-out', 'already', 'polite-f'] },
+      { who: 'mali', th: 'กาแฟหมดแล้วค่ะ', en: 'The coffee has run out.', parts: ['coffee', 'run-out', 'already', 'polite-f'] },
+      { who: 'mali', th: 'กาแฟเย็นหมดแล้วค่ะ', en: 'The iced coffee has run out.', parts: ['coffee', 'cold', 'run-out', 'already', 'polite-f'] },
+      { who: 'mali', th: 'มีกาแฟเย็นไหมคะ', en: 'Do you have iced coffee?', parts: ['have', 'coffee', 'cold', 'question', 'polite-f'] },
+      { who: 'mali', th: 'มีชาเย็นไหมคะ', en: 'Do you have Thai iced tea?', parts: ['have', 'tea', 'cold', 'question', 'polite-f'] }
+    ]
+  ],
   notAsExtra: ['polite-m', 'polite-f', 'i-m', 'i-f', 'never-mind', 'and-you'],
   // You have been waiting a long time for your food. The fish has run out.
   scene: [

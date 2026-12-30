@@ -34,6 +34,23 @@ LESSONS.push({
       { who: 'tom', th: 'อย่าไปไกลนะครับ', en: "Don't go far, okay?", parts: ['dont', 'go', 'far', 'na', 'polite-m'] },
       { who: 'mali', th: 'รอตรงนี้นะคะ', en: 'Wait here, okay?', parts: ['wait', 'here', 'na', 'polite-f'] }]
   ],
+  vary: [
+    [
+      { who: 'tom', th: 'วันศุกร์ว่างไหมครับ', en: 'Are you free on Friday?', parts: ['friday', 'vacant', 'question', 'polite-m'] },
+      { who: 'tom', th: 'วันพุธว่างไหมครับ', en: 'Are you free on Wednesday?', parts: ['wednesday', 'vacant', 'question', 'polite-m'] },
+      { who: 'tom', th: 'วันเสาร์ว่างไหมครับ', en: 'Are you free on Saturday?', parts: ['saturday', 'vacant', 'question', 'polite-m'] },
+      { who: 'tom', th: 'เจอกันวันเสาร์ครับ', en: 'See you on Saturday.', parts: ['meet', 'each-other', 'saturday', 'polite-m'] },
+      { who: 'tom', th: 'เจอกันวันศุกร์ครับ', en: 'See you on Friday.', parts: ['meet', 'each-other', 'friday', 'polite-m'] }
+    ],
+    [
+      { who: 'mali', th: 'อาทิตย์หน้าไปเชียงใหม่ค่ะ', en: "I'm going to Chiang Mai next week.", parts: ['week', 'coming', 'go', 'chiang-mai', 'polite-f'] },
+      { who: 'mali', th: 'เดือนหน้าไปเชียงใหม่ค่ะ', en: "I'm going to Chiang Mai next month.", parts: ['month', 'coming', 'go', 'chiang-mai', 'polite-f'] },
+      { who: 'mali', th: 'เดือนที่แล้วไปเชียงใหม่ค่ะ', en: 'I went to Chiang Mai last month.', parts: ['month', 'ago', 'go', 'chiang-mai', 'polite-f'] },
+      { who: 'mali', th: 'เดือนที่แล้วไปกรุงเทพค่ะ', en: 'I went to Bangkok last month.', parts: ['month', 'ago', 'go', 'bangkok', 'polite-f'] },
+      { who: 'mali', th: 'อาทิตย์ที่แล้วไปกรุงเทพค่ะ', en: 'I went to Bangkok last week.', parts: ['week', 'ago', 'go', 'bangkok', 'polite-f'] },
+      { who: 'mali', th: 'อาทิตย์หน้าไปกรุงเทพค่ะ', en: "I'm going to Bangkok next week.", parts: ['week', 'coming', 'go', 'bangkok', 'polite-f'] }
+    ]
+  ],
   notAsExtra: ['polite-m', 'polite-f', 'i-m', 'i-f', 'never-mind', 'and-you'],
   // You and Lek agree when to meet next week. The first day does not suit him.
   scene: [

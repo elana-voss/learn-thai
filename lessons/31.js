@@ -34,6 +34,22 @@ LESSONS.push({
     [{ who: 'tom', th: 'เกิดเดือนอะไรครับ', en: 'Which month were you born in?', parts: ['born', 'month', 'what', 'polite-m'] },
       { who: 'mali', th: 'ซื้อของขวัญให้แม่ค่ะ', en: "I'm buying a present for my mother.", parts: ['buy', 'gift', 'give', 'mother', 'polite-f'] }]
   ],
+  vary: [
+    [
+      { who: 'tom', th: 'วันนี้วันที่สองมิถุนายนครับ', en: 'Today is the second of June.', parts: ['today', 'date', 'two', 'june', 'polite-m'] },
+      { who: 'tom', th: 'วันนี้วันที่สามมิถุนายนครับ', en: 'Today is the third of June.', parts: ['today', 'date', 'three', 'june', 'polite-m'] },
+      { who: 'tom', th: 'วันเกิดวันที่สามมิถุนายนครับ', en: 'My birthday is on the third of June.', parts: ['birthday', 'date', 'three', 'june', 'polite-m'] },
+      { who: 'tom', th: 'วันเกิดวันที่สามมีนาคมครับ', en: 'My birthday is on the third of March.', parts: ['birthday', 'date', 'three', 'march', 'polite-m'] },
+      { who: 'tom', th: 'วันเกิดวันที่สองมีนาคมครับ', en: 'My birthday is on the second of March.', parts: ['birthday', 'date', 'two', 'march', 'polite-m'] }
+    ],
+    [
+      { who: 'mali', th: 'เกิดเดือนมกราคมค่ะ', en: 'I was born in January.', parts: ['born', 'month', 'january', 'polite-f'] },
+      { who: 'mali', th: 'เกิดเดือนพฤศจิกายนค่ะ', en: 'I was born in November.', parts: ['born', 'month', 'november', 'polite-f'] },
+      { who: 'mali', th: 'เล็กเกิดเดือนพฤศจิกายนค่ะ', en: 'Lek was born in November.', parts: ['lek', 'born', 'month', 'november', 'polite-f'] },
+      { who: 'mali', th: 'นกเกิดเดือนพฤศจิกายนค่ะ', en: 'Nok was born in November.', parts: ['nok', 'born', 'month', 'november', 'polite-f'] },
+      { who: 'mali', th: 'นกเกิดเดือนมกราคมค่ะ', en: 'Nok was born in January.', parts: ['nok', 'born', 'month', 'january', 'polite-f'] }
+    ]
+  ],
   notAsExtra: ['polite-m', 'polite-f', 'i-m', 'i-f', 'never-mind', 'and-you'],
   // Lek has a birthday next month. You ask the date and plan a present with Nok.
   scene: [

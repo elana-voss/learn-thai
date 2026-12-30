@@ -20,7 +20,7 @@ const Lesson = z.object({
   groups: z.array(z.array(z.string()).min(2).max(3)).min(1), // the rule for the size is in METHOD.md
   intros: z.record(z.string(), z.array(Spoken)).optional(),
   flow: z.array(z.array(z.union([Spoken, z.object({ m: z.object(line), f: z.object(line) }).strict()])).min(1)),
-  vary: z.array(z.array(Spoken).min(4).max(6)).min(1).max(2).optional(),
+  vary: z.array(z.array(Spoken).min(5).max(6)).min(1).max(2),
   tones: z.array(z.object({ id: z.string(), melody: z.string() })).min(2).optional(), notAsExtra: z.array(z.string()),
   things: z.array(Thing).optional(),
   scene: z.array(z.object({ ...line, m: z.object(line), f: z.object(line) }).passthrough()).min(1),
@@ -58,13 +58,15 @@ for (const l of LESSONS) {
     for (const t of l.tones || []) assert.ok(MELODY[t.melody] && knownNow.has(t.id));
     for (const w of [l.left, l.right, l.guest, l.partner, l.learner.m.who, l.learner.f.who]) assert.ok(l.cast[w], w);
   });
-  if (l.vary) test(`${l.id}: variations change one to three words at a time, keep at least one, and share eight pictures`, () => {
+  test(`${l.id}: variations change one or two words at a time, three at most once in a set, keep at least one, and share eight pictures`, () => {
     for (const set of l.vary) {
       assert.ok(new Set(set.flatMap(s => s.parts)).size <= 8); assert.equal(new Set(set.map(s => s.th)).size, set.length); assert.equal(new Set(set.map(s => s.who)).size, 1);
+      let large = 0, last = -1, same = 1;
       set.forEach((s, i) => {
         assert.ok(s.parts.length <= 5 && new Set(s.parts).size === s.parts.length && s.parts.every(p => knownNow.has(p)), s.en);
-        if (i) { const a = set[i - 1].parts, n = Math.max(s.parts.filter(p => !a.includes(p)).length, a.filter(p => !s.parts.includes(p)).length); assert.ok(n >= 1 && n <= 3, `${s.en} changes ${n} words`); assert.ok(s.parts.some(p => a.includes(p) && !p.startsWith('polite')), `${s.en} keeps nothing`); }
+        if (i) { const a = set[i - 1].parts, n = Math.max(s.parts.filter(p => !a.includes(p)).length, a.filter(p => !s.parts.includes(p)).length); assert.ok(n <= 3, `${s.en} changes ${n} words`); /* 0: two words change places */ const spot = a.length === s.parts.length && n === 1 ? a.findIndex((p, k) => p !== s.parts[k]) : -1; same = spot >= 0 && spot === last ? same + 1 : 1; last = spot; assert.ok(same < 3, `${s.en}: the same place changes three times running`); large += n > 2; assert.ok(s.parts.some(p => a.includes(p) && !p.startsWith('polite')), `${s.en} keeps nothing`); }
       });
+      assert.ok(large <= 1, 'three words change more than once');
     }
   });
   test(`${l.id}: 14 to 18 new words, none taught before`, () => {

@@ -63,12 +63,14 @@ Agreed with the owner on 27 December 2026.
 - `COURSE.md` lists the word tiles of every lesson. Each tile has its own text, never the same twice. The pictures of lesson 1 stay as they are.
 
 ## Variations
-The owner's idea of 30 December 2026: a step of its own between the last part and the dialog, to hear differences. Built in lessons 1 and 2 first.
+The owner's idea of 30 December 2026: a step of its own between the last part and the dialog, to hear differences. The owner tried it in lessons 1 and 2 and liked it; then it was planned for all lessons, reviewed and built.
 - A sentence is heard, then its pictures are put in order. Then the same sentence comes again, slightly changed, and so on. Nothing runs by itself: each Next says one sentence.
-- A variation, not a new sentence. Mostly one or two words change, sometimes more: "The phone is on the table", "The phone is in the box". Any kind of word can change: thing, person, action, place, time, question, "not".
+- A variation, not a new sentence. One or two words change, three at most once in a set, or two words change places: "The phone is on the table", "The phone is in the box". Any kind of word can change: thing, person, action, place, time, question, "not".
+- The same place in the sentence never changes three times running: otherwise the learner listens to one word only.
+- The words of a set are chosen by sound as well as by meaning. Words that sound alike belong together: near and far, not and question, Wednesday and Friday, chicken and egg.
 - All sentences of a set are said by the same person and have the same eight pictures to choose from, in the same places, so only listening tells what has changed.
-- Lesson 1 has one set, lesson 2 two, with five or six sentences each. At most five words in a sentence, the polite ending included.
-- Before it goes into the other lessons: all its sentences are planned, and the sentences and the step are reviewed.
+- Lesson 1 has one set, every other lesson two, one said by a man and one by a woman, with five or six sentences each. At most five words in a sentence, the polite ending included. The tests check all these numbers.
+- The sentences of lessons 3 to 32 are in `tools/lessons/vary.txt`. Two fresh reviewers read the plan on 30 December 2026, one the Thai, one the approach: the step was found sound, 18 of 62 sets were replaced.
 
 ## Questions, taken from TPR Storytelling
 Agreed with the owner on 27 December 2026. The owner tried them in lesson 1 on 28 December 2026 and wants to keep them: every lesson has them.

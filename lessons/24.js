@@ -37,6 +37,23 @@ LESSONS.push({
     [{ who: 'mali', th: 'ผมสีดำค่ะ', en: 'Black hair.', parts: ['hair', 'colour', 'black', 'polite-f'] },
       { who: 'tom', th: 'หน้าแดงเพราะแดดครับ', en: 'Your face is red from the sun.', parts: ['face', 'red', 'because', 'sunshine', 'polite-m'] }]
   ],
+  vary: [
+    [
+      { who: 'tom', th: 'เจ็บแขนซ้ายครับ', en: 'My left arm hurts.', parts: ['hurt', 'arm', 'left', 'polite-m'] },
+      { who: 'tom', th: 'เจ็บแขนขวาครับ', en: 'My right arm hurts.', parts: ['hurt', 'arm', 'right', 'polite-m'] },
+      { who: 'tom', th: 'เจ็บขาขวาครับ', en: 'My right leg hurts.', parts: ['hurt', 'leg', 'right', 'polite-m'] },
+      { who: 'tom', th: 'เจ็บเท้าขวาครับ', en: 'My right foot hurts.', parts: ['hurt', 'foot', 'right', 'polite-m'] },
+      { who: 'tom', th: 'เจ็บเท้าซ้ายครับ', en: 'My left foot hurts.', parts: ['hurt', 'foot', 'left', 'polite-m'] }
+    ],
+    [
+      { who: 'mali', th: 'ครั้งละสองเม็ดค่ะ', en: 'Two tablets at a time.', parts: ['times', 'per', 'two', 'pill', 'polite-f'] },
+      { who: 'mali', th: 'วันละสองเม็ดค่ะ', en: 'Two tablets a day.', parts: ['day', 'per', 'two', 'pill', 'polite-f'] },
+      { who: 'mali', th: 'วันละสองครั้งค่ะ', en: 'Twice a day.', parts: ['day', 'per', 'two', 'times', 'polite-f'] },
+      { who: 'mali', th: 'วันละสามครั้งค่ะ', en: 'Three times a day.', parts: ['day', 'per', 'three', 'times', 'polite-f'] },
+      { who: 'mali', th: 'วันละสามเม็ดค่ะ', en: 'Three tablets a day.', parts: ['day', 'per', 'three', 'pill', 'polite-f'] },
+      { who: 'mali', th: 'ครั้งละสามเม็ดค่ะ', en: 'Three tablets at a time.', parts: ['times', 'per', 'three', 'pill', 'polite-f'] }
+    ]
+  ],
   notAsExtra: ['polite-m', 'polite-f', 'i-m', 'i-f', 'never-mind', 'and-you'],
   // At the doctor: you say what hurts and since when, and hear how often to take the pills.
   scene: [

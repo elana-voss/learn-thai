@@ -34,6 +34,23 @@ LESSONS.push({
     [{ who: 'mali', th: 'ตู้เอทีเอ็มอยู่ที่ไหนคะ', en: 'Where is the cash machine?', parts: ['cash-machine', 'be-at', 'where', 'polite-f'] },
       { who: 'tom', th: 'ทอนสามสิบบาทครับ', en: 'Thirty baht change.', parts: ['change', 'three', 'ten', 'baht', 'polite-m'] }]
   ],
+  vary: [
+    [
+      { who: 'tom', th: 'ห้องมีแอร์ไหมครับ', en: 'Does the room have air conditioning?', parts: ['room', 'have', 'aircon', 'question', 'polite-m'] },
+      { who: 'tom', th: 'ห้องมีไวไฟไหมครับ', en: 'Does the room have wifi?', parts: ['room', 'have', 'wifi', 'question', 'polite-m'] },
+      { who: 'tom', th: 'ห้องมีผ้าเช็ดตัวไหมครับ', en: 'Are there towels in the room?', parts: ['room', 'have', 'towel', 'question', 'polite-m'] },
+      { who: 'tom', th: 'ห้องไม่มีผ้าเช็ดตัวครับ', en: 'There are no towels in the room.', parts: ['room', 'not', 'have', 'towel', 'polite-m'] },
+      { who: 'tom', th: 'ห้องไม่มีแอร์ครับ', en: 'The room has no air conditioning.', parts: ['room', 'not', 'have', 'aircon', 'polite-m'] }
+    ],
+    [
+      { who: 'mali', th: 'จ่ายบัตรได้ไหมคะ', en: 'Can I pay by card?', parts: ['pay', 'card', 'can', 'question', 'polite-f'] },
+      { who: 'mali', th: 'ใช้บัตรได้ไหมคะ', en: 'Can I use a card?', parts: ['use', 'card', 'can', 'question', 'polite-f'] },
+      { who: 'mali', th: 'ใช้ไวไฟได้ไหมคะ', en: 'Can I use the wifi?', parts: ['use', 'wifi', 'can', 'question', 'polite-f'] },
+      { who: 'mali', th: 'ใช้ไวไฟไม่ได้ค่ะ', en: "You can't use the wifi.", parts: ['use', 'wifi', 'not', 'can', 'polite-f'] },
+      { who: 'mali', th: 'ใช้บัตรไม่ได้ค่ะ', en: "You can't use a card.", parts: ['use', 'card', 'not', 'can', 'polite-f'] },
+      { who: 'mali', th: 'จ่ายบัตรไม่ได้ค่ะ', en: "You can't pay by card.", parts: ['pay', 'card', 'not', 'can', 'polite-f'] }
+    ]
+  ],
   notAsExtra: ['polite-m', 'polite-f', 'i-m', 'i-f', 'never-mind', 'and-you'],
   // You booked a room, but the hotel can't find your name. There is still one free.
   scene: [

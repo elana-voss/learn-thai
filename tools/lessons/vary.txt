@@ -1,0 +1,421 @@
+# The variations of lessons 3 to 32, one set for a man and one for a woman. Words as in the lesson descriptions; see "Variations" in METHOD.md.
+## 3
+tom
+sit here can question = Can I sit here?
+stand here can question = Can I stand here?
+stand there can question = Can I stand there?
+stand there not can = You can't stand there.
+sit there not can = You can't sit there.
+sit here can = You can sit here.
+mali
+toilet be-at where = Where is the toilet?
+table be-at where = Where is the table?
+table be-at there = The table is over there.
+chair be-at there = The chair is over there.
+chair be-at here = The chair is here.
+toilet be-at here = The toilet is here.
+## 4
+tom
+phone be-at on table = The phone is on the table.
+phone be-at in bag = The phone is in the bag.
+bag be-at on table = The bag is on the table.
+bag be-at under table = The bag is under the table.
+phone be-at under table = The phone is under the table.
+mali
+open door softly = Open the door, please.
+close door softly = Close the door, please.
+close window softly = Close the window, please.
+open window can question = Can you open the window?
+open door can question = Can you open the door?
+## 5
+tom
+take water two bottle = I'd like two bottles of water.
+have water two bottle = There are two bottles of water.
+have water how-many bottle = How many bottles of water are there?
+have how-many person = How many people are there?
+have two person = There are two people.
+mali
+have friend how-many person = How many friends do you have?
+have friend four person = I have four friends.
+have friend ten person = I have ten friends.
+have ten person = There are ten people.
+have ten four person = There are fourteen people.
+have ten seven person = There are seventeen people.
+## 6
+tom
+this how-much = How much is this?
+total how-much = How much is it altogether?
+total two hundred baht = Two hundred baht altogether.
+total two thousand baht = Two thousand baht altogether.
+this two hundred baht = This is two hundred baht.
+mali
+hotel expensive very = The hotel is very expensive.
+hotel cheap very = The hotel is very cheap.
+hotel not cheap = The hotel isn't cheap.
+hotel expensive but like = The hotel is expensive, but I like it.
+like but expensive very = I like it, but it's very expensive.
+cheap but not like = It's cheap, but I don't like it.
+## 7
+tom
+park here can question = Can you stop here?
+park in-front can question = Can you stop up ahead?
+get-off in-front can question = Can I get off up ahead?
+get-off here can question = Can I get off here?
+get-on here can question = Can I get on here?
+mali
+go airport how-much = How much to the airport?
+go airport far question = Is it far to the airport?
+go airport long-time question = Does it take long to the airport?
+go hotel long-time question = Does it take long to the hotel?
+go hotel far question = Is it far to the hotel?
+go hotel how-much = How much to the hotel?
+## 8
+tom
+want-to buy hat = I'd like to buy a hat.
+want-to buy shirt = I'd like to buy a shirt.
+buy shirt colour white = I'm buying a white shirt.
+buy shirt colour red = I'm buying a red shirt.
+buy hat colour red = I'm buying a red hat.
+mali
+shoes small very = The shoes are very small.
+shoes big very = The shoes are very big.
+this-one big very = This one is very big.
+this-one beautiful very = This one is very beautiful.
+that-one beautiful very = That one is very beautiful.
+that-one small very = That one is very small.
+## 9
+tom
+have size other question = Do you have another size?
+not have size other = We don't have another size.
+not have colour other = We don't have another colour.
+not have colour green = We don't have it in green.
+have colour green question = Do you have it in green?
+have colour other question = Do you have another colour?
+mali
+trousers fit question = Do the trousers fit?
+trousers not fit = The trousers don't fit.
+shoes not fit = The shoes don't fit.
+shoes new fit question = Do the new shoes fit?
+shirt new fit question = Does the new shirt fit?
+shirt new not fit = The new shirt doesn't fit.
+## 10
+tom
+temple be-at near question = Is the temple near?
+temple be-at far question = Is the temple far?
+home be-at far question = Is your home far?
+home be-at near temple = My home is near the temple.
+home be-at behind temple = My home is behind the temple.
+temple be-at behind home = The temple is behind my home.
+mali
+turn left = Turn left.
+turn right = Turn right.
+arrive traffic-light turn right = Turn right at the traffic light.
+arrive traffic-light turn left = Turn left at the traffic light.
+arrive temple turn left = Turn left at the temple.
+turn left in-front = Turn left up ahead.
+## 11
+tom
+want-to eat noodles = I'd like to eat noodles.
+want-to eat fish = I'd like to eat fish.
+not eat fish = I don't eat fish.
+not eat pork = I don't eat pork.
+eat pork question = Do you eat pork?
+eat noodles question = Would you like to eat noodles?
+mali
+eat rice yet = Have you eaten yet?
+eat rice already = I've eaten.
+hungry already = I'm hungry now.
+hungry yet = Are you hungry yet?
+not-yet not hungry = I'm not hungry yet.
+## 12
+tom
+not put-in egg = No egg, please.
+not put-in chicken = No chicken, please.
+not put-in chilli = No chilli, please.
+put-in chilli a-little = Just a little chilli.
+put-in sugar a-little = Just a little sugar.
+not put-in sugar = No sugar, please.
+mali
+i-m allergic peanut = I'm allergic to peanuts.
+i-m allergic shrimp = I'm allergic to shrimp.
+i-m not eat shrimp = I don't eat shrimp.
+i-m not eat peanut = I don't eat peanuts.
+not put-in peanut = No peanuts, please.
+## 13
+tom
+take beer one bottle = One bottle of beer, please.
+take beer two bottle = Two bottles of beer, please.
+take more two bottle = Two more bottles, please.
+take more two plate = Two more plates, please.
+take more one plate = One more plate, please.
+mali
+tea run-out already = The tea has run out.
+coffee run-out already = The coffee has run out.
+coffee cold run-out already = The iced coffee has run out.
+have coffee cold question = Do you have iced coffee?
+have tea cold question = Do you have Thai iced tea?
+## 14
+tom
+room have aircon question = Does the room have air conditioning?
+room have wifi question = Does the room have wifi?
+room have towel question = Are there towels in the room?
+room not have towel = There are no towels in the room.
+room not have aircon = The room has no air conditioning.
+mali
+pay card can question = Can I pay by card?
+use card can question = Can I use a card?
+use wifi can question = Can I use the wifi?
+use wifi not can = You can't use the wifi.
+use card not can = You can't use a card.
+pay card not can = You can't pay by card.
+## 15
+tom
+train leave already = The train has left.
+boat leave already = The boat has left.
+boat arrive already = The boat has arrived.
+boat arrive when = When does the boat arrive?
+train arrive when = When does the train arrive?
+train leave when = When does the train leave?
+mali
+leave afternoon two oclock = It leaves at two in the afternoon.
+arrive afternoon two oclock = It arrives at two in the afternoon.
+arrive afternoon three oclock = It arrives at three in the afternoon.
+arrive three evening-hour = It arrives at nine in the evening.
+leave three evening-hour = It leaves at nine in the evening.
+leave two evening-hour = It leaves at eight in the evening.
+## 16
+tom
+need go hospital = I have to go to hospital.
+need go pharmacy = I have to go to the pharmacy.
+not need go pharmacy = You don't have to go to the pharmacy.
+not need go hospital = You don't have to go to hospital.
+not want-to go hospital = I don't want to go to hospital.
+mali
+ache stomach question = Does your stomach hurt?
+ache stomach very = My stomach hurts a lot.
+he-she ache stomach very = His stomach hurts a lot.
+he-she have fever = He has a fever.
+he-she have fever question = Does he have a fever?
+have fever question = Do you have a fever?
+## 17
+tom
+father work at hospital = My father works at a hospital.
+mother work at hospital = My mother works at a hospital.
+mother work at airport = My mother works at the airport.
+mother work what = What does your mother do?
+father work what = What does your father do?
+mali
+have child two person = I have two children.
+have older-sibling two person = I have two older brothers.
+have younger-sibling two person = I have two younger brothers.
+have younger-sibling question = Do you have a younger brother?
+have older-sibling question = Do you have an older brother?
+have child question = Do you have children?
+## 18
+tom
+take water mango = Mango juice, please.
+take water coconut = Coconut water, please.
+water coconut sweet question = Is the coconut water sweet?
+water lime sweet question = Is the lime juice sweet?
+water mango sweet question = Is the mango juice sweet?
+mali
+taste curry can question = Can I taste the curry?
+taste papaya-salad can question = Can I taste the papaya salad?
+papaya-salad spicy question = Is the papaya salad spicy?
+curry spicy question = Is the curry spicy?
+curry not spicy = The curry isn't spicy.
+## 19
+tom
+friday vacant question = Are you free on Friday?
+wednesday vacant question = Are you free on Wednesday?
+saturday vacant question = Are you free on Saturday?
+meet each-other saturday = See you on Saturday.
+meet each-other friday = See you on Friday.
+mali
+week coming go chiang-mai = I'm going to Chiang Mai next week.
+month coming go chiang-mai = I'm going to Chiang Mai next month.
+month ago go chiang-mai = I went to Chiang Mai last month.
+month ago go bangkok = I went to Bangkok last month.
+week ago go bangkok = I went to Bangkok last week.
+week coming go bangkok = I'm going to Bangkok next week.
+## 20
+tom
+cook every day = I cook every day.
+wash every day = I do the washing every day.
+wash evening = I do the washing in the evening.
+cook evening = I cook in the evening.
+sometimes cook evening = Sometimes I cook in the evening.
+sometimes wash evening = Sometimes I do the washing in the evening.
+mali
+shower then eat rice = I take a shower, then I eat.
+shower before eat rice = I take a shower before I eat.
+eat rice before shower = I eat before I take a shower.
+eat rice before sleep = I eat before I go to sleep.
+wash before sleep = I do the washing before I go to sleep.
+wash then sleep = I do the washing, then I go to sleep.
+## 21
+tom
+want-to rent room quiet:2 = I'd like to rent a quiet room.
+want-to rent room clean:2 = I'd like to rent a clean room.
+room clean question = Is the room clean?
+room noisy question = Is the room noisy?
+room quiet question = Is the room quiet?
+mali
+help open fan softly = Turn on the fan, please.
+help close fan softly = Turn off the fan, please.
+help close light softly = Turn off the light, please.
+help open light softly = Turn on the light, please.
+help open television softly = Turn on the television, please.
+## 22
+tom
+if rain not go = If it rains, I won't go.
+if cold-weather not go = If it's cold, I won't go.
+not go because cold-weather = I'm not going because it's cold.
+not go because rain = I'm not going because it's raining.
+not come because rain = He isn't coming because it's raining.
+if rain not come = If it rains, he won't come.
+mali
+want-to go sea = I'd like to go to the sea.
+want-to go mountain = I'd like to go to the mountains.
+maybe go mountain = Maybe I'll go to the mountains.
+maybe go island = Maybe I'll go to an island.
+tomorrow maybe go island = Tomorrow I may go to an island.
+tomorrow maybe go sea = Tomorrow I may go to the sea.
+## 23
+tom
+film fun question = Is the film fun?
+film boring question = Is the film boring?
+book boring question = Is the book boring?
+book boring very = The book is very boring.
+book fun very = The book is a lot of fun.
+film fun very = The film is a lot of fun.
+mali
+i-m like swim = I like swimming.
+i-m also like swim = I like swimming too.
+i-m also like dance = I like dancing too.
+i-m not like dance = I don't like dancing.
+i-m not like swim = I don't like swimming.
+## 24
+tom
+hurt arm left = My left arm hurts.
+hurt arm right = My right arm hurts.
+hurt leg right = My right leg hurts.
+hurt foot right = My right foot hurts.
+hurt foot left = My left foot hurts.
+mali
+times per two pill = Two tablets at a time.
+day per two pill = Two tablets a day.
+day per two times = Twice a day.
+day per three times = Three times a day.
+day per three pill = Three tablets a day.
+times per three pill = Three tablets at a time.
+## 25
+tom
+man tall more-than woman = The man is taller than the woman.
+woman tall more-than man = The woman is taller than the man.
+he-she tall more-than i-m = He is taller than me.
+he-she old-person more-than i-m = He is older than me.
+i-m old-person more-than he-she = I'm older than him.
+mali
+he-she happy very = He is very happy.
+he-she sad very = He is very sad.
+why he-she sad = Why is he sad?
+why he-she angry = Why is he angry?
+he-she not angry = He isn't angry.
+## 26
+tom
+i-m be teacher = I'm a teacher.
+i-m want-to be teacher = I'd like to be a teacher.
+younger-sibling want-to be teacher = My younger brother would like to be a teacher.
+younger-sibling be uni-student = My younger brother is a university student.
+older-sibling be uni-student = My older brother is a university student.
+older-sibling be teacher = My older brother is a teacher.
+mali
+want-to speak thai can = I'd like to be able to speak Thai.
+speak thai difficult question = Is it difficult to speak Thai?
+speak thai not difficult = It isn't difficult to speak Thai.
+speak thai not can = I can't speak Thai.
+speak thai can question = Can you speak Thai?
+## 27
+tom
+will send address later = I'll send the address later.
+will send message later = I'll send a message later.
+will send message tomorrow = I'll send a message tomorrow.
+will phone-call tomorrow = I'll call tomorrow.
+will phone-call later = I'll call later.
+mali
+dont forget key na = Don't forget the key, okay?
+dont forget umbrella na = Don't forget the umbrella, okay?
+dont forget phone na = Don't forget your phone, okay?
+forget phone often = I often forget my phone.
+forget key often = I often forget my key.
+forget umbrella often = I often forget my umbrella.
+## 28
+tom
+bank be-at opposite hotel = The bank is opposite the hotel.
+bank be-at next-to hotel = The bank is next to the hotel.
+post-office be-at next-to hotel = The post office is next to the hotel.
+post-office be-at next-to bank = The post office is next to the bank.
+post-office be-at opposite bank = The post office is opposite the bank.
+hotel be-at opposite bank = The hotel is opposite the bank.
+mali
+buy shoes at mall = I'm buying shoes at the mall.
+buy shoes at market = I'm buying shoes at the market.
+buy food at market = I'm buying food at the market.
+sell food at market = I sell food at the market.
+sell shoes at market = I sell shoes at the market.
+## 29
+tom
+trip first how-many oclock = What time is the first one?
+trip last how-many oclock = What time is the last one?
+trip next how-many oclock = What time is the next one?
+trip next six oclock = The next one is at six.
+trip first six oclock = The first one is at six.
+mali
+ever go chiang-mai question = Have you ever been to Chiang Mai?
+ever go bangkok question = Have you ever been to Bangkok?
+ever go bangkok = I've been to Bangkok.
+not ever go bangkok = I've never been to Bangkok.
+not ever go chiang-mai = I've never been to Chiang Mai.
+not ever drive = I've never driven.
+## 30
+tom
+this-one heavy more-than = This one is heavier.
+this-one light-weight more-than = This one is lighter.
+that-one light-weight more-than = That one is lighter.
+that-one light-weight most = That one is the lightest.
+that-one heavy most = That one is the heaviest.
+that-one long most = That one is the longest.
+mali
+colour same question = Are the colours the same?
+colour not same = The colours aren't the same.
+shirt not same = The shirts aren't the same.
+shirt different a-little = The shirts are a little different.
+colour different a-little = The colours are a little different.
+## 31
+tom
+today date two june = Today is the second of June.
+today date three june = Today is the third of June.
+birthday date three june = My birthday is on the third of June.
+birthday date three march = My birthday is on the third of March.
+birthday date two march = My birthday is on the second of March.
+mali
+born month january = I was born in January.
+born month november = I was born in November.
+lek born month november = Lek was born in November.
+nok born month november = Nok was born in November.
+nok born month january = Nok was born in January.
+## 32
+tom
+cat sleep under table = The cat is sleeping under the table.
+cat sleep under chair = The cat is sleeping under the chair.
+see cat under chair = I see a cat under the chair.
+see dog under chair = I see a dog under the chair.
+see dog under table = I see a dog under the table.
+mali
+i-m will miss-someone you = I'll miss you.
+i-m will visit you = I'll visit you.
+i-m will visit everyone = I'll visit everyone.
+i-m will miss-someone everyone = I'll miss everyone.
+i-m miss-someone everyone very = I miss everyone very much.
+i-m miss-someone you very = I miss you very much.

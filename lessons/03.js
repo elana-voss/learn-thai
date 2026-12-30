@@ -36,6 +36,24 @@ LESSONS.push({
       { who: 'tom', th: 'ผมมาจากอังกฤษครับ', en: 'I come from England.', parts: ['i-m', 'come', 'from', 'english', 'polite-m'] },
       { who: 'mali', th: 'บ๊ายบายค่ะ', en: 'Bye.', parts: ['bye', 'polite-f'] }]
   ],
+  vary: [
+    [
+      { who: 'tom', th: 'นั่งตรงนี้ได้ไหมครับ', en: 'Can I sit here?', parts: ['sit', 'here', 'can', 'question', 'polite-m'] },
+      { who: 'tom', th: 'ยืนตรงนี้ได้ไหมครับ', en: 'Can I stand here?', parts: ['stand', 'here', 'can', 'question', 'polite-m'] },
+      { who: 'tom', th: 'ยืนตรงนั้นได้ไหมครับ', en: 'Can I stand there?', parts: ['stand', 'there', 'can', 'question', 'polite-m'] },
+      { who: 'tom', th: 'ยืนตรงนั้นไม่ได้ครับ', en: "You can't stand there.", parts: ['stand', 'there', 'not', 'can', 'polite-m'] },
+      { who: 'tom', th: 'นั่งตรงนั้นไม่ได้ครับ', en: "You can't sit there.", parts: ['sit', 'there', 'not', 'can', 'polite-m'] },
+      { who: 'tom', th: 'นั่งตรงนี้ได้ครับ', en: 'You can sit here.', parts: ['sit', 'here', 'can', 'polite-m'] }
+    ],
+    [
+      { who: 'mali', th: 'ห้องน้ำอยู่ที่ไหนคะ', en: 'Where is the toilet?', parts: ['toilet', 'be-at', 'where', 'polite-f'] },
+      { who: 'mali', th: 'โต๊ะอยู่ที่ไหนคะ', en: 'Where is the table?', parts: ['table', 'be-at', 'where', 'polite-f'] },
+      { who: 'mali', th: 'โต๊ะอยู่ตรงนั้นค่ะ', en: 'The table is over there.', parts: ['table', 'be-at', 'there', 'polite-f'] },
+      { who: 'mali', th: 'เก้าอี้อยู่ตรงนั้นค่ะ', en: 'The chair is over there.', parts: ['chair', 'be-at', 'there', 'polite-f'] },
+      { who: 'mali', th: 'เก้าอี้อยู่ตรงนี้ค่ะ', en: 'The chair is here.', parts: ['chair', 'be-at', 'here', 'polite-f'] },
+      { who: 'mali', th: 'ห้องน้ำอยู่ตรงนี้ค่ะ', en: 'The toilet is here.', parts: ['toilet', 'be-at', 'here', 'polite-f'] }
+    ]
+  ],
   notAsExtra: ['polite-m', 'polite-f', 'i-m', 'i-f', 'never-mind', 'and-you'],
   // You visit Nok at home. She offers water, and you ask for the toilet.
   scene: [

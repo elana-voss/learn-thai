@@ -70,7 +70,7 @@ mali: language english easy more-than = English is easier.
 tom: computer broken already = The computer is broken.
 mali: busy because customer a-lot = I'm busy because there are a lot of customers.
 part
-tom: younger-sibling be uni-student = My younger sister is a university student.
+tom: younger-sibling be uni-student = My younger brother is a university student.
 mali: home not have internet = There's no internet at home.
 dialog You meet a new neighbour. You ask each other about your work.
 > hello / you work what = Hello. What do you do? | wai

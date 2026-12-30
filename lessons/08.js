@@ -32,6 +32,23 @@ LESSONS.push({
       { who: 'tom', th: 'หมวกสวยมากครับ', en: 'The hat is very beautiful.', parts: ['hat', 'beautiful', 'very', 'polite-m'] },
       { who: 'mali', th: 'ภาษาไทยเรียกว่าอะไรคะ', en: 'What is it called in Thai?', parts: ['language', 'thai', 'call', 'what', 'polite-f'] }]
   ],
+  vary: [
+    [
+      { who: 'tom', th: 'อยากซื้อหมวกครับ', en: "I'd like to buy a hat.", parts: ['want-to', 'buy', 'hat', 'polite-m'] },
+      { who: 'tom', th: 'อยากซื้อเสื้อครับ', en: "I'd like to buy a shirt.", parts: ['want-to', 'buy', 'shirt', 'polite-m'] },
+      { who: 'tom', th: 'ซื้อเสื้อสีขาวครับ', en: "I'm buying a white shirt.", parts: ['buy', 'shirt', 'colour', 'white', 'polite-m'] },
+      { who: 'tom', th: 'ซื้อเสื้อสีแดงครับ', en: "I'm buying a red shirt.", parts: ['buy', 'shirt', 'colour', 'red', 'polite-m'] },
+      { who: 'tom', th: 'ซื้อหมวกสีแดงครับ', en: "I'm buying a red hat.", parts: ['buy', 'hat', 'colour', 'red', 'polite-m'] }
+    ],
+    [
+      { who: 'mali', th: 'รองเท้าเล็กมากค่ะ', en: 'The shoes are very small.', parts: ['shoes', 'small', 'very', 'polite-f'] },
+      { who: 'mali', th: 'รองเท้าใหญ่มากค่ะ', en: 'The shoes are very big.', parts: ['shoes', 'big', 'very', 'polite-f'] },
+      { who: 'mali', th: 'อันนี้ใหญ่มากค่ะ', en: 'This one is very big.', parts: ['this-one', 'big', 'very', 'polite-f'] },
+      { who: 'mali', th: 'อันนี้สวยมากค่ะ', en: 'This one is very beautiful.', parts: ['this-one', 'beautiful', 'very', 'polite-f'] },
+      { who: 'mali', th: 'อันนั้นสวยมากค่ะ', en: 'That one is very beautiful.', parts: ['that-one', 'beautiful', 'very', 'polite-f'] },
+      { who: 'mali', th: 'อันนั้นเล็กมากค่ะ', en: 'That one is very small.', parts: ['that-one', 'small', 'very', 'polite-f'] }
+    ]
+  ],
   notAsExtra: ['polite-m', 'polite-f', 'i-m', 'i-f', 'never-mind', 'and-you'],
   // At the market you look for a shirt. In the end you buy a hat.
   scene: [
