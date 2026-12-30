@@ -28,7 +28,7 @@ LESSONS.push({
       { who: 'tom', th: 'ตอนเช้าไปวิ่งครับ', en: 'In the morning I go running.', parts: ['morning', 'go', 'run', 'polite-m'] },
       { who: 'mali', th: 'ฉันก็ชอบว่ายน้ำค่ะ', en: 'I like swimming too.', parts: ['i-f', 'also', 'like', 'swim', 'polite-f'] }],
     [{ who: 'tom', th: 'เรียนภาษาไทยครับ', en: "I'm learning Thai.", parts: ['learn', 'language', 'thai', 'polite-m'] },
-      { who: 'mali', th: 'อ่านหนังสือก่อนนอนค่ะ', en: 'I read a book before I sleep.', parts: ['read', 'book', 'before', 'sleep', 'polite-f'] },
+      { who: 'mali', th: 'อ่านหนังสือก่อนนอนค่ะ', en: 'I read a book before I go to sleep.', parts: ['read', 'book', 'before', 'sleep', 'polite-f'] },
       { who: 'tom', th: 'หนังน่าเบื่อมากครับ', en: 'The film is very boring.', parts: ['film', 'boring', 'very', 'polite-m'] }],
     [{ who: 'mali', th: 'ช่วยถ่ายรูปให้หน่อยค่ะ', en: 'Take a photo of us, please.', parts: ['help', 'take-photo', 'give', 'softly', 'polite-f'] },
       { who: 'tom', th: 'กินข้าวด้วยกันไหมครับ', en: 'Shall we eat together?', parts: ['eat', 'rice', 'together', 'question', 'polite-m'] },

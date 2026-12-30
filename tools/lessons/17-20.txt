@@ -28,16 +28,16 @@ mali: husband go work already = My husband has gone to work.
 tom: marry two year already = I've been married for two years.
 part
 mali: today do what = What are you doing today?
-tom: this wife of older-sibling = This is my brother's wife.
+tom: this wife older-sibling i-m = This is my brother's wife.
 dialog You show Nok a photo of your family. She asks who is who.
 > this family you yes question = Is this your family? | give
 < yes / this father and mother i-m = Yes. This is my father and my mother. | give
 > this who / younger-sibling yes question = Who is this? Your younger brother? | give
-< not yes / this older-sibling i-m / you have older-sibling question = No, this is my older brother. Do you have one? | self
+< not yes / this older-sibling i-m / you have older-sibling question = No, this is my older brother. Do you have an older brother or sister? | self
 > not have / older-sibling you work what = No, I don't. What does your brother do? | give
 < be doctor / work at hospital = He is a doctor. He works at a hospital. | thumb
 ? older-sibling of tom work what = What does your brother do, Tom? > be doctor = He is a doctor.
-? nok have older-sibling question = Does Nok have an older brother? > not have = No, she doesn't.
+? nok have older-sibling question = Does Nok have an older brother or sister? > not have = No, she doesn't.
 ! you have older-sibling younger-sibling how-many person = How many brothers and sisters do you have? > have two person = Two. > have one person = One.
 ---
 id lesson18
@@ -78,7 +78,7 @@ dialog At a food stall you order papaya salad and sticky rice to take away.
 > take spicy question = Would you like it spicy? | give
 < spicy a-little / not put-in fish-sauce = A little spicy. No fish sauce, please. | fan
 > takeaway question = Shall I wrap it to take home? | give
-< help takeaway softly / total how-much = Please wrap it for me. How much is it altogether? | give
+< help takeaway softly / thanks = Please wrap it for me. Thank you. | wai
 ? tom take sticky-rice how-many bag-unit = How many bags of sticky rice are you taking, Tom? > two bag-unit = Two bags.
 ? tom put-in fish-sauce question = Do you take fish sauce, Tom? > not put-in = No, I don't.
 ! you like papaya-salad question = Do you like papaya salad? > like very = Yes, very much. > not like = No, I don't.
@@ -100,7 +100,7 @@ mali: tuesday vacant question = Are you free on Tuesday?
 tom: wednesday shop close = The shop is closed on Wednesday.
 part
 mali: meet each-other friday = See you on Friday.
-tom: reserve table thursday = I'm booking a table for Thursday.
+tom: reserve table thursday = I'd like to book a table for Thursday.
 part
 mali: saturday will go temple = I'll go to the temple on Saturday.
 tom: sunday will do what = What will you do on Sunday?

@@ -23,7 +23,7 @@ LESSONS.push({
       { who: 'mali', th: 'วันอังคารว่างไหมคะ', en: 'Are you free on Tuesday?', parts: ['tuesday', 'vacant', 'question', 'polite-f'] },
       { who: 'tom', th: 'วันพุธร้านปิดครับ', en: 'The shop is closed on Wednesday.', parts: ['wednesday', 'shop', 'close', 'polite-m'] }],
     [{ who: 'mali', th: 'เจอกันวันศุกร์ค่ะ', en: 'See you on Friday.', parts: ['meet', 'each-other', 'friday', 'polite-f'] },
-      { who: 'tom', th: 'จองโต๊ะวันพฤหัสครับ', en: "I'm booking a table for Thursday.", parts: ['reserve', 'table', 'thursday', 'polite-m'] }],
+      { who: 'tom', th: 'จองโต๊ะวันพฤหัสครับ', en: "I'd like to book a table for Thursday.", parts: ['reserve', 'table', 'thursday', 'polite-m'] }],
     [{ who: 'mali', th: 'วันเสาร์จะไปวัดค่ะ', en: "I'll go to the temple on Saturday.", parts: ['saturday', 'will', 'go', 'temple', 'polite-f'] },
       { who: 'tom', th: 'วันอาทิตย์จะทำอะไรครับ', en: 'What will you do on Sunday?', parts: ['sunday', 'will', 'do', 'what', 'polite-m'] }],
     [{ who: 'mali', th: 'อาทิตย์หน้าไปเชียงใหม่ค่ะ', en: "I'm going to Chiang Mai next week.", parts: ['week', 'coming', 'go', 'chiang-mai', 'polite-f'] },

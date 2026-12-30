@@ -21,7 +21,7 @@ LESSONS.push({
     [{ who: 'tom', th: 'หางานใหม่ครับ', en: "I'm looking for a new job.", parts: ['look-for', 'job', 'new', 'polite-m'] },
       { who: 'mali', th: 'บริษัทอยู่ใกล้สถานีค่ะ', en: 'The company is near the station.', parts: ['company', 'be-at', 'near', 'station', 'polite-f'] },
       { who: 'tom', th: 'เริ่มทำงานแปดโมงครับ', en: 'I start work at eight.', parts: ['start', 'work', 'eight', 'oclock', 'polite-m'] }],
-    [{ who: 'mali', th: 'ลูกไปโรงเรียนแล้วค่ะ', en: 'The child has gone to school.', parts: ['child', 'go', 'school', 'already', 'polite-f'] },
+    [{ who: 'mali', th: 'ลูกไปโรงเรียนแล้วค่ะ', en: 'My child has gone to school.', parts: ['child', 'go', 'school', 'already', 'polite-f'] },
       { who: 'tom', th: 'อยากเป็นครูครับ', en: "I'd like to be a teacher.", parts: ['want-to', 'be', 'teacher', 'polite-m'] },
       { who: 'mali', th: 'ภาษาไทยยากไหมคะ', en: 'Is Thai difficult?', parts: ['language', 'thai', 'difficult', 'question', 'polite-f'] }],
     [{ who: 'tom', th: 'วันนี้ยุ่งมากครับ', en: "I'm very busy today.", parts: ['today', 'busy', 'very', 'polite-m'] },
@@ -61,8 +61,8 @@ LESSONS.push({
       m: { th: 'งานยากไหมครับ เริ่มงานกี่โมงครับ', en: 'Is the job difficult? What time do you start?', parts: ['job', 'difficult', 'question', 'polite-m', 'start', 'job', 'how-many', 'oclock', 'polite-m'], pose: 'give' },
       f: { th: 'งานยากไหมคะ เริ่มงานกี่โมงคะ', en: 'Is the job difficult? What time do you start?', parts: ['job', 'difficult', 'question', 'polite-f', 'start', 'job', 'how-many', 'oclock', 'polite-f'], pose: 'give' } },
     { th: 'ไม่ยากครับ แต่เริ่มเจ็ดโมงทุกวันครับ', en: "It isn't difficult. But I start at seven every day.", parts: ['not', 'difficult', 'polite-m', 'but', 'start', 'seven', 'oclock', 'every', 'day', 'polite-m'], pose: 'fan',
-      m: { th: 'เริ่มเจ็ดโมงครับ เหนื่อยไหมครับ', en: 'You start at seven. Is it tiring?', parts: ['start', 'seven', 'oclock', 'polite-m', 'tired', 'question', 'polite-m'], pose: 'give' },
-      f: { th: 'เริ่มเจ็ดโมงค่ะ เหนื่อยไหมคะ', en: 'You start at seven. Is it tiring?', parts: ['start', 'seven', 'oclock', 'polite-f', 'tired', 'question', 'polite-f'], pose: 'give' } }
+      m: { th: 'ผมเริ่มสิบโมงครับ ไม่เหนื่อยครับ', en: "I start at ten. I'm not tired.", parts: ['i-m', 'start', 'ten', 'oclock', 'polite-m', 'not', 'tired', 'polite-m'], pose: 'self' },
+      f: { th: 'ฉันเริ่มสิบโมงค่ะ ไม่เหนื่อยค่ะ', en: "I start at ten. I'm not tired.", parts: ['i-f', 'start', 'ten', 'oclock', 'polite-f', 'not', 'tired', 'polite-f'], pose: 'self' } }
   ],
   questions: {
     about: [

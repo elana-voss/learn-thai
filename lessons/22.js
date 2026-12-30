@@ -48,8 +48,8 @@ LESSONS.push({
       { who: 'mali', th: 'อาจจะไปทะเลค่ะ', en: "Maybe I'll go to the sea.", parts: ['maybe', 'go', 'sea', 'polite-f'] },
       { who: 'mali', th: 'อาจจะไปภูเขาค่ะ', en: "Maybe I'll go to the mountains.", parts: ['maybe', 'go', 'mountain', 'polite-f'] },
       { who: 'mali', th: 'อาจจะไปเกาะค่ะ', en: "Maybe I'll go to an island.", parts: ['maybe', 'go', 'island', 'polite-f'] },
-      { who: 'mali', th: 'พรุ่งนี้อาจจะไปเกาะค่ะ', en: 'Tomorrow I may go to an island.', parts: ['tomorrow', 'maybe', 'go', 'island', 'polite-f'] },
-      { who: 'mali', th: 'พรุ่งนี้อาจจะไปทะเลค่ะ', en: 'Tomorrow I may go to the sea.', parts: ['tomorrow', 'maybe', 'go', 'sea', 'polite-f'] }
+      { who: 'mali', th: 'พรุ่งนี้อาจจะไปเกาะค่ะ', en: "Maybe I'll go to an island tomorrow.", parts: ['tomorrow', 'maybe', 'go', 'island', 'polite-f'] },
+      { who: 'mali', th: 'พรุ่งนี้อาจจะไปทะเลค่ะ', en: "Maybe I'll go to the sea tomorrow.", parts: ['tomorrow', 'maybe', 'go', 'sea', 'polite-f'] }
     ]
   ],
   notAsExtra: ['polite-m', 'polite-f', 'i-m', 'i-f', 'never-mind', 'and-you'],
@@ -58,7 +58,7 @@ LESSONS.push({
     { th: 'พรุ่งนี้ไปเกาะกันไหมครับ', en: 'Shall we go to an island tomorrow?', parts: ['tomorrow', 'go', 'island', 'each-other', 'question', 'polite-m'], pose: 'give',
       m: { th: 'อยากไปครับ แต่อากาศจะดีไหมครับ', en: "I'd like to. But will the weather be good?", parts: ['want-to', 'go', 'polite-m', 'but', 'weather', 'will', 'good', 'question', 'polite-m'], pose: 'give' },
       f: { th: 'อยากไปค่ะ แต่อากาศจะดีไหมคะ', en: "I'd like to. But will the weather be good?", parts: ['want-to', 'go', 'polite-f', 'but', 'weather', 'will', 'good', 'question', 'polite-f'], pose: 'give' } },
-    { th: 'อาจจะฝนตกเพราะตอนนี้หน้าฝนครับ', en: "It may rain, because it's the rainy season now.", parts: ['maybe', 'rain', 'because', 'now', 'rainy-season', 'polite-m'], pose: 'fan',
+    { th: 'อาจจะไม่ดีเพราะตอนนี้หน้าฝนครับ', en: "Maybe not, because it's the rainy season now.", parts: ['maybe', 'not', 'good', 'because', 'now', 'rainy-season', 'polite-m'], pose: 'fan',
       m: { th: 'ถ้าฝนตกจะทำอะไรครับ', en: 'What will we do if it rains?', parts: ['if', 'rain', 'will', 'do', 'what', 'polite-m'], pose: 'give' },
       f: { th: 'ถ้าฝนตกจะทำอะไรคะ', en: 'What will we do if it rains?', parts: ['if', 'rain', 'will', 'do', 'what', 'polite-f'], pose: 'give' } },
     { th: 'ถ้าฝนตกไปกินข้าวกันครับ', en: "If it rains, we'll go and eat.", parts: ['if', 'rain', 'go', 'eat', 'rice', 'each-other', 'polite-m'], pose: 'thumb',

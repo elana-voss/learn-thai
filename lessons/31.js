@@ -45,7 +45,7 @@ LESSONS.push({
     [
       { who: 'mali', th: 'เกิดเดือนมกราคมค่ะ', en: 'I was born in January.', parts: ['born', 'month', 'january', 'polite-f'] },
       { who: 'mali', th: 'เกิดเดือนพฤศจิกายนค่ะ', en: 'I was born in November.', parts: ['born', 'month', 'november', 'polite-f'] },
-      { who: 'mali', th: 'เล็กเกิดเดือนพฤศจิกายนค่ะ', en: 'Lek was born in November.', parts: ['lek', 'born', 'month', 'november', 'polite-f'] },
+      { who: 'mali', th: 'ลูกเกิดเดือนพฤศจิกายนค่ะ', en: 'My child was born in November.', parts: ['child', 'born', 'month', 'november', 'polite-f'] },
       { who: 'mali', th: 'นกเกิดเดือนพฤศจิกายนค่ะ', en: 'Nok was born in November.', parts: ['nok', 'born', 'month', 'november', 'polite-f'] },
       { who: 'mali', th: 'นกเกิดเดือนมกราคมค่ะ', en: 'Nok was born in January.', parts: ['nok', 'born', 'month', 'january', 'polite-f'] }
     ]

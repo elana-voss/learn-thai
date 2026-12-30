@@ -32,7 +32,7 @@ LESSONS.push({
       { who: 'tom', th: 'มีเพื่อนเยอะครับ', en: 'I have a lot of friends.', parts: ['have', 'friend', 'a-lot', 'polite-m'] }],
     [{ who: 'mali', th: 'โกรธเพราะรอนานค่ะ', en: "I'm angry because I waited so long.", parts: ['angry', 'because', 'wait', 'long-time', 'polite-f'] },
       { who: 'tom', th: 'กลัวขึ้นเครื่องบินครับ', en: "I'm afraid of flying.", parts: ['afraid', 'get-on', 'plane', 'polite-m'] },
-      { who: 'mali', th: 'อ้วนเพราะกินเยอะค่ะ', en: 'He is fat because he eats a lot.', parts: ['fat', 'because', 'eat', 'a-lot', 'polite-f'] }],
+      { who: 'mali', th: 'อ้วนเพราะกินเยอะค่ะ', en: "I'm fat because I eat a lot.", parts: ['fat', 'because', 'eat', 'a-lot', 'polite-f'] }],
     [{ who: 'tom', th: 'เสียใจเพราะแฟนโกรธครับ', en: "I'm sad because my girlfriend is angry.", parts: ['sad', 'because', 'partner', 'angry', 'polite-m'] },
       { who: 'mali', th: 'เขาแก่กว่าฉันค่ะ', en: 'He is older than me.', parts: ['he-she', 'old-person', 'more-than', 'i-f', 'polite-f'] }]
   ],

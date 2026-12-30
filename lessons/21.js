@@ -21,7 +21,7 @@ LESSONS.push({
   flow: [
     [{ who: 'tom', th: 'เช่าห้องสามเดือนครับ', en: "I'm renting a room for three months.", parts: ['rent', 'room', 'three', 'month', 'polite-m'] },
       { who: 'mali', th: 'มีห้องนอนสองห้องค่ะ', en: 'There are two bedrooms.', parts: ['have', 'bedroom', 'two', 'room', 'polite-f'] },
-      { who: 'tom', th: 'ลูกนอนบนเตียงครับ', en: 'The child is sleeping on the bed.', parts: ['child', 'sleep', 'on', 'bed', 'polite-m'] }],
+      { who: 'tom', th: 'ลูกนอนบนเตียงครับ', en: 'My child is sleeping on the bed.', parts: ['child', 'sleep', 'on', 'bed', 'polite-m'] }],
     [{ who: 'mali', th: 'ห้องสะอาดมากค่ะ', en: 'The room is very clean.', parts: ['room', 'clean', 'very', 'polite-f'] },
       { who: 'tom', th: 'ครัวเล็กเกินไปครับ', en: 'The kitchen is too small.', parts: ['kitchen', 'small', 'too', 'polite-m'] },
       { who: 'mali', th: 'ตู้เย็นเสียแล้วค่ะ', en: 'The fridge is broken.', parts: ['fridge', 'broken', 'already', 'polite-f'] }],
@@ -29,7 +29,7 @@ LESSONS.push({
       { who: 'mali', th: 'เดือนละหมื่นบาทค่ะ', en: 'Ten thousand baht a month.', parts: ['month', 'per', 'ten-thousand', 'baht', 'polite-f'] }],
     [{ who: 'tom', th: 'อยากเช่าห้องเงียบๆ ครับ', en: "I'd like to rent a quiet room.", parts: ['want-to', 'rent', 'room', 'quiet', 'polite-m'] },
       { who: 'mali', th: 'ช่วยเปิดพัดลมหน่อยค่ะ', en: 'Turn on the fan for me, please.', parts: ['help', 'open', 'fan', 'softly', 'polite-f'] },
-      { who: 'tom', th: 'ปิดไฟก่อนนอนครับ', en: 'I turn off the light before I sleep.', parts: ['close', 'light', 'before', 'sleep', 'polite-m'] }],
+      { who: 'tom', th: 'ปิดไฟก่อนนอนครับ', en: 'I turn off the light before I go to sleep.', parts: ['close', 'light', 'before', 'sleep', 'polite-m'] }],
     [{ who: 'mali', th: 'มัดจำกี่เดือนคะ', en: "How many months' deposit?", parts: ['deposit', 'how-many', 'month', 'polite-f'] },
       { who: 'tom', th: 'ลิฟต์เสียต้องเดินครับ', en: 'The lift is broken, you have to walk.', parts: ['lift', 'broken', 'need', 'walk', 'polite-m'] },
       { who: 'mali', th: 'เสื้อสกปรกแล้วค่ะ', en: 'The shirt is dirty.', parts: ['shirt', 'dirty', 'already', 'polite-f'] }],

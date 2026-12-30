@@ -27,7 +27,7 @@ tom: have friend a-lot = I have a lot of friends.
 part
 mali: angry because wait long-time = I'm angry because I waited so long.
 tom: afraid get-on plane = I'm afraid of flying.
-mali: fat because eat a-lot = He is fat because he eats a lot.
+mali: fat because eat a-lot = I'm fat because I eat a lot.
 part
 tom: sad because partner angry = I'm sad because my girlfriend is angry.
 mali: he-she old-person more-than i-m = He is older than me.
@@ -58,7 +58,7 @@ tom: look-for job new = I'm looking for a new job.
 mali: company be-at near station = The company is near the station.
 tom: start work eight oclock = I start work at eight.
 part
-mali: child go school already = The child has gone to school.
+mali: child go school already = My child has gone to school.
 tom: want-to be teacher = I'd like to be a teacher.
 mali: language thai difficult question = Is Thai difficult?
 part
@@ -79,7 +79,7 @@ dialog You meet a new neighbour. You ask each other about your work.
 > i-m work at company computer = I work at a computer company. | self
 < job difficult question / start job how-many oclock = Is the job difficult? What time do you start? | give
 > not difficult / but start seven oclock every day = It isn't difficult. But I start at seven every day. | fan
-< start seven oclock / tired question = You start at seven. Is it tiring? | give
+< i-m start ten oclock / not tired = I start at ten. I'm not tired. | self
 ? tom work what = What do you do, Tom? > my-job = I'm <job>.
 ? he-she work where = Where does he work? > work at company computer = At a computer company.
 ! you work where = Where do you work? > work at hospital = At a hospital. > work at home = At home.

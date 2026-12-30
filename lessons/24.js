@@ -34,7 +34,7 @@ LESSONS.push({
     [{ who: 'tom', th: 'กินสองเม็ดครับ', en: 'Take two tablets.', parts: ['eat', 'two', 'pill', 'polite-m'] },
       { who: 'mali', th: 'วันละสามครั้งค่ะ', en: 'Three times a day.', parts: ['day', 'per', 'three', 'times', 'polite-f'] },
       { who: 'tom', th: 'พักหลังจากกินยาครับ', en: 'Rest after taking the medicine.', parts: ['rest', 'after', 'eat', 'medicine', 'polite-m'] }],
-    [{ who: 'mali', th: 'ผมสีดำค่ะ', en: 'Black hair.', parts: ['hair', 'colour', 'black', 'polite-f'] },
+    [{ who: 'mali', th: 'ผมสีดำค่ะ', en: 'My hair is black.', parts: ['hair', 'colour', 'black', 'polite-f'] },
       { who: 'tom', th: 'หน้าแดงเพราะแดดครับ', en: 'Your face is red from the sun.', parts: ['face', 'red', 'because', 'sunshine', 'polite-m'] }]
   ],
   vary: [

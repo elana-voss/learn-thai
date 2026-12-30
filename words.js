@@ -424,7 +424,7 @@ const WORDS = {
   'mountain':    { th: 'ภูเขา', say: 'phuu-khǎo', en: 'mountain', look: 'Two high green ones, one with a white top' },
   'why':         { th: 'ทำไม', say: 'tham-mai', en: 'why', look: 'The word why, with a question mark', tile: 'why?' },
   'river':       { th: 'แม่น้ำ', say: 'mâe-náam', en: 'river', look: 'A blue band winding between green banks, a small boat on it' },
-  'cold-weather': { th: 'หนาว', say: 'nǎao', en: 'cold, of the weather', look: 'A man with a scarf and a woolly hat, shivering' },
+  'cold-weather': { th: 'หนาว', say: 'nǎao', en: 'cold, of the weather or a person', look: 'A man with a scarf and a woolly hat, shivering' },
   'because':     { th: 'เพราะ', say: 'phró', en: 'because', look: 'The word because', tile: 'because' },
   'rainy-season': { th: 'หน้าฝน', say: 'nâa-fǒn', en: 'rainy season', look: 'A calendar page full of clouds with drops' },
   'tree':        { th: 'ต้นไม้', say: 'tôn-máai', en: 'tree', look: 'A big one with a thick trunk' },
@@ -599,7 +599,7 @@ const WORDS = {
   'november':    { th: 'พฤศจิกายน', say: 'phrúet-sà-jì-kaa-yon', en: 'November', look: 'A calendar sheet NOV, a floating lantern' },
   'december':    { th: 'ธันวาคม', say: 'than-waa-khom', en: 'December', look: 'A calendar sheet DEC, a woolly hat' },
   'born':        { th: 'เกิด', say: 'kòet', en: 'be born', look: 'A baby in a cradle, a star above' },
-  'gift':        { th: 'ของขวัญ', say: 'khǎwng-khwǎn', en: 'gift', look: 'A box with a big red bow' },
+  'gift':        { th: 'ของขวัญ', say: 'khǎwng-khwǎn', en: 'present, gift', look: 'A box with a big red bow' },
 
 
   // Lesson 32

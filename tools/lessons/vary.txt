@@ -208,8 +208,8 @@ mali
 have child two person = I have two children.
 have older-sibling two person = I have two older brothers.
 have younger-sibling two person = I have two younger brothers.
-have younger-sibling question = Do you have a younger brother?
-have older-sibling question = Do you have an older brother?
+have younger-sibling question = Do you have a younger brother or sister?
+have older-sibling question = Do you have an older brother or sister?
 have child question = Do you have children?
 ## 18
 tom
@@ -241,18 +241,18 @@ week coming go bangkok = I'm going to Bangkok next week.
 ## 20
 tom
 cook every day = I cook every day.
-wash every day = I do the washing every day.
-wash evening = I do the washing in the evening.
+wash every day = I wash my clothes every day.
+wash evening = I wash my clothes in the evening.
 cook evening = I cook in the evening.
 sometimes cook evening = Sometimes I cook in the evening.
-sometimes wash evening = Sometimes I do the washing in the evening.
+sometimes wash evening = Sometimes I wash my clothes in the evening.
 mali
 shower then eat rice = I take a shower and then I eat.
 shower before eat rice = I take a shower before I eat.
 eat rice before shower = I eat before I take a shower.
 eat rice before sleep = I eat before I go to sleep.
-wash before sleep = I do the washing before I go to sleep.
-wash then sleep = I do the washing, then I go to sleep.
+wash before sleep = I wash my clothes before I go to sleep.
+wash then sleep = I wash my clothes and then I go to sleep.
 ## 21
 tom
 want-to rent room quiet:2 = I'd like to rent a quiet room.
@@ -279,8 +279,8 @@ want-to go sea = I'd like to go to the sea.
 maybe go sea = Maybe I'll go to the sea.
 maybe go mountain = Maybe I'll go to the mountains.
 maybe go island = Maybe I'll go to an island.
-tomorrow maybe go island = Tomorrow I may go to an island.
-tomorrow maybe go sea = Tomorrow I may go to the sea.
+tomorrow maybe go island = Maybe I'll go to an island tomorrow.
+tomorrow maybe go sea = Maybe I'll go to the sea tomorrow.
 ## 23
 tom
 film fun question = Is the film fun?
@@ -402,7 +402,7 @@ birthday date two march = My birthday is on the second of March.
 mali
 born month january = I was born in January.
 born month november = I was born in November.
-lek born month november = Lek was born in November.
+child born month november = My child was born in November.
 nok born month november = Nok was born in November.
 nok born month january = Nok was born in January.
 ## 32

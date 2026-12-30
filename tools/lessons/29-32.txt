@@ -40,7 +40,7 @@ dialog You have missed the last bus and ask when the first one leaves tomorrow.
 < one-way / thanks = One way. Thank you. | wai
 ? trip first how-many oclock = What time is the first one? > six oclock = At six.
 ? tom take one-way or return-ticket = Are you taking a one-way or a return ticket, Tom? > take one-way = One way.
-! you drive can question = Can you drive? > can = Yes, I can. > not can = No, I can't.
+! you drive often question = Do you drive often? > often = Yes, often. > not often = No, not often.
 ---
 id lesson30
 topic Travel and saying goodbye
@@ -77,8 +77,8 @@ dialog You choose between two bags with Nok.
 > like which-one = Which one do you like? | give
 < this-one beautiful more-than / but heavy = This one is more beautiful. But it's heavy. | give
 > that-one light-weight more-than = That one is lighter. | giveOut
-< colour same question = Are the colours the same? | give
-> not same / but that-one only three hundred baht = No, they aren't. But that one is only three hundred baht. | giveOut
+< price different question = Is the price different? | give
+> different / that-one only three hundred baht = Yes, it is. That one is only three hundred baht. | giveOut
 < take that-one / good most = I'll take that one. It's the best. | thumb
 ? which-one light-weight more-than = Which one is lighter? > that-one = That one.
 ? that-one how-much = How much is that one? > three hundred baht = Three hundred baht.

@@ -12,7 +12,7 @@ groups rent bedroom bed | clean kitchen fridge | rent-price per ten-thousand | q
 part
 tom: rent room three month = I'm renting a room for three months.
 mali: have bedroom two room = There are two bedrooms.
-tom: child sleep on bed = The child is sleeping on the bed.
+tom: child sleep on bed = My child is sleeping on the bed.
 part
 mali: room clean very = The room is very clean.
 tom: kitchen small too = The kitchen is too small.
@@ -23,7 +23,7 @@ mali: month per ten-thousand baht = Ten thousand baht a month.
 part
 tom: want-to rent room quiet:2 = I'd like to rent a quiet room.
 mali: help open fan softly = Turn on the fan for me, please.
-tom: close light before sleep = I turn off the light before I sleep.
+tom: close light before sleep = I turn off the light before I go to sleep.
 part
 mali: deposit how-many month = How many months' deposit?
 tom: lift broken need walk = The lift is broken, you have to walk.
@@ -76,7 +76,7 @@ tom: park car under tree = I'm parking the car under the tree.
 dialog You and Lek want to go to an island. It may rain.
 > tomorrow go island each-other question = Shall we go to an island tomorrow? | give
 < want-to go / but weather will good question = I'd like to. But will the weather be good? | give
-> maybe rain because now rainy-season = It may rain, because it's the rainy season now. | fan
+> maybe not good because now rainy-season = Maybe not, because it's the rainy season now. | fan
 < if rain will do what = What will we do if it rains? | give
 > if rain go eat rice each-other = If it rains, we'll go and eat. | thumb
 < good / i-m will take umbrella go = Good. I'll bring an umbrella. | self
@@ -108,7 +108,7 @@ tom: morning go run = In the morning I go running.
 mali: i-m also like swim = I like swimming too.
 part
 tom: learn language thai = I'm learning Thai.
-mali: read book before sleep = I read a book before I sleep.
+mali: read book before sleep = I read a book before I go to sleep.
 tom: film boring very = The film is very boring.
 part
 mali: help take-photo give softly = Take a photo of us, please.
@@ -160,7 +160,7 @@ tom: eat two pill = Take two tablets.
 mali: day per three times = Three times a day.
 tom: rest after eat medicine = Rest after taking the medicine.
 part
-mali: hair colour black = Black hair.
+mali: hair colour black = My hair is black.
 tom: face red because sunshine = Your face is red from the sun.
 dialog At the doctor: you say what hurts and since when, and hear how often to take the pills.
 > be what = What's wrong? | give

@@ -74,8 +74,8 @@ LESSONS.push({
         f: { who: 'lek', th: 'มะลิเอาเที่ยวเดียวหรือไปกลับครับ', en: 'Are you taking a one-way or a return ticket, Mali?', parts: ['mali', 'take', 'one-way', 'or', 'return-ticket', 'polite-m'], pose: 'give', answer: { th: 'เอาเที่ยวเดียวค่ะ', en: 'One way.', parts: ['take', 'one-way', 'polite-f'] } } }
     ],
     own: [
-      { m: { who: 'lek', th: 'คุณขับรถได้ไหมครับ', en: 'Can you drive?', parts: ['you', 'drive', 'can', 'question', 'polite-m'], pose: 'give', answer: { th: 'ได้ครับ', en: 'Yes, I can.', parts: ['can', 'polite-m'] } },
-        f: { who: 'lek', th: 'คุณขับรถได้ไหมครับ', en: 'Can you drive?', parts: ['you', 'drive', 'can', 'question', 'polite-m'], pose: 'give', answer: { th: 'ไม่ได้ค่ะ', en: "No, I can't.", parts: ['not', 'can', 'polite-f'] } } }
+      { m: { who: 'lek', th: 'คุณขับรถบ่อยไหมครับ', en: 'Do you drive often?', parts: ['you', 'drive', 'often', 'question', 'polite-m'], pose: 'give', answer: { th: 'บ่อยครับ', en: 'Yes, often.', parts: ['often', 'polite-m'] } },
+        f: { who: 'lek', th: 'คุณขับรถบ่อยไหมครับ', en: 'Do you drive often?', parts: ['you', 'drive', 'often', 'question', 'polite-m'], pose: 'give', answer: { th: 'ไม่บ่อยค่ะ', en: 'No, not often.', parts: ['not', 'often', 'polite-f'] } } }
     ]
   }
 });
