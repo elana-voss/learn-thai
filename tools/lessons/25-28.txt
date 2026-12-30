@@ -51,8 +51,8 @@ right neighbour
 partner neighbour
 guest nok
 asker nok
-note Difficult and easy, pupil and university student are kept apart.
-groups job company start | school teacher difficult | busy office student | easy computer customer | uni-student internet
+note my-job is the one chosen under "About you", see own.js. Difficult and easy, pupil and university student are kept apart.
+groups job company start | school teacher difficult | busy office student | easy computer customer | uni-student internet my-job
 part
 tom: look-for job new = I'm looking for a new job.
 mali: company be-at near station = The company is near the station.
@@ -72,15 +72,16 @@ mali: busy because customer a-lot = I'm busy because there are a lot of customer
 part
 tom: younger-sibling be uni-student = My younger brother is a university student.
 mali: home not have internet = There's no internet at home.
+tom: i-m my-job = I'm <job>.
 dialog You meet a new neighbour. You ask each other about your work.
 > hello / you work what = Hello. What do you do? | wai
-< be teacher / and-you = I'm a teacher. And you? | self
+< my-job / and-you = I'm <job>. And you? | self
 > i-m work at company computer = I work at a computer company. | self
 < job difficult question / start job how-many oclock = Is the job difficult? What time do you start? | give
 > not difficult / but start seven oclock every day = It isn't difficult. But I start at seven every day. | fan
-< i-m start eight oclock / but student a-lot = I start at eight. But there are a lot of pupils. | self
-? tom work what = What do you do, Tom? > be teacher = I'm a teacher.
-? tom start job how-many oclock = What time do you start, Tom? > eight oclock = At eight.
+< start seven oclock / tired question = You start at seven. Is it tiring? | give
+? tom work what = What do you do, Tom? > my-job = I'm <job>.
+? he-she work where = Where does he work? > work at company computer = At a computer company.
 ! you work where = Where do you work? > work at hospital = At a hospital. > work at home = At home.
 ---
 id lesson27

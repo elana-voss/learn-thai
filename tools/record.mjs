@@ -17,8 +17,11 @@ const REGIONS = ['westeurope', 'northeurope', 'germanywestcentral', 'swedencentr
 
 // Everything the app can say, as [voice, text]. Mirrors stepLines() in app.js.
 export function read() {
-  const files = ['words.js', 'course.js', ...readdirSync('lessons').filter(f => f.endsWith('.js')).sort().map(f => 'lessons/' + f)];
-  return new Function(files.map(f => readFileSync(f, 'utf8')).join('\n') + '\nreturn { WORDS, NAMES, COURSE, LESSONS };')();
+  const files = ['words.js', 'own.js', 'course.js', ...readdirSync('lessons').filter(f => f.endsWith('.js')).sort().map(f => 'lessons/' + f)];
+  return new Function(files.map(f => readFileSync(f, 'utf8')).join('\n') + `
+// LESSONS as they are without a choice. VERSIONS: each lesson once more for every country or job in it, as [choice, lesson].
+return { WORDS, NAMES, COURSE, OWN, LESSONS: LESSONS.map(l => personal(l)),
+  VERSIONS: LESSONS.map(l => { const kind = JSON.stringify(l).match(/<(country|job)>/)?.[1]; return kind ? Object.keys(OWN[kind]).map(id => [id, personal(l, { [kind]: id })]) : [['', l]]; }) };`)();
 }
 export function lines({ WORDS, NAMES, LESSONS }) {
   const out = new Map();
@@ -83,7 +86,7 @@ async function hearOnce(region, key, mp3, pause) {
 
 if (process.argv[1]?.endsWith('record.mjs')) {
   // "list" prints every line with the name of its recording, for tools/choose.py.
-  const all = [...lines(read())].map(([id, line]) => ({ id, ...line, file: fileOf(line) }));
+  const data = read(), all = [...lines({ ...data, LESSONS: data.VERSIONS.flat().map(x => x[1]) })].map(([id, line]) => ({ id, ...line, file: fileOf(line) }));
   if (process.argv[2] === 'list') { await new Promise(done => process.stdout.write(JSON.stringify(all), done)); process.exit(); } // waits until all of it is out
   const key = process.env.AZURE_SPEECH_KEY?.trim();
   if (!key) throw new Error('AZURE_SPEECH_KEY is missing.');

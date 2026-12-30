@@ -2,7 +2,7 @@
 import { generateSW, getManifest } from 'workbox-build';
 import { createHash } from 'node:crypto'; import { readFileSync } from 'node:fs';
 const files = {
-  globDirectory: '.', globPatterns: ['index.html', 'manifest.webmanifest', 'style.css', '{app,art,audio,course,memory,offline,words}.js', 'lessons/*.js', 'lib/*.js', 'fonts/*.woff2', 'icons/*.png', 'sounds/*.mp3', 'audio/clips.js', 'audio/packs/*.mp3'],
+  globDirectory: '.', globPatterns: ['index.html', 'manifest.webmanifest', 'style.css', '{app,art,audio,course,flags,memory,offline,own,words}.js', 'lessons/*.js', 'lib/*.js', 'fonts/*.woff2', 'icons/*.png', 'sounds/*.mp3', 'audio/clips.js', 'audio/packs/*.mp3'],
   // A file that does not match, for example because the server still hands out the old one, is not saved.
   manifestTransforms: [async m => ({ manifest: m.map(e => ({ ...e, integrity: 'sha256-' + createHash('sha256').update(readFileSync(e.url)).digest('base64') })), warnings: [] })]
 };

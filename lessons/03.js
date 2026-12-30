@@ -9,6 +9,7 @@ LESSONS.push({
   left: 'tom', right: 'nok', guest: 'lek',
   partner: 'nok',
   learner: { m: { who: 'tom' }, f: { who: 'mali' } },
+  // my-country is the one chosen under "About you", see own.js.
   // here and there are kept apart, and so are toilet and water, because one is part of the other.
   groups: [
     ['sit', 'stand', 'chair'],
@@ -16,7 +17,7 @@ LESSONS.push({
     ['walk', 'stop', 'listen'],
     ['table', 'there', 'be-at'],
     ['go', 'where', 'toilet'],
-    ['water', 'from', 'bye']
+    ['water', 'from', 'my-country']
   ],
   flow: [
     [{ who: 'tom', th: 'เพื่อนนั่งเก้าอี้ครับ', en: 'My friend is sitting on the chair.', parts: ['friend', 'sit', 'chair', 'polite-m'] },
@@ -33,8 +34,7 @@ LESSONS.push({
       { who: 'mali', th: 'ไปไหนคะ', en: 'Where are you going?', parts: ['go', 'where', 'polite-f'] },
       { who: 'tom', th: 'ผมไปดื่มกาแฟครับ', en: "I'm going for a coffee.", parts: ['i-m', 'go', 'drink', 'coffee', 'polite-m'] }],
     [{ who: 'mali', th: 'ดื่มน้ำไหมคะ', en: 'Would you like some water?', parts: ['drink', 'water', 'question', 'polite-f'] },
-      { who: 'tom', th: 'ผมมาจากอังกฤษครับ', en: 'I come from England.', parts: ['i-m', 'come', 'from', 'english', 'polite-m'] },
-      { who: 'mali', th: 'บ๊ายบายค่ะ', en: 'Bye.', parts: ['bye', 'polite-f'] }]
+      { who: 'tom', th: 'ผมมาจาก<country>ครับ', en: 'I come from <country>.', parts: ['i-m', 'come', 'from', 'my-country', 'polite-m'] }]
   ],
   vary: [
     [
@@ -76,7 +76,7 @@ LESSONS.push({
         f: { who: 'lek', th: 'มะลิไปไหนครับ', en: 'Where are you going, Mali?', parts: ['mali', 'go', 'where', 'polite-m'], pose: 'give', answer: { th: 'ไปห้องน้ำค่ะ', en: 'To the toilet.', parts: ['go', 'toilet', 'polite-f'] } } }
     ],
     own: [{
-      m: { who: 'lek', th: 'คุณมาจากไหนครับ', en: 'Where do you come from?', parts: ['you', 'come', 'from', 'where', 'polite-m'], pose: 'give', answer: { th: 'ผมมาจากอังกฤษครับ', en: 'I come from England.', parts: ['i-m', 'come', 'from', 'english', 'polite-m'] } },
-      f: { who: 'lek', th: 'คุณมาจากไหนครับ', en: 'Where do you come from?', parts: ['you', 'come', 'from', 'where', 'polite-m'], pose: 'give', answer: { th: 'ฉันมาจากอังกฤษค่ะ', en: 'I come from England.', parts: ['i-f', 'come', 'from', 'english', 'polite-f'] } } }]
+      m: { who: 'lek', th: 'คุณมาจากไหนครับ', en: 'Where do you come from?', parts: ['you', 'come', 'from', 'where', 'polite-m'], pose: 'give', answer: { th: 'ผมมาจาก<country>ครับ', en: 'I come from <country>.', parts: ['i-m', 'come', 'from', 'my-country', 'polite-m'] } },
+      f: { who: 'lek', th: 'คุณมาจากไหนครับ', en: 'Where do you come from?', parts: ['you', 'come', 'from', 'where', 'polite-m'], pose: 'give', answer: { th: 'ฉันมาจาก<country>ค่ะ', en: 'I come from <country>.', parts: ['i-f', 'come', 'from', 'my-country', 'polite-f'] } } }]
   }
 });

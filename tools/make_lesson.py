@@ -9,6 +9,7 @@ A dialog or question has one line for both: `me:` is the learner, i-m becomes i-
 """
 import json, re, subprocess, sys
 W = json.loads(subprocess.run(['node', '-e', "const fs=require('fs');console.log(JSON.stringify(new Function(fs.readFileSync('words.js','utf8')+';return {...WORDS,...NAMES}')()))"], capture_output=True, text=True, check=True).stdout)
+W['my-country'], W['my-job'] = {'th': '<country>'}, {'th': '<job>'}  # filled in by own.js
 ASKS = {'question', 'what', 'who', 'where', 'how-many', 'how-much', 'or', 'which-one', 'how', 'yet', 'and-you', 'when', 'why', 'na'}  # after na a woman says คะ too
 q = lambda s: ('"' + s + '"') if "'" in s else "'" + s + "'"
 def line(text, sex, me=None):

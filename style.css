@@ -147,6 +147,13 @@ main:focus{outline:0}
 dialog{width:min(360px,calc(100vw - 28px));padding:20px var(--edge);border:0;border-radius:var(--corner);color:var(--text)}
 dialog::backdrop{background:rgb(29 31 33/.6)}
 dialog p{margin:6px 0 16px}
+.about{padding-top:14px;padding-bottom:max(24px,env(safe-area-inset-bottom))}
+.about p{color:var(--soft);margin:4px 0 14px}
+.about .grid{width:100%;margin-bottom:18px}
+.about .grid button{position:relative;min-width:0;padding:0;display:flex;flex-direction:column}
+.about .grid svg{display:block;width:100%}
+.about .grid span{padding:4px 2px 8px;font-size:var(--small);line-height:1.25;overflow-wrap:anywhere;width:100%}
+.about .grid button[aria-pressed=true]::after{content:"";position:absolute;inset:0;border:3px solid var(--active)}
 .list{padding:8px var(--edge) max(24px,env(safe-area-inset-bottom))}
 .list h2{font-size:var(--body);margin-top:16px}
 .list ol,.list ul{list-style:none;margin:6px 0 0;padding:0}

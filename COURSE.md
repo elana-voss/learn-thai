@@ -98,8 +98,9 @@ Note: The other words of this lesson are drawn already.
 ## 3. Come in, sit down
 Topic: Actions and objects
 Can do: follow simple requests, ask where something is, say where you come from
+Note: The learner's own country, chosen under "About you", is one more word of this lesson (`own.js`). Without a choice it is England.
 Main: stand ยืน stand, sit นั่ง sit, walk เดิน walk, stop หยุด stop, come มา come, go ไป go, look ดู look, listen ฟัง listen, here ตรงนี้ here, there ตรงนั้น there, table โต๊ะ table, chair เก้าอี้ chair
-Borrowed: where ที่ไหน/ไหน where, be-at อยู่ be somewhere, toilet ห้องน้ำ toilet, water น้ำ water, from จาก from, bye บ๊ายบาย bye (casual)
+Borrowed: where ที่ไหน/ไหน where, be-at อยู่ be somewhere, toilet ห้องน้ำ toilet, water น้ำ water, from จาก from
 Patterns: do X (requests); X be-at where; X here can question
 Tiles: where=where?; be-at=is at; from=from
 Confusable: here there; (where: in 4)
@@ -120,7 +121,6 @@ Confusable: here there; (where: in 4)
 - he-she be-at where | Where is he?
 - come here | Come over here.
 - go where:2 | Where are you going?
-- bye lek | Bye, Lek.
 Dialog: You visit Nok at home. She asks you in and offers water. You ask where the toilet is.
 With: nok, a woman
 > hello come sit here | Hello. Come and sit here.
@@ -176,7 +176,7 @@ Note: The word that makes a request friendly has no English word: it gets a symb
 Topic: Numbers and money
 Can do: count, order a number of things, give a phone number
 Main: zero ศูนย์ 0, one หนึ่ง/เอ็ด 1 (the second form after ten), two สอง 2, three สาม 3, four สี่ 4, five ห้า 5, six หก 6, seven เจ็ด 7, eight แปด 8, nine เก้า 9, ten สิบ 10, how-many กี่ how many
-Borrowed: person คน person, bottle ขวด bottle, take เอา take, want, phone-number เบอร์โทร phone number
+Borrowed: person คน person, bottle ขวด bottle, take เอา take, want, phone-number เบอร์โทร phone number, bye บ๊ายบาย bye (casual)
 Patterns: X number unit; how-many unit; take X
 Tiles: how-many=how many?; take=I'd like
 Confusable: two three; four ten; five nine; how-many (what 1); (five: look-for 4)
@@ -189,6 +189,7 @@ Confusable: two three; four ten; five nine; how-many (what 1); (five: look-for 4
 - take how-many bottle | How many bottles would you like?
 - ask-for phone-number can question | Can I have your phone number?
 - zero eight nine | Zero eight nine.
+- bye lek | Bye, Lek.
 - five six seven | Five six seven.
 - in glass have what | What is in the glass?
 - not take thanks | No, thank you.

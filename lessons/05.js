@@ -16,7 +16,7 @@ LESSONS.push({
     ['take', 'one', 'five'],
     ['six', 'seven', 'ten'],
     ['eight', 'nine'],
-    ['zero', 'phone-number']
+    ['zero', 'phone-number', 'bye']
   ],
   flow: [
     [{ who: 'tom', th: 'มีน้ำกี่ขวดครับ', en: 'How many bottles of water do you have?', parts: ['have', 'water', 'how-many', 'bottle', 'polite-m'] },
@@ -32,7 +32,8 @@ LESSONS.push({
     [{ who: 'mali', th: 'แปดขวดค่ะ', en: 'Eight bottles.', parts: ['eight', 'bottle', 'polite-f'] },
       { who: 'tom', th: 'มีเก้าคนครับ', en: 'There are nine people.', parts: ['have', 'nine', 'person', 'polite-m'] }],
     [{ who: 'mali', th: 'ขอเบอร์โทรได้ไหมคะ', en: 'Can I have your phone number?', parts: ['ask-for', 'phone-number', 'can', 'question', 'polite-f'] },
-      { who: 'tom', th: 'ศูนย์แปดเก้าครับ', en: 'Zero eight nine.', parts: ['zero', 'eight', 'nine', 'polite-m'] }]
+      { who: 'tom', th: 'ศูนย์แปดเก้าครับ', en: 'Zero eight nine.', parts: ['zero', 'eight', 'nine', 'polite-m'] },
+      { who: 'mali', th: 'บ๊ายบายค่ะ', en: 'Bye.', parts: ['bye', 'polite-f'] }]
   ],
   vary: [
     [

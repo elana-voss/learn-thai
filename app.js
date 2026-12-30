@@ -22,6 +22,9 @@ function load() {
   return {};
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} }
+// The lessons with the learner's own country and job in them (own.js). S.own = the choice, missing until "About you" was opened or skipped.
+const AS_WRITTEN = [...LESSONS], fillIn = () => LESSONS.splice(0, LESSONS.length, ...AS_WRITTEN.map(l => personal(l, S.own)));
+fillIn();
 if (!S.words) { // version 2 had no word memory: start it with the words already taught
   S.words = {};
   Memory.use(S.words, save);
@@ -330,30 +333,63 @@ function openAt() {
 /* Words from earlier lessons to ask at the start of this one. */
 const dueHere = () => Memory.due({ lesson: true }).filter(id => home(id) !== LESSON).slice(0, Memory.MOST);
 function open(lesson) { pickLesson(lesson); S.last = lesson.id; go(null); }
+
+/* About you: the learner picks a country, then a job. Nothing is taught here; lessons 3 and 26 do that. */
+const ABOUT = { country: ['Which country are you from?', 'My country is not here'], job: ['What do you do?', 'My job is not here'] };
+const chosen = kind => OWN[kind][S.own?.[kind]], labelOf = o => { const x = o.label || o.en; return x[0].toUpperCase() + x.slice(1); };
+const teaches = kind => LESSONS[AS_WRITTEN.findIndex(l => l.groups.flat().includes('my-' + kind))];
+function about(kind = 'country') {
+  hush(); here = null; guide(''); drawRoad();
+  const [title, none] = ABOUT[kind], all = Object.entries(OWN[kind]).sort((a, b) => labelOf(a[1]).localeCompare(labelOf(b[1])));
+  stage.innerHTML = `<div class="about col"><h1>${title}</h1><p>The lesson “${teaches(kind).title}” teaches you to say it.</p>
+  <div class="grid small" role="group" aria-label="${title}">${all.map(([id, o]) => `<button data-id="${id}" aria-pressed="${S.own?.[kind] === id}">${pic(kind === 'job' && o.is || id)}<span>${labelOf(o)}</span></button>`).join('')}</div>
+  ${btn('none', '', none, 'plain')}</div>`;
+  const pickOne = id => { setOwn(kind, id); kind === 'country' ? about('job') : list(); };
+  stage.querySelectorAll('[data-id]').forEach(b => { b.onclick = () => pickOne(b.dataset.id); });
+  on('none', () => pickOne(null));
+  announce(title); stage.focus({ preventScroll: true }); scrollTo(0, 0);
+}
+function setOwn(kind, id) {
+  const old = S.own?.[kind] ?? null;
+  S.own = { ...S.own, [kind]: id };
+  if (old !== id) {
+    if (old && !OWN[kind][old].is) delete S.words[old]; // the word chosen before is not asked any more
+    fillIn();
+    // A lesson that was done without this word offers the part with it again.
+    const l = LESSONS.find(l => l.groups.flat().includes(id)), done = l && S.lessons[l.id]?.done, part = l && 'part' + (l.groups.findIndex(g => g.includes(id)) + 1);
+    if (done?.includes(part)) done.splice(done.indexOf(part), 1);
+  }
+  save();
+}
 function list() {
   hush(); here = null; guide(''); road.hidden = true;
-  const now = current(), due = Memory.due().length, first = due > Memory.MOST || !now, topics = COURSE.filter(t => LESSONS.some(l => l.topic === t)), coming = COURSE.filter(t => !topics.includes(t));
+  const begun = S.own || LESSONS.some(l => S.lessons[l.id]?.step), now = current(), due = Memory.due().length, first = due > Memory.MOST || !now, topics = COURSE.filter(t => LESSONS.some(l => l.topic === t)), coming = COURSE.filter(t => !topics.includes(t));
   pickLesson(now || LESSONS.at(-1));
+  const mine = ['country', 'job'].map(chosen).filter(Boolean).map(labelOf).join(', ');
   const from = now && openAt(), steps = (n, l) => `${n} of ${stepsOf(l).length} steps done`;
   const row = l => {
-    const n = S.lessons[l.id]?.done.length || 0, is = isDone(l) ? 'done' : l === now ? 'now' : 'open';
+    const n = S.lessons[l.id]?.done.length || 0, is = isDone(l) ? 'done' : l === now && begun ? 'now' : 'open';
     return `<li><button data-id="${l.id}" class="${is}"${is === 'now' ? ' aria-current="true"' : ''}><i>${is === 'done' ? ICON.check : ''}</i><span>${l.title}</span><small>${is === 'done' ? 'Done' : n ? steps(n, l) : ''}</small></button></li>`;
   };
   stage.innerHTML = `<div class="scene low">${place(person(LESSON.right, { x: 276, y: 268, s: 1.15, pose: now ? 'rest' : 'wai', mouth: 'smile', flip: true }) + person(LESSON.left, { x: 116, y: 268, s: 1.15, pose: 'wai', mouth: 'smile' }))}</div>
-  <div class="intro col">${now
+  <div class="intro col">${!begun
+    ? '<h1>About you</h1><p>Two questions before you begin: your country and your job. Then you learn to say them in Thai.</p>'
+    : now
     ? `<h1>${LESSON.title}</h1>`
-    : `<h1>All lessons done</h1><p>${due ? 'Keep your words fresh.' : `Next review ${when(Memory.next())}.`} Tap a lesson to do it again.</p>`}${(first ? b => b.reverse() : b => b)([
+    : `<h1>All lessons done</h1><p>${due ? 'Keep your words fresh.' : `Next review ${when(Memory.next())}.`} Tap a lesson to do it again.</p>`}${!begun ? btn('tell', 'play', 'Start') + btn('skip', '', 'Skip', 'plain') : (first ? b => b.reverse() : b => b)([
     now && btn('go', 'play', from ? 'Continue' : 'Start', first ? 'plain' : ''),
     due && btn('review', 'again', `Review ${count(Math.min(due, Memory.MOST))}`, first ? '' : 'plain')
   ].filter(Boolean)).join('')}${Offline.line()}</div>
-  <div class="list col">${topics.map(t => `<h2>${t}</h2><ol>${LESSONS.filter(l => l.topic === t).map(row).join('')}</ol>`).join('')}
+  <div class="list col"><ol><li><button id="about" class="${mine ? 'done' : begun ? 'open' : 'now'}"><i>${mine ? ICON.check : ''}</i><span>About you</span><small>${mine}</small></button></li></ol>
+  ${topics.map(t => `<h2>${t}</h2><ol>${LESSONS.filter(l => l.topic === t).map(row).join('')}</ol>`).join('')}
   ${coming.length ? `<h2>Coming later</h2><ul>${coming.map(t => `<li>${t}</li>`).join('')}</ul>` : ''}
   ${Object.keys(S.words).length || LESSONS.some(l => S.lessons[l.id]?.step) ? '<button class="all" id="fresh">Start fresh</button>' : ''}</div>`;
   stage.querySelectorAll('[data-id]').forEach(b => { b.onclick = () => open(LESSONS.find(l => l.id === b.dataset.id)); });
-  if (now) {
+  on('about', () => about()); on('tell', () => about()); on('skip', () => { S.own = {}; save(); list(); });
+  if (now && begun) {
     if (from) loadThen('go', from[0], () => { S.last = now.id; go(...from); }); else on('go', () => open(now));
   }
-  if (due) on('review', reviewAlone);
+  if (due && begun) on('review', reviewAlone);
   on('fresh', startFresh);
   announce('All lessons');
   stage.focus({ preventScroll: true }); scrollTo(0, 0);
