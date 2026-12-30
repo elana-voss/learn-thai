@@ -62,6 +62,14 @@ Agreed with the owner on 27 December 2026.
 - No English word for it (polite endings, the question word, the word that makes a request friendly): a symbol.
 - `COURSE.md` lists the word tiles of every lesson. Each tile has its own text, never the same twice. The pictures of lesson 1 stay as they are.
 
+## Variations
+The owner's idea of 30 December 2026: a step of its own between the last part and the dialog, to hear differences. Built in lessons 1 and 2 first.
+- A sentence is heard, then its pictures are put in order. Then the same sentence comes again, slightly changed, and so on. Nothing runs by itself: each Next says one sentence.
+- A variation, not a new sentence. Mostly one or two words change, sometimes more: "The phone is on the table", "The phone is in the box". Any kind of word can change: thing, person, action, place, time, question, "not".
+- All sentences of a set are said by the same person and have the same eight pictures to choose from, in the same places, so only listening tells what has changed.
+- Lesson 1 has one set, lesson 2 two, with five or six sentences each. At most five words in a sentence, the polite ending included.
+- Before it goes into the other lessons: all its sentences are planned, and the sentences and the step are reviewed.
+
 ## Questions, taken from TPR Storytelling
 Agreed with the owner on 27 December 2026. The owner tried them in lesson 1 on 28 December 2026 and wants to keep them: every lesson has them.
 - After the dialog was heard and before it is played: one or two short questions about it. The learner answers aloud with the short answer Thai uses: the verb or the thing asked for, not "yes".

@@ -22,7 +22,7 @@ Tests run in Chrome where the app is built, never on GitHub: failed runs there s
 - `lessons/`: one file per lesson, with everything that belongs to it
 - `art.js`: pictures
 - `audio.js`: plays the clips, optional recording of the learner
-- `audio/`: recorded clips. GitHub records new lines when `lessons/` or `words.js` change and puts the takes on the branch `takes`; that is all that runs there (`tools/record.mjs`, needs the `AZURE_SPEECH_KEY` secret). Then `tools/choose.py` checks them here, keeps the best ones, and `tools/pack.mjs` puts them together into three files for each lesson, `audio/packs/`, which the app loads
+- `audio/`: recorded clips. GitHub records new lines when a change of `lessons/` or `words.js` is pushed to the branch `record` (never to `main`: that is live) and puts the takes on the branch `takes`; that is all that runs there (`tools/record.mjs`, needs the `AZURE_SPEECH_KEY` secret). Then `tools/choose.py` checks them here, keeps the best ones, and `tools/pack.mjs` puts them together into three files for each lesson, `audio/packs/`, which the app loads
 - `audio.js`: plays the recordings with `lib/howler.js` (Howler, MIT)
 - `memory.js`: word memory, decides when a word comes back. Scheduling by `lib/ts-fsrs.js` (`npm run lib` makes it again)
 - `lib/floating-ui.js`: keeps the bubble of a tapped word on the screen (Floating UI, MIT; `npm run lib` too)

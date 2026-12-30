@@ -157,6 +157,8 @@ dialog p{margin:6px 0 16px}
 .list ul li{padding:3px 0}
 .end .all{display:block;margin:8px auto 0}
 .end{padding:14px var(--edge) max(14px,env(safe-area-inset-bottom));width:100%;max-width:480px;margin-inline:auto}
-@media(max-width:350px){#road{padding-inline:8px;column-gap:4px}#stepname{font-size:var(--small)}}
+@media(max-width:380px){#road{padding-inline:8px;column-gap:4px}#stepname{font-size:var(--small)}}
+/* Nine dots and a name don't fit side by side on the narrowest phones. The screen before a step says its name. */
+@media(max-width:350px){#road:has(.stops button:nth-child(9)) #stepname{visibility:hidden}}
 @media(max-height:640px){:root{--sheet:min(100%,56vh)}.work:has(#letters:not([hidden])){--sheet:min(100%,53vh)}.start .scene{min-height:150px}}
 @media(prefers-reduced-motion:reduce){#bar i,.tile{transition:none}.waves svg,.cue i::after{animation:none!important}}

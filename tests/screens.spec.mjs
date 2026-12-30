@@ -11,10 +11,11 @@ const check = () => {
   }
   for (const t of document.querySelectorAll('#stage svg text')) { const s = t.ownerSVGElement, b = t.getBBox(); if (s.viewBox.baseVal.width === 200 && !t.closest('[transform]') && (b.x < 3 || b.x + b.width > 197)) out.push('word too wide: ' + t.textContent); }
   const scene = document.querySelector('#pic .street'); if (scene && scene.getBoundingClientRect().height < 150) out.push('scene only ' + Math.round(scene.getBoundingClientRect().height) + ' high');
+  const name = document.querySelector('#stepname'); if (name && name.scrollWidth > name.clientWidth && getComputedStyle(name).visibility === 'visible') out.push('step name cut off: ' + name.textContent);
   for (const id of ['letters', 'meaning']) { const e = document.getElementById(id); if (e && !e.hidden && /undefined|null|NaN/.test(e.textContent)) out.push('odd text: ' + e.textContent); }
   return out;
 };
-for (const [width, height] of [[320, 568], [390, 700]]) for (let lesson = 1; lesson <= 32; lesson++) test(`every screen of lesson ${lesson} at ${width}`, async ({ app }) => {
+for (const [width, height] of [[320, 568], [360, 640], [390, 700]]) for (let lesson = 1; lesson <= 32; lesson++) test(`every screen of lesson ${lesson} at ${width}`, async ({ app }) => {
   const { page } = app, found = {}; let n = 0;
   await page.setViewportSize({ width, height });
   await app.open({ all: true, lesson, speed: 30, lag: 60000, length: 1 });
