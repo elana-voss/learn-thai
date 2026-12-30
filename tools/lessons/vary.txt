@@ -276,7 +276,7 @@ not come because rain = He isn't coming because it's raining.
 if rain not come = If it rains, he won't come.
 mali
 want-to go sea = I'd like to go to the sea.
-want-to go mountain = I'd like to go to the mountains.
+maybe go sea = Maybe I'll go to the sea.
 maybe go mountain = Maybe I'll go to the mountains.
 maybe go island = Maybe I'll go to an island.
 tomorrow maybe go island = Tomorrow I may go to an island.
@@ -323,14 +323,14 @@ why he-she sad = Why is he sad?
 why he-she angry = Why is he angry?
 he-she not angry = He isn't angry.
 ## 26
-tom
+mali
 i-m be teacher = I'm a teacher.
 i-m want-to be teacher = I'd like to be a teacher.
 younger-sibling want-to be teacher = My younger brother would like to be a teacher.
 younger-sibling be uni-student = My younger brother is a university student.
 older-sibling be uni-student = My older brother is a university student.
 older-sibling be teacher = My older brother is a teacher.
-mali
+tom
 want-to speak thai can = I'd like to be able to speak Thai.
 speak thai difficult question = Is it difficult to speak Thai?
 speak thai not difficult = It isn't difficult to speak Thai.
@@ -338,11 +338,11 @@ speak thai not can = I can't speak Thai.
 speak thai can question = Can you speak Thai?
 ## 27
 tom
-will send address later = I'll send the address later.
+will phone-call later = I'll call later.
 will send message later = I'll send a message later.
 will send message tomorrow = I'll send a message tomorrow.
-will phone-call tomorrow = I'll call tomorrow.
-will phone-call later = I'll call later.
+will send address tomorrow = I'll send the address tomorrow.
+will send address later = I'll send the address later.
 mali
 dont forget key na = Don't forget the key, okay?
 dont forget umbrella na = Don't forget the umbrella, okay?

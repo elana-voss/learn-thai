@@ -35,19 +35,19 @@ LESSONS.push({
   ],
   vary: [
     [
-      { who: 'tom', th: 'ผมเป็นครูครับ', en: "I'm a teacher.", parts: ['i-m', 'be', 'teacher', 'polite-m'] },
-      { who: 'tom', th: 'ผมอยากเป็นครูครับ', en: "I'd like to be a teacher.", parts: ['i-m', 'want-to', 'be', 'teacher', 'polite-m'] },
-      { who: 'tom', th: 'น้องอยากเป็นครูครับ', en: 'My younger brother would like to be a teacher.', parts: ['younger-sibling', 'want-to', 'be', 'teacher', 'polite-m'] },
-      { who: 'tom', th: 'น้องเป็นนักศึกษาครับ', en: 'My younger brother is a university student.', parts: ['younger-sibling', 'be', 'uni-student', 'polite-m'] },
-      { who: 'tom', th: 'พี่เป็นนักศึกษาครับ', en: 'My older brother is a university student.', parts: ['older-sibling', 'be', 'uni-student', 'polite-m'] },
-      { who: 'tom', th: 'พี่เป็นครูครับ', en: 'My older brother is a teacher.', parts: ['older-sibling', 'be', 'teacher', 'polite-m'] }
+      { who: 'mali', th: 'ฉันเป็นครูค่ะ', en: "I'm a teacher.", parts: ['i-f', 'be', 'teacher', 'polite-f'] },
+      { who: 'mali', th: 'ฉันอยากเป็นครูค่ะ', en: "I'd like to be a teacher.", parts: ['i-f', 'want-to', 'be', 'teacher', 'polite-f'] },
+      { who: 'mali', th: 'น้องอยากเป็นครูค่ะ', en: 'My younger brother would like to be a teacher.', parts: ['younger-sibling', 'want-to', 'be', 'teacher', 'polite-f'] },
+      { who: 'mali', th: 'น้องเป็นนักศึกษาค่ะ', en: 'My younger brother is a university student.', parts: ['younger-sibling', 'be', 'uni-student', 'polite-f'] },
+      { who: 'mali', th: 'พี่เป็นนักศึกษาค่ะ', en: 'My older brother is a university student.', parts: ['older-sibling', 'be', 'uni-student', 'polite-f'] },
+      { who: 'mali', th: 'พี่เป็นครูค่ะ', en: 'My older brother is a teacher.', parts: ['older-sibling', 'be', 'teacher', 'polite-f'] }
     ],
     [
-      { who: 'mali', th: 'อยากพูดไทยได้ค่ะ', en: "I'd like to be able to speak Thai.", parts: ['want-to', 'speak', 'thai', 'can', 'polite-f'] },
-      { who: 'mali', th: 'พูดไทยยากไหมคะ', en: 'Is it difficult to speak Thai?', parts: ['speak', 'thai', 'difficult', 'question', 'polite-f'] },
-      { who: 'mali', th: 'พูดไทยไม่ยากค่ะ', en: "It isn't difficult to speak Thai.", parts: ['speak', 'thai', 'not', 'difficult', 'polite-f'] },
-      { who: 'mali', th: 'พูดไทยไม่ได้ค่ะ', en: "I can't speak Thai.", parts: ['speak', 'thai', 'not', 'can', 'polite-f'] },
-      { who: 'mali', th: 'พูดไทยได้ไหมคะ', en: 'Can you speak Thai?', parts: ['speak', 'thai', 'can', 'question', 'polite-f'] }
+      { who: 'tom', th: 'อยากพูดไทยได้ครับ', en: "I'd like to be able to speak Thai.", parts: ['want-to', 'speak', 'thai', 'can', 'polite-m'] },
+      { who: 'tom', th: 'พูดไทยยากไหมครับ', en: 'Is it difficult to speak Thai?', parts: ['speak', 'thai', 'difficult', 'question', 'polite-m'] },
+      { who: 'tom', th: 'พูดไทยไม่ยากครับ', en: "It isn't difficult to speak Thai.", parts: ['speak', 'thai', 'not', 'difficult', 'polite-m'] },
+      { who: 'tom', th: 'พูดไทยไม่ได้ครับ', en: "I can't speak Thai.", parts: ['speak', 'thai', 'not', 'can', 'polite-m'] },
+      { who: 'tom', th: 'พูดไทยได้ไหมครับ', en: 'Can you speak Thai?', parts: ['speak', 'thai', 'can', 'question', 'polite-m'] }
     ]
   ],
   notAsExtra: ['polite-m', 'polite-f', 'i-m', 'i-f', 'never-mind', 'and-you'],

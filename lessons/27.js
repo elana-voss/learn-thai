@@ -35,11 +35,11 @@ LESSONS.push({
   ],
   vary: [
     [
-      { who: 'tom', th: 'จะส่งที่อยู่ทีหลังครับ', en: "I'll send the address later.", parts: ['will', 'send', 'address', 'later', 'polite-m'] },
+      { who: 'tom', th: 'จะโทรทีหลังครับ', en: "I'll call later.", parts: ['will', 'phone-call', 'later', 'polite-m'] },
       { who: 'tom', th: 'จะส่งข้อความทีหลังครับ', en: "I'll send a message later.", parts: ['will', 'send', 'message', 'later', 'polite-m'] },
       { who: 'tom', th: 'จะส่งข้อความพรุ่งนี้ครับ', en: "I'll send a message tomorrow.", parts: ['will', 'send', 'message', 'tomorrow', 'polite-m'] },
-      { who: 'tom', th: 'จะโทรพรุ่งนี้ครับ', en: "I'll call tomorrow.", parts: ['will', 'phone-call', 'tomorrow', 'polite-m'] },
-      { who: 'tom', th: 'จะโทรทีหลังครับ', en: "I'll call later.", parts: ['will', 'phone-call', 'later', 'polite-m'] }
+      { who: 'tom', th: 'จะส่งที่อยู่พรุ่งนี้ครับ', en: "I'll send the address tomorrow.", parts: ['will', 'send', 'address', 'tomorrow', 'polite-m'] },
+      { who: 'tom', th: 'จะส่งที่อยู่ทีหลังครับ', en: "I'll send the address later.", parts: ['will', 'send', 'address', 'later', 'polite-m'] }
     ],
     [
       { who: 'mali', th: 'อย่าลืมกุญแจนะคะ', en: "Don't forget the key, okay?", parts: ['dont', 'forget', 'key', 'na', 'polite-f'] },

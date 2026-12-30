@@ -45,7 +45,7 @@ LESSONS.push({
     ],
     [
       { who: 'mali', th: 'อยากไปทะเลค่ะ', en: "I'd like to go to the sea.", parts: ['want-to', 'go', 'sea', 'polite-f'] },
-      { who: 'mali', th: 'อยากไปภูเขาค่ะ', en: "I'd like to go to the mountains.", parts: ['want-to', 'go', 'mountain', 'polite-f'] },
+      { who: 'mali', th: 'อาจจะไปทะเลค่ะ', en: "Maybe I'll go to the sea.", parts: ['maybe', 'go', 'sea', 'polite-f'] },
       { who: 'mali', th: 'อาจจะไปภูเขาค่ะ', en: "Maybe I'll go to the mountains.", parts: ['maybe', 'go', 'mountain', 'polite-f'] },
       { who: 'mali', th: 'อาจจะไปเกาะค่ะ', en: "Maybe I'll go to an island.", parts: ['maybe', 'go', 'island', 'polite-f'] },
       { who: 'mali', th: 'พรุ่งนี้อาจจะไปเกาะค่ะ', en: 'Tomorrow I may go to an island.', parts: ['tomorrow', 'maybe', 'go', 'island', 'polite-f'] },
