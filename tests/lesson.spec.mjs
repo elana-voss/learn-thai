@@ -601,3 +601,25 @@ test('a lesson that was rebuilt starts again; the learned words stay', async ({ 
   expect(s.lessons.lesson1).toMatchObject({ step: 'end', done: DONE.done });
   expect(Object.keys(s.words)).toHaveLength(16);
 });
+
+test('variations: each Next says one sentence, the pictures to choose from stay the same, and nothing runs by itself', async ({ app }) => {
+  const { page } = app, next = page.locator('#next'), guide = page.locator('#guide');
+  await app.open({ all: true, lesson: 2 });
+  await page.click('#begin'); await app.jump('Variations');
+  const all = await page.evaluate(() => LESSONS[1].vary), order = () => page.locator('.grid .tile').evaluateAll(t => t.map(x => x.dataset.id));
+  let before;
+  for (const [i, s] of all.flat().entries()) {
+    await expect(guide).toHaveText('Tap the pictures in the order you hear'); await expect(page.locator('#pause')).toHaveCount(0);
+    await expect.poll(() => page.evaluate(() => said.at(-1))).toBe(s.th); await expect(page.locator('.grid')).not.toHaveClass(/held/);
+    const tiles = await order(); expect(tiles).toHaveLength(8);
+    if (i !== all[0].length) i && expect(tiles).toEqual(before); else expect(tiles).not.toEqual(before);
+    before = tiles;
+    await expect(page.locator('.slot')).toHaveCount(s.parts.length); await expect(next).not.toHaveClass(/ready/);
+    for (const p of s.parts) await app.tap(p);
+    await expect(guide).toHaveText('Tap Next'); await expect(next).toHaveClass(/ready/);
+    const n = await app.said(); await page.waitForTimeout(500); expect(await app.said()).toBe(n); // it waits
+    if (i === 6) { await page.reload(); await page.click('.list [data-id="lesson2"]'); await page.click('#begin'); await expect.poll(() => page.evaluate(() => said.at(-1))).toBe(s.th); expect(await app.step()).toBe('Variations'); await expect(page.locator('.grid')).not.toHaveClass(/held/); for (const p of s.parts) await app.tap(p); await expect(next).toHaveClass(/ready/); before = await order(); }
+    await next.click();
+  }
+  await expect(page.locator('h2')).toHaveText('Next: Dialog');
+});

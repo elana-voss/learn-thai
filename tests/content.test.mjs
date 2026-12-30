@@ -58,12 +58,12 @@ for (const l of LESSONS) {
     for (const t of l.tones || []) assert.ok(MELODY[t.melody] && knownNow.has(t.id));
     for (const w of [l.left, l.right, l.guest, l.partner, l.learner.m.who, l.learner.f.who]) assert.ok(l.cast[w], w);
   });
-  if (l.vary) test(`${l.id}: variations change one or two words at a time and share eight pictures`, () => {
+  if (l.vary) test(`${l.id}: variations change one to three words at a time, keep at least one, and share eight pictures`, () => {
     for (const set of l.vary) {
       assert.ok(new Set(set.flatMap(s => s.parts)).size <= 8); assert.equal(new Set(set.map(s => s.th)).size, set.length); assert.equal(new Set(set.map(s => s.who)).size, 1);
       set.forEach((s, i) => {
         assert.ok(s.parts.length <= 5 && new Set(s.parts).size === s.parts.length && s.parts.every(p => knownNow.has(p)), s.en);
-        if (i) { const a = set[i - 1].parts, n = Math.max(s.parts.filter(p => !a.includes(p)).length, a.filter(p => !s.parts.includes(p)).length); assert.ok(n >= 1 && n <= 2, `${s.en} changes ${n} words`); }
+        if (i) { const a = set[i - 1].parts, n = Math.max(s.parts.filter(p => !a.includes(p)).length, a.filter(p => !s.parts.includes(p)).length); assert.ok(n >= 1 && n <= 3, `${s.en} changes ${n} words`); assert.ok(s.parts.some(p => a.includes(p) && !p.startsWith('polite')), `${s.en} keeps nothing`); }
       });
     }
   });

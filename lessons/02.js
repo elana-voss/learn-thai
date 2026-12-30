@@ -39,7 +39,8 @@ LESSONS.push({
       { who: 'mali', th: 'เขาไม่ชอบกาแฟค่ะ', en: "He doesn't like coffee.", parts: ['he-she', 'not', 'like', 'coffee', 'polite-f'] },
       { who: 'mali', th: 'เขาไม่ดื่มกาแฟค่ะ', en: "He doesn't drink coffee.", parts: ['he-she', 'not', 'drink', 'coffee', 'polite-f'] },
       { who: 'mali', th: 'เขาไม่กินเผ็ดค่ะ', en: "He doesn't eat spicy food.", parts: ['he-she', 'not', 'eat', 'spicy', 'polite-f'] },
-      { who: 'mali', th: 'เขาชอบกินเผ็ดค่ะ', en: 'He likes spicy food.', parts: ['he-she', 'like', 'eat', 'spicy', 'polite-f'] }
+      { who: 'mali', th: 'เขาชอบกินเผ็ดค่ะ', en: 'He likes spicy food.', parts: ['he-she', 'like', 'eat', 'spicy', 'polite-f'] },
+      { who: 'mali', th: 'เขาดื่มกาแฟค่ะ', en: 'He drinks coffee.', parts: ['he-she', 'drink', 'coffee', 'polite-f'] }
     ],
     [
       { who: 'tom', th: 'พูดไทยได้ไหมครับ', en: 'Can you speak Thai?', parts: ['speak', 'thai', 'can', 'question', 'polite-m'] },
