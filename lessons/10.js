@@ -75,8 +75,8 @@ LESSONS.push({
         f: { who: 'lek', th: 'วัดอยู่ที่ไหนครับ', en: 'Where is the temple?', parts: ['temple', 'be-at', 'where', 'polite-m'], pose: 'give', answer: { th: 'อยู่ข้างๆ ตลาดค่ะ', en: 'Next to the market.', parts: ['be-at', 'next-to', 'market', 'polite-f'] } } }
     ],
     own: [
-      { m: { who: 'lek', th: 'บ้านคุณอยู่ใกล้อะไรครับ', en: 'What is your home near to?', parts: ['home', 'you', 'be-at', 'near', 'what', 'polite-m'], pose: 'give', answer: { th: 'อยู่ใกล้ตลาดครับ', en: "It's near the market.", parts: ['be-at', 'near', 'market', 'polite-m'] } },
-        f: { who: 'lek', th: 'บ้านคุณอยู่ใกล้อะไรครับ', en: 'What is your home near to?', parts: ['home', 'you', 'be-at', 'near', 'what', 'polite-m'], pose: 'give', answer: { th: 'อยู่ใกล้วัดค่ะ', en: "It's near a temple.", parts: ['be-at', 'near', 'temple', 'polite-f'] } } }
+      { m: { who: 'lek', th: 'บ้านคุณอยู่ใกล้อะไรครับ', en: 'What is your home near?', parts: ['home', 'you', 'be-at', 'near', 'what', 'polite-m'], pose: 'give', answer: { th: 'อยู่ใกล้ตลาดครับ', en: "It's near the market.", parts: ['be-at', 'near', 'market', 'polite-m'] } },
+        f: { who: 'lek', th: 'บ้านคุณอยู่ใกล้อะไรครับ', en: 'What is your home near?', parts: ['home', 'you', 'be-at', 'near', 'what', 'polite-m'], pose: 'give', answer: { th: 'อยู่ใกล้วัดค่ะ', en: "It's near a temple.", parts: ['be-at', 'near', 'temple', 'polite-f'] } } }
     ]
   }
 });

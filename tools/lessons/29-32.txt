@@ -77,7 +77,7 @@ dialog You choose between two bags with Nok.
 > like which-one = Which one do you like? | give
 < this-one beautiful more-than / but heavy = This one is more beautiful. But it's heavy. | give
 > that-one light-weight more-than = That one is lighter. | giveOut
-< colour same question = Are they the same colour? | give
+< colour same question = Are the colours the same? | give
 > not same / but that-one only three hundred baht = No, they aren't. But that one is only three hundred baht. | giveOut
 < take that-one / good most = I'll take that one. It's the best. | thumb
 ? which-one light-weight more-than = Which one is lighter? > that-one = That one.

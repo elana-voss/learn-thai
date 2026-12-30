@@ -29,7 +29,7 @@ tom: hat beautiful very = The hat is very beautiful.
 mali: language thai call:2 what = What is it called in Thai?
 dialog At the market you look for a shirt. In the end you buy a hat.
 > look-for what = What are you looking for? | give
-< want-to buy shirt / have colour white question = I'd like to buy a shirt. Do you have it in white? | self
+< want-to buy shirt / have colour white question = I'd like to buy a shirt. Do you have one in white? | self
 > have / this-one two hundred baht = Yes. This one is two hundred baht. | giveOut
 < small too / hat how-much = It is too small. How much is the hat? | give
 > that-one hundred baht = That one is a hundred baht. | giveOut
@@ -71,13 +71,13 @@ tom: exchange can question = Can I exchange it?
 mali: which-one good = Which one is good?
 tom: have big than-this question = Do you have a bigger one?
 dialog The trousers you bought today are too small. You change them.
-> want-to exchange what = What would you like to change? | give
+> want-to exchange what = What would you like to exchange? | give
 < exchange trousers / small too = These trousers. They are too small. | fan
 > have size big than-this / try-on question = There is a bigger size. Would you like to try it on? | giveOut
 < try-on / have colour blue question = Yes. Do you have it in blue? | give
 > have / this-one fit question = We do. Does this one fit? | giveOut
 < fit / take this-one = It fits. I'll take this one. | thumb
-? tom exchange what = What did you change, Tom? > exchange trousers = The trousers.
+? tom exchange what = What did you exchange, Tom? > exchange trousers = The trousers.
 ? trousers new colour what = What colour are the new trousers? > colour blue = Blue.
 ! today you buy what = What have you bought today? > buy water and coffee = Water and coffee. > buy shoes = Shoes.
 ---
@@ -123,7 +123,7 @@ dialog You are lost and ask a passer-by the way to the temple.
 < understand already / thanks = I understand. Thank you. | wai
 ? arrive traffic-light turn left or turn right = Left or right at the traffic light? > turn left = Left.
 ? temple be-at where = Where is the temple? > be-at next-to market = Next to the market.
-! home you be-at near what = What is your home near to? > be-at near market = It's near the market. > be-at near temple = It's near a temple.
+! home you be-at near what = What is your home near? > be-at near market = It's near the market. > be-at near temple = It's near a temple.
 ---
 id lesson11
 topic Food

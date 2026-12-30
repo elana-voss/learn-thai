@@ -59,9 +59,9 @@ LESSONS.push({
     { th: 'ใส่ไข่ไหมคะ', en: 'Would you like egg in it?', parts: ['put-in', 'egg', 'question', 'polite-f'], pose: 'give',
       m: { th: 'ใส่ครับ แต่ไม่ใส่ถั่วลิสงครับ ผมแพ้ครับ', en: "Yes. But no peanuts, please. I'm allergic.", parts: ['put-in', 'polite-m', 'but', 'not', 'put-in', 'peanut', 'polite-m', 'i-m', 'allergic', 'polite-m'], pose: 'fan' },
       f: { th: 'ใส่ค่ะ แต่ไม่ใส่ถั่วลิสงค่ะ ฉันแพ้ค่ะ', en: "Yes. But no peanuts, please. I'm allergic.", parts: ['put-in', 'polite-f', 'but', 'not', 'put-in', 'peanut', 'polite-f', 'i-f', 'allergic', 'polite-f'], pose: 'fan' } },
-    { th: 'อร่อยไหมคะ', en: 'Is it good?', parts: ['delicious', 'question', 'polite-f'], pose: 'thumb',
-      m: { th: 'อร่อยมากครับ อิ่มแล้วครับ', en: "Very good. I'm full.", parts: ['delicious', 'very', 'polite-m', 'full', 'already', 'polite-m'], pose: 'heart' },
-      f: { th: 'อร่อยมากค่ะ อิ่มแล้วค่ะ', en: "Very good. I'm full.", parts: ['delicious', 'very', 'polite-f', 'full', 'already', 'polite-f'], pose: 'heart' } }
+    { th: 'อร่อยไหมคะ', en: 'Is it delicious?', parts: ['delicious', 'question', 'polite-f'], pose: 'thumb',
+      m: { th: 'อร่อยมากครับ อิ่มแล้วครับ', en: "Very delicious. I'm full.", parts: ['delicious', 'very', 'polite-m', 'full', 'already', 'polite-m'], pose: 'heart' },
+      f: { th: 'อร่อยมากค่ะ อิ่มแล้วค่ะ', en: "Very delicious. I'm full.", parts: ['delicious', 'very', 'polite-f', 'full', 'already', 'polite-f'], pose: 'heart' } }
   ],
   questions: {
     about: [

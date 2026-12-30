@@ -33,8 +33,8 @@ dialog You order noodles, not too spicy. You are allergic to peanuts.
 < take noodles chicken / spicy less = Chicken noodles, please. Not too spicy. | self
 > put-in egg question = Would you like egg in it? | give
 < put-in / but not put-in peanut / i-m allergic = Yes. But no peanuts, please. I'm allergic. | fan
-> delicious question = Is it good? | thumb
-< delicious very / full already = Very good. I'm full. | heart
+> delicious question = Is it delicious? | thumb
+< delicious very / full already = Very delicious. I'm full. | heart
 ? tom allergic what = What are you allergic to, Tom? > allergic peanut = Peanuts.
 ? tom eat peanut can question = Can you eat peanuts, Tom? > not can = No, I can't.
 ! morning you eat what = What do you eat in the morning? > eat banana and egg = Bananas and eggs. > eat fruit = Fruit.
@@ -61,7 +61,7 @@ part
 mali: take beer two bottle = Two bottles of beer, please.
 tom: ask-for more one plate = One more plate, please.
 part
-mali: wait how-many minute = How many minutes do we wait?
+mali: wait how-many minute = How many minutes is the wait?
 tom: fish run-out already = The fish has run out.
 mali: have food vegetarian question = Do you have vegetarian food?
 part
@@ -117,8 +117,8 @@ dialog You booked a room, but the hotel can't find your name. There is still one
 > reserve room yet = Have you booked a room? | give
 < reserve already / name tom = Yes. The name is Tom. | self
 > sorry / not have name you but have room vacant = Sorry. Your name isn't here, but there is a free room. | wai
-< have aircon question / two night how-much = Does it have air conditioning? How much are two nights? | give
-> have / two night one thousand baht = Yes. Two nights are a thousand baht. | thumb
+< have aircon question / two night how-much = Does it have air conditioning? How much is it for two nights? | give
+> have / two night one thousand baht = Yes. Two nights is a thousand baht. | thumb
 < take / pay cash = I'll take it. I'll pay cash. | give
 ? room have aircon question = Does the room have air conditioning? > have = Yes, it does.
 ? tom pay card or cash = Are you paying by card or in cash, Tom? > pay cash = In cash.
@@ -148,7 +148,7 @@ tom: go chiang-mai when = When are you going to Chiang Mai?
 part
 mali: leave afternoon two oclock = It leaves at two in the afternoon.
 tom: plane arrive already = The plane has arrived.
-mali: come how-many day = How many days are you here?
+mali: come how-many day = How many days are you here for?
 part
 tom: train arrive two evening-hour = The train arrives at eight in the evening.
 mali: bus go airport question = Does the bus go to the airport?
@@ -165,7 +165,7 @@ dialog You want two train tickets to Chiang Mai. The train has already left, but
 < take two sheet / thanks = Two, please. Thank you. | wai
 ? tom go where:2 = Where are you going, Tom? > go chiang-mai = To Chiang Mai.
 ? tom take ticket how-many sheet = How many tickets are you buying, Tom? > two sheet = Two.
-! you come on-holiday how-many day = How many days are you on holiday? > ten day = Ten days. > seven day = Seven days.
+! you come on-holiday how-many day = How many days are you here on holiday? > ten day = Ten days. > seven day = Seven days.
 ---
 id lesson16
 topic Directions and help
@@ -183,7 +183,7 @@ mali: i-m sick = I'm ill.
 tom: help call doctor softly = Call a doctor, please.
 mali: want-to buy medicine = I'd like to buy medicine.
 part
-tom: ache stomach very = I have a bad stomach ache.
+tom: ache stomach very = My stomach hurts a lot.
 mali: have fever question = Do you have a fever?
 part
 tom: need go hospital = I have to go to hospital.

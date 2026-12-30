@@ -33,7 +33,7 @@ LESSONS.push({
     [{ who: 'tom', th: 'สองแถวอยู่ข้างหน้าครับ', en: 'The songthaew is up ahead.', parts: ['songthaew', 'be-at', 'in-front', 'polite-m'] },
       { who: 'mali', th: 'ขึ้นสองแถวตรงนี้ค่ะ', en: 'Get on the songthaew here.', parts: ['get-on', 'songthaew', 'here', 'polite-f'] }],
     [{ who: 'tom', th: 'ลงตรงนี้ครับ', en: "I'll get off here.", parts: ['get-off', 'here', 'polite-m'] },
-      { who: 'mali', th: 'ไปสนามบินนานไหมคะ', en: 'Does it take long to the airport?', parts: ['go', 'airport', 'long-time', 'question', 'polite-f'] }]
+      { who: 'mali', th: 'ไปสนามบินนานไหมคะ', en: 'Does it take long to get to the airport?', parts: ['go', 'airport', 'long-time', 'question', 'polite-f'] }]
   ],
   vary: [
     [
@@ -46,8 +46,8 @@ LESSONS.push({
     [
       { who: 'mali', th: 'ไปสนามบินเท่าไหร่คะ', en: 'How much to the airport?', parts: ['go', 'airport', 'how-much', 'polite-f'] },
       { who: 'mali', th: 'ไปสนามบินไกลไหมคะ', en: 'Is it far to the airport?', parts: ['go', 'airport', 'far', 'question', 'polite-f'] },
-      { who: 'mali', th: 'ไปสนามบินนานไหมคะ', en: 'Does it take long to the airport?', parts: ['go', 'airport', 'long-time', 'question', 'polite-f'] },
-      { who: 'mali', th: 'ไปโรงแรมนานไหมคะ', en: 'Does it take long to the hotel?', parts: ['go', 'hotel', 'long-time', 'question', 'polite-f'] },
+      { who: 'mali', th: 'ไปสนามบินนานไหมคะ', en: 'Does it take long to get to the airport?', parts: ['go', 'airport', 'long-time', 'question', 'polite-f'] },
+      { who: 'mali', th: 'ไปโรงแรมนานไหมคะ', en: 'Does it take long to get to the hotel?', parts: ['go', 'hotel', 'long-time', 'question', 'polite-f'] },
       { who: 'mali', th: 'ไปโรงแรมไกลไหมคะ', en: 'Is it far to the hotel?', parts: ['go', 'hotel', 'far', 'question', 'polite-f'] },
       { who: 'mali', th: 'ไปโรงแรมเท่าไหร่คะ', en: 'How much to the hotel?', parts: ['go', 'hotel', 'how-much', 'polite-f'] }
     ]

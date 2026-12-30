@@ -58,8 +58,8 @@ LESSONS.push({
       m: { th: 'อันนี้สวยกว่าครับ แต่หนักครับ', en: "This one is more beautiful. But it's heavy.", parts: ['this-one', 'beautiful', 'more-than', 'polite-m', 'but', 'heavy', 'polite-m'], pose: 'give' },
       f: { th: 'อันนี้สวยกว่าค่ะ แต่หนักค่ะ', en: "This one is more beautiful. But it's heavy.", parts: ['this-one', 'beautiful', 'more-than', 'polite-f', 'but', 'heavy', 'polite-f'], pose: 'give' } },
     { th: 'อันนั้นเบากว่าค่ะ', en: 'That one is lighter.', parts: ['that-one', 'light-weight', 'more-than', 'polite-f'], pose: 'giveOut',
-      m: { th: 'สีเหมือนกันไหมครับ', en: 'Are they the same colour?', parts: ['colour', 'same', 'question', 'polite-m'], pose: 'give' },
-      f: { th: 'สีเหมือนกันไหมคะ', en: 'Are they the same colour?', parts: ['colour', 'same', 'question', 'polite-f'], pose: 'give' } },
+      m: { th: 'สีเหมือนกันไหมครับ', en: 'Are the colours the same?', parts: ['colour', 'same', 'question', 'polite-m'], pose: 'give' },
+      f: { th: 'สีเหมือนกันไหมคะ', en: 'Are the colours the same?', parts: ['colour', 'same', 'question', 'polite-f'], pose: 'give' } },
     { th: 'ไม่เหมือนกันค่ะ แต่อันนั้นแค่สามร้อยบาทค่ะ', en: "No, they aren't. But that one is only three hundred baht.", parts: ['not', 'same', 'polite-f', 'but', 'that-one', 'only', 'three', 'hundred', 'baht', 'polite-f'], pose: 'giveOut',
       m: { th: 'เอาอันนั้นครับ ดีที่สุดครับ', en: "I'll take that one. It's the best.", parts: ['take', 'that-one', 'polite-m', 'good', 'most', 'polite-m'], pose: 'thumb' },
       f: { th: 'เอาอันนั้นค่ะ ดีที่สุดค่ะ', en: "I'll take that one. It's the best.", parts: ['take', 'that-one', 'polite-f', 'good', 'most', 'polite-f'], pose: 'thumb' } }

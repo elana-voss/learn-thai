@@ -71,7 +71,7 @@ LESSONS.push({
         f: { who: 'lek', th: 'มะลิจะส่งอะไรครับ', en: 'What will you send, Mali?', parts: ['mali', 'will', 'send', 'what', 'polite-m'], pose: 'give', answer: { th: 'ส่งข้อความค่ะ', en: 'A message.', parts: ['send', 'message', 'polite-f'] } } }
     ],
     own: [
-      { m: { who: 'lek', th: 'คุณลืมอะไรบ่อยครับ', en: 'What do you often forget?', parts: ['you', 'forget', 'what', 'often', 'polite-m'], pose: 'give', answer: { th: 'ลืมกุญแจบ่อยครับ', en: 'I often forget the key.', parts: ['forget', 'key', 'often', 'polite-m'] } },
+      { m: { who: 'lek', th: 'คุณลืมอะไรบ่อยครับ', en: 'What do you often forget?', parts: ['you', 'forget', 'what', 'often', 'polite-m'], pose: 'give', answer: { th: 'ลืมกุญแจบ่อยครับ', en: 'I often forget my key.', parts: ['forget', 'key', 'often', 'polite-m'] } },
         f: { who: 'lek', th: 'คุณลืมอะไรบ่อยครับ', en: 'What do you often forget?', parts: ['you', 'forget', 'what', 'often', 'polite-m'], pose: 'give', answer: { th: 'ลืมโทรศัพท์บ่อยค่ะ', en: 'I often forget my phone.', parts: ['forget', 'phone', 'often', 'polite-f'] } } }
     ]
   }

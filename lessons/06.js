@@ -59,7 +59,7 @@ LESSONS.push({
     { th: 'สองร้อยบาทครับ', en: 'Two hundred baht.', parts: ['two', 'hundred', 'baht', 'polite-m'], pose: 'self',
       m: { th: 'แพงมากครับ ร้อยบาทได้ไหมครับ', en: "That's very expensive. A hundred baht?", parts: ['expensive', 'very', 'polite-m', 'hundred', 'baht', 'can', 'question', 'polite-m'], pose: 'fan' },
       f: { th: 'แพงมากค่ะ ร้อยบาทได้ไหมคะ', en: "That's very expensive. A hundred baht?", parts: ['expensive', 'very', 'polite-f', 'hundred', 'baht', 'can', 'question', 'polite-f'], pose: 'fan' } },
-    { th: 'ร้อยยี่สิบบาทครับ', en: 'A hundred and twenty.', parts: ['hundred', 'twenty', 'baht', 'polite-m'], pose: 'give',
+    { th: 'ร้อยยี่สิบบาทครับ', en: 'A hundred and twenty baht.', parts: ['hundred', 'twenty', 'baht', 'polite-m'], pose: 'give',
       m: { th: 'ได้ครับ ขอบคุณครับ', en: 'All right, thank you.', parts: ['can', 'polite-m', 'thanks', 'polite-m'], pose: 'wai' },
       f: { th: 'ได้ค่ะ ขอบคุณค่ะ', en: 'All right, thank you.', parts: ['can', 'polite-f', 'thanks', 'polite-f'], pose: 'wai' } }
   ],

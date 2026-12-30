@@ -45,7 +45,7 @@ LESSONS.push({
       { who: 'tom', th: 'ห้องเงียบไหมครับ', en: 'Is the room quiet?', parts: ['room', 'quiet', 'question', 'polite-m'] }
     ],
     [
-      { who: 'mali', th: 'ช่วยเปิดพัดลมหน่อยค่ะ', en: 'Turn on the fan, please.', parts: ['help', 'open', 'fan', 'softly', 'polite-f'] },
+      { who: 'mali', th: 'ช่วยเปิดพัดลมหน่อยค่ะ', en: 'Turn on the fan for me, please.', parts: ['help', 'open', 'fan', 'softly', 'polite-f'] },
       { who: 'mali', th: 'ช่วยปิดพัดลมหน่อยค่ะ', en: 'Turn off the fan, please.', parts: ['help', 'close', 'fan', 'softly', 'polite-f'] },
       { who: 'mali', th: 'ช่วยปิดไฟหน่อยค่ะ', en: 'Turn off the light, please.', parts: ['help', 'close', 'light', 'softly', 'polite-f'] },
       { who: 'mali', th: 'ช่วยเปิดไฟหน่อยค่ะ', en: 'Turn on the light, please.', parts: ['help', 'open', 'light', 'softly', 'polite-f'] },

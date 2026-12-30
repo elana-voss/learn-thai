@@ -30,7 +30,7 @@ LESSONS.push({
       { who: 'mali', th: 'ไม่เป็นไรค่ะ', en: "Never mind, that's all right.", parts: ['never-mind', 'polite-f'] },
       { who: 'tom', th: 'ผมไม่เข้าใจครับ', en: "I don't understand.", parts: ['i-m', 'not', 'understand', 'polite-m'] }],
     [{ who: 'tom', th: 'พูดช้าๆ ได้ไหมครับ', en: 'Can you speak slowly?', parts: ['speak', 'slowly', 'can', 'question', 'polite-m'] },
-      { who: 'mali', th: 'พูดอีกครั้งได้ไหมคะ', en: 'Can you say it again?', parts: ['speak', 'again', 'can', 'question', 'polite-f'] },
+      { who: 'mali', th: 'พูดอีกครั้งได้ไหมคะ', en: 'Can you say that again?', parts: ['speak', 'again', 'can', 'question', 'polite-f'] },
       { who: 'tom', th: 'ผมชอบกาแฟ แล้วคุณล่ะครับ', en: 'I like coffee. And you?', parts: ['i-m', 'like', 'coffee', 'and-you', 'polite-m'] }]
   ],
   vary: [

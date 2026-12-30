@@ -123,7 +123,7 @@ dialog You call Nok, but she can hardly hear you. You agree to write instead.
 < can / will phone-call later = All right. I'll call later. | phone
 ? nok hear question = Can Nok hear you? > not hear = No, she can't.
 ? tom will send what = What will you send, Tom? > send message = A message.
-! you forget what often = What do you often forget? > forget key often = I often forget the key. > forget phone often = I often forget my phone.
+! you forget what often = What do you often forget? > forget key often = I often forget my key. > forget phone often = I often forget my phone.
 ---
 id lesson28
 topic People and town

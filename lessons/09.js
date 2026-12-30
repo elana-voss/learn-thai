@@ -38,8 +38,8 @@ LESSONS.push({
   vary: [
     [
       { who: 'tom', th: 'มีไซส์อื่นไหมครับ', en: 'Do you have another size?', parts: ['have', 'size', 'other', 'question', 'polite-m'] },
-      { who: 'tom', th: 'ไม่มีไซส์อื่นครับ', en: "We don't have another size.", parts: ['not', 'have', 'size', 'other', 'polite-m'] },
-      { who: 'tom', th: 'ไม่มีสีอื่นครับ', en: "We don't have another colour.", parts: ['not', 'have', 'colour', 'other', 'polite-m'] },
+      { who: 'tom', th: 'ไม่มีไซส์อื่นครับ', en: "We don't have any other size.", parts: ['not', 'have', 'size', 'other', 'polite-m'] },
+      { who: 'tom', th: 'ไม่มีสีอื่นครับ', en: "We don't have any other colour.", parts: ['not', 'have', 'colour', 'other', 'polite-m'] },
       { who: 'tom', th: 'ไม่มีสีเขียวครับ', en: "We don't have it in green.", parts: ['not', 'have', 'colour', 'green', 'polite-m'] },
       { who: 'tom', th: 'มีสีเขียวไหมครับ', en: 'Do you have it in green?', parts: ['have', 'colour', 'green', 'question', 'polite-m'] },
       { who: 'tom', th: 'มีสีอื่นไหมครับ', en: 'Do you have another colour?', parts: ['have', 'colour', 'other', 'question', 'polite-m'] }
@@ -56,7 +56,7 @@ LESSONS.push({
   notAsExtra: ['polite-m', 'polite-f', 'i-m', 'i-f', 'never-mind', 'and-you'],
   // The trousers you bought today are too small. You change them.
   scene: [
-    { th: 'อยากเปลี่ยนอะไรครับ', en: 'What would you like to change?', parts: ['want-to', 'exchange', 'what', 'polite-m'], pose: 'give',
+    { th: 'อยากเปลี่ยนอะไรครับ', en: 'What would you like to exchange?', parts: ['want-to', 'exchange', 'what', 'polite-m'], pose: 'give',
       m: { th: 'เปลี่ยนกางเกงครับ เล็กเกินไปครับ', en: 'These trousers. They are too small.', parts: ['exchange', 'trousers', 'polite-m', 'small', 'too', 'polite-m'], pose: 'fan' },
       f: { th: 'เปลี่ยนกางเกงค่ะ เล็กเกินไปค่ะ', en: 'These trousers. They are too small.', parts: ['exchange', 'trousers', 'polite-f', 'small', 'too', 'polite-f'], pose: 'fan' } },
     { th: 'มีไซส์ใหญ่กว่านี้ครับ ลองไหมครับ', en: 'There is a bigger size. Would you like to try it on?', parts: ['have', 'size', 'big', 'than-this', 'polite-m', 'try-on', 'question', 'polite-m'], pose: 'giveOut',
@@ -68,8 +68,8 @@ LESSONS.push({
   ],
   questions: {
     about: [
-      { m: { who: 'lek', th: 'ทอมเปลี่ยนอะไรครับ', en: 'What did you change, Tom?', parts: ['tom', 'exchange', 'what', 'polite-m'], pose: 'give', answer: { th: 'เปลี่ยนกางเกงครับ', en: 'The trousers.', parts: ['exchange', 'trousers', 'polite-m'] } },
-        f: { who: 'lek', th: 'มะลิเปลี่ยนอะไรครับ', en: 'What did you change, Mali?', parts: ['mali', 'exchange', 'what', 'polite-m'], pose: 'give', answer: { th: 'เปลี่ยนกางเกงค่ะ', en: 'The trousers.', parts: ['exchange', 'trousers', 'polite-f'] } } },
+      { m: { who: 'lek', th: 'ทอมเปลี่ยนอะไรครับ', en: 'What did you exchange, Tom?', parts: ['tom', 'exchange', 'what', 'polite-m'], pose: 'give', answer: { th: 'เปลี่ยนกางเกงครับ', en: 'The trousers.', parts: ['exchange', 'trousers', 'polite-m'] } },
+        f: { who: 'lek', th: 'มะลิเปลี่ยนอะไรครับ', en: 'What did you exchange, Mali?', parts: ['mali', 'exchange', 'what', 'polite-m'], pose: 'give', answer: { th: 'เปลี่ยนกางเกงค่ะ', en: 'The trousers.', parts: ['exchange', 'trousers', 'polite-f'] } } },
       { m: { who: 'lek', th: 'กางเกงใหม่สีอะไรครับ', en: 'What colour are the new trousers?', parts: ['trousers', 'new', 'colour', 'what', 'polite-m'], pose: 'give', answer: { th: 'สีน้ำเงินครับ', en: 'Blue.', parts: ['colour', 'blue', 'polite-m'] } },
         f: { who: 'lek', th: 'กางเกงใหม่สีอะไรครับ', en: 'What colour are the new trousers?', parts: ['trousers', 'new', 'colour', 'what', 'polite-m'], pose: 'give', answer: { th: 'สีน้ำเงินค่ะ', en: 'Blue.', parts: ['colour', 'blue', 'polite-f'] } } }
     ],

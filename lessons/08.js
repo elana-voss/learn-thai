@@ -53,8 +53,8 @@ LESSONS.push({
   // At the market you look for a shirt. In the end you buy a hat.
   scene: [
     { th: 'หาอะไรคะ', en: 'What are you looking for?', parts: ['look-for', 'what', 'polite-f'], pose: 'give',
-      m: { th: 'อยากซื้อเสื้อครับ มีสีขาวไหมครับ', en: "I'd like to buy a shirt. Do you have it in white?", parts: ['want-to', 'buy', 'shirt', 'polite-m', 'have', 'colour', 'white', 'question', 'polite-m'], pose: 'self' },
-      f: { th: 'อยากซื้อเสื้อค่ะ มีสีขาวไหมคะ', en: "I'd like to buy a shirt. Do you have it in white?", parts: ['want-to', 'buy', 'shirt', 'polite-f', 'have', 'colour', 'white', 'question', 'polite-f'], pose: 'self' } },
+      m: { th: 'อยากซื้อเสื้อครับ มีสีขาวไหมครับ', en: "I'd like to buy a shirt. Do you have one in white?", parts: ['want-to', 'buy', 'shirt', 'polite-m', 'have', 'colour', 'white', 'question', 'polite-m'], pose: 'self' },
+      f: { th: 'อยากซื้อเสื้อค่ะ มีสีขาวไหมคะ', en: "I'd like to buy a shirt. Do you have one in white?", parts: ['want-to', 'buy', 'shirt', 'polite-f', 'have', 'colour', 'white', 'question', 'polite-f'], pose: 'self' } },
     { th: 'มีค่ะ อันนี้สองร้อยบาทค่ะ', en: 'Yes. This one is two hundred baht.', parts: ['have', 'polite-f', 'this-one', 'two', 'hundred', 'baht', 'polite-f'], pose: 'giveOut',
       m: { th: 'เล็กเกินไปครับ หมวกเท่าไหร่ครับ', en: 'It is too small. How much is the hat?', parts: ['small', 'too', 'polite-m', 'hat', 'how-much', 'polite-m'], pose: 'give' },
       f: { th: 'เล็กเกินไปค่ะ หมวกเท่าไหร่คะ', en: 'It is too small. How much is the hat?', parts: ['small', 'too', 'polite-f', 'hat', 'how-much', 'polite-f'], pose: 'give' } },

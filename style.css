@@ -94,8 +94,8 @@ main:focus{outline:0}
 .toggle b{display:grid;place-items:center;min-width:28px;height:28px;padding-inline:4px;border:1.5px solid currentColor;border-radius:14px;font:normal 600 12px/1 Sarabun,sans-serif}
 .toggle[aria-pressed=true] b{background:var(--active);border-color:var(--active);color:var(--paper)}
 
-/* Control bar: the same five places on every step. */
-.dock{flex:none;display:grid;grid-template-columns:repeat(2,minmax(0,84px)) 92px repeat(2,minmax(0,84px));justify-content:center;align-items:center;justify-items:center;border-top:1px solid var(--line);padding:4px 6px max(4px,env(safe-area-inset-bottom))}
+/* Control bar: the same five places on every step. Where the screen is too low for everything, as on a phone held sideways, the picture scrolls below it. */
+.dock{position:sticky;bottom:0;z-index:3;background:var(--paper);flex:none;display:grid;grid-template-columns:repeat(2,minmax(0,84px)) 92px repeat(2,minmax(0,84px));justify-content:center;align-items:center;justify-items:center;border-top:1px solid var(--line);padding:4px 6px max(4px,env(safe-area-inset-bottom))}
 .key{display:grid;justify-items:center;min-width:52px;padding:6px 2px;font-size:var(--small);line-height:1.3;white-space:nowrap}
 .key i{height:28px}
 /* Stop and Next share one place: they are never needed at the same time. */

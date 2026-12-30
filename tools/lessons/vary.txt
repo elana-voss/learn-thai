@@ -25,8 +25,8 @@ mali
 open door softly = Open the door, please.
 close door softly = Close the door, please.
 close window softly = Close the window, please.
-open window can question = Can you open the window?
-open door can question = Can you open the door?
+open window can question = Can I open the window?
+open door can question = Can I open the door?
 ## 5
 tom
 take water two bottle = I'd like two bottles of water.
@@ -65,8 +65,8 @@ get-on here can question = Can I get on here?
 mali
 go airport how-much = How much to the airport?
 go airport far question = Is it far to the airport?
-go airport long-time question = Does it take long to the airport?
-go hotel long-time question = Does it take long to the hotel?
+go airport long-time question = Does it take long to get to the airport?
+go hotel long-time question = Does it take long to get to the hotel?
 go hotel far question = Is it far to the hotel?
 go hotel how-much = How much to the hotel?
 ## 8
@@ -86,8 +86,8 @@ that-one small very = That one is very small.
 ## 9
 tom
 have size other question = Do you have another size?
-not have size other = We don't have another size.
-not have colour other = We don't have another colour.
+not have size other = We don't have any other size.
+not have colour other = We don't have any other colour.
 not have colour green = We don't have it in green.
 have colour green question = Do you have it in green?
 have colour other question = Do you have another colour?
@@ -247,7 +247,7 @@ cook evening = I cook in the evening.
 sometimes cook evening = Sometimes I cook in the evening.
 sometimes wash evening = Sometimes I do the washing in the evening.
 mali
-shower then eat rice = I take a shower, then I eat.
+shower then eat rice = I take a shower and then I eat.
 shower before eat rice = I take a shower before I eat.
 eat rice before shower = I eat before I take a shower.
 eat rice before sleep = I eat before I go to sleep.
@@ -261,7 +261,7 @@ room clean question = Is the room clean?
 room noisy question = Is the room noisy?
 room quiet question = Is the room quiet?
 mali
-help open fan softly = Turn on the fan, please.
+help open fan softly = Turn on the fan for me, please.
 help close fan softly = Turn off the fan, please.
 help close light softly = Turn off the light, please.
 help open light softly = Turn on the light, please.

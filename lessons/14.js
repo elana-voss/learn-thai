@@ -58,9 +58,9 @@ LESSONS.push({
       m: { th: 'จองแล้วครับ ชื่อทอมครับ', en: 'Yes. The name is Tom.', parts: ['reserve', 'already', 'polite-m', 'name', 'tom', 'polite-m'], pose: 'self' },
       f: { th: 'จองแล้วค่ะ ชื่อมะลิค่ะ', en: 'Yes. The name is Mali.', parts: ['reserve', 'already', 'polite-f', 'name', 'mali', 'polite-f'], pose: 'self' } },
     { th: 'ขอโทษค่ะ ไม่มีชื่อคุณแต่มีห้องว่างค่ะ', en: "Sorry. Your name isn't here, but there is a free room.", parts: ['sorry', 'polite-f', 'not', 'have', 'name', 'you', 'but', 'have', 'room', 'vacant', 'polite-f'], pose: 'wai',
-      m: { th: 'มีแอร์ไหมครับ สองคืนเท่าไหร่ครับ', en: 'Does it have air conditioning? How much are two nights?', parts: ['have', 'aircon', 'question', 'polite-m', 'two', 'night', 'how-much', 'polite-m'], pose: 'give' },
-      f: { th: 'มีแอร์ไหมคะ สองคืนเท่าไหร่คะ', en: 'Does it have air conditioning? How much are two nights?', parts: ['have', 'aircon', 'question', 'polite-f', 'two', 'night', 'how-much', 'polite-f'], pose: 'give' } },
-    { th: 'มีค่ะ สองคืนหนึ่งพันบาทค่ะ', en: 'Yes. Two nights are a thousand baht.', parts: ['have', 'polite-f', 'two', 'night', 'one', 'thousand', 'baht', 'polite-f'], pose: 'thumb',
+      m: { th: 'มีแอร์ไหมครับ สองคืนเท่าไหร่ครับ', en: 'Does it have air conditioning? How much is it for two nights?', parts: ['have', 'aircon', 'question', 'polite-m', 'two', 'night', 'how-much', 'polite-m'], pose: 'give' },
+      f: { th: 'มีแอร์ไหมคะ สองคืนเท่าไหร่คะ', en: 'Does it have air conditioning? How much is it for two nights?', parts: ['have', 'aircon', 'question', 'polite-f', 'two', 'night', 'how-much', 'polite-f'], pose: 'give' } },
+    { th: 'มีค่ะ สองคืนหนึ่งพันบาทค่ะ', en: 'Yes. Two nights is a thousand baht.', parts: ['have', 'polite-f', 'two', 'night', 'one', 'thousand', 'baht', 'polite-f'], pose: 'thumb',
       m: { th: 'เอาครับ จ่ายเงินสดครับ', en: "I'll take it. I'll pay cash.", parts: ['take', 'polite-m', 'pay', 'cash', 'polite-m'], pose: 'give' },
       f: { th: 'เอาค่ะ จ่ายเงินสดค่ะ', en: "I'll take it. I'll pay cash.", parts: ['take', 'polite-f', 'pay', 'cash', 'polite-f'], pose: 'give' } }
   ],

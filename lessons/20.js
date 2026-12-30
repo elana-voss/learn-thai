@@ -44,7 +44,7 @@ LESSONS.push({
       { who: 'tom', th: 'บางครั้งซักผ้าตอนเย็นครับ', en: 'Sometimes I do the washing in the evening.', parts: ['sometimes', 'wash', 'evening', 'polite-m'] }
     ],
     [
-      { who: 'mali', th: 'อาบน้ำแล้วก็กินข้าวค่ะ', en: 'I take a shower, then I eat.', parts: ['shower', 'then', 'eat', 'rice', 'polite-f'] },
+      { who: 'mali', th: 'อาบน้ำแล้วก็กินข้าวค่ะ', en: 'I take a shower and then I eat.', parts: ['shower', 'then', 'eat', 'rice', 'polite-f'] },
       { who: 'mali', th: 'อาบน้ำก่อนกินข้าวค่ะ', en: 'I take a shower before I eat.', parts: ['shower', 'before', 'eat', 'rice', 'polite-f'] },
       { who: 'mali', th: 'กินข้าวก่อนอาบน้ำค่ะ', en: 'I eat before I take a shower.', parts: ['eat', 'rice', 'before', 'shower', 'polite-f'] },
       { who: 'mali', th: 'กินข้าวก่อนนอนค่ะ', en: 'I eat before I go to sleep.', parts: ['eat', 'rice', 'before', 'sleep', 'polite-f'] },

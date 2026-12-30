@@ -45,8 +45,8 @@ LESSONS.push({
       { who: 'mali', th: 'เปิดประตูหน่อยค่ะ', en: 'Open the door, please.', parts: ['open', 'door', 'softly', 'polite-f'] },
       { who: 'mali', th: 'ปิดประตูหน่อยค่ะ', en: 'Close the door, please.', parts: ['close', 'door', 'softly', 'polite-f'] },
       { who: 'mali', th: 'ปิดหน้าต่างหน่อยค่ะ', en: 'Close the window, please.', parts: ['close', 'window', 'softly', 'polite-f'] },
-      { who: 'mali', th: 'เปิดหน้าต่างได้ไหมคะ', en: 'Can you open the window?', parts: ['open', 'window', 'can', 'question', 'polite-f'] },
-      { who: 'mali', th: 'เปิดประตูได้ไหมคะ', en: 'Can you open the door?', parts: ['open', 'door', 'can', 'question', 'polite-f'] }
+      { who: 'mali', th: 'เปิดหน้าต่างได้ไหมคะ', en: 'Can I open the window?', parts: ['open', 'window', 'can', 'question', 'polite-f'] },
+      { who: 'mali', th: 'เปิดประตูได้ไหมคะ', en: 'Can I open the door?', parts: ['open', 'door', 'can', 'question', 'polite-f'] }
     ]
   ],
   notAsExtra: ['polite-m', 'polite-f', 'i-m', 'i-f', 'never-mind', 'and-you'],

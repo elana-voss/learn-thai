@@ -19,7 +19,7 @@ LESSONS.push({
     ['zero', 'phone-number', 'bye']
   ],
   flow: [
-    [{ who: 'tom', th: 'มีน้ำกี่ขวดครับ', en: 'How many bottles of water do you have?', parts: ['have', 'water', 'how-many', 'bottle', 'polite-m'] },
+    [{ who: 'tom', th: 'มีน้ำกี่ขวดครับ', en: 'How many bottles of water are there?', parts: ['have', 'water', 'how-many', 'bottle', 'polite-m'] },
       { who: 'mali', th: 'สองขวดค่ะ', en: 'Two bottles.', parts: ['two', 'bottle', 'polite-f'] }],
     [{ who: 'mali', th: 'มีกี่คนคะ', en: 'How many people are there?', parts: ['have', 'how-many', 'person', 'polite-f'] },
       { who: 'tom', th: 'สี่คนครับ', en: 'Four people.', parts: ['four', 'person', 'polite-m'] },

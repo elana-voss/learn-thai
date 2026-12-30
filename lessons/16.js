@@ -22,7 +22,7 @@ LESSONS.push({
     [{ who: 'mali', th: 'ฉันไม่สบายค่ะ', en: "I'm ill.", parts: ['i-f', 'sick', 'polite-f'] },
       { who: 'tom', th: 'ช่วยเรียกหมอหน่อยครับ', en: 'Call a doctor, please.', parts: ['help', 'call', 'doctor', 'softly', 'polite-m'] },
       { who: 'mali', th: 'อยากซื้อยาค่ะ', en: "I'd like to buy medicine.", parts: ['want-to', 'buy', 'medicine', 'polite-f'] }],
-    [{ who: 'tom', th: 'ปวดท้องมากครับ', en: 'I have a bad stomach ache.', parts: ['ache', 'stomach', 'very', 'polite-m'] },
+    [{ who: 'tom', th: 'ปวดท้องมากครับ', en: 'My stomach hurts a lot.', parts: ['ache', 'stomach', 'very', 'polite-m'] },
       { who: 'mali', th: 'มีไข้ไหมคะ', en: 'Do you have a fever?', parts: ['have', 'fever', 'question', 'polite-f'] }],
     [{ who: 'tom', th: 'ต้องไปโรงพยาบาลครับ', en: 'I have to go to hospital.', parts: ['need', 'go', 'hospital', 'polite-m'] },
       { who: 'mali', th: 'เจ็บตรงนี้ค่ะ', en: 'It hurts here.', parts: ['hurt', 'here', 'polite-f'] }],

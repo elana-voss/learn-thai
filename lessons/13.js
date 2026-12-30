@@ -26,7 +26,7 @@ LESSONS.push({
       { who: 'tom', th: 'ขอน้ำแข็งนิดหน่อยครับ', en: 'A little ice, please.', parts: ['ask-for', 'ice', 'a-little', 'polite-m'] }],
     [{ who: 'mali', th: 'เอาเบียร์สองขวดค่ะ', en: 'Two bottles of beer, please.', parts: ['take', 'beer', 'two', 'bottle', 'polite-f'] },
       { who: 'tom', th: 'ขออีกหนึ่งจานครับ', en: 'One more plate, please.', parts: ['ask-for', 'more', 'one', 'plate', 'polite-m'] }],
-    [{ who: 'mali', th: 'รอกี่นาทีคะ', en: 'How many minutes do we wait?', parts: ['wait', 'how-many', 'minute', 'polite-f'] },
+    [{ who: 'mali', th: 'รอกี่นาทีคะ', en: 'How many minutes is the wait?', parts: ['wait', 'how-many', 'minute', 'polite-f'] },
       { who: 'tom', th: 'ปลาหมดแล้วครับ', en: 'The fish has run out.', parts: ['fish', 'run-out', 'already', 'polite-m'] },
       { who: 'mali', th: 'มีอาหารมังสวิรัติไหมคะ', en: 'Do you have vegetarian food?', parts: ['have', 'food', 'vegetarian', 'question', 'polite-f'] }],
     [{ who: 'tom', th: 'กาแฟร้อนหนึ่งแก้วครับ', en: 'One hot coffee.', parts: ['coffee', 'hot', 'one', 'glass', 'polite-m'] },

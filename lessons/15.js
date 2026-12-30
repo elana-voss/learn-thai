@@ -28,7 +28,7 @@ LESSONS.push({
       { who: 'tom', th: 'ไปเชียงใหม่เมื่อไหร่ครับ', en: 'When are you going to Chiang Mai?', parts: ['go', 'chiang-mai', 'when', 'polite-m'] }],
     [{ who: 'mali', th: 'ออกบ่ายสองโมงค่ะ', en: 'It leaves at two in the afternoon.', parts: ['leave', 'afternoon', 'two', 'oclock', 'polite-f'] },
       { who: 'tom', th: 'เครื่องบินถึงแล้วครับ', en: 'The plane has arrived.', parts: ['plane', 'arrive', 'already', 'polite-m'] },
-      { who: 'mali', th: 'มากี่วันคะ', en: 'How many days are you here?', parts: ['come', 'how-many', 'day', 'polite-f'] }],
+      { who: 'mali', th: 'มากี่วันคะ', en: 'How many days are you here for?', parts: ['come', 'how-many', 'day', 'polite-f'] }],
     [{ who: 'tom', th: 'รถไฟถึงสองทุ่มครับ', en: 'The train arrives at eight in the evening.', parts: ['train', 'arrive', 'two', 'evening-hour', 'polite-m'] },
       { who: 'mali', th: 'รถเมล์ไปสนามบินไหมคะ', en: 'Does the bus go to the airport?', parts: ['bus', 'go', 'airport', 'question', 'polite-f'] },
       { who: 'tom', th: 'วันนี้รถติดมากครับ', en: "There's a lot of traffic today.", parts: ['today', 'traffic-jam', 'very', 'polite-m'] }],
@@ -74,8 +74,8 @@ LESSONS.push({
         f: { who: 'nok', th: 'มะลิเอาตั๋วกี่ใบคะ', en: 'How many tickets are you buying, Mali?', parts: ['mali', 'take', 'ticket', 'how-many', 'sheet', 'polite-f'], pose: 'give', answer: { th: 'สองใบค่ะ', en: 'Two.', parts: ['two', 'sheet', 'polite-f'] } } }
     ],
     own: [
-      { m: { who: 'nok', th: 'คุณมาเที่ยวกี่วันคะ', en: 'How many days are you on holiday?', parts: ['you', 'come', 'on-holiday', 'how-many', 'day', 'polite-f'], pose: 'give', answer: { th: 'สิบวันครับ', en: 'Ten days.', parts: ['ten', 'day', 'polite-m'] } },
-        f: { who: 'nok', th: 'คุณมาเที่ยวกี่วันคะ', en: 'How many days are you on holiday?', parts: ['you', 'come', 'on-holiday', 'how-many', 'day', 'polite-f'], pose: 'give', answer: { th: 'เจ็ดวันค่ะ', en: 'Seven days.', parts: ['seven', 'day', 'polite-f'] } } }
+      { m: { who: 'nok', th: 'คุณมาเที่ยวกี่วันคะ', en: 'How many days are you here on holiday?', parts: ['you', 'come', 'on-holiday', 'how-many', 'day', 'polite-f'], pose: 'give', answer: { th: 'สิบวันครับ', en: 'Ten days.', parts: ['ten', 'day', 'polite-m'] } },
+        f: { who: 'nok', th: 'คุณมาเที่ยวกี่วันคะ', en: 'How many days are you here on holiday?', parts: ['you', 'come', 'on-holiday', 'how-many', 'day', 'polite-f'], pose: 'give', answer: { th: 'เจ็ดวันค่ะ', en: 'Seven days.', parts: ['seven', 'day', 'polite-f'] } } }
     ]
   }
 });
