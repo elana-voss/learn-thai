@@ -24,6 +24,7 @@ export function texts(id, only) {
     out.push({ at: [['ui', t]], en: t });
     if (one && t.includes('{{count}}')) out.push({ at: [['ui', t + '_one']], en: t, note: 'for exactly one' });
   }
+  if (id === 'th') return out; // meanings are the Thai itself
   const lessons = LESSONS.filter(l => !only || only.includes(l.id)), mine = new Set(Object.values(OWN).flatMap(all => Object.keys(all).filter(id => !all[id].is)));
   const words = only ? lessons.flatMap(l => l.groups.flat()) : Object.keys(WORDS);
   for (const w of [...words.filter(w => WORDS[w] && !mine.has(w)), ...Object.keys(NAMES)]) {

@@ -116,7 +116,7 @@ const nod = d => `<path d="${d}" fill="none" stroke="${C.ink}" stroke-width="5" 
 
 const wheel = (x, y, r = 14) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${C.ink}"/><circle cx="${x}" cy="${y}" r="${r * .45}" fill="#c9cfd8"/>`;
 // The short name of a weekday (0 = Monday) or a month (0 = January) in the language of the app.
-const dated = (what, i) => new Intl.DateTimeFormat(Lang.now, { [what]: 'short', timeZone: 'UTC' }).format(what === 'month' ? Date.UTC(2026, i, 1) : Date.UTC(2026, 5, 1 + i)).replace(/\.$/, '').toUpperCase();
+const dated = (what, i) => new Intl.DateTimeFormat(Lang.now, { [what]: 'short', timeZone: 'UTC' }).format(what === 'month' ? Date.UTC(2026, i, 1) : Date.UTC(2026, 5, 1 + i)).replace(/^([^.]*)\.$/, '$1').toUpperCase();
 const words = (t, x, y, size, c = C.ink) => `<text x="${x}" y="${y}" font-size="${size}" font-weight="600" text-anchor="middle" fill="${c}">${t}</text>`;
 // Things that stand on a table, are held up in a scene, or stand in the street. Drawn around 0,0, about 60 wide.
 const tee = (c, line, inner = '') => `<path d="M-30-36l18-8q12 11 24 0l18 8l16 24l-17 11l-5-8v49h-48v-49l-5 8l-17-11z" fill="${c}"/><path d="M-12-44q12 11 24 0" fill="none" stroke="${line}" stroke-width="5"/>${inner}`;
@@ -235,7 +235,7 @@ const baby = (x, y, s) => at(x, y, s, stroke('M-10-8H-26M10-8H26', '#dfa577', 14
 const DAYS = ['#ffc629', '#f55f96', '#2f9e50', '#ff8a1c', '#4fbdf0', '#8a48bd', '#d81e2c'];
 // The seven days: a strip of seven, the day meant grows out of it as a large block.
 const weekday = (i, t) => { const x = 14 + i * 25, c = DAYS[i]; return DAYS.map((d, j) => j === i ? '' : `<path d="M${14 + j * 25} 152h22v32h-22z" fill="${mix(d, .66)}"/>`).join('')
-  + `<path d="M${x - 2} 118h26v74h-26z" fill="${c}"/><rect x="10" y="14" width="180" height="120" rx="14" fill="${c}"/>` + words(t, 100, 98, 68, [0, 3, 4].includes(i) ? C.ink : '#fff'); };
+  + `<path d="M${x - 2} 118h26v74h-26z" fill="${c}"/><rect x="10" y="14" width="180" height="120" rx="14" fill="${c}"/>` + words(t, 100, 98, Math.min(68, 204 / wide(t)), [0, 3, 4].includes(i) ? C.ink : '#fff'); };
 // A calendar page with seven days in a row. row(y, colour): the cells of one week.
 const weekRow = (y, c, from = 0, to = 6) => Array.from({ length: to - from + 1 }, (_, i) => `<path d="M${23 + (from + i) * 23} ${y}h16v18h-16z" fill="${typeof c === 'string' ? c : c[from + i]}"/>`).join('');
 const bigPage = inner => `<path d="M14 24h172v166H14z" fill="#fff"/><path d="M14 24h172v28H14z" fill="${C.red}"/><path d="M50 12v24M150 12v24" stroke="#56607f" stroke-width="8" stroke-linecap="round"/>${inner}`;
@@ -330,7 +330,7 @@ const j_pencils = (long, bg) => (long ? `<rect x="6" y="24" width="188" height="
 const j_apple = (x, y, s) => at(x, y, s, `<path d="M0-22C-14-34-38-26-36 2C-34 26-18 40-6 36Q0 34 6 36C18 40 34 26 36 2C38-26 14-34 0-22z" fill="${C.red}"/><path d="M22-26Q40-20 36 2C34 26 18 40 6 36Q0 34-4 35Q28 22 22-26z" fill="#ae1420"/>` + stroke('M0-20Q0-34 7-42', '#8a5628', 6) + `<path d="M4-32Q14-50 32-42Q22-26 4-32z" fill="#7dbb3c"/>` + stroke('M-24 0q1-12 10-14', '#fff', 5));
 const j_sum = (n, mark) => `<g transform="rotate(-4 100 100)"><path d="M18 24h164v154H18z" fill="#fff"/><path d="M18 168h164v10H18z" fill="#dfe5ef"/>` + words('1 + 1 = ' + n, 100, 78, 41) + `</g>` + mark;
 // A calendar sheet: coloured head with three letters, one symbol below it in 26..174 by 68..180.
-const j_month = (head, t, inner, panel) => `<path d="M18 16h164v174H18z" fill="#fff"/><path d="M18 183h164v7H18z" fill="#cfd6e4"/><path d="M18 16h164v48H18z" fill="${head}"/>` + stroke('M52 9v16M148 9v16', '#56607f', 8) + words(t, 100, 56, 42, '#fff') + (panel ? `<path d="M25 70h150v107H25z" fill="${panel}"/>` : '') + inner;
+const j_month = (head, t, inner, panel) => `<path d="M18 16h164v174H18z" fill="#fff"/><path d="M18 183h164v7H18z" fill="#cfd6e4"/><path d="M18 16h164v48H18z" fill="${head}"/>` + stroke('M52 9v16M148 9v16', '#56607f', 8) + words(t, 100, 56, Math.min(42, 140 / wide(t)), '#fff') + (panel ? `<path d="M25 70h150v107H25z" fill="${panel}"/>` : '') + inner;
 const j_burst = (x, y, r, c) => at(x, y, r / 30, [0, 45, 90, 135, 180, 225, 270, 315].map(a => `<path transform="rotate(${a})" d="M0-11V-29" stroke="${c}" stroke-width="5" stroke-linecap="round"/><circle transform="rotate(${a + 22.5})" cx="0" cy="-24" r="3" fill="${c}"/>`).join('') + `<circle cx="0" cy="0" r="4" fill="#fff"/>`);
 const j_lantern = (x, y, s) => at(x, y, s, `<path d="M-25-44Q0-54 25-44L34 28Q0 40-34 28z" fill="#ff8a1c"/><path d="M-9-48Q0-50 9-48L13 34Q0 36-13 34z" fill="${C.gold}"/><path d="M-34 28Q0 40 34 28Q0 18-34 28z" fill="#fff3c4"/>`);
 const j_bust = (x, y, s, skin, hair, shirt, long) => at(x, y, s, (long ? `<path d="M-28-26C-32-64 32-64 28-26L31 12Q0 22-31 12z" fill="${hair}"/>` : '') + `<path d="M-31 30Q-32 5-10 3H10Q32 5 31 30z" fill="${shirt}"/><path d="M-8-8H8V5Q0 12-8 5z" fill="${skin}"/><ellipse cx="0" cy="-27" rx="24" ry="26" fill="${skin}"/><path d="M-25-28C-30-64 30-64 25-28C22-42 12-46 2-46C-8-40-20-40-25-28z" fill="${hair}"/><circle cx="-9" cy="-28" r="3" fill="${C.ink}"/><circle cx="9" cy="-28" r="3" fill="${C.ink}"/><path d="M-10-18h20q-2 12-10 12t-10-12z" fill="#fff" stroke="${C.ink}" stroke-width="2.4" stroke-linejoin="round"/>`);
@@ -806,7 +806,7 @@ function duo(a, left, right) {
 }
 // A word without a clear picture is shown as the short word of the learner's language on a plain tile (see METHOD.md). A blank starts a new line.
 // Japanese signs are as wide as they are high, marks above and below a Thai letter take no room.
-const wide = l => [...l].reduce((n, c) => n + (/\p{M}/u.test(c) ? 0 : /[\u3000-\u9fff\uff00-\uffef]/.test(c) ? 1.75 : /[mw]/.test(c) ? 1.5 : 1), 0);
+const wide = l => [...l].reduce((n, c) => n + (/\p{M}/u.test(c) ? 0 : /[\u3000-\u9fff\uff00-\uffef]/.test(c) ? 1.75 : /[\u0e00-\u0e7f]/.test(c) ? 1.25 : /[mw]/.test(c) ? 1.5 : 1), 0);
 const tile = text => {
   const lines = text.split(' '), size = Math.min(66, 160 / (1.1 * lines.length - .1), 320 / Math.max(...lines.map(wide))), top = 100 + size * (.35 - (lines.length - 1) * .55);
   return `<path fill="#d3e2f8" d="M0 0h200v200H0z"/><g font-weight="600" font-size="${size}" text-anchor="middle" fill="#1c1d1f">${lines.map((l, i) => `<text x="100" y="${top + i * size * 1.1}">${l}</text>`).join('')}</g>`;

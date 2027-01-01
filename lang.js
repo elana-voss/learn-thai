@@ -12,14 +12,16 @@ const Lang = (() => {
 
   const words = { ...WORDS, ...NAMES }, english = Object.fromEntries(Object.entries(words).map(([id, { en, look, tile }]) => [id, { en, look, tile }]));
   const own = Object.fromEntries(Object.entries(OWN).map(([kind, all]) => [kind, { ...all }]));
+  // For Thai people who check the app: only the texts of the app are translated, a meaning is the spoken Thai itself, in Thai writing.
+  const isThai = () => i18n.language === 'th';
   const fill = () => {
     const L = LANG[i18n.language] || {};
     for (const [id, w] of Object.entries(words)) {
-      const { means, look, tile } = L.words?.[id] || {}, e = english[id];
+      const { means, look, tile } = isThai() ? { means: w.th, tile: w.th } : L.words?.[id] || {}, e = english[id];
       w.en = means ?? e.en; w.look = look ?? e.look; if (e.tile) w.tile = tile ?? e.tile;
     }
     for (const kind in own) for (const [id, o] of Object.entries(own[kind])) {
-      const x = L.own?.[kind]?.[id], mine = OWN[kind][id] = x ? { ...o, a: undefined, label: undefined, ...x } : { ...o }; // no English forms in another language
+      const x = isThai() ? { en: words[o.is || id].th } : L.own?.[kind]?.[id], mine = OWN[kind][id] = x ? { ...o, a: undefined, label: undefined, ...x } : { ...o }; // no English forms in another language
       if (!o.is) { words[id].en = mine.en; words[id].look = kind === 'job' ? T('A person at work: {{name}}', { name: mine.en }) : T('A flag: {{name}}', { name: mine.en }); }
     }
     document.documentElement.lang = i18n.language; document.title = T('Learn Thai');
@@ -48,9 +50,9 @@ const Lang = (() => {
     },
     /* A lesson with its sentences in this language. Where the same Thai has two meanings in a lesson, the English tells them apart. */
     lesson(l) {
-      const all = LANG[i18n.language]?.lessons?.[l.id]; if (!all) return l;
+      const all = isThai() ? {} : LANG[i18n.language]?.lessons?.[l.id]; if (!all) return l;
       const go = x => Array.isArray(x) ? x.map(go) : !x || typeof x !== 'object' ? x
-        : { ...Object.fromEntries(Object.entries(x).map(([k, y]) => [k, go(y)])), ...(x.th && x.en && { en: all[`${x.th}|${x.en}`] ?? all[x.th] ?? x.en }) };
+        : { ...Object.fromEntries(Object.entries(x).map(([k, y]) => [k, go(y)])), ...(x.th && x.en && { en: isThai() ? x.th : all[`${x.th}|${x.en}`] ?? all[x.th] ?? x.en }) };
       return go(l);
     },
     list: all => new Intl.ListFormat(i18n.language, { type: i18n.language === 'ja' ? 'conjunction' : 'unit' }).format(all), // a, b, c; a、b、c
