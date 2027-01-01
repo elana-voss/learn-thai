@@ -28,7 +28,7 @@ Tests run in Chrome where the app is built, never on GitHub: failed runs there s
 - `memory.js`: word memory, decides when a word comes back. Scheduling by `lib/ts-fsrs.js` (`npm run lib` makes it again)
 - `lib/floating-ui.js`: keeps the bubble of a tapped word on the screen (Floating UI, MIT; `npm run lib` too)
 - `app.js`: lesson steps, the same for every lesson
-- `offline.js`: saves the app on the device; `sw.js` does the work and is written by Workbox (`npm run offline`, settings in `tools/offline.mjs`). A newer version is saved in the background and used as soon as it is there if the list of lessons is still untouched, otherwise at the next start, never during a lesson
+- `offline.js`: saves the app on the device; `sw.js` does the work and is written by Workbox (`npm run offline`, settings in `tools/offline.mjs`). A newer version is saved in the background and used as soon as it is there if the list of lessons is on the screen and still untouched, otherwise at the next start, never during a lesson in the same tab
 - `manifest.webmanifest`, `icons/`: name and icon for the home screen (`npm run icons`)
 - `PLAN.md`: what is left until version 1.0
 - `DESIGN.md`, `style.css`: design rules and look

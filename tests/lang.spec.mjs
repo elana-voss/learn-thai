@@ -1,5 +1,6 @@
 // The app in another language: the picker, what it changes, and what happens when something is missing.
 import { readFileSync } from 'node:fs';
+import { read } from '../tools/record.mjs';
 import { expect, skip, test } from './help.mjs';
 const IN = (lang, more) => ({ 'learn-thai': { v: 9, speaker: 'm', meaning: true, letters: false, lessons: {}, words: {}, own: { country: 'switzerland', job: 'teacher' }, lang, ...more } });
 
@@ -100,4 +101,14 @@ test('country and job in a sentence take the form the language asks for, never a
     const say = (id, own, start) => JSON.stringify(personal(Lang.lesson({ id, x: start }), own).x.en), a = { th: 'ผมมาจาก<country>ครับ', en: 'I come from <country>.' }, b = { th: 'ผม<job>ครับ', en: "I'm <job>." };
     return [say('lesson3', { country: 'switzerland' }, a), say('lesson26', { job: 'nurse' }, b), say('lesson26', { job: 'retired' }, b)];
   })).toEqual(['"Ich komme aus der Schweiz."', '"Ich bin Krankenpfleger."', '"Ich bin im Ruhestand."']);
+});
+
+test('in Thai the meaning is the spoken sentence itself, also with the country and the job in it', async ({ app }) => {
+  await app.open({ list: true, all: true, saved: IN('th') });
+  const wrong = await app.page.evaluate(lessons => {
+    const bad = [], look = x => { if (!x || typeof x !== 'object') return; if (x.th && x.parts && x.en !== x.th) bad.push([x.th, x.en]); Object.values(x).forEach(look); };
+    for (const job of Object.keys(OWN.job)) for (const country of ['germany', 'usa']) for (const l of lessons) look(personal(Lang.lesson(l), { country, job }));
+    return bad.slice(0, 5);
+  }, read().WRITTEN.filter(l => ['lesson3', 'lesson26'].includes(l.id)));
+  expect(wrong).toEqual([]);
 });

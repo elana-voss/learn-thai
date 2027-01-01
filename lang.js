@@ -21,7 +21,7 @@ const Lang = (() => {
       w.en = means ?? e.en; w.look = look ?? e.look; if (e.tile) w.tile = tile ?? e.tile;
     }
     for (const kind in own) for (const [id, o] of Object.entries(own[kind])) {
-      const x = isThai() ? { en: words[o.is || id].th } : L.own?.[kind]?.[id], mine = OWN[kind][id] = x ? { ...o, a: undefined, label: undefined, ...x } : { ...o }; // no English forms in another language
+      const x = isThai() ? { en: words[o.is || id].th, a: kind === 'job' ? (o.use || ['be', o.is || id]).map(w => words[w].th).join('') : undefined } : L.own?.[kind]?.[id], mine = OWN[kind][id] = x ? { ...o, a: undefined, label: undefined, ...x } : { ...o }; // no English forms in another language
       if (!o.is) { words[id].en = mine.en; words[id].look = kind === 'job' ? T('A person at work: {{name}}', { name: mine.en }) : T('A flag: {{name}}', { name: mine.en }); }
     }
     document.documentElement.lang = i18n.language; document.title = T('Learn Thai');
@@ -39,7 +39,7 @@ const Lang = (() => {
        false if its file could not be loaded, and nothing if it came too late: another one was chosen meanwhile, or it isn't wanted any more. */
     async use(chosen, wanted = () => true) {
       const me = ++last;
-      const all = offered(chosen), id = all.includes(chosen) ? chosen : navigator.languages.map(x => x.split('-')[0]).find(x => all.includes(x)) || 'en';
+      const all = offered(chosen), id = all.includes(chosen) ? chosen : navigator.languages.map(x => x.split('-')[0].replace('gsw', 'de')).find(x => all.includes(x)) || 'en';
       if (id !== 'en') {
         try { await load(id); } catch { return me === last && wanted() ? false : undefined; }
         if (me !== last || !wanted()) return;
@@ -55,7 +55,7 @@ const Lang = (() => {
         : { ...Object.fromEntries(Object.entries(x).map(([k, y]) => [k, go(y)])), ...(x.th && x.en && { en: isThai() ? x.th : all[`${x.th}|${x.en}`] ?? all[x.th] ?? x.en }) };
       return go(l);
     },
-    list: all => new Intl.ListFormat(i18n.language, { type: i18n.language === 'ja' ? 'conjunction' : 'unit' }).format(all), // a, b, c; a、b、c
+    list: all => new Intl.ListFormat(i18n.language, { type: i18n.language === 'ja' ? 'conjunction' : 'unit' }).format(all), // in English a, b, c
     t: (text, values) => i18n.t(text, values)
   };
 })();

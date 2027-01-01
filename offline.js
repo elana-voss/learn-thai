@@ -17,7 +17,7 @@ const Offline = (() => {
     const first = !old?.active, now = await SW.register('sw.js'), work = now.installing;
     // Later versions are saved without a word. If the list is still there untouched, the app changes at once, otherwise at the next start.
     if (!first) {
-      const take = () => { if (now.waiting && !touched && document.querySelector('.list')) change(now.waiting); }, watch = () => now.installing?.addEventListener('statechange', take);
+      const take = () => { if (now.waiting && !touched && !document.hidden && document.querySelector('.list')) change(now.waiting); }, watch = () => now.installing?.addEventListener('statechange', take);
       now.addEventListener('updatefound', watch); watch(); take(); // it may be found later, be on its way or be there already
       return;
     }
@@ -29,7 +29,7 @@ const Offline = (() => {
     });
   }
   // The new version has taken over, here or in another tab: the old page would look for its sounds in the new files.
-  if (SW?.controller) SW.addEventListener('controllerchange', () => location.reload());
+  if (SW?.controller) SW.addEventListener('controllerchange', () => { document.body.inert = true; location.reload(); }); // no tap in between
   if (SW) addEventListener('load', () => start().catch(() => {})); // no secure address, or a browser that does not allow it: the app works online only
   return { line };
 })();
