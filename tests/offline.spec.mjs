@@ -33,7 +33,7 @@ test('saved at the first visit, then everything works without a connection', asy
   await expect.poll(() => page.evaluate(() => Howler._howls.some(h => h.playing())), { timeout: 15_000 }).toBe(true); // a real recording is heard
   expect(errors).toEqual([]);
 });
-test('a newer version is saved in the background and used at the next start; progress stays', async ({ page }) => {
+for (const inLesson of [false, true]) test(`a newer version is saved in the background and used ${inLesson ? 'at the next start, not during a lesson' : 'at once on the untouched list'}; progress stays`, async ({ page }) => {
   const change = {}, server = await serve(change), colour = page.locator('meta[name=theme-color]');
   await page.goto(server.url);
   await expect(page.locator('#offline')).toContainText('now works offline', { timeout: 60_000 });
@@ -42,10 +42,15 @@ test('a newer version is saved in the background and used at the next start; pro
   const { createHash } = await import('node:crypto'), old = readFileSync('index.html'), html = Buffer.from(String(old).replace('content="#ffffff"', 'content="#fffffe"'));
   const sha = b => createHash('sha256').update(b).digest('base64'), md5 = b => createHash('md5').update(b).digest('hex');
   change['index.html'] = html; change['sw.js'] = readFileSync('sw.js', 'utf8').replace(sha(old), sha(html)).replace(md5(old), md5(html));
-  await page.reload(); await expect(colour).toHaveAttribute('content', '#ffffff'); // still the old one, and the newer one is being saved
-  await expect.poll(() => page.evaluate(async () => !!(await navigator.serviceWorker.getRegistration()).waiting), { timeout: 60_000 }).toBe(true);
+  await page.reload();
+  if (inLesson) {
+    await page.click('.list [data-id="lesson1"]');
+    await expect.poll(() => page.evaluate(async () => !!(await navigator.serviceWorker.getRegistration()).waiting), { timeout: 60_000 }).toBe(true);
+    await expect(page.locator('#begin')).toBeVisible(); await expect(colour).toHaveAttribute('content', '#ffffff'); // still the old one
+    await page.reload();
+  }
+  await expect(colour).toHaveAttribute('content', '#fffffe', { timeout: 60_000 });
   await expect(page.locator('#offline')).toHaveCount(0);
-  await page.reload(); await expect(colour).toHaveAttribute('content', '#fffffe');
   expect(await page.evaluate(() => localStorage.getItem('kept'))).toBe('yes');
   await server.stop();
 });

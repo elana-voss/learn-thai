@@ -8,12 +8,20 @@ const Offline = (() => {
   let state = '';
   const line = () => state ? `<p id="offline" role="status">${TEXT[state]()}</p>` : '';
   const say = now => { state = now; const p = document.querySelector('#offline'); if (p) p.textContent = TEXT[now](); else document.querySelector('.low+.intro')?.insertAdjacentHTML('beforeend', line()); };
+  let touched = false; for (const e of ['pointerdown', 'keydown']) addEventListener(e, () => touched = true, { once: true, capture: true });
+  const change = to => to.postMessage({ type: 'SKIP_WAITING' });
   async function start() {
     const old = await SW.getRegistration();
     // A newer version was saved since the last visit: change to it now, before anything was tapped, never during a lesson.
-    if (old?.waiting && document.querySelector('.list')) { old.waiting.postMessage({ type: 'SKIP_WAITING' }); return; }
+    if (old?.waiting && document.querySelector('.list')) return change(old.waiting);
     const first = !old?.active, now = await SW.register('sw.js'), work = now.installing;
-    if (!first || !work) return; // later versions are saved without a word
+    // Later versions are saved without a word. If the list is still there untouched, the app changes at once, otherwise at the next start.
+    if (!first) {
+      const take = () => { if (now.waiting && !touched && document.querySelector('.list')) change(now.waiting); }, watch = () => now.installing?.addEventListener('statechange', take);
+      now.addEventListener('updatefound', watch); watch(); take(); // it may be found later, be on its way or be there already
+      return;
+    }
+    if (!work) return;
     say('saving');
     work.addEventListener('statechange', () => {
       if (work.state === 'activated') { say('ready'); navigator.storage?.persist?.(); } // asks the browser not to clear the app and the progress by itself
