@@ -804,9 +804,11 @@ function duo(a, left, right) {
   const one = (who, x, flip) => person(who, { x, y: 128, s: .74, flip, pose: who === a.who ? a.pose : 'rest', mouth: who === a.who ? 'talk' : a.react });
   return `<svg viewBox="0 0 200 200" aria-hidden="true"><path fill="#cfe8f0" d="M0 0h200v200H0z"/>${one(right, 150, true)}${one(left, 50, false)}${a.ask ? q(a.who === left ? 88 : 112, 34, .7) : ''}</svg>`;
 }
-// A word without a clear picture is shown as the short English word on a plain tile (see METHOD.md).
+// A word without a clear picture is shown as the short word of the learner's language on a plain tile (see METHOD.md). A blank starts a new line.
+// Japanese signs are as wide as they are high, marks above and below a Thai letter take no room.
+const wide = l => [...l].reduce((n, c) => n + (/\p{M}/u.test(c) ? 0 : /[\u3000-\u9fff\uff00-\uffef]/.test(c) ? 1.75 : /[mw]/.test(c) ? 1.5 : 1), 0);
 const tile = text => {
-  const lines = text.split(' '), size = Math.min(66, 160 / (1.1 * lines.length - .1), 320 / Math.max(...lines.map(l => l.length + .5 * (l.match(/[mw]/g) || []).length))), top = 100 + size * (.35 - (lines.length - 1) * .55);
+  const lines = text.split(' '), size = Math.min(66, 160 / (1.1 * lines.length - .1), 320 / Math.max(...lines.map(wide))), top = 100 + size * (.35 - (lines.length - 1) * .55);
   return `<path fill="#d3e2f8" d="M0 0h200v200H0z"/><g font-weight="600" font-size="${size}" text-anchor="middle" fill="#1c1d1f">${lines.map((l, i) => `<text x="100" y="${top + i * size * 1.1}">${l}</text>`).join('')}</g>`;
 };
 const pic = id => `<svg viewBox="0 0 200 200" aria-hidden="true">${WORDS[id]?.tile ? tile(WORDS[id].tile) : `<path fill="${PICS[id][0]}" d="M0 0h200v200H0z"/>${PICS[id][1]()}`}</svg>`;

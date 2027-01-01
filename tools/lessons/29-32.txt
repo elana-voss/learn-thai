@@ -10,7 +10,7 @@ asker lek
 note First, last and next are kept apart.
 groups coach first trip | miss-ride seat luggage | last return-ticket visa | drive petrol danger | next one-way country | westerner driver ever
 part
-tom: coach fast more-than train = The bus is faster than the train.
+tom: coach fast more-than train = The coach is faster than the train.
 mali: trip first six oclock = The first one is at six.
 part
 tom: miss-ride because wake-up late = I missed the bus because I got up late.

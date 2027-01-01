@@ -87,7 +87,7 @@ if (import.meta.url === 'file://' + process.argv[1]) {
   const [id, ...rest] = process.argv.slice(2), file = rest.includes('put') && rest[rest.indexOf('put') + 1], all = rest.includes('all');
   const picked = rest.filter(x => /^lesson\d+$/.test(x)), only = picked.length ? picked : undefined, L = load(id), M = marks(id), list = texts(id, only), open = isMissing(L, M);
   if (!file) {
-    const now = t => [...new Set(t.at.map(a => get(L, a)))].map(x => typeof x === 'object' ? JSON.stringify(x) : x).join(t.pair ? ' || ' : ' | ');
+    const now = t => (t.pair ? [...new Set(t.at.map(a => get(L, a)))] : t.at.map(a => get(L, a))).map(x => typeof x === 'object' ? JSON.stringify(x) : x).join(t.pair ? ' || ' : ' | ');
     list.forEach((t, i) => (all || open(t)) && console.log(`${i + 1} ${t.note ? `[${t.note}] ` : ''}${t.en}${all ? ` => ${now(t)}` : ''}`));
   } else {
     let n = 0;

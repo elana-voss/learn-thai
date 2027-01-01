@@ -1,12 +1,15 @@
 // The app in another language: the picker, what it changes, and what happens when something is missing.
+import { readFileSync } from 'node:fs';
 import { expect, skip, test } from './help.mjs';
 const IN = (lang, more) => ({ 'learn-thai': { v: 9, speaker: 'm', meaning: true, letters: false, lessons: {}, words: {}, own: { country: 'switzerland', job: 'teacher' }, lang, ...more } });
 
+// What lang.js offers: everybody the finished languages, with ?try the drafts too.
+const [, all] = readFileSync('lang.js', 'utf8').match(/const ALL = \{(.*)\};/), NAMES = [...all.matchAll(/name: '([^']+)'(, draft: true)?/g)];
 test('a language that is not finished is only offered with ?try in the address', async ({ app }) => {
   await app.open({ list: true });
-  await expect(app.page.locator('#lang')).toHaveCount(0);
+  await expect(app.page.locator('#lang option')).toHaveText(NAMES.filter(x => !x[2]).map(x => x[1]));
   await app.page.goto('/?try');
-  await expect(app.page.locator('#lang option')).toHaveText(['English', 'Deutsch']);
+  await expect(app.page.locator('#lang option')).toHaveText(NAMES.map(x => x[1]));
 });
 
 test('the picker changes the app at once, it stays so, and back to English nothing German is left', async ({ app }) => {
@@ -20,7 +23,7 @@ test('the picker changes the app at once, it stays so, and back to English nothi
   await page.click('#tell');
   const names = await page.locator('.about .grid span').allTextContents();
   expect(names).toContain('Österreich'); expect([...names].sort((a, b) => a.localeCompare(b, 'de'))).toEqual(names);
-  await page.goto('/'); // chosen once, it stays, also without the address for trying
+  await page.goto('/'); // chosen once, it stays
   await expect(page.locator('h1')).toHaveText('Über dich');
   await page.selectOption('#lang', 'en');
   await expect(page.locator('h1')).toHaveText('About you');
@@ -57,9 +60,9 @@ test('a language whose file cannot be loaded: the app says so and stays as it wa
   await expect(page.locator('h1')).toHaveText('Über dich');
 });
 
-test('without a choice the app takes the language of the phone as soon as that one is finished', async ({ browser }) => {
+test('without a choice the app takes the language of the phone', async ({ browser }) => {
   const c = await browser.newContext({ locale: 'de-AT' }), page = await c.newPage();
-  await page.goto('/?try'); // here all are offered
+  await page.goto('/');
   await expect(page.locator('h1')).toHaveText('Über dich');
   await c.close();
 });

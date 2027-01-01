@@ -19,7 +19,7 @@ LESSONS.push({
     ['westerner', 'driver', 'ever']
   ],
   flow: [
-    [{ who: 'tom', th: 'รถทัวร์เร็วกว่ารถไฟครับ', en: 'The bus is faster than the train.', parts: ['coach', 'fast', 'more-than', 'train', 'polite-m'] },
+    [{ who: 'tom', th: 'รถทัวร์เร็วกว่ารถไฟครับ', en: 'The coach is faster than the train.', parts: ['coach', 'fast', 'more-than', 'train', 'polite-m'] },
       { who: 'mali', th: 'เที่ยวแรกหกโมงค่ะ', en: 'The first one is at six.', parts: ['trip', 'first', 'six', 'oclock', 'polite-f'] }],
     [{ who: 'tom', th: 'ตกรถเพราะตื่นสายครับ', en: 'I missed the bus because I got up late.', parts: ['miss-ride', 'because', 'wake-up', 'late', 'polite-m'] },
       { who: 'mali', th: 'มีที่นั่งไหมคะ', en: 'Are there any seats?', parts: ['have', 'seat', 'question', 'polite-f'] },

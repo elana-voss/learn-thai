@@ -90,6 +90,7 @@ main:focus{outline:0}
 .caption p{min-height:1.3em}
 #letters{font-size:18px}
 #letters span{white-space:nowrap}
+#meaning span{display:inline-block}
 #letters+#meaning:not([hidden]){margin-top:2px}
 .toggle b{display:grid;place-items:center;min-width:28px;height:28px;padding-inline:4px;border:1.5px solid currentColor;border-radius:14px;font:normal 600 12px/1 Sarabun,sans-serif}
 .toggle[aria-pressed=true] b{background:var(--active);border-color:var(--active);color:var(--paper)}
@@ -144,6 +145,7 @@ main:focus{outline:0}
 .lang .i{position:absolute;left:10px;width:20px;height:20px;pointer-events:none}
 .lang select{appearance:none;font:inherit;color:inherit;background:none;border:0;height:44px;padding:0 12px 0 38px;border-radius:inherit;cursor:pointer;field-sizing:content}
 .lang select:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+:lang(ja){word-break:auto-phrase}
 #fresh{margin-top:18px}
 #offline{margin-top:12px;color:var(--soft);font-size:var(--small)}
 dialog{width:min(360px,calc(100vw - 28px));padding:20px var(--edge);border:0;border-radius:var(--corner);color:var(--text)}
@@ -176,6 +178,8 @@ dialog p{margin:6px 0 16px}
 /* Nine dots and a name don't fit side by side on the narrowest phones. The screen before a step says its name. */
 @media(max-width:350px){#road:has(.stops button:nth-child(9)) #stepname{visibility:hidden}}
 @media(max-height:640px){:root{--sheet:min(100%,56vh)}.work:has(#letters:not([hidden])){--sheet:min(100%,53vh)}.start .scene{min-height:150px}}
+/* Other languages need two lines for a meaning more often than English: the smallest phones show the picture a little smaller. */
+@media(max-width:350px) and (max-height:640px){:root:not([lang=en]) .work:has(#letters:not([hidden])){--sheet:min(100%,49vh)}#pic{min-height:176px}}
 @media(prefers-reduced-motion:reduce){#bar i,.tile,.fill{transition:none}.waves svg,.cue i::after{animation:none!important}}
 /* The labels of the bar stay as they are when the phone enlarges text: five keys have to fit side by side. */
 .dock{-webkit-text-size-adjust:100%;text-size-adjust:100%}

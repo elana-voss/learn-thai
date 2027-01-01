@@ -142,7 +142,11 @@ const lettersOf = x => x.parts ? wordsOf(x).map((w, i) => (!i ? '' : w.gap ? ', 
 let lines = null;
 function texts(all) { lines = all; mean(null); } // a new dialog screen: the place is kept, nothing is shown before it is said
 // A word in our letters is never split at its hyphens.
-function put(t, text) { const e = $('#' + t); if (t === 'letters') e.innerHTML = text && text.split(' ').map(w => `<span>${w}</span>`).join(' '); else e.textContent = text; }
+// Lines break between two sentences rather than inside one. A short one such as "Yes." stays with the next.
+function put(t, text) {
+  const all = !text ? [] : t === 'letters' ? text.split(' ') : text.split(/(?<=[.!?]) |(?<=[。！？])/).reduce((l, x) => l.length && l.at(-1).length < 8 ? [...l.slice(0, -1), `${l.at(-1)} ${x}`] : [...l, x], []);
+  $('#' + t).innerHTML = all.map(x => `<span>${x}</span>`).join(' ');
+}
 const TEXTS = ['letters', 'meaning'];
 function room() {
   const box = $('#letters')?.parentNode; if (!box) return;

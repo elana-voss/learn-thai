@@ -13,7 +13,7 @@ const check = () => {
   for (const t of document.querySelectorAll('#stage svg text')) { const s = t.ownerSVGElement, b = t.getBBox(); if (s.viewBox.baseVal.width === 200 && !t.closest('[transform]') && (b.x < 3 || b.x + b.width > 197)) out.push('word too wide: ' + t.textContent); }
   const scene = document.querySelector('#pic .street'); if (scene && scene.getBoundingClientRect().height < 150) out.push('scene only ' + Math.round(scene.getBoundingClientRect().height) + ' high');
   const name = document.querySelector('#stepname'); if (name && name.scrollWidth > name.clientWidth && getComputedStyle(name).visibility === 'visible') out.push('step name cut off: ' + name.textContent);
-  for (const id of ['letters', 'meaning']) { const e = document.getElementById(id); if (e && !e.hidden && /undefined|null|NaN/.test(e.textContent)) out.push('odd text: ' + e.textContent); }
+  for (const id of ['letters', 'meaning']) { const e = document.getElementById(id); if (e && !e.hidden && (/undefined|NaN|[{<>}]/.test(e.textContent) || e.textContent === 'null' && document.documentElement.lang !== 'de')) out.push('odd text: ' + e.textContent); }
   return out;
 };
 const IN = process.env.IN || 'en';
