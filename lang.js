@@ -3,7 +3,7 @@
 const LANG = {};
 const Lang = (() => {
   // draft = not finished yet: only offered with ?try at the end of the address, and as long as it is chosen.
-  const ALL = { en: { name: 'English' }, de: { name: 'Deutsch' }, it: { name: 'Italiano', draft: true }, ja: { name: '日本語', draft: true }, th: { name: 'ไทย', draft: true } };
+  const ALL = { en: { name: 'English' }, de: { name: 'Deutsch' }, it: { name: 'Italiano' }, ja: { name: '日本語', draft: true }, th: { name: 'ไทย', draft: true } };
   const i18n = I18next.createInstance(), loads = {};
   let last = 0;
   // English text is its own key, so only its forms for one thing have to be given.
@@ -53,7 +53,7 @@ const Lang = (() => {
         : { ...Object.fromEntries(Object.entries(x).map(([k, y]) => [k, go(y)])), ...(x.th && x.en && { en: all[`${x.th}|${x.en}`] ?? all[x.th] ?? x.en }) };
       return go(l);
     },
-    list: all => new Intl.ListFormat(i18n.language, { type: 'unit' }).format(all), // a, b, c
+    list: all => new Intl.ListFormat(i18n.language, { type: i18n.language === 'ja' ? 'conjunction' : 'unit' }).format(all), // a, b, c; a、b、c
     t: (text, values) => i18n.t(text, values)
   };
 })();
