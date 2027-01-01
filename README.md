@@ -20,6 +20,7 @@ Tests run in Chrome where the app is built, never on GitHub: failed runs there s
 - `words.js`: every word of the course, once, with a permanent ID
 - `own.js`: the countries and jobs to choose from under "About you", and how they get into lessons 3 and 26. `flags.js` has the flags (`tools/flags.mjs`, country-flag-icons, MIT)
 - `course.js`: the topics in order
+- `lang.js`, `lang/`: the languages of the app, one file each, written by `tools/lang.mjs` (see "Languages" in `METHOD.md`), with `lib/i18next.js` (i18next, MIT; `npm run lib`)
 - `lessons/`: one file per lesson, with everything that belongs to it
 - `art.js`: pictures
 - `audio/`: recorded clips. GitHub records new lines when a change of `lessons/`, `words.js`, `own.js`, `tools/record.mjs` or `audio/again.json` is pushed to the branch `record` (never to `main`: that is live) and puts the takes on the branch `takes`; that is all that runs there (`tools/record.mjs`, needs the `AZURE_SPEECH_KEY` secret). Then `tools/choose.py` checks them here, keeps the best ones, and `tools/pack.mjs` puts them together into a few files for each lesson and one for each country and job, `audio/packs/`, which the app loads
