@@ -2,6 +2,7 @@
 // In a lesson file <country> and <job> stand for them, in th and en, and my-country and my-job in parts and groups.
 // en = name in the list and in a sentence; a = in a sentence, where that differs; is = a word that a lesson teaches anyway;
 // use = the words of the sentence, where it isn't เป็น and the job. label = name in the list only.
+// In other languages (lang/) a sentence can ask for a form of its own, such as <job:f>.
 const OWN = {
   country: {
     'england':     { is: 'english', en: 'England', label: 'United Kingdom' },
@@ -75,9 +76,9 @@ for (const [kind, all] of Object.entries(OWN)) for (const [id, w] of Object.entr
 function personal(lesson, { country, job } = {}) {
   const c = OWN.country[country] ? country : 'england', j = OWN.job[job] ? job : 'teacher', C = OWN.country[c], J = OWN.job[j];
   const parts = { 'my-country': [C.is || c], 'my-job': J.use || ['be', J.is || j] }, taught = { 'my-country': C.is ? [] : [c], 'my-job': J.is ? [] : [j] };
-  const th = { country: WORDS[C.is || c].th, job: parts['my-job'].map(p => WORDS[p].th).join('') }, en = { country: C.a || C.en, job: J.a || J.en };
+  const th = { country: WORDS[C.is || c].th, job: parts['my-job'].map(p => WORDS[p].th).join('') }, own = { country: C, job: J };
   const fill = (x, key) => Array.isArray(x) ? x.flatMap(y => typeof y === 'string' ? (key === 'groups' ? taught : parts)[y] || [y] : [fill(y, key)])
     : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, y]) => [k, fill(y, k)]))
-    : typeof x === 'string' ? x.replace(/<(country|job)>/g, (all, k) => (key === 'en' ? en : th)[k]) : x;
+    : typeof x === 'string' ? x.replace(/<(country|job)(?::(\w+))?>/g, (all, k, form) => key === 'en' ? own[k][form] || own[k].a || own[k].en : th[k]) : x;
   return fill(lesson, '');
 }

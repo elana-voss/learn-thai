@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { test } from 'node:test';
 import { z } from 'zod';
+import { missing, wrong } from '../tools/lang.mjs';
 import { fileOf, lines, read } from '../tools/record.mjs';
 
 const data = read(), { WORDS, NAMES, COURSE, LESSONS, OWN, VERSIONS } = data, every = { ...data, LESSONS: VERSIONS.flat().map(x => x[1]) }, ALL = { ...WORDS, ...NAMES };
@@ -161,4 +162,10 @@ test('sw.js saves the app as it is now, and everything that index.html loads', a
   for (const [, url] of readFileSync('style.css', 'utf8').matchAll(/url\(['"]?([^)'"]+)/g)) assert.ok(urls.has(url), `${url} is not saved`);
   const CLIPS = new Function(readFileSync('audio/clips.js', 'utf8') + ';return CLIPS')();
   for (const [file] of Object.values(CLIPS)) assert.ok(urls.has(`audio/packs/${file}.mp3`), `${file} is not saved`);
+});
+
+// The languages, as lang.js offers them. A draft may have gaps: they are shown in English.
+for (const [, id, draft] of readFileSync('lang.js', 'utf8').match(/const ALL = \{(.*)\};/)[1].matchAll(/(\w+): \{ name: '[^']+'(, draft: true)? \}/g)) if (id !== 'en') test(`language ${id}: ${draft ? 'a draft, but what is there fits' : 'complete'}`, () => {
+  assert.deepEqual(wrong(id), []);
+  if (!draft) assert.deepEqual(missing(id).map(t => t.en), []);
 });

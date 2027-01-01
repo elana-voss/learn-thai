@@ -3,11 +3,11 @@ const $ = s => document.querySelector(s);
 const stage = $('#stage'), road = $('#road');
 const W = { ...WORDS, ...NAMES };
 /* The steps of a lesson. Progress is stored under these names, so the order can change. */
-const STEP = { review: ['Review', (at, tapped) => review(tapped)], vary: ['Variations', at => vary(at)], dialog: ['Dialog', at => listen(at)], talk: ['Your turn', at => talk(at)] };
+const STEP = { review: [() => T('Review'), (at, tapped) => review(tapped)], vary: [() => T('Variations'), at => vary(at)], dialog: [() => T('Dialog'), at => listen(at)], talk: [() => T('Your turn'), at => talk(at)] };
 // A lesson runs in small parts, each with 2-3 words, then a dialog (see METHOD.md). Lesson 1 has nothing to review.
 const stepsOf = l => [...(l === LESSONS[0] ? [] : ['review']), ...l.flow.map((x, i) => 'part' + (i + 1)), 'vary', 'dialog', 'talk'];
 const END = 'end', partOf = step => /^part/.test(step) ? step.slice(4) - 1 : -1;
-const nameOf = step => partOf(step) >= 0 ? `Part ${partOf(step) + 1}` : STEP[step]?.[0] || '';
+const nameOf = step => partOf(step) >= 0 ? T('Part {{n}}', { n: partOf(step) + 1 }) : STEP[step]?.[0]() || '';
 
 /* Saved progress. Raise the version and convert here whenever the shape changes. */
 const KEY = 'learn-thai';
@@ -21,9 +21,8 @@ let stale = false;
 const renew = () => { if (stale && !document.hidden) location.reload(); };
 addEventListener('storage', e => { if (e.key === KEY) { stale = true; renew(); } });
 document.addEventListener('visibilitychange', renew);
-// The lessons with the learner's own country and job in them (own.js). S.own = the choice, missing until "About you" was opened or skipped.
-const AS_WRITTEN = [...LESSONS], fillIn = () => LESSONS.splice(0, LESSONS.length, ...AS_WRITTEN.map(l => personal(l, S.own)));
-fillIn();
+// The lessons in the language of the learner (lang.js), with his own country and job in them (own.js). S.own = the choice, missing until "About you" was opened or skipped.
+const AS_WRITTEN = [...LESSONS], fillIn = () => LESSONS.splice(0, LESSONS.length, ...AS_WRITTEN.map(l => personal(Lang.lesson(l), S.own)));
 Memory.use(S.words, save);
 let LESSON, P, here = null, alone = false; // the open lesson, its progress, the step on screen (null = none), a review outside a lesson
 const keep = at => { P.at = at; save(); }; // the exact place within a step
@@ -48,7 +47,7 @@ const caption = '<div class="caption"><p id="letters"></p><p id="meaning"></p></
 /* The strip above the content is text only, in one language: grey says what to do now, colour is progress.
    While the learner repeats it has three sections (listen, repeat, listen again). Each fills with
    colour while it lasts and stays filled. When a word or sentence is finished, the whole strip is filled: Done. */
-const line = $('#guide'), REPEAT = ['Listen', 'Repeat', 'Listen again'];
+const line = $('#guide'), repeat = () => phases(T('Listen'), T('Repeat'), T('Listen again'));
 function guide(text, full = false) { line.hidden = !text; line.className = full ? 'full' : ''; line.innerHTML = text ? `<p>${text}</p>` : ''; }
 function phases(...names) { line.hidden = false; line.className = ''; line.innerHTML = `<ol>${names.map(n => `<li>${n}</li>`).join('')}</ol>`; }
 function phase(n, ms) {
@@ -66,14 +65,14 @@ function phase(n, ms) {
    a replay arrow once it can be repeated, a speaking person when it is the learner's turn. */
 const key = (id, icon, label, off) => `<button class="key ${off ? 'off' : ''}" id="${id}"><i>${ICON[icon]}</i><span>${label}</span></button>`;
 const toggle = (what, icon, label, show) => `<button class="key toggle off" data-for="${what}" aria-label="${show}" aria-pressed="false"><i><b>${icon}</b></i><span>${label}</span></button>`;
-const dock = (side, { sound = true, steps = false } = {}) => `<div class="dock">${toggle('meaning', 'EN', 'English', 'Show English')}${toggle('letters', 'abc', 'Phonetic', 'Show the Thai in our letters')}${sound ? `<button class="cue" id="cue" aria-label="Hear again"><i>${ICON.ear}</i></button>` : '<span></span>'}${side || '<span></span>'}<div class="last">${steps ? '' : key('pause', 'stop', 'Stop', true)}${key('next', 'next', 'Next', !steps)}</div></div>`;
+const dock = (side, { sound = true, steps = false } = {}) => `<div class="dock">${toggle('meaning', T('EN'), T('English'), T('Show English'))}${toggle('letters', 'abc', T('Phonetic'), T('Show the Thai in our letters'))}${sound ? `<button class="cue" id="cue" aria-label="${T('Hear again')}"><i>${ICON.ear}</i></button>` : '<span></span>'}${side || '<span></span>'}<div class="last">${steps ? '' : key('pause', 'stop', T('Stop'), true)}${key('next', 'next', T('Next'), !steps)}</div></div>`;
 function cue(is) {
   const e = $('#cue'); if (!e) return;
   e.classList.toggle('off', !is); // nothing was said yet
   if (!is) return;
   if (e.dataset.is !== is) {
     e.firstChild.innerHTML = ICON[{ listen: 'ear', idle: 'again', say: 'talk' }[is]];
-    e.setAttribute('aria-label', is === 'say' ? 'Your turn to speak. Hear again' : 'Hear again');
+    e.setAttribute('aria-label', is === 'say' ? T('Your turn to speak. Hear again') : T('Hear again'));
   }
   e.dataset.is = is;
 }
@@ -94,7 +93,7 @@ function setPaused(yes) {
   paused = yes;
   const b = $('#pause'); if (!b) return;
   b.firstChild.innerHTML = ICON[yes ? 'play' : 'stop'];
-  b.lastChild.textContent = yes ? 'Play' : 'Stop';
+  b.lastChild.textContent = yes ? T('Play') : T('Stop');
   runs(running);
 }
 function nav({ next, again, resume, wait = false, settle = () => {} }) {
@@ -153,7 +152,7 @@ function room() {
 }
 /* The pictures of the sentence being said, below the scene of a dialog. The place for them is always kept, so nothing jumps.
    Five fit. If there are more, the row slides along while the sentence is said, until the learner moves it by hand. */
-const row = '<div class="row" id="row" role="group" aria-label="Pictures of the sentence"><i></i></div>';
+const row = () => `<div class="row" id="row" role="group" aria-label="${T('Pictures of the sentence')}"><i></i></div>`;
 let slid = 0, inRow = [];
 function showRow(x) {
   const r = $('#row'); slid++; closeBubble();
@@ -240,13 +239,13 @@ function hush() { turn++; slid++; Sound.stop(); runs(false); }
 function drawRoad() {
   road.hidden = false;
   if (!here) { // before a lesson there is only the way back, in the place where the house always is
-    road.dataset.of = ''; road.innerHTML = `<button class="home named">${ICON.home}<span>All lessons</span></button>`;
+    road.dataset.of = ''; road.innerHTML = `<button class="home named">${ICON.home}<span>${T('All lessons')}</span></button>`;
     road.querySelector('.home').onclick = list; return;
   }
   const steps = stepsOf(LESSON), at = here === END ? steps.length - 1 : steps.indexOf(here);
-  if (road.dataset.of !== LESSON.id) {
-    road.dataset.of = LESSON.id;
-    road.innerHTML = `<button class="home" aria-label="All lessons">${ICON.home}</button><p id="stepname"></p><nav class="stops" aria-label="Lesson steps">${steps.map(s => `<button aria-label="${nameOf(s)}" title="${nameOf(s)}"></button>`).join('')}</nav><div id="bar"><i></i></div>`;
+  if (road.dataset.of !== LESSON.id + Lang.now) {
+    road.dataset.of = LESSON.id + Lang.now;
+    road.innerHTML = `<button class="home" aria-label="${T('All lessons')}">${ICON.home}</button><p id="stepname"></p><nav class="stops" aria-label="${T('Lesson steps')}">${steps.map(s => `<button aria-label="${nameOf(s)}" title="${nameOf(s)}"></button>`).join('')}</nav><div id="bar"><i></i></div>`;
     road.querySelector('.home').onclick = list;
     road.querySelectorAll('.stops button').forEach((b, i) => { b.onclick = () => go(steps[i], null, true); });
   }
@@ -265,7 +264,7 @@ function go(step, at = null, tapped = false) { // tapped = by its dot
   guide(''); save(); drawRoad();
   if (!step) start(); else if (step === END) finish(); else if (partOf(step) >= 0) part(partOf(step), at); else STEP[step][1](at, tapped);
   if (here !== step) return; // a review with nothing to ask went straight on
-  announce(step && step !== END ? `${nameOf(step)}. ${line.textContent}` : LESSON.title);
+  announce(step && step !== END ? `${nameOf(step)}. ${line.textContent}` : T(LESSON.title));
   stage.focus({ preventScroll: true });
   scrollTo(0, 0);
 }
@@ -280,7 +279,7 @@ function complete() {
 function pass() { if (!P.done.includes(here)) P.done.push(here); go(following()); }
 /* Between two steps a screen says what comes next. It goes on by itself. */
 function ended(to) {
-  const title = `Next: ${nameOf(to)}`, onward = async () => { if (await after(STOP)) go(to); };
+  const title = T('Next: {{step}}', { step: nameOf(to) }), onward = async () => { if (await after(STOP)) go(to); };
   P.step = to; P.at = null; save();
   drawRoad(); bar(1); guide('');
   stage.innerHTML = `<div class="scene">${place(person(LESSON.right, { x: 276, y: 268, s: 1.15, mouth: 'happy', flip: true }) + person(LESSON.left, { x: 116, y: 268, s: 1.15, mouth: 'happy' }))}</div>
@@ -327,13 +326,13 @@ const dueHere = () => Memory.due({ lesson: true }).filter(id => home(id) !== LES
 function open(lesson) { pickLesson(lesson); S.last = lesson.id; go(null); }
 
 /* About you: the learner picks a country, then a job. Nothing is taught here; lessons 3 and 26 do that. */
-const ABOUT = { country: ['Which country are you from?', 'My country is not here'], job: ['What do you do?', 'My job is not here'] };
+const ABOUT = { country: () => [T('Which country are you from?'), T('My country is not here')], job: () => [T('What do you do?'), T('My job is not here')] };
 const chosen = kind => OWN[kind][S.own?.[kind]], labelOf = o => { const x = o.label || o.en; return x[0].toUpperCase() + x.slice(1); };
 const teaches = kind => LESSONS[AS_WRITTEN.findIndex(l => l.groups.flat().includes('my-' + kind))];
 function about(kind = 'country') {
   hush(); here = null; guide(''); drawRoad();
-  const [title, none] = ABOUT[kind], all = Object.entries(OWN[kind]).sort((a, b) => labelOf(a[1]).localeCompare(labelOf(b[1])));
-  stage.innerHTML = `<div class="about col"><h1>${title}</h1><p>The lesson “${teaches(kind).title}” teaches you to say it.</p>
+  const [title, none] = ABOUT[kind](), all = Object.entries(OWN[kind]).sort((a, b) => labelOf(a[1]).localeCompare(labelOf(b[1]), Lang.now));
+  stage.innerHTML = `<div class="about col"><h1>${title}</h1><p>${T('The lesson “{{title}}” teaches you to say it.', { title: T(teaches(kind).title) })}</p>
   <div class="grid small" role="group" aria-label="${title}">${all.map(([id, o]) => `<button data-id="${id}" aria-pressed="${S.own?.[kind] === id}">${pic(kind === 'job' && o.is || id)}<span>${labelOf(o)}</span></button>`).join('')}</div>
   ${btn('none', '', none, 'plain')}</div>`;
   const pickOne = id => { setOwn(kind, id); kind === 'country' ? about('job') : list(); calm(); };
@@ -358,25 +357,26 @@ function list() {
   hush(); here = null; guide(''); road.hidden = true;
   const begun = S.own || LESSONS.some(l => S.lessons[l.id]?.step), now = current(), due = Memory.due().length, first = due > Memory.MOST || !now, topics = COURSE.filter(t => LESSONS.some(l => l.topic === t)), coming = COURSE.filter(t => !topics.includes(t));
   pickLesson(now || LESSONS.at(-1));
+  const langs = Lang.offered(S.lang);
   const mine = ['country', 'job'].map(chosen).filter(Boolean).map(labelOf).join(', ');
-  const from = now && openAt(), steps = (n, l) => `${n} of ${toDo(l).length} steps done`;
+  const from = now && openAt(), steps = (n, l) => T('{{n}} of {{all}} steps done', { n, all: toDo(l).length });
   const row = l => {
     const n = doneIn(l), is = isDone(l) ? 'done' : l === now && begun ? 'now' : 'open';
-    return `<li><button data-id="${l.id}" class="${is}"${is === 'now' ? ' aria-current="true"' : ''}><i>${is === 'done' ? ICON.check : ''}</i><span>${l.title}</span><small>${is === 'done' ? 'Done' : n ? steps(n, l) : ''}</small></button></li>`;
+    return `<li><button data-id="${l.id}" class="${is}"${is === 'now' ? ' aria-current="true"' : ''}><i>${is === 'done' ? ICON.check : ''}</i><span>${T(l.title)}</span><small>${is === 'done' ? T('Done') : n ? steps(n, l) : ''}</small></button></li>`;
   };
-  stage.innerHTML = `<div class="scene low">${place(person(LESSON.right, { x: 276, y: 268, s: 1.15, pose: now ? 'rest' : 'wai', mouth: 'smile', flip: true }) + person(LESSON.left, { x: 116, y: 268, s: 1.15, pose: 'wai', mouth: 'smile' }))}</div>
+  stage.innerHTML = `<div class="scene low">${place(person(LESSON.right, { x: 276, y: 268, s: 1.15, pose: now ? 'rest' : 'wai', mouth: 'smile', flip: true }) + person(LESSON.left, { x: 116, y: 268, s: 1.15, pose: 'wai', mouth: 'smile' }))}${langs.length > 1 ? `<label class="lang">${ICON.globe}<select id="lang" aria-label="${T('Language')}">${langs.map(id => `<option value="${id}" lang="${id}"${id === Lang.now ? ' selected' : ''}>${Lang.name(id)}</option>`).join('')}</select></label>` : ''}</div>
   <div class="intro col">${!begun
-    ? '<h1>About you</h1><p>Two questions before you begin: your country and your job. The lessons teach you to say them in Thai.</p>'
+    ? `<h1>${T('About you')}</h1><p>${T('Two questions before you begin: your country and your job. The lessons teach you to say them in Thai.')}</p>`
     : now
-    ? `<h1>${LESSON.title}</h1>`
-    : `<h1>All lessons done</h1><p>${due ? 'Keep your words fresh.' : `Next review ${when(Memory.next())}.`} Tap a lesson to do it again.</p>`}${!begun ? btn('tell', 'play', 'Start') + btn('skip', '', 'Skip', 'plain') : (first ? b => b.reverse() : b => b)([
-    now && btn('go', 'play', from ? 'Continue' : 'Start', first ? 'plain' : ''),
-    due && btn('review', 'again', `Review ${count(Math.min(due, Memory.MOST))}`, first ? '' : 'plain')
-  ].filter(Boolean)).join('')}${kept ? '' : '<p class="note">This browser does not keep your progress. A private window or full storage can be the reason.</p>'}${Offline.line()}</div>
-  <div class="list col"><ol><li><button id="about" class="${mine ? 'done' : begun ? 'open' : 'now'}"><i>${mine ? ICON.check : ''}</i><span>About you</span><small>${mine}</small></button></li></ol>
-  ${topics.map(t => `<h2>${t}</h2><ol>${LESSONS.filter(l => l.topic === t).map(row).join('')}</ol>`).join('')}
-  ${coming.length ? `<h2>Coming later</h2><ul>${coming.map(t => `<li>${t}</li>`).join('')}</ul>` : ''}
-  ${Object.keys(S.words).length || LESSONS.some(l => S.lessons[l.id]?.step) ? '<button class="all" id="fresh">Start fresh</button>' : ''}</div>`;
+    ? `<h1>${T(LESSON.title)}</h1>`
+    : `<h1>${T('All lessons done')}</h1><p>${due ? T('Keep your words fresh.') : nextReview(Memory.next())} ${T('Tap a lesson to do it again.')}</p>`}${!begun ? btn('tell', 'play', T('Start')) + btn('skip', '', T('Skip'), 'plain') : (first ? b => b.reverse() : b => b)([
+    now && btn('go', 'play', from ? T('Continue') : T('Start'), first ? 'plain' : ''),
+    due && btn('review', 'again', T('Review {{count}} words', { count: Math.min(due, Memory.MOST) }), first ? '' : 'plain')
+  ].filter(Boolean)).join('')}${kept ? '' : `<p class="note">${T('This browser does not keep your progress. A private window or full storage can be the reason.')}</p>`}${Offline.line()}</div>
+  <div class="list col"><ol><li><button id="about" class="${mine ? 'done' : begun ? 'open' : 'now'}"><i>${mine ? ICON.check : ''}</i><span>${T('About you')}</span><small>${mine}</small></button></li></ol>
+  ${topics.map(t => `<h2>${T(t)}</h2><ol>${LESSONS.filter(l => l.topic === t).map(row).join('')}</ol>`).join('')}
+  ${coming.length ? `<h2>${T('Coming later')}</h2><ul>${coming.map(t => `<li>${T(t)}</li>`).join('')}</ul>` : ''}
+  ${Object.keys(S.words).length || LESSONS.some(l => S.lessons[l.id]?.step) ? `<button class="all" id="fresh">${T('Start fresh')}</button>` : ''}</div>`;
   stage.querySelectorAll('[data-id]').forEach(b => { b.onclick = () => open(LESSONS.find(l => l.id === b.dataset.id)); });
   on('about', () => about()); on('tell', () => about()); on('skip', () => { S.own = {}; save(); list(); });
   if (now && begun) {
@@ -384,20 +384,30 @@ function list() {
   }
   if (due && begun) loadThen('review', dueAlone().map(lineOf), reviewAlone);
   on('fresh', startFresh);
-  announce('All lessons');
+  const pick = $('#lang'); if (pick) pick.onchange = () => speakIn(pick.value);
+  announce(T('All lessons'));
   stage.focus({ preventScroll: true }); scrollTo(0, 0);
 }
-const count = n => n === 1 ? '1 word' : `${n} words`;
-function when(day) {
-  const away = day - Memory.dayOf();
-  if (away <= 1) return 'tomorrow';
-  return 'on ' + new Date(Date.now() + away * 864e5).toLocaleDateString('en', away < 7 ? { weekday: 'long' } : { day: 'numeric', month: 'long' });
+function nextReview(day) {
+  const away = day - Memory.dayOf(), name = how => new Date(Date.now() + away * 864e5).toLocaleDateString(Lang.now, how);
+  return away <= 1 ? T('Next review tomorrow.') : away < 7 ? T('Next review on {{weekday}}.', { weekday: name({ weekday: 'long' }) }) : T('Next review on {{date}}.', { date: name({ day: 'numeric', month: 'long' }) });
+}
+/* Another language was chosen in the list. */
+async function speakIn(id) {
+  const from = $('#lang'), there = await Lang.use(id, () => from.isConnected); // not when the list was left meanwhile
+  if (there === undefined) return;
+  if (there) { S.lang = id; save(); }
+  inLanguage(there); $('#lang')?.focus({ preventScroll: true });
+}
+function inLanguage(there) {
+  fillIn(); list();
+  if (!there) $('.intro').insertAdjacentHTML('afterbegin', `<p class="note" role="alert">${T('The language could not be loaded. Please check your connection.')}</p>`);
 }
 /* Erase everything that was learned, after asking once. */
 function startFresh() {
   const d = document.createElement('dialog');
   d.setAttribute('aria-labelledby', 'ask');
-  d.innerHTML = `<h2 id="ask">Start fresh?</h2><p>This erases your lesson progress and your word memory. It can’t be undone.</p>${btn('keep', '', 'Keep my progress')}${btn('erase', '', 'Erase everything', 'plain')}`;
+  d.innerHTML = `<h2 id="ask">${T('Start fresh?')}</h2><p>${T('This erases your lesson progress and your word memory. It can’t be undone.')}</p>${btn('keep', '', T('Keep my progress'))}${btn('erase', '', T('Erase everything'), 'plain')}`;
   document.body.append(d);
   d.onclose = () => d.remove();
   d.showModal();
@@ -413,7 +423,7 @@ function startFresh() {
 const dueAlone = () => Memory.due().slice(0, Memory.MOST), lineOf = id => [sexOf(whoSays(id)), W[id].th];
 /* Review: words from earlier lessons that are due, hear one and tap its picture. The first step of a lesson,
    or alone from the list. Every answer is saved at once, so it can be left at any time. */
-function reviewAlone() { hush(); shown = lines = null; here = 'review'; alone = true; drawRoad(); announce('Review'); scrollTo(0, 0); review(); }
+function reviewAlone() { hush(); shown = lines = null; here = 'review'; alone = true; drawRoad(); announce(T('Review')); scrollTo(0, 0); review(); }
 function review(tapped) {
   const ids = alone ? dueAlone() : dueHere();
   if (!ids.length) { tapped ? nothing() : pass(); return; }
@@ -432,9 +442,9 @@ function review(tapped) {
   function end() {
     bar(1); guide('');
     const left = Memory.due().length;
-    stage.innerHTML = `<div class="lead col"><h2>${missed.length ? 'Review done. Hear these once more.' : 'Review done.'}</h2></div>
+    stage.innerHTML = `<div class="lead col"><h2>${missed.length ? T('Review done. Hear these once more.') : T('Review done.')}</h2></div>
     <div class="grid small">${missed.slice(0, 9).map(x => `<button class="tile" data-id="${x}" aria-label="${W[x].en}">${pic(x)}</button>`).join('')}</div>
-    <div class="end">${left ? btn('more', 'again', `Review ${Math.min(left, Memory.MOST)} more`, 'plain') : ''}${btn('all', '', 'All lessons')}</div>`;
+    <div class="end">${left ? btn('more', 'again', T('Review {{count}} more', { count: Math.min(left, Memory.MOST) }), 'plain') : ''}${btn('all', '', T('All lessons'))}</div>`;
     stage.querySelectorAll('.tile').forEach(b => { b.onclick = () => word(b.dataset.id); });
     on('all', list); if (left) loadThen('more', dueAlone().map(lineOf), reviewAlone);
   }
@@ -446,7 +456,7 @@ function nothing() {
   const day = Memory.next();
   bar(1);
   stage.innerHTML = `<div class="scene">${place(person(LESSON.right, { x: 276, y: 268, s: 1.15, flip: true }) + person(LESSON.left, { x: 116, y: 268, s: 1.15 }))}</div>
-  <div class="lead col"><h2>Nothing to review now</h2>${day > Memory.dayOf() ? `<p>Next review ${when(day)}.</p>` : ''}</div>${dock('', { sound: false, steps: true })}`;
+  <div class="lead col"><h2>${T('Nothing to review now')}</h2>${day > Memory.dayOf() ? `<p>${nextReview(day)}</p>` : ''}</div>${dock('', { sound: false, steps: true })}`;
   nav({ next: pass, again: () => {} }); ready(true);
 }
 /* A button that starts a step. It can be tapped once the sound of the step is there. what = the step, or the lines themselves.
@@ -464,7 +474,7 @@ function loadThen(id, what, f, now) {
     b.classList.remove('loading'); b.innerHTML = label; b.disabled = false; b.removeAttribute('aria-busy');
     if (!b.isConnected) return;
     if (!there && !Sound.hasVoice()) {
-      b.insertAdjacentHTML('beforebegin', '<p class="note" role="alert">The sound could not be loaded. Please check your connection.</p>'); b.textContent = 'Try again';
+      b.insertAdjacentHTML('beforebegin', `<p class="note" role="alert">${T('The sound could not be loaded. Please check your connection.')}</p>`); b.textContent = T('Try again');
       b.onclick = () => { b.previousElementSibling.remove(); b.innerHTML = label; loadThen(id, what, f, now); };
       return;
     }
@@ -478,39 +488,39 @@ function start() {
   const from = openAt(), first = stepsOf(LESSON)[0], fromBefore = from || first !== 'review' ? 0 : dueHere().length;
   const isNew = !LESSONS.some(l => l !== LESSON && S.lessons[l.id]?.done.length); // how it works is said until a step of another lesson is done
   stage.innerHTML = `<div class="start"><div class="scene">${place(person(LESSON.right, { x: 270, y: 268, s: 1.15, pose: 'wai' }) + person(LESSON.left, { x: 128, y: 268, s: 1.15, pose: 'wai' }))}</div>
-  <div class="intro col"><h1>${LESSON.title}</h1>${isNew ? '<p>You will hear only Thai. The pictures show what it means. EN adds the English, abc the Thai in our letters. Tap a dot at the top to jump ahead.</p>' : ''}
-  ${btn('begin', 'play', from ? 'Continue the lesson' : 'Start the lesson')}
-  ${fromBefore ? `<p>It begins with ${count(fromBefore)} from before. <button class="all" id="skip">Skip them</button></p>` : ''}</div></div>`;
+  <div class="intro col"><h1>${T(LESSON.title)}</h1>${isNew ? `<p>${T('You will hear only Thai. The pictures show what it means. EN adds the English, abc the Thai in our letters. Tap a dot at the top to jump ahead.')}</p>` : ''}
+  ${btn('begin', 'play', from ? T('Continue the lesson') : T('Start the lesson'))}
+  ${fromBefore ? `<p>${T('It begins with {{count}} words from before.', { count: fromBefore })} <button class="all" id="skip">${T('Skip them')}</button></p>` : ''}</div></div>`;
   loadThen('begin', from ? from[0] : first, () => { if (!from) P.missed = []; go(...(from || [first])); });
   on('skip', e => { P.missed = []; e.currentTarget.parentNode.remove(); loadThen('begin', 'part1', () => { here = 'review'; pass(); }, true); });
 }
 
 /* The dialog, heard line by line: each Next says one, the voice button says it again. Nothing runs by itself. */
-const BEGIN = 'Tap Next to begin', GO_ON = 'Tap Next';
+const begin = () => T('Tap Next to begin'), goOn = () => T('Tap Next');
 function tell(all, draw, at, end) {
   let slow = false, n = Math.min(at || 0, all.length - 1) - 1, run = 0; // n = the line said last
-  stage.innerHTML = `<div class="scene" id="pic">${draw(all[n + 1])}</div>${row}${caption}${dock(key('slow', 'slow', 'Slower'), { steps: true })}`;
+  stage.innerHTML = `<div class="scene" id="pic">${draw(all[n + 1])}</div>${row()}${caption}${dock(key('slow', 'slow', T('Slower')), { steps: true })}`;
   const picture = $('#pic');
   texts(all); bar((n + 1) / all.length); keep(n + 1);
   async function play(i) {
     const l = all[n = i], me = ++run;
-    bar(n / all.length); keep(n); guide('Listen'); ready(false);
+    bar(n / all.length); keep(n); guide(T('Listen')); ready(false);
     await voice(l.th, l.who, { rate: slow ? .68 : .8, started: () => { picture.innerHTML = draw(l, true); mean(l); showRow(l); slide(Sound.length(l.th, sexOf(l.who)) * (slow ? .8 / .68 : 1)); } });
     if (me !== run || !picture.isConnected) return; // something newer took over
-    picture.innerHTML = draw(l); cue('idle'); guide(GO_ON); ready(true);
+    picture.innerHTML = draw(l); cue('idle'); guide(goOn()); ready(true);
   }
-  const settle = () => { run++; picture.innerHTML = draw(all[Math.max(n, 0)]); guide(GO_ON); ready(true); };
+  const settle = () => { run++; picture.innerHTML = draw(all[Math.max(n, 0)]); guide(goOn()); ready(true); };
   nav({ next: () => n + 1 < all.length ? play(n + 1) : end(), again: () => play(Math.max(n, 0)), settle });
   taps(() => { settle(); return 'idle'; });
   on('slow', e => { slow = !slow; e.currentTarget.setAttribute('aria-pressed', slow); if (n >= 0) { hush(); play(n); } });
-  cue(); guide(BEGIN); ready(true);
+  cue(); guide(begin()); ready(true);
 }
 
 /* Before the role play: whose part to play. */
 function choose(then) {
   const { m, f } = LESSON.learner, face = who => `${pic(who)}<span>${W[who].en}</span>`;
-  guide('Who do you want to play?');
-  stage.innerHTML = `<div class="work"><div class="who" role="group" aria-label="Who do you want to play?"><button data-s="m">${face(m.who)}</button><button data-s="f">${face(f.who)}</button></div></div>`;
+  const title = T('Who do you want to play?'); guide(title);
+  stage.innerHTML = `<div class="work"><div class="who" role="group" aria-label="${title}"><button data-s="m">${face(m.who)}</button><button data-s="f">${face(f.who)}</button></div></div>`;
   stage.querySelectorAll('[data-s]').forEach(b => { b.onclick = () => { hush(); S.speaker = b.dataset.s; save(); then(); }; });
 }
 
@@ -564,7 +574,7 @@ function part(n, at) {
   function show(i) {
     if (i >= list.length) { complete(); return; }
     bar(i / list.length); keep({ i, list });
-    const [kind, x] = list[i], step = { next: () => show(i + 1), done: () => { guide('Done', true); bar((i + 1) / list.length); } };
+    const [kind, x] = list[i], step = { next: () => show(i + 1), done: () => { guide(T('Done'), true); bar((i + 1) / list.length); } };
     if (kind === 'hear') hear(x, step); else if (kind === 'say') say(x, step); else if (kind === 'build') sentence(sentences[x], step);
     else ask(x, kind === 'tone', i, step);
   }
@@ -574,7 +584,7 @@ function part(n, at) {
     view(id);
     const big = $('.big'), scene = (a, still) => { big.innerHTML = duo(still ? { ...a, who: '', react: 'smile', ask: false } : a, LESSON.left, LESSON.right); mean(a); };
     const play = async fresh => {
-      guide('Listen');
+      guide(T('Listen'));
       if (acts.length) {
         if (fresh) { scene(acts[0], true); if (!await after(QUIET)) return; }
         for (const a of acts) if (!await voice(a.th, a.who, { then: 'listen', started: () => scene(a) }) || !await after(900)) return;
@@ -588,14 +598,14 @@ function part(n, at) {
   }
   function say(id, { next, done }) {
     const it = { th: W[id].th, who: whoSays(id) };
-    view(id, mic ? key('rec', 'mic', 'Record') : '');
+    view(id, mic ? key('rec', 'mic', T('Record')) : '');
     const play = async fresh => {
-      phases(...REPEAT); phase(0, 0);
+      repeat(); phase(0, 0);
       if (fresh && !await after(QUIET)) return;
       if (await turns(it, done)) next();
     };
     nav({ next, again: () => $('#rec.used') ? say(id, { next, done }) : play() }); // after a recording it can be recorded again
-    on('rec', () => { setPaused(false); phases(...REPEAT); recordMe(it, then => voice(it.th, it.who, { then })); });
+    on('rec', () => { setPaused(false); repeat(); recordMe(it, then => voice(it.th, it.who, { then })); });
     play(true);
   }
   function ask(id, tone, i, { next }) {
@@ -607,7 +617,7 @@ function part(n, at) {
   }
   function sentence(s, { next, done }) {
     buildOne(s, offer([s], known, 6), { next, full: async (say, fresh) => {
-      phases(...REPEAT); phase(0, 0);
+      repeat(); phase(0, 0);
       if (fresh && !await after(QUIET)) return;
       if (await turns(s, done)) next();
     } });
@@ -619,7 +629,7 @@ function part(n, at) {
    A right answer moves on by itself. A wrong one stays until Next. */
 function pick(id, ids, { tile = pic, who = whoSays(id), told }, done) {
   let answer = null, asked = false; // nothing can be tapped before the question was asked
-  guide('Tap the picture you hear');
+  guide(T('Tap the picture you hear'));
   stage.innerHTML = `<div class="work"><div class="grid pick">${ids.map(x => `<button class="tile ${tile === pic ? '' : 'tone'}" data-id="${x}" aria-label="${W[x].look}">${tile(x)}</button>`).join('')}</div>${caption}</div>${dock()}`;
   mean(W[id]);
   // Heard once more after the right tap, it goes on afterwards.
@@ -632,9 +642,9 @@ function pick(id, ids, { tile = pic, who = whoSays(id), told }, done) {
     Sound.chime(answer);
     if (!answer) b.classList.add('wrong');
     stage.querySelector(`.tile[data-id="${id}"]`).classList.add('right');
-    announce(answer ? 'Right' : `It was: ${W[id].en}`);
+    announce(answer ? T('Right') : T('It was: {{word}}', { word: W[id].en }));
     if (answer) { cue('idle'); hold(false); if (await after(1000)) done(true); }
-    else { ready(true); guide('This is the right one. Tap Next.'); if (await after(CHIME)) say(); }
+    else { ready(true); guide(T('This is the right one. Tap Next.')); if (await after(CHIME)) say(); }
   }; });
   first(say);
 }
@@ -655,23 +665,23 @@ async function recordMe(x, say) {
   try { await Sound.record(); } catch {
     if (old()) return;
     mic = false; b.style.visibility = 'hidden'; cue('say'); ready(true);
-    $('#meaning').hidden = false; $('#meaning').textContent = 'No microphone here. Just say it aloud.';
+    $('#meaning').hidden = false; $('#meaning').textContent = T('No microphone here. Just say it aloud.');
     return;
   }
   b.disabled = false;
   if (old() || me !== turn) { Sound.stopRecording(); return; }
   cue('say'); phase(1); waits = true; runs(true); // the recording has a Stop of its own
-  b.classList.add('used', 'live'); face('stop', 'Stop'); guide('Say it, then tap Stop');
+  b.classList.add('used', 'live'); face('stop', T('Stop')); guide(T('Say it, then tap Stop'));
   const compare = async () => {
-    phases(...REPEAT); phase(2); ready(false); waits = false;
+    repeat(); phase(2); ready(false); waits = false;
     if (!await say('say') || old()) return;
     const now = turn; runs(true); await Sound.playRecording();
-    if (!old() && now === turn) { cue('idle'); ready(true); runs(false); guide(GO_ON); }
+    if (!old() && now === turn) { cue('idle'); ready(true); runs(false); guide(goOn()); }
   };
   b.onclick = async () => {
     b.onclick = null;
     await Sound.stopRecording(); if (old()) return;
-    b.classList.remove('live'); face('compare', 'Compare');
+    b.classList.remove('live'); face('compare', T('Compare'));
     b.onclick = () => { setPaused(false); hush(); compare(); };
     compare();
   };
@@ -685,7 +695,7 @@ function vary(at) {
     if (i >= all.length) { complete(); return; }
     const { s, tiles } = all[i];
     bar(i / all.length); keep(i);
-    buildOne(s, tiles, { steps: true, soon: !first, next: () => show(i + 1), full: (say, fresh) => { if (fresh) { bar((i + 1) / all.length); guide(GO_ON); cue('idle'); ready(true); } else say(); } });
+    buildOne(s, tiles, { steps: true, soon: !first, next: () => show(i + 1), full: (say, fresh) => { if (fresh) { bar((i + 1) / all.length); guide(goOn()); cue('idle'); ready(true); } else say(); } });
   }
   show(Math.min(at || 0, all.length - 1), true);
 }
@@ -699,7 +709,7 @@ function offer(sentences, words, size) {
    steps = it waits for Next, as in the dialogs. soon = it is said at once. */
 function buildOne(s, tiles, { next, full, steps, soon }) {
   let at = 0, wrong = 0, asked = false;
-  guide('Tap the pictures in the order you hear');
+  guide(T('Tap the pictures in the order you hear'));
   stage.innerHTML = `<div class="work"><div class="slots">${s.parts.map(() => '<div class="slot"></div>').join('')}</div>${caption}
   <div class="grid small${tiles.length > 6 ? ' four' : ''}">${tiles.map(x => `<button class="tile" data-id="${x}" aria-label="${W[x].look}">${pic(x)}</button>`).join('')}</div></div>${dock('', { steps })}`;
   mean(s);
@@ -744,7 +754,7 @@ function talk(at) {
   show(at || 0, true);
 }
 /* The questions of a lesson: about the dialog, and about the learner's own life. before = how many items the step has before them. */
-const ASKS = { about: 'A question about the dialog', own: 'A question about you' };
+const ASKS = { play: begin, about: () => T('A question about the dialog'), own: () => T('A question about you') };
 function questions(kind, i, before, first = true) {
   const all = LESSON.questions[kind];
   if (i >= all.length) { complete(); return; }
@@ -761,7 +771,7 @@ function exchange(kind, s, mine, first, next) {
   const host = s.who || LESSON.partner, self = LESSON.learner[S.speaker].who, own = kind === 'own';
   const draw = talking => place((s.show ? person(s.show, { x: 330, y: 280, s: .95 }) : '') +
     person(host, { x: s.show ? 122 : 200, y: 262, s: 1.3, pose: talking || s.show ? s.pose : idle(host), mouth: talking ? 'talk' : 'smile' })) + (talking ? sounds(s.show ? 176 : 254, 206) : '');
-  stage.innerHTML = `<div class="scene" id="pic">${draw()}</div>${row}${caption}${dock(own ? key('answer', 'talk', 'Example', true) : '', { steps: true })}`;
+  stage.innerHTML = `<div class="scene" id="pic">${draw()}</div>${row()}${caption}${dock(own ? key('answer', 'talk', T('Example'), true) : '', { steps: true })}`;
   const picture = $('#pic'), show = l => { mean(l); showRow(l); };
   let now = 'begin', run = 0;
   // Says one line. Reports false if something newer took over.
@@ -774,20 +784,20 @@ function exchange(kind, s, mine, first, next) {
     return true;
   }
   const example = yes => $('#answer')?.classList.toggle('off', !yes); // there once the question was heard
-  async function ask() { now = 'ask'; example(false); if (await say(s, host, 'Listen')) answer(); }
+  async function ask() { now = 'ask'; example(false); if (await say(s, host, T('Listen'))) answer(); }
   function answer() {
     now = 'answer'; run++; example(true);
-    picture.innerHTML = draw(); cue('say'); guide(`Answer aloud, then tap Next`); ready(true);
+    picture.innerHTML = draw(); cue('say'); guide(T('Answer aloud, then tap Next')); ready(true);
     if (kind === 'play') { show(mine); slide(2 * Sound.length(mine.th, sexOf(self)), 3000); } else show(s);
   }
-  async function compare() { now = 'compare'; if (await say(mine, self, 'Compare')) { now = 'done'; cue('idle'); guide(GO_ON); ready(true); } }
+  async function compare() { now = 'compare'; if (await say(mine, self, T('Compare'))) { now = 'done'; cue('idle'); guide(goOn()); ready(true); } }
   const onward = { begin: ask, ask: answer, answer: own ? next : compare, compare: next, done: next };
-  const settle = () => { if (now === 'compare') now = 'done'; run++; picture.innerHTML = draw(); guide(GO_ON); ready(true); };
+  const settle = () => { if (now === 'compare') now = 'done'; run++; picture.innerHTML = draw(); guide(goOn()); ready(true); };
   nav({ next: () => onward[now](), again: () => now === 'compare' || now === 'done' ? compare() : ask(), settle });
   taps(() => { if (now === 'answer') return 'say'; settle(); return 'idle'; });
-  on('answer', async () => { hush(); now = 'ask'; if (await say(mine, self, 'Listen')) answer(); });
+  on('answer', async () => { hush(); now = 'ask'; if (await say(mine, self, T('Listen'))) answer(); });
   texts([...LESSON.scene.flatMap(x => [x, x[S.speaker]]), ...Object.values(LESSON.questions).flat().flatMap(q => [q[S.speaker], q[S.speaker].answer])]);
-  if (first) { cue(); guide(ASKS[kind] || BEGIN); ready(true); } else ask();
+  if (first) { cue(); guide(ASKS[kind]()); ready(true); } else ask();
 }
 
 /* Finish */
@@ -795,12 +805,12 @@ function finish() {
   bar(1);
   const again = P.missed.slice(0, 6), next = LESSONS[LESSONS.indexOf(LESSON) + 1], left = toDo(LESSON).filter(s => !S.lessons[LESSON.id].done.includes(s));
   stage.innerHTML = `<div class="scene">${place(person(LESSON.guest, { x: 330, y: 280, s: .95, mouth: 'happy' }) + person(LESSON.right, { x: 212, y: 268, s: 1.1, pose: 'wai', mouth: 'happy' }) + person(LESSON.left, { x: 90, y: 268, s: 1.1, pose: 'wai', mouth: 'happy' }))}</div>
-  <div class="lead col"><h2>${left.length ? 'Almost done.' : 'Lesson done.'}${again.length ? ' Hear these once more.' : ''}</h2>${left.length ? `<p>Still open: ${left.map(s => nameOf(s).replace(' ', '&nbsp;')).join(', ')}. Tap a dot at the top.</p>` : ''}
+  <div class="lead col"><h2>${left.length ? T('Almost done.') : T('Lesson done.')} ${again.length ? T('Hear these once more.') : ''}</h2>${left.length ? `<p>${T('Still open: {{steps}}. Tap a dot at the top.', { steps: Lang.list(left.map(s => nameOf(s).replace(' ', '&nbsp;'))) })}</p>` : ''}
   </div><div class="grid small">${again.map(x => `<button class="tile" data-id="${x}" aria-label="${W[x].en}">${pic(x)}</button>`).join('')}</div>
-  <div class="end">${next ? btn('more', 'play', 'Next lesson') : ''}${btn('all', '', 'All lessons', next ? 'plain' : '')}</div>`;
+  <div class="end">${next ? btn('more', 'play', T('Next lesson')) : ''}${btn('all', '', T('All lessons'), next ? 'plain' : '')}</div>`;
   stage.querySelectorAll('.tile').forEach(b => { b.onclick = () => word(b.dataset.id); });
   on('all', list); on('more', () => open(next)); calm();
 }
 
-list();
+Lang.use(S.lang).then(inLanguage);
 }

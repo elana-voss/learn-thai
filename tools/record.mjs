@@ -22,7 +22,8 @@ export function read() {
   const files = ['words.js', 'own.js', 'course.js', ...readdirSync('lessons').filter(f => f.endsWith('.js')).sort().map(f => 'lessons/' + f)];
   return new Function(files.map(f => readFileSync(f, 'utf8')).join('\n') + `
 // LESSONS as they are without a choice. VERSIONS: each lesson once more for every country or job in it, as [choice, lesson].
-return { WORDS, NAMES, COURSE, OWN, LESSONS: LESSONS.map(l => personal(l)),
+// WRITTEN: the lessons with <country> and <job> still in them.
+return { WORDS, NAMES, COURSE, OWN, WRITTEN: LESSONS, LESSONS: LESSONS.map(l => personal(l)),
   VERSIONS: LESSONS.map(l => { const kind = JSON.stringify(l).match(/<(country|job)>/)?.[1]; return kind ? Object.keys(OWN[kind]).map(id => [id, personal(l, { [kind]: id })]) : [['', l]]; }) };`)();
 }
 export function lines({ WORDS, NAMES, LESSONS }) {

@@ -1,13 +1,13 @@
 // Keeps the whole app on the device, so that it works without a connection. sw.js does the work; Workbox writes it (npm run offline).
 const Offline = (() => {
   const SW = navigator.serviceWorker, TEXT = {
-    saving: 'Saving the app on this device …',
-    ready: 'Saved. The app now works offline.',
-    stopped: 'Not fully saved. It goes on next time.'
+    saving: () => T('Saving the app on this device …'),
+    ready: () => T('Saved. The app now works offline.'),
+    stopped: () => T('Not fully saved. It goes on next time.')
   };
   let state = '';
-  const line = () => state ? `<p id="offline" role="status">${TEXT[state]}</p>` : '';
-  const say = now => { state = now; const p = document.querySelector('#offline'); if (p) p.textContent = TEXT[now]; else document.querySelector('.low+.intro')?.insertAdjacentHTML('beforeend', line()); };
+  const line = () => state ? `<p id="offline" role="status">${TEXT[state]()}</p>` : '';
+  const say = now => { state = now; const p = document.querySelector('#offline'); if (p) p.textContent = TEXT[now](); else document.querySelector('.low+.intro')?.insertAdjacentHTML('beforeend', line()); };
   async function start() {
     const old = await SW.getRegistration();
     // A newer version was saved since the last visit: change to it now, before anything was tapped, never during a lesson.

@@ -93,6 +93,16 @@ Agreed with the owner on 27 December 2026. The owner tried them in lesson 1 on 2
 - [ ] Is there nothing in it that uses words not taught yet?
 - [ ] Is it always clear what to do now?
 
+## Languages
+
+- The app and the meanings come in several languages. English is written in the code, in `words.js`, `own.js` and the lessons; every other language is one file in `lang/`. `lang.js` puts the chosen one in place. Thai, sound and pictures are the same in all of them; only word tiles change.
+- At the first visit the app takes the language of the phone. The list of lessons has the picker, lessons don't.
+- Every text on the screen goes through `T('…')` with the English text written out, a whole sentence at a time: never glue sentences together from pieces, other languages order them differently.
+- `tools/lang.mjs` lists what a language lacks and takes the translations in; the files in `lang/` are never edited by hand. Sentences are kept under their Thai text, for each lesson: when the Thai or the English of a line changes, its translations are due again.
+- A translation says what the Thai says, as a native speaker would say it there, and the words just learned stay recognisable in it. Friends are addressed informally, strangers politely, as in the lesson. Buttons and step names have room for about 9 letters.
+- One line can be said to Tom and to Mali alike. Where a language changes with the person spoken to (Italian), choose words that fit both.
+- A new language or a changed one is checked by an agent that has not seen the work before, and every screen is measured with `IN=de npx playwright test screens`. Until then it is marked `draft` in `lang.js` and only offered with `?try` in the address.
+
 ## Thai in our letters
 Decided by the owner on 29 December 2026: a switch beside English, off at first. It shows what is said in our letters, and nothing else uses it. The Thai script is still never shown.
 - `say` in `words.js`, one for each word and each other form. The app puts the sentences together from it, with a comma between two sentences.

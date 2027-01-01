@@ -442,7 +442,7 @@ test('a long row of pictures slides along with the voice, stops when moved by ha
   await expect.poll(async () => (await at())[0], { timeout: 9000 }).toBe(far); // all of them were to be seen
   await expect.poll(async () => (await at())[0], { timeout: 4000 }).toBe(0); // at rest it shows its beginning
   await page.click('#cue');
-  await expect.poll(async () => (await at())[0]).toBeLessThan(far / 2);
+  await expect.poll(async () => { const x = (await at())[0]; return x > 5 && x < far / 2; }).toBe(true); // on its way again
   await page.locator('#row').dispatchEvent('pointerdown');
   const held = (await at())[0]; await page.waitForTimeout(400); expect((await at())[0]).toBe(held);
 });

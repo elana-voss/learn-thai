@@ -1,0 +1,100 @@
+// The app in another language: the picker, what it changes, and what happens when something is missing.
+import { expect, skip, test } from './help.mjs';
+const IN = (lang, more) => ({ 'learn-thai': { v: 9, speaker: 'm', meaning: true, letters: false, lessons: {}, words: {}, own: { country: 'switzerland', job: 'teacher' }, lang, ...more } });
+
+test('a language that is not finished is only offered with ?try in the address', async ({ app }) => {
+  await app.open({ list: true });
+  await expect(app.page.locator('#lang')).toHaveCount(0);
+  await app.page.goto('/?try');
+  await expect(app.page.locator('#lang option')).toHaveText(['English', 'Deutsch']);
+});
+
+test('the picker changes the app at once, it stays so, and back to English nothing German is left', async ({ app }) => {
+  const { page } = app;
+  await app.open({ list: true, all: true }); await page.goto('/?try');
+  await expect(page.locator('h1')).toHaveText('About you');
+  await page.selectOption('#lang', 'de');
+  await expect(page.locator('h1')).toHaveText('Über dich');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'de');
+  await expect(page.locator('#lang')).toBeFocused();
+  await page.click('#tell');
+  const names = await page.locator('.about .grid span').allTextContents();
+  expect(names).toContain('Österreich'); expect([...names].sort((a, b) => a.localeCompare(b, 'de'))).toEqual(names);
+  await page.goto('/'); // chosen once, it stays, also without the address for trying
+  await expect(page.locator('h1')).toHaveText('Über dich');
+  await page.selectOption('#lang', 'en');
+  await expect(page.locator('h1')).toHaveText('About you');
+  await expect(page.locator('.list')).toContainText('Meeting someone');
+  expect(await page.evaluate(() => [WORDS.hello.en, WORDS.can.tile, OWN.country.germany.en, WORDS.germany.look])).toEqual(['hello, also goodbye', 'can', 'Germany', 'A flag: Germany']);
+});
+
+test('words, word tiles, sentences and the row of a lesson are in the chosen language, the Thai stays', async ({ app }) => {
+  const { page } = app;
+  await app.open({ list: true, all: true, saved: IN('de') });
+  await expect(page.locator('#about')).toContainText('Schweiz');
+  await page.click('[data-id=lesson2]');
+  await expect(page.locator('h1')).toHaveText('Sich verständigen');
+  await page.click('#begin');
+  await page.locator('.stops [aria-label=Dialog]').click(); await page.locator('.who button').first().click();
+  await expect(page.locator('#guide')).toHaveText('Tippe zum Start auf Weiter');
+  await skip(page);
+  await expect(page.locator('#meaning')).toHaveText('Kannst du Thai sprechen?');
+  await expect(page.locator('#row svg text').first()).toHaveText('können');
+  expect(await page.evaluate(() => said.at(-1))).toBe('คุณพูดไทยได้ไหมครับ');
+});
+
+test('a language whose file cannot be loaded: the app says so and stays as it was', async ({ app }) => {
+  const { page } = app;
+  await app.open({ list: true }); await page.goto('/?try');
+  await page.route('**/lang/de.js', r => r.abort());
+  page.removeAllListeners('console'); // the browser itself reports the missing file
+  await page.selectOption('#lang', 'de');
+  await expect(page.locator('[role=alert]')).toHaveText('The language could not be loaded. Please check your connection.');
+  await expect(page.locator('#lang')).toHaveValue('en');
+  expect((await app.saved())?.lang).toBeUndefined();
+  await page.unroute('**/lang/de.js');
+  await page.selectOption('#lang', 'de'); // the next try works
+  await expect(page.locator('h1')).toHaveText('Über dich');
+});
+
+test('without a choice the app takes the language of the phone as soon as that one is finished', async ({ browser }) => {
+  const c = await browser.newContext({ locale: 'de-AT' }), page = await c.newPage();
+  await page.goto('/?try'); // here all are offered
+  await expect(page.locator('h1')).toHaveText('Über dich');
+  await c.close();
+});
+
+test('a language file that comes late changes nothing any more once the list was left or another language was chosen', async ({ app }) => {
+  const { page } = app;
+  await app.open({ list: true }); await page.goto('/?try');
+  let go; await page.route('**/lang/de.js', async r => { await new Promise(f => go = f); await r.continue(); });
+  await page.selectOption('#lang', 'de'); await expect.poll(() => !!go).toBe(true);
+  await page.click('[data-id=lesson1]'); go(); await page.waitForTimeout(500);
+  await expect(page.locator('#begin')).toHaveText('Start the lesson'); // still in the lesson, still English
+  await page.click('.home'); await expect(page.locator('#lang')).toHaveValue('en');
+  await page.reload(); go = null;
+  await page.selectOption('#lang', 'de'); await expect.poll(() => !!go).toBe(true); await page.selectOption('#lang', 'en'); go(); await page.waitForTimeout(500);
+  await expect(page.locator('h1')).toHaveText('About you'); expect((await app.saved()).lang).toBe('en');
+});
+
+test('changed in the middle of a lesson: house, dots and pictures follow, the place is kept', async ({ app }) => {
+  const { page } = app;
+  await app.open({ list: true, all: true, saved: IN('en') }); await page.goto('/?try');
+  await page.click('[data-id=lesson1]'); await page.click('#begin'); await app.jump('Part 2'); await page.click('.home');
+  await page.selectOption('#lang', 'de'); await page.click('#go');
+  await expect(page.locator('.stops [aria-current]')).toHaveAttribute('aria-label', 'Teil 2');
+  await expect(page.locator('.home')).toHaveAttribute('aria-label', 'Alle Lektionen');
+  expect(await page.evaluate(() => ['monday', 'december', 'new'].map(id => new DOMParser().parseFromString(pic(id), 'text/html').querySelector('text').textContent))).toEqual(['MO', 'DEZ', 'NEU']);
+  await page.click('.home'); await page.selectOption('#lang', 'en'); await page.click('#go');
+  await expect(page.locator('.stops [aria-current]')).toHaveAttribute('aria-label', 'Part 2');
+  expect(await page.evaluate(() => ['monday', 'december', 'new'].map(id => new DOMParser().parseFromString(pic(id), 'text/html').querySelector('text').textContent))).toEqual(['MON', 'DEC', 'NEW']);
+});
+
+test('country and job in a sentence take the form the language asks for, never an English one', async ({ app }) => {
+  await app.open({ list: true, all: true, saved: IN('de') });
+  expect(await app.page.evaluate(() => {
+    LANG.de.lessons.lesson3 = { 'ผมมาจาก<country>ครับ': 'Ich komme aus <country>.' }; LANG.de.lessons.lesson26 = { 'ผม<job>ครับ': 'Ich bin <job:m>.' };
+    const say = (id, own, start) => JSON.stringify(personal(Lang.lesson({ id, x: start }), own).x.en), a = { th: 'ผมมาจาก<country>ครับ', en: 'I come from <country>.' }, b = { th: 'ผม<job>ครับ', en: "I'm <job>." };
+    return [say('lesson3', { country: 'switzerland' }, a), say('lesson26', { job: 'nurse' }, b), say('lesson26', { job: 'retired' }, b)];
+  })).toEqual(['"Ich komme aus der Schweiz."', '"Ich bin Krankenpfleger."', '"Ich bin im Ruhestand."']);
+});
