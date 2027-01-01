@@ -144,8 +144,9 @@ function texts(all) { lines = all; mean(null); } // a new dialog screen: the pla
 // A word in our letters is never split at its hyphens.
 // Lines break between two sentences rather than inside one. A short one such as "Yes." stays with the next.
 function put(t, text) {
-  const all = !text ? [] : t === 'letters' ? text.split(' ') : text.split(/(?<=[.!?]) |(?<=[。！？])/).reduce((l, x) => l.length && l.at(-1).length < 8 ? [...l.slice(0, -1), `${l.at(-1)} ${x}`] : [...l, x], []);
-  $('#' + t).innerHTML = all.map(x => `<span>${x}</span>`).join(' ');
+  const gap = /[。！？]/.test(text) ? '' : ' ', short = gap ? 8 : 4; // Japanese has no blanks, and a sign says more than a letter
+  const all = !text ? [] : t === 'letters' ? text.split(' ') : text.split(/(?<=[.!?]) |(?<=[。！？])/).reduce((l, x) => l.length && l.at(-1).length < short ? [...l.slice(0, -1), l.at(-1) + gap + x] : [...l, x], []);
+  $('#' + t).innerHTML = all.map(x => `<span>${x}</span>`).join(gap);
 }
 const TEXTS = ['letters', 'meaning'];
 function room() {
@@ -362,7 +363,7 @@ function list() {
   const begun = S.own || LESSONS.some(l => S.lessons[l.id]?.step), now = current(), due = Memory.due().length, first = due > Memory.MOST || !now, topics = COURSE.filter(t => LESSONS.some(l => l.topic === t)), coming = COURSE.filter(t => !topics.includes(t));
   pickLesson(now || LESSONS.at(-1));
   const langs = Lang.offered(S.lang);
-  const mine = ['country', 'job'].map(chosen).filter(Boolean).map(labelOf).join(', ');
+  const mine = ['country', 'job'].map(chosen).filter(Boolean).map(labelOf).join(Lang.now === 'ja' ? '、' : ', ');
   const from = now && openAt(), steps = (n, l) => T('{{n}} of {{all}} steps done', { n, all: toDo(l).length });
   const row = l => {
     const n = doneIn(l), is = isDone(l) ? 'done' : l === now && begun ? 'now' : 'open';

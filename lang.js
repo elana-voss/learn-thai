@@ -3,7 +3,7 @@
 const LANG = {};
 const Lang = (() => {
   // draft = not finished yet: only offered with ?try at the end of the address, and as long as it is chosen.
-  const ALL = { en: { name: 'English' }, de: { name: 'Deutsch' }, it: { name: 'Italiano' }, ja: { name: '日本語', draft: true }, th: { name: 'ไทย', draft: true } };
+  const ALL = { en: { name: 'English' }, de: { name: 'Deutsch' }, it: { name: 'Italiano' }, ja: { name: '日本語' }, th: { name: 'ไทย' } };
   const i18n = I18next.createInstance(), loads = {};
   let last = 0;
   // English text is its own key, so only its forms for one thing have to be given.

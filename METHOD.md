@@ -101,6 +101,7 @@ Agreed with the owner on 27 December 2026. The owner tried them in lesson 1 on 2
 - `tools/lang.mjs` lists what a language lacks and takes the translations in; the files in `lang/` are never edited by hand. Sentences are kept under their Thai text, for each lesson: when the Thai or the English of a line changes, its translations are due again.
 - A translation says what the Thai says, as a native speaker would say it there, and the words just learned stay recognisable in it. Friends are addressed informally, strangers politely, as in the lesson. Buttons and step names have room for about 9 letters.
 - One line can be said to Tom and to Mali alike. Where a language changes with the person spoken to (Italian), choose words that fit both.
+- Thai is there for Thai people who check the app: only the texts of the app are translated, and where others see the meaning, the spoken sentence stands in Thai writing.
 - A new language or a changed one is checked by an agent that has not seen the work before, and every screen is measured with `IN=de npx playwright test screens`. Until then it is marked `draft` in `lang.js` and only offered with `?try` in the address.
 
 ## Thai in our letters

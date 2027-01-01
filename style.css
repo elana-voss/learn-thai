@@ -146,6 +146,7 @@ main:focus{outline:0}
 .lang select{appearance:none;font:inherit;color:inherit;background:none;border:0;height:44px;padding:0 12px 0 38px;border-radius:inherit;cursor:pointer;field-sizing:content}
 .lang select:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 :lang(ja){word-break:auto-phrase}
+@media(max-width:350px){:lang(ja) .about .grid span{font-size:12px}}
 #fresh{margin-top:18px}
 #offline{margin-top:12px;color:var(--soft);font-size:var(--small)}
 dialog{width:min(360px,calc(100vw - 28px));padding:20px var(--edge);border:0;border-radius:var(--corner);color:var(--text)}
