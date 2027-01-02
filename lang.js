@@ -3,7 +3,7 @@
 const LANG = {};
 const Lang = (() => {
   // draft = not finished yet: only offered with ?try at the end of the address, and as long as it is chosen.
-  const ALL = { en: { name: 'English' }, de: { name: 'Deutsch' }, it: { name: 'Italiano' }, ja: { name: '日本語' }, th: { name: 'ไทย' } };
+  const ALL = { en: { name: 'English', flag: 'england' }, de: { name: 'Deutsch', flag: 'germany' }, it: { name: 'Italiano', flag: 'italy' }, ja: { name: '日本語', flag: 'japan' }, th: { name: 'ไทย', flag: 'thailand' } };
   const i18n = I18next.createInstance(), loads = {};
   let last = 0;
   // English text is its own key, so only its forms for one thing have to be given.
@@ -33,7 +33,7 @@ const Lang = (() => {
   });
   const offered = chosen => Object.keys(ALL).filter(id => !ALL[id].draft || id === chosen || new URLSearchParams(location.search).has('try'));
   return {
-    offered, name: id => ALL[id].name,
+    offered, name: id => ALL[id].name, flag: id => `<svg class="flag" viewBox="18 45 164 109.3" aria-hidden="true">${FLAG[ALL[id].flag]}</svg>`,
     get now() { return i18n.language; },
     /* Changes to this language, or without a choice to the first one of the device that is offered. Resolves true when it is in place,
        false if its file could not be loaded, and nothing if it came too late: another one was chosen meanwhile, or it isn't wanted any more. */

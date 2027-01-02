@@ -8,7 +8,7 @@ import { fileOf, lines, read } from '../tools/record.mjs';
 
 const data = read(), { WORDS, NAMES, COURSE, LESSONS, OWN, VERSIONS } = data, every = { ...data, LESSONS: VERSIONS.flat().map(x => x[1]) }, ALL = { ...WORDS, ...NAMES };
 const art = readFileSync('art.js', 'utf8');
-const { PICS, PLACES, MELODY, ARMS, THINGS, PEOPLE } = new Function(art + readFileSync('flags.js', 'utf8') + '\nreturn { PICS, PLACES, MELODY, ARMS, THINGS, PEOPLE };')();
+const { PICS, PLACES, MELODY, ARMS, THINGS, PEOPLE } = new Function('OWN', art + readFileSync('flags.js', 'utf8') + '\nreturn { PICS, PLACES, MELODY, ARMS, THINGS, PEOPLE };')(OWN);
 const thai = z.string().regex(/^[\u0E00-\u0E7F ]+$/);
 const line = { th: thai, en: z.string().min(1), parts: z.array(z.string()).min(1) };
 const Spoken = z.object({ ...line, who: z.string() }).passthrough();
@@ -165,7 +165,7 @@ test('sw.js saves the app as it is now, and everything that index.html loads', a
 });
 
 // The languages, as lang.js offers them. A draft may have gaps: they are shown in English.
-for (const [, id, draft] of readFileSync('lang.js', 'utf8').match(/const ALL = \{(.*)\};/)[1].matchAll(/(\w+): \{ name: '[^']+'(, draft: true)? \}/g)) if (id !== 'en') test(`language ${id}: ${draft ? 'a draft, but what is there fits' : 'complete'}`, () => {
+for (const [, id, draft] of readFileSync('lang.js', 'utf8').match(/const ALL = \{(.*)\};/)[1].matchAll(/(\w+): \{ name: '[^']+', flag: '\w+'(, draft: true)? \}/g)) if (id !== 'en') test(`language ${id}: ${draft ? 'a draft, but what is there fits' : 'complete'}`, () => {
   assert.deepEqual(wrong(id), []);
   if (!draft) assert.deepEqual(missing(id).map(t => t.en), []);
 });

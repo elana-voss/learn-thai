@@ -140,11 +140,19 @@ main:focus{outline:0}
 .all{min-height:44px;color:var(--soft);text-decoration:underline;text-underline-offset:3px}
 .scene.low{flex:none;height:min(34vh,300px);min-height:0}
 .low+.intro :not(.btn)+.btn{margin-top:14px}
-/* The language of the app, in the corner of the picture above the list. The phone shows its own list to choose from. */
-.lang{position:absolute;top:max(8px,env(safe-area-inset-top));right:8px;z-index:1;display:flex;align-items:center;background:var(--paper);border-radius:var(--corner)}
-.lang .i{position:absolute;left:10px;width:20px;height:20px;pointer-events:none}
-.lang select{appearance:none;font:inherit;color:inherit;background:none;border:0;height:44px;padding:0 12px 0 38px;border-radius:inherit;cursor:pointer;field-sizing:content}
-.lang select:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+/* The language of the app, in the corner of the picture above the list, and under it the others while it is open. */
+.lang{position:absolute;top:max(8px,env(safe-area-inset-top));right:8px;z-index:1}
+.lang summary,.lang button{display:flex;align-items:center;gap:10px;height:44px;padding:0 12px;background:var(--paper);cursor:pointer}
+.lang summary{list-style:none;border-radius:var(--corner)}
+.lang summary::-webkit-details-marker{display:none}
+.lang .i{width:18px;height:18px;margin-left:auto}
+.lang[open] summary .i{transform:rotate(180deg)}
+.lang ul{position:absolute;top:48px;right:0;min-width:100%;margin:0;padding:0;list-style:none;border-radius:var(--corner);overflow:hidden;box-shadow:0 2px 14px rgb(0 0 0/.25)}
+.lang button{width:100%;white-space:nowrap}
+.lang button[aria-current]{font-weight:600}
+.lang button:hover{background:var(--fill)}
+.lang :focus-visible{outline:2px solid var(--text);outline-offset:-2px}
+.flag{flex:none;width:24px;height:16px;box-shadow:0 0 0 1px rgb(0 0 0/.15)}
 :lang(ja){word-break:auto-phrase}
 @media(max-width:350px){:lang(ja) .about .grid span{font-size:12px}}
 #fresh{margin-top:18px}

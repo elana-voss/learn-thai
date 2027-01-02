@@ -369,7 +369,7 @@ function list() {
     const n = doneIn(l), is = isDone(l) ? 'done' : l === now && begun ? 'now' : 'open';
     return `<li><button data-id="${l.id}" class="${is}"${is === 'now' ? ' aria-current="true"' : ''}><i>${is === 'done' ? ICON.check : ''}</i><span>${T(l.title)}</span><small>${is === 'done' ? T('Done') : n ? steps(n, l) : ''}</small></button></li>`;
   };
-  stage.innerHTML = `<div class="scene low">${place(person(LESSON.right, { x: 276, y: 268, s: 1.15, pose: now ? 'rest' : 'wai', mouth: 'smile', flip: true }) + person(LESSON.left, { x: 116, y: 268, s: 1.15, pose: 'wai', mouth: 'smile' }))}${langs.length > 1 ? `<label class="lang">${ICON.globe}<select id="lang" aria-label="${T('Language')}">${langs.map(id => `<option value="${id}" lang="${id}"${id === Lang.now ? ' selected' : ''}>${Lang.name(id)}</option>`).join('')}</select></label>` : ''}</div>
+  stage.innerHTML = `<div class="scene low">${place(person(LESSON.right, { x: 276, y: 268, s: 1.15, pose: now ? 'rest' : 'wai', mouth: 'smile', flip: true }) + person(LESSON.left, { x: 116, y: 268, s: 1.15, pose: 'wai', mouth: 'smile' }))}${langs.length > 1 ? languages(langs) : ''}</div>
   <div class="intro col">${!begun
     ? `<h1>${T('About you')}</h1><p>${T('Two questions before you begin: your country and your job. The lessons teach you to say them in Thai.')}</p>`
     : now
@@ -389,7 +389,7 @@ function list() {
   }
   if (due && begun) loadThen('review', dueAlone().map(lineOf), reviewAlone);
   on('fresh', startFresh);
-  const pick = $('#lang'); if (pick) pick.onchange = () => speakIn(pick.value);
+  stage.querySelectorAll('[data-lang]').forEach(b => { b.onclick = () => { shut(); speakIn(b.dataset.lang); }; });
   announce(T('All lessons'));
   stage.focus({ preventScroll: true }); scrollTo(0, 0);
 }
@@ -397,12 +397,22 @@ function nextReview(day) {
   const away = day - Memory.dayOf(), name = how => new Date(Date.now() + away * 864e5).toLocaleDateString(Lang.now, how);
   return away <= 1 ? T('Next review tomorrow.') : away < 7 ? T('Next review on {{weekday}}.', { weekday: name({ weekday: 'long' }) }) : T('Next review on {{date}}.', { date: name({ day: 'numeric', month: 'long' }) });
 }
+/* The languages to choose from: the one in use, and below it all of them while it is open. */
+function languages(all) {
+  const say = id => `${Lang.flag(id)}<span>${Lang.name(id)}</span>`;
+  return `<details class="lang" id="lang"><summary aria-label="${T('Language')}: ${Lang.name(Lang.now)}">${say(Lang.now)}${ICON.open}</summary><ul>${all.map(id => `<li><button data-lang="${id}" lang="${id}"${id === Lang.now ? ' aria-current="true"' : ''}>${say(id)}${id === Lang.now ? ICON.check : ''}</button></li>`).join('')}</ul></details>`;
+}
+/* Closes it: a tap beside it, Escape, or the focus moving on. */
+function shut() { const d = $('#lang[open]'); if (d) { d.open = false; d.firstElementChild.focus({ preventScroll: true }); } }
+document.addEventListener('pointerdown', e => { const d = $('#lang[open]'); if (d && !d.contains(e.target)) d.open = false; });
+document.addEventListener('focusin', e => { const d = $('#lang[open]'); if (d && !d.contains(e.target)) d.open = false; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') shut(); });
 /* Another language was chosen in the list. */
 async function speakIn(id) {
   const from = $('#lang'), there = await Lang.use(id, () => from.isConnected); // not when the list was left meanwhile
   if (there === undefined) return;
   if (there) { S.lang = id; save(); }
-  inLanguage(there); $('#lang')?.focus({ preventScroll: true });
+  inLanguage(there); $('#lang summary')?.focus({ preventScroll: true });
 }
 function inLanguage(there) {
   fillIn(); list();
